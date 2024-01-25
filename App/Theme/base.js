@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 
 import COLOURS from './colors';
 import CONSTANTS from './constants';
+import COLOUR from './colors';
 
 export default StyleSheet.create({
 	flexOne: {
@@ -164,6 +165,7 @@ export default StyleSheet.create({
 	},
 
 	// fonts
+	// noto sans font family
 	notoSansRegular: {
 		fontFamily: 'NotoSans-Regular'
 	},
@@ -173,176 +175,17 @@ export default StyleSheet.create({
 	notoSansSemiBold: {
 		fontFamily: 'NotoSans-SemiBold'
 	},
-	pnotoSansBold: {
+	notoSansBold: {
 		fontFamily: 'NotoSans-Bold'
 	},
-	
-	// background Color
-	backgroundColorWhite: {
-		backgroundColor: COLOURS.WHITE
-	},
-	backgroundColorMilkWhite: {
-		backgroundColor: COLOURS.MILK_WHITE
-	},
-	backgroundColorDarkGrey: {
-		backgroundColor: COLOURS.DARKGREY
-	},
-	backgroundColorLiver: {
-		backgroundColor: COLOURS.LIVER
-	},
-	backgroundColorSmokeWhite: {
-		backgroundColor: COLOURS.WHITE_SMOKE
-	},
-	backgroundColorBlue: {
-		backgroundColor: COLOURS.BLUE
-	},
-	backgroundColorLiteDarkGreen: {
-		backgroundColor: COLOURS.LITE_DARK_GREEN
-	},
-	backgroundColorDarkerGreen: {
-		backgroundColor: COLOURS.DARKER_GREEN
-	},
-	backgroundColorExternalGreen: {
-		backgroundColor: COLOURS.EXTERNAL_GREEN
-	},
-	backgroundColorDarkestBlue: {
-		backgroundColor: COLOURS.DARKEST_BLUE
-	},
-	backgroundColorLightLiteGreen: {
-		backgroundColor: COLOURS.LIGHT_LITE_GREEN
-	},
-	backgroundColorLightWarningRed: {
-		backgroundColor: COLOURS.LIGHT_WARNING_RED
-	},
-	backgroundColorDarkBlue: {
-		backgroundColor: COLOURS.DARK_BLUE
-	},
-	backgroundColorSkyBlue: {
-		backgroundColor: COLOURS.SKY_BLUE
-	},
-	backgroundColorTealishBlue: {
-		backgroundColor: COLOURS.TEALISH_BLUE
-	},
-	backgroundColorLiteLightGrey: {
-		backgroundColor: COLOURS.LITE_LIGHT_GREY
-	},
-	backgroundColorPeriwinkle: {
-		backgroundColor: COLOURS.PERIWINKLE
-	},
-	backgroundColorLevenderGrey: {
-		backgroundColor: COLOURS.LAVENDER_GREY
-	},
-	backgroundColorLevenderMist: {
-		backgroundColor: COLOURS.LAVENDER_MIST_LIGHT
-	},
-	backgroundColorGreen: {
-		backgroundColor: COLOURS.GREEN
-	},
-	backgroundColorDarkGreen: {
-		backgroundColor: COLOURS.DARK_GREEN
-	},
-	backgroundColorToastGreen: {
-		backgroundColor: COLOURS.TOAST_GREEN
-	},
-	backgroundColorToastRed: {
-		backgroundColor: COLOURS.TOAST_RED
-	},
-	backgroundColorLightOrange: {
-		backgroundColor: COLOURS.LIGHT_ORANGE
-	},
-	backgroundColorSeeGreen: {
-		backgroundColor: COLOURS.SEE_GREEN
-	},
-	backgroundColorMantis: {
-		backgroundColor: COLOURS.MANTIS
-	},
-	backgroundColorLavenderBlush: {
-		backgroundColor: COLOURS.LAVENDER_BLUSH
-	},
-	backgroundColorButteryWhite: {
-		backgroundColor: COLOURS.BUTTERY_WHITE
-	},
-	backgroundColorOrangeYellowLight: {
-		backgroundColor: COLOURS.BUTTERY_WHITE
-	},
-	backgroundColorDarkishViolet: {
-		backgroundColor: COLOURS.DARKISH_VIOLET
-	},
-	backgroundColorDarkishSkyblue: {
-		backgroundColor: COLOURS.DARKISH_SKYBLUE
-	},
-	backgroundColorHawkesBlue: {
-		backgroundColor: COLOURS.HAWKES_BLUE
-	},
-	backgroundColorHoneydew: {
-		backgroundColor: COLOURS.HONEYDEW
+
+	// play fair display font family
+	playfairDisplayBold: {
+		fontFamily: 'PlayfairDisplay-Bold'
 	},
 
-	backgroundColorOslaGrey: {
-		backgroundColor: COLOURS.OSLA_GREY
-	},
-	backgroundColorDarkViolet: {
-		backgroundColor: COLOURS.DARK_VIOLET
-	},
-	backgroundColorPeach: {
-		backgroundColor: COLOURS.PEACH
-	},
 
-	backgroundColorYellowWishGreen: {
-		backgroundColor: COLOURS.YELLOWISH_GREEN
-	},
-	backgroundColorPrimary: {
-		backgroundColor: COLOURS.PRIMARY_COLOR
-	},
-	backgroundTransparent: {
-		backgroundColor: 'transparent'
-	},
-	backgroundColorCornBlue: {
-		backgroundColor: COLOURS.CORN_FLOWER_BLUE
-	},
-	backgroundColorSpunPearl: {
-		backgroundColor: COLOURS.SPUN_PEARL
-	},
-	backgroundColorPurple: {
-		backgroundColor: COLOURS.PURPLE
-	},
-	backgroundColorSpunPearl: {
-		backgroundColor: COLOURS.SPUN_PEARL
-	},
-	backgroundColorJungleGreen: {
-		backgroundColor: COLOURS.JUNGLE_GREEN
-	},
-	backgroundColorLightViolet: {
-		backgroundColor: COLOURS.LIGHT_VIOLET
-	},
-	backgroundColorLightGrey: {
-		backgroundColor: COLOURS.LIGHT_GREY
-	},
-	backgroundColorWhite: {
-		backgroundColor: COLOURS.WHITE
-	},
-	backgroundColorFireBrick: {
-		backgroundColor: COLOURS.FIRE_BRICK
-	},
-	backhroundcolorMixedBlue: {
-		backgroundColor: COLOURS.MIXED_BLUE
-	},
-	backgroundColorIguanaGreen: {
-		backgroundColor: COLOURS.IGUANA_GREEN
-	},
-	backgroundColorOrangeYellow: {
-		backgroundColor: COLOURS.ORANGE_YELLOW
-	},
-	backgroundColorFuzzyRed: {
-		backgroundColor: COLOURS.FUZZY_RED
-	},
-	backgroundCOlorTitanWhite: {
-		backgroundColor: COLOURS.TITAN_WHITE
-	},
-	backgroundColorSoftPeach: {
-		backgroundColor: COLOURS.SOFT_PEACH
 
-	},
 
 	// font size
 	fontSize9: {
@@ -443,6 +286,9 @@ export default StyleSheet.create({
 	lineHeight33: {
 		lineHeight: CONSTANTS.Width33
 	},
+	lineHeight36: {
+		lineHeight: CONSTANTS.Width36
+	},
 	lineHeight48: {
 		lineHeight: CONSTANTS.Width48
 	},
@@ -507,6 +353,9 @@ export default StyleSheet.create({
 
 
 	// border color
+	borderColorMercury: {
+		borderColor: COLOURS.MERCURY
+	},
 
 	borderColorGrey: {
 		borderColor: COLOURS.GREY
@@ -580,165 +429,44 @@ export default StyleSheet.create({
 	},
 
 	// color
-	colorRed: {
-		color: COLOURS.RED
-	},
-	colorDarkishGreen: {
-		color: COLOURS.DARKISH_GREEN
-	},
-	colorDarkerGreen: {
-		color: COLOURS.DARKER_GREEN
-	},
-	colorDarkishBlack: {
-		color: COLOURS.DARKISH_BLACK
-	},
-	colorTomatoRed: {
-		color: COLOURS.TOMATO_RED
-	},
-	colorOrangeYellow: {
-		color: COLOURS.ORANGE_YELLOW
-	},
-	colorGoldenOrange: {
-		color: COLOURS.GOLDEN_ORANGE
-	},
-	colorLightRed: {
-		color: COLOURS.LIGHT_RED
-	},
 	colorWhite: {
 		color: COLOURS.WHITE
 	},
 	colorBlack: {
 		color: COLOURS.BLACK
 	},
-	colorLightBlack: {
-		color: COLOURS.LIGHT_BLACK
+	colorGreyNickel: {
+		color: COLOURS.GREY_NICKEL
 	},
-	colorPeriwinkle: {
-		color: COLOURS.PERIWINKLE
-	},
-	colorBlue: {
-		color: COLOURS.BLUE
-	},
-	colorDarkerBlue: {
-		color: COLOURS.DARKER_BLUE
-	},
-	colorSeeGreen: {
-		color: COLOURS.SEE_GREEN
-	},
-	colorOrngoonGreen: {
-		color: COLOURS.ORNGOON_GREEN
-	},
-	colorGreen: {
-		color: COLOURS.GREEN
-	},
-	colorLightLiteGreen: {
-		color: COLOURS.LIGHT_LITE_GREEN
-	},
-	colorDarkYellow: {
-		color: COLOURS.DARK_YELLOW
-	},
-	colorGrey: {
-		color: COLOURS.GREY
-	},
-	colorSecondaryGrey: {
-		color: COLOURS.SECONDARY_GREY
-	},
-	colorDarkGreen: {
-		color: COLOURS.DARK_GREEN
-	},
-	colorDarkMintGreen: {
-		color: COLOURS.DARK_MINT_GREEN
+	colorLogoRed: {
+		color: COLOURS.LOGO_RED
 	},
 	colorDarkGrey: {
-		color: COLOURS.DARKGREY
+		color: COLOURS.DARK_GREY
 	},
-	colorDarkishGrey: {
-		color: COLOURS.DARKISH_GREY
+	colorDarkJungleGreen: {
+		color: COLOURS.DARK_JUNGLE_GREEN
 	},
-	colorLightGray: {
-		color: COLOURS.LIGHT_GREY
+	colorDarkBlack: {
+		color: COLOURS.DARK_BLACK
 	},
-	colorLavenderGrey: {
-		color: COLOURS.LAVENDER_GREY
-	},
-	colorLiteLightGrey: {
-		color: COLOURS.LITE_LIGHT_GREY
-	},
-	colorLightishGrey: {
-		color: COLOURS.LIGHTISH_GREY
-	},
-	colorElectricViolet: {
-		color: COLOURS.ELECTRIC_VIOLET
-	},
-	colorTopaz: {
-		color: COLOURS.TOPAZ
-	},
-	colorHaiti: {
-		color: COLOURS.HAITI
-	},
-	colorSmokeWhite: {
-		color: COLOURS.WHITE_SMOKE
-	},
-	colorSpringGreen: {
-		color: COLOURS.SPRING_GREEN
-	},
-	colorBitterSweet: {
-		color: COLOURS.BITTERSWEET
-	},
-	colorSpunPearl: {
-		color: COLOURS.SPUN_PEARL
-	},
-	colorDixie: {
-		color: COLOURS.DIXIE
-	},
-	colorDeepGreen: {
-		color: COLOURS.DEEP_GREEN
-	},
-	colorJungleGreen: {
-		color: COLOURS.JUNGLE_GREEN
-	},
-	colorLiteGreen: {
-		color: COLOURS.LITE_GREEN
-	},
+	
 
 
-	// background color
+	// background Color
 	backgroundColorWhite: {
 		backgroundColor: COLOURS.WHITE
 	},
-	backgroundColorViolet: {
-		backgroundColor: COLOURS.VIOLET
+	backgroundColorPrimary: {
+		backgroundColor: COLOURS.PRIMARY_COLOR
 	},
-	backgroundColorElectricViolet: {
-		backgroundColor: COLOURS.ELECTRIC_VIOLET
+	backgroundColorLogoRed: {
+		backgroundColor: COLOURS.LOGO_RED
 	},
-	backgroundColorElectricVioletLite: {
-		backgroundColor: COLOURS.ELECTRIC_VIOLET_LITE
+	backgroundColorLogoBlue: {
+		backgroundColor: COLOURS.LOGO_BLUE
 	},
-	backgroundColorBlur: {
-		backgroundColor: COLOURS.BLUR
-	},
-	backgroundColorHaiti: {
-		backgroundColor: COLOURS.HAITI
-	},
-	backgroundColorBlack: {
-		backgroundColor: COLOURS.BLACK
-	},
-	backgroundColorTopaz: {
-		backgroundColor: COLOURS.TOPAZ
-	},
-	backgroundColorBitterSweet: {
-		backgroundColor: COLOURS.BITTERSWEET
-	},
-	backgroundColorMixedBlue: {
-		backgroundColor: COLOURS.MIXED_BLUE
-	},
-	backgroundColorRed: {
-		backgroundColor: COLOURS.RED
-	},
-	backgroundColorBluePurple: {
-		backgroundColor: COLOURS.BLUE_PURPLE
-	},
+
 
 	//margin 
 	margin16: {
@@ -881,6 +609,9 @@ export default StyleSheet.create({
 	},
 	marginTop88: {
 		marginTop: CONSTANTS.Width88
+	},
+	marginTop98: {
+		marginTop: CONSTANTS.Width98
 	},
 	marginTop111: {
 		marginTop: CONSTANTS.Width111
@@ -1061,8 +792,12 @@ export default StyleSheet.create({
 	marginLeft73: {
 		marginLeft: CONSTANTS.Width73
 	},
+
 	marginLeft75: {
 		marginLeft: CONSTANTS.Width75
+	},
+	marginLeft77: {
+		marginLeft: CONSTANTS.Width77
 	},
 	marginLeft210: {
 		marginLeft: CONSTANTS.Width210
@@ -1234,6 +969,9 @@ export default StyleSheet.create({
 	},
 	paddingTop36: {
 		paddingTop: CONSTANTS.Width36
+	},
+	paddingTop40: {
+		paddingTop: CONSTANTS.Width40
 	},
 	paddingTop44: {
 		paddingTop: CONSTANTS.Width44
@@ -1428,6 +1166,9 @@ export default StyleSheet.create({
 	width18: {
 		width: CONSTANTS.Width18
 	},
+	width20: {
+		width: CONSTANTS.Width20
+	},
 	width24: {
 		width: CONSTANTS.Width24
 	},
@@ -1454,6 +1195,9 @@ export default StyleSheet.create({
 	},
 	width120: {
 		width: CONSTANTS.Width120
+	},
+	width127: {
+		width: CONSTANTS.Width127
 	},
 	width140: {
 		width: CONSTANTS.Width140
@@ -1514,6 +1258,9 @@ export default StyleSheet.create({
 	},
 	Width54: {
 		width: CONSTANTS.Width54
+	},
+	Width56: {
+		width: CONSTANTS.Width56
 	},
 	Width58: {
 		width: CONSTANTS.Width58
@@ -1696,6 +1443,9 @@ export default StyleSheet.create({
 	width298: {
 		width: CONSTANTS.Width298
 	},
+	width310: {
+		width: CONSTANTS.Width310
+	},
 	width312: {
 		width: CONSTANTS.Width312
 	},
@@ -1775,6 +1525,9 @@ export default StyleSheet.create({
 	},
 	height36: {
 		height: CONSTANTS.Width36
+	},
+	height37: {
+		height: CONSTANTS.Width37
 	},
 	height38: {
 		height: CONSTANTS.Width38
@@ -2198,6 +1951,9 @@ export default StyleSheet.create({
 	},
 	borderRadius42: {
 		borderRadius: CONSTANTS.Width42
+	},
+	borderRadius48: {
+		borderRadius: CONSTANTS.Width48
 	},
 	borderRadius100: {
 		borderRadius: CONSTANTS.Width100

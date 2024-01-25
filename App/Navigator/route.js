@@ -10,40 +10,60 @@
 import React from "react";
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator,TransitionPresets} from '@react-navigation/native-stack';
+import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 // manual import
 import { Login, SignUp } from "../Src/Container/Auth";
 import { TabElement } from "./Tab";
+import DrawerContent from "./Drawer/drawer-content";
 import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { UpSkill } from "../Src/Container/Upskill";
 import { Profile } from "../Src/Container/Profile";
+import { Styles, CONSTANTS } from "../Theme";
 
 
 
 // import icomoon
-import icoMoonConfig from '../../App/Assets/icomoon/selection.json';
+import icoMoonConfig from '../Assets/icomoon/selection.json';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
+
+// redux
+import { Provider as ReduxProvider } from 'react-redux';
+import { Store } from "../Store";
 
 
 // navigation variable
-const Stack = createNativeStackNavigator();
+const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
 const Tab = createBottomTabNavigator();
 
-
-
 // Drawer navigation 
+
 function DrawerScreen() {
     return (
-        <Drawer.Navigator>
-            <Drawer.Screen name="login" component={Login} />
-            <Drawer.Screen name="signup" component={SignUp} />
+        <Drawer.Navigator drawerContent={(props, navigation) => <DrawerContent {...props} />}
+            screenOptions={{
+                drawerStyle: {
+                    width: CONSTANTS.Width310,
+                    overflow: 'hidden',
+                    backgroundColor: 'transparent',
+                },
+                drawerType: 'front',
+                swipeEnabled: true, // drawer swiped off
+            }}>
+            <Stack.Screen name='Tabs'
+                component={Tabs}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
         </Drawer.Navigator>
     );
 }
+
 
 // Tab navigation 
 function Tabs() {
@@ -99,14 +119,21 @@ function Tabs() {
 
 export default function App() {
     return (
-        <NavigationContainer>
-            <Stack.Navigator headerShown='none'>
-                <Stack.Screen name="DrawerScreen" component={DrawerScreen}
-                    options={{
-                        headerShown: false,
-                        gestureEnabled: true
-                    }} />
-            </Stack.Navigator>
-        </NavigationContainer>
+        <ReduxProvider store={Store}>
+            <NavigationContainer>
+                <Stack.Navigator headerShown='none'>
+                    {/* <Stack.Screen name="login" component={Login}
+                        options={{
+                            headerShown: false,
+                            gestureEnabled: true
+                        }} /> */}
+                    <Stack.Screen name="DrawerScreen" component={DrawerScreen}
+                        options={{
+                            headerShown: false,
+                            gestureEnabled: true
+                        }} />
+                </Stack.Navigator>
+            </NavigationContainer>
+        </ReduxProvider>
     );
 }

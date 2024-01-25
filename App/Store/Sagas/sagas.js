@@ -1,0 +1,39 @@
+/**
+ * File : sagas.js
+ * Description: sagas file
+ * Author URI : https://evoquins.com
+ * Integrations:NA
+ * Version:1.1
+ */
+
+// Imports: Dependencies
+import { takeEvery, put } from 'redux-saga/effects';
+
+
+function* _profile(data) {
+    try {
+        // Dispatch Action To Redux Store
+        yield put({
+            type: 'PROFILE',
+            data: data.data
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+// Generator: Watch profile
+export function* watchProfile() {
+    // Take Every Action
+    yield takeEvery('USER_DATA', _profile);
+}
+
+
+
+
+
+
+
+
+

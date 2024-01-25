@@ -1,0 +1,199 @@
+/*
+ *   File : drawer-content.js
+ *   Author URI : https://evoqins.com
+ *   Description : Drawer screen for the APP
+ *   Integrations :
+ *   Version : v1.1
+ */
+
+import React, { Fragment, useEffect, useRef, useState } from 'react';
+import { View, Text, Image, TouchableOpacity, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useDrawerStatus } from '@react-navigation/drawer';
+
+
+// manual import 
+import { Store } from '../../Store';
+import { Styles, CONSTANTS, COLORS } from '../../Theme';
+
+export default function DrawerContent({ navigation }) {
+
+    // drawer open variable
+    const isDrawerOpen = useDrawerStatus() === 'open';
+
+
+    // useRef variable
+    const scrollRef = useRef(null);
+
+    // useState variables
+    const [navigationId, setNavigationId] = useState("");
+
+
+
+
+    // scroll to top
+    useEffect(() => {
+        if (isDrawerOpen) {
+            scrollRef.current.scrollTo({
+                x: 0,
+                y: 0, // Required
+                animated: true
+            });
+        }
+    }, [isDrawerOpen]);
+
+    // close drawer
+    function _closeDrawer() {
+        navigation.closeDrawer();
+    }
+
+    // handle navigation 
+    function _handleNavigation(navigationId) {
+
+        _closeDrawer();
+    }
+
+
+    // drawer item
+    function DrawerItem(props) {
+
+        return (
+            <View style={[Styles.paddingHorizontal12, Styles.paddingVertical10, Styles.marginBottom8]}>
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    style={[Styles.row, Styles.alignItemsCenter]}
+                    onPress={() => _handleNavigation(props.navigationId)}>
+                    {/* icon */}
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginLeft24]}>
+                        <Icon name={props.icon}
+                            size={CONSTANTS.Width20}
+                            color={COLORS.BLACK} />
+
+                        {/* label */}
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft12]}>
+                            {props.label}
+                        </Text>
+                    </View>
+
+                </TouchableOpacity>
+            </View>
+        )
+    }
+
+    return (
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.center, Styles.backgroundColorWhite]}
+            forceInset={CONSTANTS.forceInset}>
+
+
+            <ScrollView bounces={false}
+                overScrollMode={'never'}
+                showsVerticalScrollIndicator={false}
+                style={[Styles.backgroundColorWhite]}
+                ref={scrollRef}>
+                <View style={[Styles.width310]} >
+
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorPrimary, Styles.padding24, Styles.marginBottom16]}>
+
+                        <View style={[Styles.row, Styles.alignContentCenter,]}>
+                            {/* user profile image */}
+                            <View style={[Styles.heightWidth48, Styles.borderRadius8, Styles.backgroundColorWhite,Styles.overFlow]}>
+                                <Image source={require('../../Assets/images/user-profile.png')}
+                                    resizeMode={'contain'}
+                                    style={[Styles.fullHeight, Styles.fullWidth]} />
+                            </View>
+
+                            {/* user name and email id */}
+                            <View style={[Styles.marginLeft12]}>
+                                <Text style={[Styles.playfairDisplayBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
+                                    John Felix Anthony
+                                </Text>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorGreyNickel, Styles.marginTop4]}>
+                                    felixanthonyjohn@gmail.com
+                                </Text>
+                            </View>
+
+                        </View>
+
+
+                        {/* close drawer button */}
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.position, Styles.top8, Styles.right8]}
+                            onPress={_closeDrawer} >
+                            <Icon name={'close'}
+                                color={COLORS.WHITE}
+                                style={[Styles.fontSize24]} />
+                        </TouchableOpacity>
+                    </View>
+
+
+                    {/* home */}
+                    <DrawerItem label={'Home'}
+                        navigationId={'home'}
+                        icon={'home'} />
+
+
+                    {/* profile */}
+                    <DrawerItem label={'Profile'}
+                        navigationId={'profile'}
+                        icon={'profile'} />
+
+
+                    {/* learn with us */}
+                    <DrawerItem label={'Learn with us'}    //? commented for production
+                        navigationId={'learnwithus'}
+                        icon={'learn-with-us'} />
+
+
+                    {/* my points */}
+                    <DrawerItem label={'My points'}
+                        navigationId={'mypoints'}
+                        icon={'my-points'} />
+
+
+                    {/* Favorites */}
+                    <DrawerItem label={'Favorites '}
+                        navigationId={'favorites '}
+                        icon={'favorites'} />
+
+                    {/* Sales performance */}
+                    <DrawerItem label={'Sales performance '}
+                        navigationId={'salesperformance '}
+                        icon={'sales'} />
+
+
+                    {/* Jotun news  */}
+                    <DrawerItem label={'Jotun news'}
+                        navigationId={'jotunnews'}
+                        icon={'jotun-news'} />
+
+                    {/* Redemption  */}
+                    <DrawerItem label={'Redemption'}
+                        navigationId={'Redemption'}
+                        icon={'redemption'} />
+
+
+                    {/* Settings  */}
+                    <DrawerItem label={'Settings'}
+                        navigationId={'settings'}
+                        icon={'setting'} />
+
+                    {/* Support  */}
+                    <DrawerItem label={'Support'}
+                        navigationId={'support'}
+                        icon={'support'} />
+
+                    <View style={[Styles.marginTop39]}>
+                        {/* About us */}
+                        <DrawerItem label={'FAQ '}
+                            navigationId={'faq '}
+                            icon={'faq'} />
+
+                        {/* Support  */}
+                        <DrawerItem label={'Logout Account'}
+                            navigationId={'logout'}
+                            icon={'logout'} />
+                    </View>
+                </View>
+            </ScrollView>
+        </SafeAreaView >
+    )
+}

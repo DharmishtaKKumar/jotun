@@ -1,0 +1,22 @@
+
+
+/**
+ * File : status-bar.js
+ * Description: status bar component for project
+ * Author URI : https://evoquins.com
+ * Integrations:NA
+ * Version:1.1
+ */
+
+import React from "react";
+import { StatusBar } from "react-native";
+
+// manual import 
+import { COLORS } from "../../../Theme";
+
+export default function Statusbar(props) {
+    return (
+        <StatusBar barStyle={'light-content'}
+            backgroundColor={COLORS.PRIMARY_COLOR} />
+    )
+}
