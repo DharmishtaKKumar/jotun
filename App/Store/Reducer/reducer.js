@@ -1,7 +1,7 @@
 /**
  * File : reducer.js
  * Description: reducer file
- * Author URI : https://evoquins.com
+ * Author URI : https://evoqins.com
  * Integrations:NA
  * Version:1.1
  */

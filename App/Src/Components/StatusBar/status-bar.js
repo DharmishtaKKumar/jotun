@@ -3,7 +3,7 @@
 /**
  * File : status-bar.js
  * Description: status bar component for project
- * Author URI : https://evoquins.com
+ * Author URI : https://evoqins.com
  * Integrations:NA
  * Version:1.1
  */

@@ -1,7 +1,9 @@
 var COLOUR = {
 	'PRIMARY_COLOR':'#213366',
 	'WHITE':'#FFFFFF',
-	'BLACK':'#030723',
+	'BLUR': 'rgba(0,0,0,0.5)',
+	'BLACK':'#000000',
+	'TEALISH_BLUE':'#030723',
 	'LOGO_RED':'#E02126',
 	'LOGO_BLUE':'#213366',
 	'DARK_GREY':'#393939',
@@ -9,6 +11,8 @@ var COLOUR = {
 	'DARK_JUNGLE_GREEN':'#212121',
 	'MERCURY':'#E3E5E5',
 	'DARK_BLACK':'#090A0A',
+	'DAVY_GREY':'#555555',
+	'CYAN_BLUE':'#F7F8F9',
 }
 
 module.exports = COLOUR
