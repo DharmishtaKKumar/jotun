@@ -7,14 +7,15 @@
  */
 
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { View, Text, Image, TouchableOpacity, ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { View, Text, Image, TouchableOpacity, ScrollView, StatusBar, SafeAreaView } from 'react-native';
+// import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 
 
 // manual import 
 import { Store } from '../../Store';
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
+import { Statusbar } from '../../Src/Components/StatusBar';
 
 export default function DrawerContent({ navigation }) {
 
@@ -83,19 +84,23 @@ export default function DrawerContent({ navigation }) {
         <SafeAreaView style={[Styles.flexGrowOne, Styles.center, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
+            <Statusbar barStyle={'light-content'}
+                backgroundColor={'transparent'} />
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}
                 style={[Styles.backgroundColorWhite]}
                 ref={scrollRef}>
-                <View style={[Styles.width310]} >
+                <View style={[Styles.width310]}>
+                    
+                    <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorPrimary, Styles.padding24, Styles.marginBottom16]}>
 
-                        <View style={[Styles.row, Styles.alignContentCenter,]}>
+                        <View style={[Styles.row, Styles.alignContentCenter]}>
                             {/* user profile image */}
-                            <View style={[Styles.heightWidth48, Styles.borderRadius8, Styles.backgroundColorWhite,Styles.overFlow]}>
+                            <View style={[Styles.heightWidth48, Styles.borderRadius8, Styles.backgroundColorWhite, Styles.overFlow]}>
                                 <Image source={require('../../Assets/images/user-profile.png')}
                                     resizeMode={'contain'}
                                     style={[Styles.fullHeight, Styles.fullWidth]} />

@@ -1,0 +1,15 @@
+/**
+ * File :index.js
+ * Description: index file for card components
+ * Author URI : https://evoqins.com
+ * Integrations:NA
+ * Version:1.1
+*/
+
+import SalesPerformanceCard from "./sales-performance";
+import QuizCard from "./quiz";
+import ResourcesCard from "./resources";
+import PendingCourseCard from "./pending-course";
+import ProgressBar from "./progress-bar";
+
+export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, ProgressBar };

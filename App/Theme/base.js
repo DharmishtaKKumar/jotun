@@ -183,6 +183,15 @@ export default StyleSheet.create({
 	playfairDisplayBold: {
 		fontFamily: 'PlayfairDisplay-Bold'
 	},
+	playfairDisplaySemiBold: {
+		fontFamily: 'PlayfairDisplay-SemiBold'
+	},
+	playfairDisplayMedium: {
+		fontFamily: 'PlayfairDisplay-Medium'
+	},
+	playfairDisplayRegular: {
+		fontFamily: 'PlayfairDisplay-Regular'
+	},
 
 
 
@@ -441,6 +450,9 @@ export default StyleSheet.create({
 	colorLogoRed: {
 		color: COLOURS.LOGO_RED
 	},
+	colorLogoYellow: {
+		color: COLOURS.LOGO_YELLOW
+	},
 	colorDarkGrey: {
 		color: COLOURS.DARK_GREY
 	},
@@ -450,8 +462,13 @@ export default StyleSheet.create({
 	colorDarkBlack: {
 		color: COLOURS.DARK_BLACK
 	},
+	colorDavyGrey: {
+		color: COLOURS.DAVY_GREY
+	},
+	colorGrey: {
+		color: COLOURS.GREY
+	},
 	
-
 
 	// background Color
 	backgroundColorWhite: {
@@ -466,7 +483,33 @@ export default StyleSheet.create({
 	backgroundColorLogoBlue: {
 		backgroundColor: COLOURS.LOGO_BLUE
 	},
-
+	backgroundColorBlueChalk: {
+		backgroundColor: COLOURS.BLUE_CHALK
+	},
+	backgroundColorDavyGrey: {
+		backgroundColor: COLOURS.DAVY_GREY
+	},
+	backgroundColorSoftPeach: {
+		backgroundColor: COLOURS.SOFT_PEACH
+	},
+	backgroundColorMidNight: {
+		backgroundColor: COLOURS.MID_NIGHT
+	},
+	backgroundColorDustStorm: {
+		backgroundColor: COLOURS.DUST_STORM
+	},
+	backgroundColorLogoYellow: {
+		backgroundColor: COLOURS.LOGO_YELLOW
+	},
+	backgroundColorBananaMania: {
+		backgroundColor: COLOURS.BANANA_MANIA
+	},
+	backgroundColorEggSour: {
+		backgroundColor: COLOURS.EGG_SOUR
+	},
+	backgroundColorBlueZodiac: {
+		backgroundColor: COLOURS.BLUE_ZODIAC
+	},
 
 	//margin 
 	margin16: {
@@ -499,6 +542,9 @@ export default StyleSheet.create({
 	},
 	marginHorizontal4: {
 		marginHorizontal: CONSTANTS.Width4
+	},
+	marginHorizontal28: {
+		marginHorizontal: CONSTANTS.Width28
 	},
 	marginHorizontal30: {
 		marginHorizontal: CONSTANTS.Width30
@@ -681,6 +727,9 @@ export default StyleSheet.create({
 	},
 	marginBottom18: {
 		marginBottom: CONSTANTS.Width18
+	},
+	marginBottom20: {
+		marginBottom: CONSTANTS.Width20
 	},
 	marginBottom22: {
 		marginBottom: CONSTANTS.Width22
@@ -1434,6 +1483,9 @@ export default StyleSheet.create({
 	width281: {
 		width: CONSTANTS.Width281
 	},
+	width283: {
+		width: CONSTANTS.Width283
+	},
 	width291: {
 		width: CONSTANTS.Width291
 	},
@@ -1615,6 +1667,9 @@ export default StyleSheet.create({
 	},
 	height148: {
 		height: CONSTANTS.Width148
+	},
+	height140: {
+		height: CONSTANTS.Width140
 	},
 	height153: {
 		height: CONSTANTS.Width153
@@ -1964,6 +2019,9 @@ export default StyleSheet.create({
 	borderTopLeftRadius16: {
 		borderTopLeftRadius: CONSTANTS.Width16
 	},
+	borderTopLeftRadius32: {
+		borderTopLeftRadius: CONSTANTS.Width32
+	},
 	borderTopRightRadius12: {
 		borderTopRightRadius: CONSTANTS.Width12
 	},
@@ -1972,6 +2030,9 @@ export default StyleSheet.create({
 	},
 	borderTopRightRadius16: {
 		borderTopRightRadius: CONSTANTS.Width16
+	},
+	borderTopRightRadius32: {
+		borderTopRightRadius: CONSTANTS.Width32
 	},
 	borderTopRightRadius8: {
 		borderTopRightRadius: CONSTANTS.Width8
@@ -2078,11 +2139,17 @@ export default StyleSheet.create({
 	top8: {
 		top: CONSTANTS.Width8
 	},
+	top10: {
+		top: CONSTANTS.Width10
+	},
 	top14: {
 		top: CONSTANTS.Width14
 	},
 	top16: {
 		top: CONSTANTS.Width16
+	},
+	top110: {
+		top: CONSTANTS.Width110
 	},
 	topMinus4: {
 		top: CONSTANTS.WidthMinus4
@@ -2135,6 +2202,9 @@ export default StyleSheet.create({
 	right5: {
 		right: CONSTANTS.Width5
 	},
+	right6: {
+		right: CONSTANTS.Width6
+	},
 	right8: {
 		right: CONSTANTS.Width8
 	},
@@ -2150,6 +2220,12 @@ export default StyleSheet.create({
 	right16: {
 		right: CONSTANTS.Width16
 	},
+	
+	left10: {
+		left: CONSTANTS.Width10
+	},
+	
+	// minimum widths
 	minWidth20: {
 		minWidth: CONSTANTS.Width20
 	},
