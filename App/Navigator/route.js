@@ -6,13 +6,14 @@
  * Version:1.1
  */
 
-
 import React from "react";
+import { LogBox } from "react-native";
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+
 // manual import
 import { TabElement } from "./Tab";
 import DrawerContent from "./Drawer/drawer-content";
@@ -24,7 +25,6 @@ import { Chat } from "../Src/Container/Chat";
 import { UpSkill } from "../Src/Container/Upskill";
 import { Profile } from "../Src/Container/Profile";
 
-
 // import icomoon
 import icoMoonConfig from '../Assets/icomoon/selection.json';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
@@ -33,6 +33,8 @@ Icon = createIconSetFromIcoMoon(icoMoonConfig);
 import { Provider as ReduxProvider } from 'react-redux';
 import { Store } from "../Store";
 
+// unwanted logs
+LogBox.ignoreAllLogs();
 
 // navigation variable
 const Stack = createStackNavigator();
@@ -76,8 +78,8 @@ function Tabs() {
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: true,
                 tabBarStyle: {
-                    height: 96,
-                    paddingBottom: 32,
+                    height: 68,
+                    // paddingBottom: 32,
                 }
             }}>
 

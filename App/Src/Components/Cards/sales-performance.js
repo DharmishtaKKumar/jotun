@@ -1,0 +1,75 @@
+/**
+ * File :index.js
+ * Description: index file for card components
+ * Author URI : https://evoqins.com
+ * Integrations:NA
+ * Version:1.1
+*/
+
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+
+// manual imports
+import { CONSTANTS, COLORS, Styles } from '../../../Theme';
+
+export default function SalesPerformanceCard(props) {
+    return (
+        <View style={[Styles.padding16]}>
+            <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginBottom16]}>
+                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                    My sales performance
+                </Text>
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed]}>
+                        See all
+                    </Text>
+                </TouchableOpacity>
+            </View>
+
+            <View style={[Styles.backgroundColorSoftPeach, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                <View style={[Styles.center]}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                        Painters visited
+                    </Text>
+                    <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsFlexEnd]}>
+                        <Icon name={'profile-2'}
+                            size={CONSTANTS.Width16}
+                            color={COLORS.LOGO_RED}
+                            style={[Styles.marginRight4]} />
+                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                            10
+                        </Text>
+                    </View>
+                </View>
+                <View style={[Styles.center]}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                        Sales done
+                    </Text>
+                    <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsFlexEnd]}>
+                        <Icon name={'chart-up'}
+                            size={CONSTANTS.Width16}
+                            color={COLORS.LOGO_RED}
+                            style={[Styles.marginRight4]} />
+                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                            50K
+                        </Text>
+                    </View>
+                </View>
+                <View style={[Styles.center]}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                        Premium sales
+                    </Text>
+                    <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsFlexEnd]}>
+                        <Icon name={'chart-favourite'}
+                            size={CONSTANTS.Width16}
+                            color={COLORS.LOGO_RED}
+                            style={[Styles.marginRight4]} />
+                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                            10K
+                        </Text>
+                    </View>
+                </View>
+            </View>
+        </View>
+    )
+}

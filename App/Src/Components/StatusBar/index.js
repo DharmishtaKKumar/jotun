@@ -9,5 +9,5 @@
 // manual import
 import Statusbar from "./status-bar";
 
-export {Statusbar}
+export { Statusbar }
 
