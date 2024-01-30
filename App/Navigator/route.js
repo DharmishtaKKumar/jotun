@@ -16,10 +16,10 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 // manual import
 import { TabElement } from "./Tab";
-import DrawerContent from "./Drawer/drawer-content";
+import { DrawerContent } from "../Src/Container/Other";
 import { CONSTANTS } from "../Theme";
 
-import { Login, VerifyOtp, SignUp, Information } from "../Src/Container/Auth";
+import { Login, VerifyOtp, SignUp, Information, SetPassword, ForgotPassword } from "../Src/Container/Auth";
 import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { UpSkill } from "../Src/Container/Upskill";
@@ -91,7 +91,6 @@ function Tabs() {
                     )
                 })} />
 
-
             <Tab.Screen name='chat'
                 component={Chat}
                 options={({ route }) => ({
@@ -124,30 +123,53 @@ export default function App() {
         <ReduxProvider store={Store}>
             <NavigationContainer>
                 <Stack.Navigator headerShown='none'>
+
                     <Stack.Screen name="login" component={Login}
                         options={{
                             headerShown: false,
-                            gestureEnabled: true
+                            gestureEnabled: true,
+                            ...TransitionPresets.SlideFromRightIOS
                         }} />
+
                     <Stack.Screen name="verifyOtp" component={VerifyOtp}
                         options={{
                             headerShown: false,
-                            gestureEnabled: true
+                            gestureEnabled: true,
+                            ...TransitionPresets.SlideFromRightIOS
                         }} />
 
                     <Stack.Screen name="signUp" component={SignUp}
                         options={{
                             headerShown: false,
-                            gestureEnabled: true
+                            gestureEnabled: true,
+                            ...TransitionPresets.SlideFromRightIOS
                         }} />
+
                     <Stack.Screen name="information" component={Information}
                         options={{
                             headerShown: false,
-                            gestureEnabled: true
+                            gestureEnabled: true,
+                            ...TransitionPresets.SlideFromRightIOS
                         }} />
-                    
 
-                    {/* <Stack.Screen name="DrawerScreen" component={DrawerScreen}
+                    <Stack.Screen name="forgotPassword" component={ForgotPassword}
+                        options={{
+                            headerShown: false,
+                            gestureEnabled: true,
+                            ...TransitionPresets.SlideFromRightIOS
+                        }} />
+                        
+                    <Stack.Screen name="setPassword" component={SetPassword}
+                        options={{
+                            headerShown: false,
+                            gestureEnabled: true,
+                            ...TransitionPresets.SlideFromRightIOS
+                        }} />
+
+
+
+                    {/* 
+                    <Stack.Screen name="DrawerScreen" component={DrawerScreen}
                         options={{
                             headerShown: false,
                             gestureEnabled: true

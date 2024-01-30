@@ -11,6 +11,8 @@ import Login from "./login";
 import VerifyOtp from "./verify-otp";
 import SignUp from "./signup";
 import Information from "./info";
+import SetPassword from "./set-password";
+import ForgotPassword from './forgot-password';
 
-export { Login, VerifyOtp, SignUp, Information };
+export { Login, VerifyOtp, SignUp, Information, SetPassword, ForgotPassword };
 

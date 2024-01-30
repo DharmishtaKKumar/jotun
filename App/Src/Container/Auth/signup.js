@@ -7,12 +7,11 @@
  */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
@@ -25,7 +24,6 @@ export default function SignUp() {
 
     // useRef and navigation  variables
     const phoneRef = useRef();
-    const passwordRef = useRef();
 
     // useState variable
     const [phone, setPhone] = useState('');
@@ -55,11 +53,11 @@ export default function SignUp() {
         if (valid == true) {
             Keyboard.dismiss();
             setApiLoading(true);
-            navigation.navigate('verifyOtp', { flow: 'signup' });
+            navigation.navigate('verifyOtp', { flow_type: 'signup' });
         };
     };
 
-    // validate 
+    // function validate  
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
@@ -80,19 +78,22 @@ export default function SignUp() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <Statusbar />
+            <Statusbar barStyle={'light-content'}
+                backgroundColor={'transparent'}
+                translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 style={[Styles.flexOne]}>
 
-                <ScrollView style={[Styles.flexOne]}
+                <ScrollView
                     keyboardShouldPersistTaps={'always'}
                     bounces={false}
                     showsVerticalScrollIndicator={false}
+                    style={[Styles.flexGrowOne]}
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
 

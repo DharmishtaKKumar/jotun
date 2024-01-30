@@ -1,0 +1,262 @@
+/**
+ * File :set-password.js
+ * Description: set password  screen
+ * Author URI : https://evoqins.com
+ * Integrations:NA
+ * Version:1.1
+ */
+
+
+import React, { useState, useRef, useEffect } from "react";
+import { View, Text, KeyboardAvoidingView, ScrollView, Keyboard, FlatList, SafeAreaView } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+
+// manual import
+import { Styles, COLORS, CONSTANTS } from "../../../Theme";
+// import { SafeAreaView } from "react-native-safe-area-context";
+import { Statusbar } from "../../Components/StatusBar";
+import { AuthBanner } from "../../Components/Banners";
+import { PrimaryButton } from "../../Components/Button";
+import { PasswordInput } from "../../Components/FormElements";
+
+// password hint data
+const PASSWORD_HINT_DATA = [
+    'Must be at least 8 characters or longer', 'Must need one upper-case letter', 'Must need one lower-case letter',
+    'Must one numeric', 'Must need a special character (e.g. @&$!)'
+]
+
+export default function SetPassword(props) {
+
+    // navigation declaration
+    const navigation = useNavigation();
+
+    // useRef and navigation  variables
+    const passwordRef = useRef();
+    const confirmPasswordRef = useRef();
+
+    // useState variable
+    const [flowType, setFlowType] = useState(props.route.params?.flow);
+    const [password, setPassword] = useState('');
+    const [passwordError, setPasswordError] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
+    const [confirmPasswordError, setConfirmPasswordError] = useState('');
+    const [focusId, setFocusId] = useState('');
+    const [apiLoading, setApiLoading] = useState(false);
+
+    // initial set flow type
+    useEffect(() => {
+        const unsubscribe = navigation.addListener('focus', () => {
+            // The screen is focused
+            // Call any action
+            setFlowType(props.route.params.flow_type);
+            console.log('type ::=>', props.route.params.flow_type);
+        });
+
+        // Return the function to unsubscribe from the event so it gets removed on unmount
+        return unsubscribe;
+
+    }, [navigation]);
+
+    // clear password input error 
+    useEffect(() => {
+        setPasswordError('');
+    }, [password]);
+
+    // clear confirm password input error 
+    useEffect(() => {
+        setConfirmPasswordError('');
+    }, [confirmPassword]);
+
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    }
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
+    // handle continue
+    const _handleContinue = () => {
+        setFocusId('');
+        let valid = _validate();
+        if (valid == true) {
+            Keyboard.dismiss();
+            setApiLoading(true);
+            navigation.navigate('login');
+        };
+    };
+
+    // function for validation
+    function _validate() {
+        var uppercase_regx = /^(?=.*[A-Z]).*$/;
+        var lowercase_regx = /^(?=.*[a-z]).*$/;
+        var numeric_regx = /^(?=.*[0-9]).*$/;
+        var special_character_regx = /^(?=.*[~`!@#$%^&*()--+={}\[\]|\\:;"'<>,.?/_₹]).*$/;
+
+        if (!password) {
+            passwordRef.current.focus();
+            setPasswordError('The Password can not be empty');
+            return false;
+        } else if (!uppercase_regx.test(password)) {
+            console.log('password ::=>', password);
+            passwordRef.current.focus();
+            setPasswordError('The password must be at least one upper-case letter');
+            return false;
+        } else if (!lowercase_regx.test(password)) {
+            passwordRef.current.focus();
+            setPasswordError('The password must be at least one lower-case letter');
+            return false;
+        } else if (!numeric_regx.test(password)) {
+            passwordRef.current.focus();
+            setPasswordError('The password must be at least one numeric');
+            return false;
+        } else if (!special_character_regx.test(password)) {
+            passwordRef.current.focus();
+            setPasswordError('The password must be at least one special character');
+            return false;
+        } else if (password.length < 8) {
+            passwordRef.current.focus();
+            setPasswordError('The password must be at least 8 characters or longer');
+            return false;
+        } else if (!confirmPassword) {
+            confirmPasswordRef.current.focus();
+            setConfirmPasswordError('The Confirm password can not be empty');
+            return false;
+        } else if (!uppercase_regx.test(confirmPassword)) {
+            console.log('password ::=>', password);
+            confirmPasswordRef.current.focus();
+            setConfirmPasswordError('The confirm password must be at least one upper-case letter');
+            return false;
+        } else if (!lowercase_regx.test(confirmPassword)) {
+            confirmPasswordRef.current.focus();
+            setConfirmPasswordError('The confirm password must be at least one lower-case letter');
+            return false;
+        } else if (!numeric_regx.test(confirmPassword)) {
+            confirmPasswordRef.current.focus();
+            setConfirmPasswordError('The confirm password must be at least one numeric');
+            return false;
+        } else if (!special_character_regx.test(confirmPassword)) {
+            confirmPasswordRef.current.focus();
+            setConfirmPasswordError('The confirm password must be at least one special character');
+            return false;
+        } else if (confirmPassword.length < 8) {
+            confirmPasswordRef.current.focus();
+            setConfirmPasswordError('The confirm password must be at least 8 characters long');
+            return false;
+        } else if (password != confirmPassword) {
+            setConfirmPasswordError('The confirm password must be match with password');
+            return false;
+        }
+        return true;
+    };
+
+    return (
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+            forceInset={CONSTANTS.forceInset}>
+
+            {/* status bar */}
+            <Statusbar barStyle={'light-content'}
+                backgroundColor={'transparent'}
+                translucent={true} />
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+                style={[Styles.flexOne]}>
+
+                <ScrollView
+                    keyboardShouldPersistTaps={'always'}
+                    bounces={false}
+                    showsVerticalScrollIndicator={false}
+                    style={[Styles.flexGrowOne]}
+                    contentContainerStyle={[Styles.flexGrowOne]}
+                    overScrollMode={'never'}>
+                    {/* auth banner */}
+                    <AuthBanner bannerTitle={(flowType == 'signup') ? `You’ll need to set a ${"\n"}password` : `Create new password ${"\n"}here.`} />
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
+
+                        {/* password input */}
+                        <PasswordInput
+                            id={'password'}
+                            label={(flowType == 'signup') ? 'password' : 'Enter new password'}
+                            placeholder={'Enter your password'}
+                            value={password}
+                            focusId={focusId}
+                            editable={true}
+                            inputRef={passwordRef}
+                            error={passwordError}
+                            returnKeyType={'next'}
+                            keyboardType={'default'}
+                            onFocus={() => _onFocusAnimation('password')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={() => confirmPasswordRef.current.focus()}
+                            onChangeText={(value) => {
+                                setPassword(value);
+                            }}
+                        />
+                        {/* Confirm password */}
+                        <PasswordInput
+                            id={'confirmPassword'}
+                            label={(flowType == 'signup') ? 'Confirm password' :'Confirm new password'}
+                            placeholder={'Re-enter your password'}
+                            value={confirmPassword}
+                            focusId={focusId}
+                            editable={true}
+                            inputRef={confirmPasswordRef}
+                            error={confirmPasswordError}
+                            returnKeyType={'done'}
+                            keyboardType={'default'}
+                            onFocus={() => _onFocusAnimation('confirmPassword')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={() => _handleContinue()}
+                            onChangeText={(value) => {
+                                setConfirmPassword(value);
+                            }}
+                        />
+
+                        {/* password hints */}
+                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                            {/* hint icon */}
+                            <Icon name={'shield-tick'}
+                                size={CONSTANTS.Width16}
+                                color={COLORS.DARK_JUNGLE_GREEN} />
+
+                            {/* hint title */}
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.marginLeft4, Styles.marginTop4]}>
+                                Password hints
+                            </Text>
+                        </View>
+
+                        {/* hint list */}
+                        <FlatList data={PASSWORD_HINT_DATA}
+                            vertical={true}
+                            showsVerticalScrollIndicator={false}
+                            keyExtractor={(item, i) => `key-${i}`}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                                        <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4]} />
+
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey, Styles.marginLeft10]}>
+                                            {item}
+                                        </Text>
+                                    </View>
+
+                                )
+                            }} />
+                    </View>
+                </ScrollView>
+                {/* Continue Button */}
+                <View style={[Styles.padding16]}>
+                    <PrimaryButton
+                        label={'Continue'}
+                        loading={false}
+                        isDisabled={false}
+                        onPress={_handleContinue} />
+                </View>
+            </KeyboardAvoidingView>
+
+        </SafeAreaView >
+    )
+}

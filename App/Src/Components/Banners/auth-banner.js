@@ -10,7 +10,7 @@
 
 
 import Reacts from 'react';
-import { View, Text, Image, ImageBackground } from 'react-native';
+import { View, Text, Image, ImageBackground, StatusBar } from 'react-native';
 
 // manual import
 import { CONSTANTS, Styles, COLORS } from '../../../Theme';
@@ -19,39 +19,44 @@ import { useNavigation } from "@react-navigation/native";
 
 export default function AuthBanner(props) {
 
-     // navigation declaration
-     const navigation = useNavigation();
+    // navigation declaration
+    const navigation = useNavigation();
 
-     // function handle goback
-     function _handleGoBack(){
+    // function handle goback
+    function _handleGoBack() {
         navigation.goBack();
-     }
+    }
 
     return (
         <ImageBackground
             source={require('../../../Assets/images/home-bg.png')}
             style={[Styles.fullWidth]} >
-            <View style={[Styles.padding16,Styles.marginBottom32]}>
-                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
-                    {/* back button */}
-                    <TouchableOpacity onPress={_handleGoBack}>
-                        <Icon name={'arrow'}
-                            size={CONSTANTS.Width24}
-                            color={COLORS.WHITE} />
-                    </TouchableOpacity>
+
+            <View style={{ height: StatusBar.currentHeight }} />
+
+            <View style={[Styles.padding16, Styles.marginBottom32]}>
+                <View style={[Styles.alignItemsCenter]}>
 
                     {/* logo */}
-                    <View style={[Styles.justifyCenter,Styles.width127, Styles.height37,]}>
+                    <View style={[Styles.justifyCenter, Styles.width127, Styles.height37,]}>
                         <Image source={require('../../../Assets/images/logo.png')}
                             resizeMode={'contain'}
                             style={[Styles.fullHeight, Styles.fullWidth]} />
                     </View>
-                    {/* empty container to make logo in center */}
-                    <View style={[Styles.width24]} />
+                    {/* back button */}
+                    <View style={[Styles.position,Styles.left0,Styles.top8]}>
+                        <TouchableOpacity
+                            onPress={() => _handleGoBack()}>
+                            <Icon name={'arrow'}
+                                size={CONSTANTS.Width24}
+                                color={COLORS.WHITE} />
+                        </TouchableOpacity>
+                    </View>
+
                 </View>
 
                 {/* auth banner title */}
-                <Text style={[Styles.playfairDisplayBold, Styles.fontSize24, Styles.lineHeight36, Styles.colorWhite,Styles.paddingVertical12, Styles.marginTop86]}>
+                <Text style={[Styles.playfairDisplayBold, Styles.fontSize24, Styles.lineHeight36, Styles.colorWhite, Styles.paddingVertical12, Styles.marginTop86]}>
                     {props.bannerTitle}
                 </Text>
             </View>

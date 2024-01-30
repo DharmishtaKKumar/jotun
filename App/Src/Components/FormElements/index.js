@@ -11,5 +11,6 @@
 import PhoneInput from "./phone-input";
 import PasswordInput from "./ password-input";
 import OTPInput from "./otp-input";
+import CustomTextInput from "./text-input";
 
-export { PhoneInput, PasswordInput, OTPInput }
+export { PhoneInput, PasswordInput, OTPInput, CustomTextInput }

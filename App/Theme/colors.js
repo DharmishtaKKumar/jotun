@@ -29,6 +29,8 @@ var COLOUR = {
 	'DAVY_GREY':'#555555',
 	'GREY':'#929292',
 	'DUST_STORM':'#DDD1B8',
+	'PLATINUM':'#E6E6E6',
+	'BOULDER':'#797979',
 }
 
 module.exports = COLOUR

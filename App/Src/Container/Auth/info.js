@@ -6,16 +6,18 @@
  * Version:1.1
  */
 
-import React, { useState} from "react";
-import { ViewKeyboardAvoidingView, ScrollView, Keyboard } from "react-native";
+import React, { useState, useRef } from "react";
+import { View, KeyboardAvoidingView, ScrollView, SafeAreaView } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { SearchStore } from "../../Components/Modal";
+import { CustomTextInput } from "../../Components/FormElements";
+
 
 
 // Store data
@@ -44,13 +46,33 @@ const STORE_DATA = [
 
 export default function Information() {
 
+    // navigation declaration
+    const navigation = useNavigation();
+
+    // useRef variables
+    const nameRef = useRef();
+
     // useState variables
     const [showStoreModal, setShowStoreModal] = useState(false);
     const [selectedStore, setSelectedStore] = useState(1);
+    const [name, setName] = useState('');
+    const [nameError, setNameError] = useState('');
+    const [focusId, setFocusId] = useState('');
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    }
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
 
     // handle continue button
     function _handleContinue() {
-        setShowStoreModal(true);
+        // setShowStoreModal(true);
+        navigation.navigate('setPassword', { flow_type: 'signup' });
     }
 
     // handle close modal
@@ -67,25 +89,50 @@ export default function Information() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <Statusbar />
+            <Statusbar barStyle={'light-content'}
+                backgroundColor={'transparent'}
+                translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 style={[Styles.flexOne]}>
 
-                <ScrollView style={[Styles.flexOne]}
+                <ScrollView
                     keyboardShouldPersistTaps={'always'}
                     bounces={false}
                     showsVerticalScrollIndicator={false}
+                    style={[Styles.flexGrowOne]}
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
                     <AuthBanner bannerTitle={`Enter the gateway ${"\n"}to possibilities`} />
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
+
+                        {/* name input */}
+                        <CustomTextInput id={'name'}
+                            label={'Name'}
+                            placeholder={'Aiden Declan'}
+                            value={name}
+                            autoCapitalize='words'
+                            focusId={focusId}
+                            editable={true}
+                            inputRef={nameRef}
+                            returnKeyType={'next'}
+                            keyboardType={'default'}
+                            secureTextEntry={false}
+                            autoCompleteType={'off'}
+                            error={nameError}
+                            maxLength={null}
+                            onFocus={() => _onFocusAnimation('name')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={() => { null }}
+                            onChangeText={value => {
+                                setName(value);
+                            }} />
 
                         {/* continue button */}
                         <PrimaryButton

@@ -468,6 +468,12 @@ export default StyleSheet.create({
 	colorGrey:{
 		...BASE.colorGrey
 	},
+	colorPlatinum:{
+		...BASE.colorPlatinum
+	},
+	colorLogoBlue:{
+		...BASE.colorLogoBlue
+	},
 
 	// background Color
 	backgroundColorPrimary: {
@@ -2260,11 +2266,12 @@ export default StyleSheet.create({
 	right_10: {
 		...BASE.right_10
 	},
-	
+	left0: {
+		...BASE.left0
+	},
 	left10: {
 		...BASE.left10
 	},
-	
 	
 	minWidth20: {
 		...BASE.minWidth20

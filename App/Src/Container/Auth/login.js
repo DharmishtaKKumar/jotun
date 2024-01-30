@@ -8,12 +8,11 @@
 
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard } from "react-native";
+import { View, Text, Image, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
-import { Styles, COLORS, CONSTANTS } from "../../../Theme";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
@@ -24,7 +23,8 @@ export default function Login() {
     // navigation declaration
     const navigation = useNavigation();
 
-    // useRef and navigation  variables
+    // useRef variables
+    const scrollRef = useRef(null);
     const phoneRef = useRef();
     const passwordRef = useRef();
 
@@ -35,6 +35,32 @@ export default function Login() {
     const [passwordError, setPasswordError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
+
+    //
+    useEffect(() => {
+        scrollRef.current.scrollTo({
+            x: 0,
+            y: 0, // Required
+            animated: true
+        });
+    }, [])
+
+    // initial set screen
+    useEffect(() => {
+        const unsubscribe = navigation.addListener('focus', () => {
+            // The screen is focused
+            // Call any action
+            scrollRef.current.scrollTo({
+                x: 0,
+                y: 0, // Required
+                animated: true
+            });
+
+        });
+        // Return the function to unsubscribe from the event so it gets removed on unmount
+        return unsubscribe;
+
+    }, [navigation]);
 
     // clear phone input error 
     useEffect(() => {
@@ -63,7 +89,7 @@ export default function Login() {
         if (valid == true) {
             Keyboard.dismiss();
             setApiLoading(true);
-            navigation.navigate('verifyOtp', { flow: 'login' });
+            navigation.navigate('home');
         };
     };
 
@@ -81,7 +107,7 @@ export default function Login() {
             passwordRef.current.focus();
             setPasswordError('Password can not be empty');
             return false;
-        } else if (password.length != 8) {
+        } else if (password.length < 8) {
             passwordRef.current.focus();
             setPasswordError('Password can not be less than 8');
             return false;
@@ -89,26 +115,46 @@ export default function Login() {
         return true;
     };
 
+    // function handle forgot password
+    function _handleForgotPassword() {
+        navigation.navigate('forgotPassword');
+    }
+
+    // function handle register user
+    function _handleRegister() {
+        navigation.navigate('signUp');
+    }
+
+    // function handle gmail login
+    function _handleGmailLogin() {
+        console.log('this is gamil login button');
+    }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <Statusbar />
+            <Statusbar barStyle={'light-content'}
+                backgroundColor={'transparent'}
+                translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 style={[Styles.flexOne]}>
 
-                <ScrollView style={[Styles.flexOne]}
+                <ScrollView
                     keyboardShouldPersistTaps={'always'}
                     bounces={false}
                     showsVerticalScrollIndicator={false}
+                    style={[Styles.flexGrowOne]}
                     contentContainerStyle={[Styles.flexGrowOne]}
-                    overScrollMode={'never'}>
+                    overScrollMode={'never'}
+                    ref={scrollRef}>
+
                     {/* auth banner */}
+
                     <AuthBanner bannerTitle={`Welcome back! ${"\n"}You’ve been missed.`} />
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,Styles.marginTopMinus24]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
 
                         {/* phone input */}
                         <PhoneInput
@@ -120,7 +166,7 @@ export default function Login() {
                             editable={true}
                             inputRef={phoneRef}
                             error={phoneError}
-                            returnKeyType={'done'}
+                            returnKeyType={'next'}
                             keyboardType={'number-pad'}
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
@@ -134,7 +180,7 @@ export default function Login() {
                         <PasswordInput
                             id={'password'}
                             label={'Enter password'}
-                            placeholder={'********'}
+                            placeholder={'Enter your password'}
                             value={password}
                             focusId={focusId}
                             editable={true}
@@ -150,9 +196,13 @@ export default function Login() {
                             }}
                         />
                         {/* forgot password text */}
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                            Have you forgotten your password?
-                        </Text>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={_handleForgotPassword}>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                Have you forgotten your password?
+                            </Text>
+                        </TouchableOpacity>
+
 
                         {/* primary  login button */}
                         <View style={[Styles.marginTop57]}>
@@ -167,7 +217,7 @@ export default function Login() {
                         {/* or text */}
                         <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginVertical16]}>
                             <View style={[Styles.width24, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4]} />
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize14,Styles.colorDavyGrey]}>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDavyGrey]}>
                                 Or
                             </Text>
                             <View style={[Styles.width24, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft4]} />
@@ -175,13 +225,26 @@ export default function Login() {
 
 
                         {/* login with email Button */}
-                        <PrimaryButton
-                            label={'Login'}
-                            loading={false}
-                            isDisabled={false}
-                            onPress={_handleLogin} />
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.height48, Styles.borderRadius48, Styles.borderWidth2, Styles.borderColorMercury, Styles.backgroundColorWhite, Styles.alignItemsCenter, Styles.justifyCenter]}
+                            onPress={_handleGmailLogin}>
 
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} >
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.row,Styles.alignItemsCenter]}
+                                onPress={_handleGmailLogin}>
+
+                                <Image source={require('../../../Assets/images/gmail.png')}
+                                    resizeMode={'contain'}
+                                    style={[Styles.heightWidth24,Styles.marginRight8]} />
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight16, Styles.colorLogoBlue]}>
+                                    {'Continue with gmail '}
+                                </Text>
+                            </TouchableOpacity>
+
+                        </TouchableOpacity>
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={_handleRegister} >
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
                                 Don’t have an account?
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
@@ -189,9 +252,7 @@ export default function Login() {
                                 </Text>
                             </Text>
                         </TouchableOpacity>
-
                     </View>
-
                 </ScrollView>
             </KeyboardAvoidingView>
         </SafeAreaView >
