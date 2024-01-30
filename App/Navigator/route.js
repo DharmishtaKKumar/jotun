@@ -123,7 +123,8 @@ export default function App() {
     return (
         <ReduxProvider store={Store}>
             <NavigationContainer>
-                <Stack.Navigator headerShown='none'>
+                <Stack.Navigator headerShown='none'
+                    initialRouteName="DrawerScreen">
                     <Stack.Screen name="login" component={Login}
                         options={{
                             headerShown: false,
@@ -147,11 +148,11 @@ export default function App() {
                         }} />
                     
 
-                    {/* <Stack.Screen name="DrawerScreen" component={DrawerScreen}
+                    <Stack.Screen name="DrawerScreen" component={DrawerScreen}
                         options={{
                             headerShown: false,
                             gestureEnabled: true
-                        }} /> */}
+                        }} />
                 </Stack.Navigator>
             </NavigationContainer>
         </ReduxProvider>

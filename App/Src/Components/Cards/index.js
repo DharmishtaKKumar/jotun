@@ -11,5 +11,6 @@ import QuizCard from "./quiz";
 import ResourcesCard from "./resources";
 import PendingCourseCard from "./pending-course";
 import ProgressBar from "./progress-bar";
+import VideoCard from "./video";
 
-export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, ProgressBar };
+export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, ProgressBar, VideoCard };

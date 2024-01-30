@@ -6,15 +6,33 @@
  * Version:1.1
  */
 
-import React from "react";
+import React, { useState } from "react";
 import { View, Text, SafeAreaView, ScrollView, ImageBackground, StatusBar, Image, TouchableOpacity, FlatList } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
 import { PendingCourseCard, ProgressBar, SalesPerformanceCard } from "../../Components/Cards";
+import { QuizModal } from "../../Components/Modal";
 
 export default function Home() {
+
+    // navigation variable
+    const navigation = useNavigation();
+
+    // useState variables
+    const [quizModalVisible, setQuizModalVisible] = useState(false);
+
+    const _openDrawer = () => {
+        navigation.openDrawer();
+    }
+
+    // handling quiz modal visibility
+    const _handleQuizModal = (status) => {
+        setQuizModalVisible(status);
+    }
+
     return (
         <SafeAreaView Style={[Styles.flexOne]}
             forceInset={CONSTANTS.forceInset}>
@@ -39,17 +57,23 @@ export default function Home() {
 
                     {/* menu, logo and notifications */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginHorizontal28, Styles.marginVertical16]}>
-                        <Icon name={'menu'}
-                            size={CONSTANTS.Width20}
-                            color={COLORS.WHITE} />
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _openDrawer()}>
+                            <Icon name={'menu'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.WHITE} />
+                        </TouchableOpacity>
 
                         <Image source={require('../../../Assets/images/logo.png')}
                             style={[Styles.width100, Styles.height30]}
                             resizeMode={'contain'} />
 
-                        <Icon name={'notifications'}
-                            size={CONSTANTS.Width20}
-                            color={COLORS.WHITE} />
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _handleQuizModal(true)}>
+                            <Icon name={'notifications'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.WHITE} />
+                        </TouchableOpacity>
                     </View>
 
                     {/* user info */}
@@ -168,7 +192,7 @@ export default function Home() {
                             </Text>
                         </TouchableOpacity>
                     </View>
-                    
+
                     <FlatList data={[1, 2, 3, 4, 5]}
                         bounces={false}
                         horizontal={true}
@@ -177,15 +201,22 @@ export default function Home() {
                         contentContainerStyle={[Styles.paddingHorizontal16]}
                         keyExtractor={(item, index) => `key_${index}`}
                         ItemSeparatorComponent={() => <View style={[Styles.Width16]} />}
-                        renderItem={({item, index}) => {
+                        renderItem={({ item, index }) => {
                             return (
                                 <PendingCourseCard data={item} />
                             )
                         }} />
-                        
+
                     <View style={[Styles.height32]} />
                 </View>
             </ScrollView>
+
+            {
+                quizModalVisible == true && (
+                    <QuizModal show={quizModalVisible}
+                        onClose={_handleQuizModal} />
+                )
+            }
         </SafeAreaView>
     )
 }

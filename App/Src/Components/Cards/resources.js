@@ -6,18 +6,44 @@
  * Version:1.1
 */
 
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, TouchableOpacity, ImageBackground } from 'react-native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 
 export default function ResourcesCard(props) {
+    
+    // useState variables
+    const [isFavorite, setIsFavorite] = useState(false);
+
+    // Function - handling favorite
+    const _handleFavourite = () => {
+        setIsFavorite(!isFavorite);
+    }
+
     return (
         <View style={[Styles.width156]}>
-            <Image source={require('../../../Assets/images/resource1.png')}
-                style={[Styles.width156, Styles.height140, Styles.borderRadius6]}
-                resizeMode={'contain'} />
+            <ImageBackground source={require('../../../Assets/images/resource1.png')}
+                style={[Styles.width156, Styles.height140, Styles.spaceBetween]}
+                imageStyle={[Styles.borderRadius6]}>
+
+                {/* new tag */}
+                <View style={[Styles.paddingVertical4, Styles.paddingHorizontal16, Styles.borderRadius16, Styles.backgroundColorLogoYellow, Styles.alignSelfFlexStart, Styles.top10, Styles.left10]}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorWhite]}>
+                        New
+                    </Text>
+                </View>
+
+                <View style={[Styles.backgroundColorBlur, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    onPress={() => _handleFavourite()}
+                    style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
+                    <Icon name={'favorites'}        // TODO -  needs to change the icon also
+                        size={CONSTANTS.Width16}
+                        color={isFavorite == true ? COLORS.LOGO_RED : COLORS.WHITE} />
+                </TouchableOpacity>
+            </ImageBackground>
 
             <View style={[Styles.marginTop16, Styles.marginBottom8]}>
                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
@@ -36,20 +62,6 @@ export default function ResourcesCard(props) {
                     4 hours
                 </Text>
             </View>
-
-            {/* new tag */}
-            <View style={[Styles.paddingVertical4, Styles.paddingHorizontal16, Styles.borderRadius16, Styles.backgroundColorLogoYellow, Styles.position, Styles.top10, Styles.left10]}>
-                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorWhite]}>
-                    New
-                </Text>
-            </View>
-            
-            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.position, Styles.right6, Styles.top110, Styles.borderRadius4, Styles.padding4]}>
-                <Icon name={'favorites'}
-                    size={CONSTANTS.Width16}
-                    color={COLORS.WHITE} />
-            </TouchableOpacity>
         </View>
     )
 }

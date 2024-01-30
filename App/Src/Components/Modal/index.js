@@ -6,7 +6,9 @@
  * Version:1.1
  */
 
-// manual import
+// manual imports
 import CountryModal from "./country";
 import SearchStore from "./search-store";
-export { CountryModal, SearchStore }
+import QuizModal from "./quiz";
+
+export { CountryModal, SearchStore, QuizModal };

@@ -29,7 +29,7 @@ export default function QuizCard(props) {
                             style={[Styles.heightWidth16]}
                             resizeMode={'contain'} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                            50 <Text style={[Styles.notoSansBold, Styles.fontSize12]}>points</Text>
+                            50 <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>points</Text>
                         </Text>
 
                         <Icon name={'timer'}
