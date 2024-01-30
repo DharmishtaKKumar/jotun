@@ -1,7 +1,7 @@
 /**
  * File : index.js
  * Description: index file for sagas
- * Author URI : https://evoquins.com
+ * Author URI : https://evoqins.com
  * Integrations:NA
  * Version:1.1
  */

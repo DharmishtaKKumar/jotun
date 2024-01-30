@@ -13,39 +13,61 @@ import { View, TextInput, Text, Image, TouchableOpacity } from 'react-native';
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { CountryModal } from '../Modal';
 
-
 // country data
-
 const COUNTRY_DATA = [
     {
         id: 1,
         country_name: 'Canada',
-        flag_image: require('../../../Assets/images/canada.png')
+        flag_image: require('../../../Assets/images/canada.png'),
+        country_code: '+1'
     },
     {
         id: 2,
         country_name: 'Brazil',
-        flag_image: require('../../../Assets/images/brazil.png')
+        flag_image: require('../../../Assets/images/brazil.png'),
+        country_code: '+2'
     },
     {
         id: 3,
         country_name: 'United Kingdom',
-        flag_image: require('../../../Assets/images/uk.png')
+        flag_image: require('../../../Assets/images/uk.png'),
+        country_code: '+3'
     },
     {
         id: 4,
         country_name: 'Germany',
-        flag_image: require('../../../Assets/images/germany.png')
+        flag_image: require('../../../Assets/images/germany.png'),
+        country_code: '+4'
     },
     {
         id: 5,
         country_name: 'United Kingdom',
-        flag_image: require('../../../Assets/images/uk.png')
+        flag_image: require('../../../Assets/images/uk.png'),
+        country_code: '+5'
     },
     {
         id: 6,
         country_name: 'United Kingdom',
-        flag_image: require('../../../Assets/images/uk.png')
+        flag_image: require('../../../Assets/images/uk.png'),
+        country_code: '+6'
+    },
+    {
+        id: 7,
+        country_name: 'United Kingdom',
+        flag_image: require('../../../Assets/images/uk.png'),
+        country_code: '+7'
+    },
+    {
+        id: 8,
+        country_name: 'United Kingdom',
+        flag_image: require('../../../Assets/images/uk.png'),
+        country_code: '+8'
+    },
+    {
+        id: 9,
+        country_name: 'United Kingdom',
+        flag_image: require('../../../Assets/images/uk.png'),
+        country_code: '+9'
     },
 ]
 
@@ -55,6 +77,7 @@ export default function PhoneInput(props) {
 
     // useState variables
     const [showModal, setShowModal] = useState(false);
+    const [selectedCountry, setSelectedCountry] = useState(1);
 
     // common props for text input
     let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef } = { ...props };
@@ -68,6 +91,11 @@ export default function PhoneInput(props) {
     // handle show modal
     function _handleShowModal() {
         setShowModal(true);
+    }
+
+    // handle on selection
+    function _handleOnSelection(id, status, name) {
+        setSelectedCountry(id);
     }
 
     return (
@@ -84,17 +112,17 @@ export default function PhoneInput(props) {
             {/* phone text input */}
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth2, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16]}>
 
-                <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.paddingRight16]}
+                <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter]}
                     onPress={_handleShowModal}>
                     {/* country flag */}
                     <View style={[Styles.width20, Styles.height15, Styles.paddingRight4]}>
-                        <Image source={require('../../../Assets/images/canada.png')}
+                        <Image source={COUNTRY_DATA[selectedCountry].flag_image}
                             resizeMode={'contain'}
                             style={[Styles.fullHeight, Styles.fullWidth, Styles.borderColorBlue]} />
                     </View>
                     {/* country code */}
                     <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkBlack, Styles.paddingRight4]}>
-                        +1
+                        {COUNTRY_DATA[selectedCountry].country_code}
                     </Text>
                     <Icon name={'arrow'}
                         size={CONSTANTS.Width16}
@@ -102,7 +130,7 @@ export default function PhoneInput(props) {
                         style={Styles.transForm270} />
                 </TouchableOpacity>
 
-                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height52]}
+                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft16, Styles.alignItemsCenter, Styles.height48]}
                     placeholder={placeholder}
                     autoCorrect={false}
                     spellCheck={false}
@@ -133,7 +161,7 @@ export default function PhoneInput(props) {
                     {
                         (error != undefined && error.length != 0) &&
                         <View>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorRed]}
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorLogoRed]}
                                 numberOfLines={1}>
                                 {'* '}{error}
                             </Text>
@@ -148,8 +176,9 @@ export default function PhoneInput(props) {
                 <CountryModal
                     show={showModal}
                     data={COUNTRY_DATA}
-                    selectedId={1}
-                    onClose={_handleCloseModal} />
+                    selectedId={selectedCountry}
+                    onClose={_handleCloseModal}
+                    onSelect={_handleOnSelection} />
             }
 
         </View>

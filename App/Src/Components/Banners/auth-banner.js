@@ -3,43 +3,58 @@
 /**
  * File : auth-banner.js
  * Description: auth banner component for login flow
- * Author URI : https://evoquins.com
+ * Author URI : https://evoqins.com
  * Integrations:NA
  * Version:1.1
  */
 
 
-import React, { Fragment } from 'react';
-import { View, Text, Image } from 'react-native';
+import Reacts from 'react';
+import { View, Text, Image, ImageBackground } from 'react-native';
 
 // manual import
 import { CONSTANTS, Styles, COLORS } from '../../../Theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { useNavigation } from "@react-navigation/native";
 
 export default function AuthBanner(props) {
+
+     // navigation declaration
+     const navigation = useNavigation();
+
+     // function handle goback
+     function _handleGoBack(){
+        navigation.goBack();
+     }
+
     return (
-        <View style={[Styles.backgroundColorPrimary, Styles.padding16]}>
+        <ImageBackground
+            source={require('../../../Assets/images/home-bg.png')}
+            style={[Styles.fullWidth]} >
+            <View style={[Styles.padding16,Styles.marginBottom32]}>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
+                    {/* back button */}
+                    <TouchableOpacity onPress={_handleGoBack}>
+                        <Icon name={'arrow'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.WHITE} />
+                    </TouchableOpacity>
 
-            <View style={[Styles.row, Styles.alignItemsCenter]}>
-                {/* back button */}
-                <TouchableOpacity onPress={null}>
-                    <Icon name={'arrow'}
-                        size={CONSTANTS.Width24}
-                        color={COLORS.WHITE} />
-                </TouchableOpacity>
-
-                {/* logo */}
-                <View style={[Styles.width127, Styles.height37, Styles.marginLeft77]}>
-                    <Image source={require('../../../Assets/images/logo.png')}
-                        resizeMode={'contain'}
-                        style={[Styles.fullHeight, Styles.fullWidth]} />
+                    {/* logo */}
+                    <View style={[Styles.justifyCenter,Styles.width127, Styles.height37,]}>
+                        <Image source={require('../../../Assets/images/logo.png')}
+                            resizeMode={'contain'}
+                            style={[Styles.fullHeight, Styles.fullWidth]} />
+                    </View>
+                    {/* empty container to make logo in center */}
+                    <View style={[Styles.width24]} />
                 </View>
-            </View>
 
-            {/* auth banner title */}
-            <Text style={[Styles.playfairDisplayBold, Styles.fontSize24, Styles.lineHeight36, Styles.colorWhite, Styles.marginTop98]}>
-                {props.bannerTitle}
-            </Text>
-        </View>
+                {/* auth banner title */}
+                <Text style={[Styles.playfairDisplayBold, Styles.fontSize24, Styles.lineHeight36, Styles.colorWhite,Styles.paddingVertical12, Styles.marginTop86]}>
+                    {props.bannerTitle}
+                </Text>
+            </View>
+        </ImageBackground>
     )
 }

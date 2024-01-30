@@ -2,7 +2,7 @@
 /**
  * File :primary-button.js
  * Description: primary button component
- * Author URI : https://evoquins.com
+ * Author URI : https://evoqins.com
  * Integrations:NA
  * Version:1.1
  */

@@ -2,7 +2,7 @@
 /**
  * File :index.js
  * Description:button component index
- * Author URI : https://evoquins.com
+ * Author URI : https://evoqins.com
  * Integrations:NA
  * Version:1.1
  */

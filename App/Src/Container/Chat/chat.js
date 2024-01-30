@@ -1,7 +1,7 @@
 /**
  * File :chat.js
  * Description:chat screen
- * Author URI : https://evoquins.com
+ * Author URI : https://evoqins.com
  * Integrations:NA
  * Version:1.1
  */

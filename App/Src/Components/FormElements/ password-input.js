@@ -1,0 +1,93 @@
+/* 
+    File: password-input.js
+    Description: password input component
+    Author URI : https://evoqins.com
+    Integration:NA
+    Version:V1.1
+*/
+
+import React, { useState } from 'react';
+import { View, TextInput, Text } from 'react-native';
+
+// manual import
+import { Styles, CONSTANTS, COLORS } from '../../../Theme';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+
+export default function PasswordInput(props) {
+
+    // useState variables
+    const [secureInput, setSecureInput] = useState(true);
+
+    // common props for text input
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef } = { ...props };
+
+
+    // handle secure input
+    function _handleSecureInput() {
+        setSecureInput(!secureInput);
+    }
+
+    return (
+        <View>
+            {/* text input label */}
+            {(label) &&
+                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.paddingBottom8]}
+                    numberOfLines={1}
+                    ellipsizeMode={'tail'}>
+                    {label}
+                </Text>
+            }
+
+            {/* phone text input */}
+            <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth2, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16]}>
+
+                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48]}
+                    placeholder={placeholder}
+                    autoCorrect={false}
+                    spellCheck={false}
+                    secureTextEntry={secureInput}
+                    // value={(secureInput) ? '*'.repeat(value.length) : value}
+                    value={value}
+                    allowFontScaling={false}
+                    editable={editable != undefined ? editable : true}
+                    ref={inputRef}
+                    returnKeyType={returnKeyType != undefined ? returnKeyType : 'done'}
+                    keyboardType={keyboardType != undefined ? keyboardType : 'default'}
+                    autoComplete='off'
+                    autoCompleteType='off'
+                    autoFocus={false}
+                    maxLength={8}
+                    selectionColor={COLORS.DARK_JUNGLE_GREEN}
+                    placeholderTextColor={COLORS.DARK_JUNGLE_GREEN}
+                    cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                    onFocus={() => onFocus(id)}
+                    onBlur={onBlur()}
+                    onChangeText={onChangeText}
+                    onSubmitEditing={onSubmitEditing}
+                />
+                <TouchableOpacity onPress={_handleSecureInput}>
+                    <Icon name={'eye-slash'}
+                        size={CONSTANTS.Width16}
+                        color={COLORS.DARK_JUNGLE_GREEN} />
+                </TouchableOpacity>
+
+            </View>
+
+            {/* error */}
+            {props.hideError ?
+                null :
+                <View style={[Styles.height24, Styles.marginTop4]}>
+                    {
+                        (error != undefined && error.length != 0) &&
+                        <View>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorLogoRed]}
+                                numberOfLines={1}>
+                                {'* '}{error}
+                            </Text>
+                        </View>
+                    }
+                </View>
+            }
+        </View>
+    )
+}

@@ -1,0 +1,92 @@
+
+/* 
+    File: search-store.js
+    Description: search store modal
+    Author URI : https://evoqins.com
+    Integration: NA
+    Version: V1.1
+*/
+
+import React, { useEffect, useState } from "react";
+import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList } from "react-native";
+
+
+//manual imports 
+import { Styles, CONSTANTS } from "../../../Theme";
+
+
+
+export default function SearchStore(props) {
+
+    // useState variables
+    const [selectedId, setSelectedId] = useState(props.selectedId);
+    const [value, setValue] = useState('');
+    const [modalVisible, setModalVisible] = useState(props.show);
+    const [data, setData] = useState(props.data);
+
+    // initial set data 
+    useEffect(() => {
+        setModalVisible(props.show);
+        setData(props.data);
+    }, [setModalVisible]);
+
+    // initial select id
+    useEffect(() => {
+        setSelectedId(props.selectedId);
+    }, [props.selectedId]);
+
+    //close modal
+    const _onClose = () => {
+        props.onClose();
+    }
+
+    // handle select item
+    const _handleSelect = (item) => {
+        props.onSelect(item.id, true, item.country_name);
+        props.onClose();
+    }
+
+    return (
+        <Modal statusBarTranslucent
+            animationType={"fade"}
+            transparent={true}
+            visible={modalVisible}
+            style={[Styles.backgroundColorBlur]}
+            onRequestClose={() => _onClose()}>
+
+            <TouchableWithoutFeedback onPress={() => _onClose()}>
+                <View style={[Styles.flexOne, Styles.backgroundColorBlur]} />
+            </TouchableWithoutFeedback>
+
+            {/* name of the  dropdown and list*/}
+            <View style={[Styles.flexGrowOne, Styles.justifyFlexCenter, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
+                <View style={[Styles.fullWidth, Styles.padding16, Styles.borderRadius4, Styles.backgroundColorWhite]}>
+                    <FlatList data={props.data}
+                        vertical={true}
+                        showsVerticalScrollIndicator={false}
+                        keyExtractor={(item, i) => `key-${i}`}
+                        renderItem={({ item, index }) => {
+                            return (
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingBottom8]}
+                                    onPress={() => _handleSelect(item)}>
+                                    <View style={[Styles.flexOne, Styles.borderRadius4, Styles.padding8, Styles.marginRight8, (selectedId == index) && Styles.backgroundColorCyanBlue]}>
+                                        {/* Store  name */}
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, (selectedId == index) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}>
+                                            {item.name}
+                                        </Text>
+                                    </View>
+
+                                    {
+                                        (selectedId == index) &&
+                                        <View style={[Styles.width3, Styles.height25, Styles.borderRadius100, Styles.backgroundColorLogoRed]} />
+
+                                    }
+                                </TouchableOpacity>
+                            )
+                        }} />
+                </View>
+            </View>
+        </Modal>
+    )
+}

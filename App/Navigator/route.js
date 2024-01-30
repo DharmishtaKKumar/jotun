@@ -1,7 +1,7 @@
 /**
  * File :route.js
  * Description:router file initial file of project
- * Author URI : https://evoquins.com
+ * Author URI : https://evoqins.com
  * Integrations:NA
  * Version:1.1
  */
@@ -15,15 +15,15 @@ import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 // manual import
-import { Login, SignUp } from "../Src/Container/Auth";
 import { TabElement } from "./Tab";
 import DrawerContent from "./Drawer/drawer-content";
+import { CONSTANTS } from "../Theme";
+
+import { Login, VerifyOtp, SignUp, Information } from "../Src/Container/Auth";
 import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { UpSkill } from "../Src/Container/Upskill";
 import { Profile } from "../Src/Container/Profile";
-import { Styles, CONSTANTS } from "../Theme";
-
 
 // import icomoon
 import icoMoonConfig from '../Assets/icomoon/selection.json';
@@ -124,16 +124,34 @@ export default function App() {
         <ReduxProvider store={Store}>
             <NavigationContainer>
                 <Stack.Navigator headerShown='none'>
-                    {/* <Stack.Screen name="login" component={Login}
-                        options={{
-                            headerShown: false,
-                            gestureEnabled: true
-                        }} /> */}
-                    <Stack.Screen name="DrawerScreen" component={DrawerScreen}
+                    <Stack.Screen name="login" component={Login}
                         options={{
                             headerShown: false,
                             gestureEnabled: true
                         }} />
+                    <Stack.Screen name="verifyOtp" component={VerifyOtp}
+                        options={{
+                            headerShown: false,
+                            gestureEnabled: true
+                        }} />
+
+                    <Stack.Screen name="signUp" component={SignUp}
+                        options={{
+                            headerShown: false,
+                            gestureEnabled: true
+                        }} />
+                    <Stack.Screen name="information" component={Information}
+                        options={{
+                            headerShown: false,
+                            gestureEnabled: true
+                        }} />
+                    
+
+                    {/* <Stack.Screen name="DrawerScreen" component={DrawerScreen}
+                        options={{
+                            headerShown: false,
+                            gestureEnabled: true
+                        }} /> */}
                 </Stack.Navigator>
             </NavigationContainer>
         </ReduxProvider>

@@ -22,8 +22,8 @@ export default function CountryModal(props) {
     const [modalVisible, setModalVisible] = useState(props.show);
     const [data, setData] = useState(props.data);
 
+    // initial set data 
     useEffect(() => {
-        console.log('this is country modal ');
         setModalVisible(props.show);
         setData(props.data);
     }, [setModalVisible]);
@@ -40,7 +40,7 @@ export default function CountryModal(props) {
 
     // handle select item
     const _handleSelect = (item) => {
-        props.onSelect(item.id, true, item.name);
+        props.onSelect(item.id, true, item.country_name);
         props.onClose();
     }
 
@@ -49,15 +49,16 @@ export default function CountryModal(props) {
             animationType={"fade"}
             transparent={true}
             visible={modalVisible}
+            style={[Styles.backgroundColorBlur]}
             onRequestClose={() => _onClose()}>
 
             <TouchableWithoutFeedback onPress={() => _onClose()}>
-                <View style={[Styles.backgroundColorWhite, Styles.flexOne]} />
+                <View style={[Styles.flexOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
             {/* name of the  dropdown and list*/}
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
-                <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
+            <View style={[Styles.flexGrowOne, Styles.justifyCenter, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
+                <View style={[Styles.width200, Styles.height304, Styles.padding16, Styles.borderRadius4, Styles.backgroundColorWhite]}>
                     <FlatList data={props.data}
                         vertical={true}
                         showsVerticalScrollIndicator={false}
@@ -65,26 +66,29 @@ export default function CountryModal(props) {
                         renderItem={({ item, index }) => {
                             return (
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom14]}
+                                    style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingBottom8]}
                                     onPress={() => _handleSelect(item)}>
-                                    {/* country flag */}
-                                    <View style={[Styles.width20, Styles.height15, Styles.paddingRight4]}>
-                                        <Image source={item.flag_image}
-                                            resizeMode={'contain'}
-                                            style={[Styles.fullHeight, Styles.fullWidth, Styles.borderColorBlue]} />
+                                    <View style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.borderRadius4, Styles.padding8, Styles.marginRight8, (selectedId == index) && Styles.backgroundColorCyanBlue]}>
+                                        {/* country flag */}
+                                        <View style={[Styles.width20, Styles.height15, Styles.marginRight8]}>
+                                            <Image source={item.flag_image}
+                                                resizeMode={'contain'}
+                                                style={[Styles.fullHeight, Styles.fullWidth]} />
+                                        </View>
+                                        {/* country name */}
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16,(selectedId == index) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}>
+                                            {item.country_name}
+                                        </Text>
                                     </View>
 
-                                    <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.paddingHorizontal16]}>
-                                        {item.country_name}
-                                    </Text>
+                                    {
+                                        (selectedId == index) &&
+                                        <View style={[Styles.width3, Styles.height25, Styles.borderRadius100, Styles.backgroundColorLogoRed]} />
 
+                                    }
                                 </TouchableOpacity>
                             )
                         }} />
-
-
-
-
                 </View>
             </View>
         </Modal>

@@ -1,14 +1,16 @@
 /**
  * File :index.js
  * Description:auth flow index file
- * Author URI : https://evoquins.com
+ * Author URI : https://evoqins.com
  * Integrations:NA
  * Version:1.1
  */
 
 // manual import
 import Login from "./login";
+import VerifyOtp from "./verify-otp";
 import SignUp from "./signup";
+import Information from "./info";
 
-export { Login, SignUp };
+export { Login, VerifyOtp, SignUp, Information };
 
