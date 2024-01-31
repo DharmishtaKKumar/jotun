@@ -7,7 +7,9 @@
  * Version:1.1
  */
 
-// manual import
+// manual imports
 import PrimaryButton from "./primary-button";
+import SecondaryButton from "./secondary";
+import SocialLoginButton from "./social-login";
 
-export { PrimaryButton }
+export { PrimaryButton, SecondaryButton, SocialLoginButton };

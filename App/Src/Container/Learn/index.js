@@ -1,0 +1,14 @@
+/**
+ * File :index.js
+ * Description: Learn index file
+ * Author URI : https://evoqins.com
+ * Integrations:NA
+ * Version:1.1
+ */
+
+// manual import
+import Learn from "./learn";
+import CourseDetails from "./course-detail";
+
+export { Learn, CourseDetails };
+

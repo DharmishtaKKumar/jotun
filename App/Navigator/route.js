@@ -22,7 +22,7 @@ import { CONSTANTS } from "../Theme";
 import { Login, VerifyOtp, SignUp, Information, SetPassword, ForgotPassword } from "../Src/Container/Auth";
 import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
-import { UpSkill } from "../Src/Container/Upskill";
+import { CourseDetails, Learn } from "../Src/Container/Learn";
 import { Profile } from "../Src/Container/Profile";
 
 // import icomoon
@@ -61,7 +61,14 @@ function DrawerScreen() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-
+                
+            <Stack.Screen name='course-details'
+                component={CourseDetails}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+                
         </Drawer.Navigator>
     );
 }
@@ -99,8 +106,8 @@ function Tabs() {
                     )
                 })} />
 
-            <Tab.Screen name='upskill'
-                component={UpSkill}
+            <Tab.Screen name='learn'
+                component={Learn}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
                         <TabElement index={2} isFocused={focused} />
@@ -124,52 +131,56 @@ export default function App() {
             <NavigationContainer>
                 <Stack.Navigator headerShown='none'
                     initialRouteName="DrawerScreen">
-                    <Stack.Screen name="login" component={Login}
+                    <Stack.Screen name="login"
+                        component={Login}
                         options={{
                             headerShown: false,
                             gestureEnabled: true,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
 
-                    <Stack.Screen name="verifyOtp" component={VerifyOtp}
+                    <Stack.Screen name="verifyOtp"
+                        component={VerifyOtp}
                         options={{
                             headerShown: false,
                             gestureEnabled: true,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
 
-                    <Stack.Screen name="signUp" component={SignUp}
+                    <Stack.Screen name="signUp"
+                        component={SignUp}
                         options={{
                             headerShown: false,
                             gestureEnabled: true,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
 
-                    <Stack.Screen name="information" component={Information}
+                    <Stack.Screen name="information"
+                        component={Information}
                         options={{
                             headerShown: false,
                             gestureEnabled: true,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
 
-                    <Stack.Screen name="forgotPassword" component={ForgotPassword}
+                    <Stack.Screen name="forgotPassword"
+                        component={ForgotPassword}
                         options={{
                             headerShown: false,
                             gestureEnabled: true,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
                         
-                    <Stack.Screen name="setPassword" component={SetPassword}
+                    <Stack.Screen name="setPassword"
+                        component={SetPassword}
                         options={{
                             headerShown: false,
                             gestureEnabled: true,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
 
-
-
-                    {/* 
-                    <Stack.Screen name="DrawerScreen" component={DrawerScreen}
+                    <Stack.Screen name="DrawerScreen"
+                        component={DrawerScreen}
                         options={{
                             headerShown: false,
                             gestureEnabled: true

@@ -11,6 +11,7 @@ import { View, Text, TouchableOpacity, ImageBackground, Image } from 'react-nati
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
+import { Chip } from '../Other';
 
 export default function VideoCard(props) {
 
@@ -53,12 +54,10 @@ export default function VideoCard(props) {
                     {
                         ['Paints', 'Interior', 'Interior wall paints'].map((item, index) => {
                             return (
-                                <View key={index}
-                                    style={[Styles.paddingHorizontal6, Styles.paddingVertical4, Styles.borderRadius20, Styles.backgroundColorPeriwinkleGrey, Styles.marginRight4]}>
-                                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                        {item}
-                                    </Text>
-                                </View>
+                                <Chip key={index}
+                                    type={1}
+                                    item={item}
+                                    isDisabled={true} />
                             )
                         })
                     }

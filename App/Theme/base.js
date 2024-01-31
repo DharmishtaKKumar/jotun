@@ -387,6 +387,9 @@ export default StyleSheet.create({
 	borderColorBlue: {
 		borderColor: COLOURS.BLUE
 	},
+	borderColorDarkPastelBlue: {
+		borderColor: COLOURS.DARK_PASTEL_BLUE
+	},
 	borderColorWhite: {
 		borderColor: COLOURS.MILK_WHITE
 	},
@@ -405,8 +408,6 @@ export default StyleSheet.create({
 	borderRightColorRed: {
 		borderRightColor: COLOURS.TOAST_RED,
 	},
-
-
 
 
 	borderColorElectricViolet: {
@@ -487,6 +488,18 @@ export default StyleSheet.create({
 	colorPorcelain: {
 		color: COLOURS.PORCELAIN
 	},
+	colorBlackCow: {
+		color: COLOURS.BLACK_COW
+	},
+	colorMidNight: {
+		color: COLOURS.MID_NIGHT
+	},
+	colorMirage: {
+		color: COLOURS.MIRAGE
+	},
+	colorIridium: {
+		color: COLOURS.IRIDIUM
+	},
 	
 
 	// background Color
@@ -558,6 +571,18 @@ export default StyleSheet.create({
 	},
 	backgroundColorDune: {
 		backgroundColor: COLOURS.DUNE
+	},
+	backgroundColorCloudBurst: {
+		backgroundColor: COLOURS.CLOUD_BURST
+	},
+	backgroundTransparent: {
+		backgroundColor: 'transparent'
+	},
+	backgroundRoseWhite: {
+		backgroundColor: COLOURS.ROSE_WHITE
+	},
+	backgroundColorSilver: {
+		backgroundColor: COLOURS.SILVER
 	},
 
 	//margin 
@@ -764,6 +789,9 @@ export default StyleSheet.create({
 	},
 	marginBottom4: {
 		marginBottom: CONSTANTS.Width4
+	},
+	marginBottom5: {
+		marginBottom: CONSTANTS.Width5
 	},
 	marginBottom6: {
 		marginBottom: CONSTANTS.Width6
@@ -2032,6 +2060,9 @@ export default StyleSheet.create({
 	padding8: {
 		padding: CONSTANTS.Width8
 	},
+	padding6: {
+		padding: CONSTANTS.Width6
+	},
 	padding9: {
 		padding: CONSTANTS.Width9
 	},
@@ -2083,6 +2114,9 @@ export default StyleSheet.create({
 	},
 	borderRadius20: {
 		borderRadius: CONSTANTS.Width20
+	},
+	borderRadius22: {
+		borderRadius: CONSTANTS.Width22
 	},
 	borderRadius24: {
 		borderRadius: CONSTANTS.Width24

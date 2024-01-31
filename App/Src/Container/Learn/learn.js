@@ -1,6 +1,6 @@
 /**
- * File :upskill.js
- * Description:upskill screen
+ * File :learn.js
+ * Description: learn screen
  * Author URI : https://evoqins.com
  * Integrations:NA
  * Version:1.1
@@ -8,11 +8,14 @@
 
 import React, { useState } from "react";
 import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, TouchableOpacity } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { QuizCard, ResourcesCard, VideoCard } from "../../Components/Cards";
+import { CustomNavigation } from "../../Components/Other";
+import { Dropdown } from "../../Components/DropDown";
 
 const UP_SKILL_TYPES = [
     'Resources',
@@ -25,19 +28,36 @@ const RESOURCES_SUB_TYPES = [
     'New skills'
 ];
 
-export default function UpSkill() {
+export default function Learn() {
+    
+    // navigation variable
+    const navigation = useNavigation();
 
     // useState variables
+    const [resourceTypeVisible, setResourceTypeVisible] = useState(false);
     const [selectedTypeIndex, setSelectedTypeIndex] = useState(0);
     const [selectedResourceSubTypeIndex, setSelectedResourceSubTypeIndex] = useState(0);
 
-    const _handleDropdown = () => {
-        // setSelectedTypeIndex(1);
+    const _handleDropdown = (status) => {
+        setResourceTypeVisible(status);
+    }
+    
+    const _selectUpSkillType = (type) => {
+        let index = UP_SKILL_TYPES.findIndex(item => item == type);
+        if (index != -1)  {
+            setSelectedTypeIndex(index);
+        }
+        _handleDropdown(false);
     }
 
     // handling resource sub type selection
     const _handleResourceSubType = (index) => {
         setSelectedResourceSubTypeIndex(index);
+    }
+    
+    // Function - handling resource card
+    const _handleResourceCard = () => {
+        navigation.navigate('course-details');
     }
 
     // Function - handling play now
@@ -52,32 +72,23 @@ export default function UpSkill() {
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
+            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+
+            <CustomNavigation title={'Upskill yourself'} />
+
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
                 keyboardShouldPersistTaps={'always'}
                 style={[Styles.fullHeight]}
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
-                <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
-
-                <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16, Styles.backgroundColorPrimary]}>
-                    <Icon name={'arrow-left'}
-                        size={CONSTANTS.Width24}
-                        color={COLORS.WHITE}
-                        style={[Styles.marginRight4]} />
-
-                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.colorWhite]}>
-                        Upskill yourself
-                    </Text>
-                </View>
-
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorPrimary]}>
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.padding12, Styles.borderRadius32, Styles.borderWidth1, Styles.borderColorPlatinum]}>
                         <Icon name={'search-normal'}
                             size={CONSTANTS.Width16}
                             color={COLORS.WHITE}
-                            style={[Styles.marginRight4]} />
+                            style={[Styles.marginRight8]} />
 
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGreyGoose]}>
                             Search for resources, mcq quiz
@@ -86,7 +97,7 @@ export default function UpSkill() {
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.marginLeft8, Styles.padding8, Styles.borderRadius32, Styles.backgroundColorGulfBlue]}>
-                        <Icon name={'video-play'}       // change it to filter
+                        <Icon name={'filter'}
                             size={CONSTANTS.Width24}
                             color={COLORS.WHITE} />
                     </TouchableOpacity>
@@ -97,16 +108,23 @@ export default function UpSkill() {
                 <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, { marginTop: -32 }]}>
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _handleDropdown()}
+                        onPress={() => _handleDropdown(true)}
                         style={[Styles.row, Styles.alignItemsCenter, Styles.paddingVertical12, Styles.paddingHorizontal16, Styles.backgroundColorDune, Styles.borderRadius24, Styles.alignSelfFlexStart, Styles.marginTop8, Styles.marginBottom16]}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorPorcelain]}>
                             {UP_SKILL_TYPES[selectedTypeIndex]}
                         </Text>
-                        <Icon name={'drop-down-arrow'}       // change it to filter
-                            size={CONSTANTS.Width14}
+                        <Icon name={'drop-down-arrow'}
+                            size={CONSTANTS.Width6}
                             color={COLORS.WHITE}
-                            style={[Styles.marginLeft4]} />
+                            style={[Styles.marginLeft8]} />
                     </TouchableOpacity>
+                    
+                    <Dropdown visible={resourceTypeVisible}
+                        options={UP_SKILL_TYPES}
+                        defaultIndex={selectedTypeIndex}
+                        dropdownTextStyle={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackCow]}
+                        dropdownTextHighlightStyle={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorMidNight]}
+                        onSelect={_selectUpSkillType} />
 
                     {
                         selectedTypeIndex == 0 ? (
@@ -141,8 +159,8 @@ export default function UpSkill() {
                                 keyExtractor={(item, index) => `key_${index}`}
                                 renderItem={({ item, index }) => {
                                     return (
-                                        <View style={[Styles.flexOne, index % 2 == 0 ? Styles.marginRight16 : null]}>
-                                            <ResourcesCard />
+                                        <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
+                                            <ResourcesCard onPress={_handleResourceCard} />
                                         </View>
                                     )
                                 }} />
