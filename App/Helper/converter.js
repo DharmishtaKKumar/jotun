@@ -1,0 +1,24 @@
+/**
+ * File : converter.js
+ * Description: converter file
+ * Author URI : https://evoqins.com
+ * Integrations:NA
+ * Version:1.1
+ */
+
+// Function to get age
+export const _getAge = (dateString) => {
+    let today = new Date();
+    let birthDate = new Date(dateString);
+    let age = today.getFullYear() - birthDate.getFullYear();
+    let m = today.getMonth() - birthDate.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+    return age;
+};
+
+// Function to return reverse formated date in YYYY-MM-DD
+export const _formatDate = (dateString) => {
+    return dateString.split("-").reverse().join("-");
+};

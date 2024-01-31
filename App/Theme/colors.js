@@ -37,6 +37,7 @@ var COLOUR = {
 	'GULF_BLUE':'#0F1F4F',
 	'DUNE':'#323232',
 	'PORCELAIN':'#F2F2F2',
+	'LINK_WATER':'#DFE2EB',
 
 	'BLUR': 'rgba(0,0,0,0.5)',
 }

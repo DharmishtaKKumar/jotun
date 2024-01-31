@@ -69,7 +69,7 @@ export default function VerifyOtp(props) {
             if (flowType == 'login') {
                 navigation.navigate('signUp');
             } else if (flowType == 'signup') {
-                navigation.navigate('information', { flow_type: 'signup' });
+                navigation.navigate('completeProfile', { flow_type: 'signup' });
             } else {
                 navigation.navigate('setPassword', { flow_type: 'forgot_password' });
             }

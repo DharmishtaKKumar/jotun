@@ -8,5 +8,6 @@
 
 // manual import
 import DrawerContent from "./drawer";
-export { DrawerContent }
+import Notification from "./notification";
+export { DrawerContent, Notification }
 

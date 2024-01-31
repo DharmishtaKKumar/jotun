@@ -1,13 +1,13 @@
 /**
- * File :info.js
- * Description: information screen
+ * File : complete-profile.js
+ * Description: complete profile screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations:@react-navigation/native"
  * Version:1.1
  */
 
-import React, { useState, useRef } from "react";
-import { View, KeyboardAvoidingView, ScrollView, SafeAreaView } from "react-native";
+import React, { useState, useRef, useEffect } from "react";
+import { View, KeyboardAvoidingView, ScrollView, SafeAreaView, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
@@ -16,9 +16,8 @@ import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { SearchStore } from "../../Components/Modal";
-import { CustomTextInput } from "../../Components/FormElements";
-
-
+import { CustomTextInput, DatePicker, Dropdown } from "../../Components/FormElements";
+import { _formatDate, _getAge } from "../../../Helper";
 
 // Store data
 const STORE_DATA = [
@@ -44,7 +43,7 @@ const STORE_DATA = [
     }
 ]
 
-export default function Information() {
+export default function CompleteProfile() {
 
     // navigation declaration
     const navigation = useNavigation();
@@ -54,10 +53,26 @@ export default function Information() {
 
     // useState variables
     const [showStoreModal, setShowStoreModal] = useState(false);
-    const [selectedStore, setSelectedStore] = useState(1);
     const [name, setName] = useState('');
     const [nameError, setNameError] = useState('');
+    const [dateOfBirth, setDateOfBirth] = useState('');
+    const [dateOfBirthError, setDateOfBirthError] = useState('');
+    const [minorStatus, setMinorStatus] = useState(false);
+    const [selectedStore, setSelectedStore] = useState(1);
+    const [selectedStoreError, setSelectedStoreError] = useState('');
     const [focusId, setFocusId] = useState('');
+    const [maxDate, setMaxDate] = useState('');
+    const [apiLoading, setApiLoading] = useState(false);
+
+    // initial set max date
+    useEffect(() => {
+        _maxDate(18);
+    }, []);
+
+    // clear name error
+    useEffect(() => {
+        setNameError('');
+    }, [name]);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -71,8 +86,19 @@ export default function Information() {
 
     // handle continue button
     function _handleContinue() {
+        setFocusId('');
+        let valid = _validate();
+        if (valid == true) {
+            Keyboard.dismiss();
+            setApiLoading(true);
+            navigation.navigate('setPassword', { flow_type: 'signup' });
+        };
         // setShowStoreModal(true);
-        navigation.navigate('setPassword', { flow_type: 'signup' });
+    }
+
+    // handle store modal 
+    function _handleModal() {
+        setShowStoreModal(true);
     }
 
     // handle close modal
@@ -86,6 +112,45 @@ export default function Information() {
         setSelectedStore(id);
     }
 
+    // get 18 year ago date
+    function _maxDate(years) {
+        var today_date = new Date();
+        let d = (today_date.getUTCDate() < 10 ? '0' : '') + today_date.getUTCDate();
+        let y = today_date.getUTCFullYear() - years;
+        let m = ((today_date.getUTCMonth()) < 10 ? '0' : '') + (today_date.getUTCMonth() + 1);
+        let js_date = [d, m, y].join('-');
+        js_date = _formatDate(js_date);
+        let date = new Date(js_date + 'T00:00:00.000Z');
+        setMaxDate(date);
+    }
+
+    // handle date
+    function _handleDate(date) {
+        setDateOfBirthError('');
+        setDateOfBirth(date.string);
+        let age = _getAge(date.date);  // checking minor status
+        if (age < 18) {
+            setMinorStatus(true);
+        } else {
+            setMinorStatus(false);
+        }
+    }
+
+    // validate 
+    function _validate() {
+        if (name.length == 0) {
+            nameRef.current.focus();
+            setNameError('Name can not be empty');
+            return false;
+        } else if (dateOfBirth.length == 0) {
+            setDateOfBirthError('Date of birth can not be empty');
+            return false;
+        } else if (selectedStore.length == 0) {
+            setSelectedStoreError('Select the store');
+            return false;
+        }
+        return true;
+    };
 
 
     return (
@@ -129,19 +194,34 @@ export default function Information() {
                             maxLength={null}
                             onFocus={() => _onFocusAnimation('name')}
                             onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => { null }}
+                            onSubmitEditing={() => _onBlurAnimation()}
                             onChangeText={value => {
                                 setName(value);
                             }} />
 
-                        {/* continue button */}
+                        {/* date picker */}
+                        <DatePicker label={'Date of birth'}
+                            maxDate={maxDate}
+                            value={dateOfBirth}
+                            error={dateOfBirthError}
+                            onConfirm={_handleDate} />
+
+                        {/* store dropdown*/}
+                        <Dropdown
+                            value={STORE_DATA[selectedStore].name}
+                            label={'Select your store'}
+                            placeholder={'Jotun auth dealer (Marvel paints)'}
+                            error={selectedStoreError}
+                            onSelection={_handleModal} />
+                    </View>
+                    {/* continue button */}
+                    <View style={[Styles.padding16]}>
                         <PrimaryButton
                             label={'Continue'}
-                            loading={false}
+                            loading={apiLoading}
                             isDisabled={false}
                             onPress={_handleContinue} />
                     </View>
-
                 </ScrollView>
             </KeyboardAvoidingView>
 

@@ -13,6 +13,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList
 
 //manual imports 
 import { Styles, CONSTANTS } from "../../../Theme";
+import { SearchInput } from "../FormElements";
 
 
 
@@ -23,6 +24,8 @@ export default function SearchStore(props) {
     const [value, setValue] = useState('');
     const [modalVisible, setModalVisible] = useState(props.show);
     const [data, setData] = useState(props.data);
+    const [searchValue, setSearchValue] = useState('');
+    const [focusId, setFocusId] = useState('');
 
     // initial set data 
     useEffect(() => {
@@ -36,15 +39,31 @@ export default function SearchStore(props) {
     }, [props.selectedId]);
 
     //close modal
-    const _onClose = () => {
+    function _onClose() {
         props.onClose();
     }
 
     // handle select item
-    const _handleSelect = (item) => {
+    function _handleSelect(item) {
         props.onSelect(item.id, true, item.country_name);
         props.onClose();
     }
+
+    // handle search
+    function _handleSearch() {
+        _onBlurAnimation()
+    }
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    }
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
 
     return (
         <Modal statusBarTranslucent
@@ -61,10 +80,27 @@ export default function SearchStore(props) {
             {/* name of the  dropdown and list*/}
             <View style={[Styles.flexGrowOne, Styles.justifyFlexCenter, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
                 <View style={[Styles.fullWidth, Styles.padding16, Styles.borderRadius4, Styles.backgroundColorWhite]}>
+
+                    {/* search input */}
+                    <SearchInput
+                        type={1}
+                        id={'search'}
+                        placeholder={'Search by store'}
+                        value={searchValue}
+                        focusId={focusId}
+                        onFocus={() => _onFocusAnimation('search')}
+                        onEndEditing={() => _onBlurAnimation()}
+                        onSubmitEditing={_handleSearch}
+                        onChangeText={value => {
+                            setSearchValue(value);
+                        }} />
+
+                    {/* store list */}
                     <FlatList data={props.data}
                         vertical={true}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
+                        contentContainerStyle={[Styles.marginTop8]}
                         renderItem={({ item, index }) => {
                             return (
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -77,11 +113,11 @@ export default function SearchStore(props) {
                                         </Text>
                                     </View>
 
-                                    {
+                                    {/* {
                                         (selectedId == index) &&
                                         <View style={[Styles.width3, Styles.height25, Styles.borderRadius100, Styles.backgroundColorLogoRed]} />
 
-                                    }
+                                    } */}
                                 </TouchableOpacity>
                             )
                         }} />

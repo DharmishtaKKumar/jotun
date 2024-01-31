@@ -5,6 +5,7 @@ import { StyleSheet } from 'react-native';
 import COLOURS from './colors';
 import CONSTANTS from './constants';
 import COLOUR from './colors';
+import { COLORS } from '.';
 
 export default StyleSheet.create({
 	flexOne: {
@@ -375,63 +376,11 @@ export default StyleSheet.create({
 	borderColorGrey: {
 		borderColor: COLOURS.GREY
 	},
-	borderColorLightGrey: {
-		borderColor: COLOURS.LIGHT_GREY
-	},
-	borderColorLiteLightGrey: {
-		borderColor: COLOURS.LITE_LIGHT_GREY
-	},
-	borderColorLightViolet: {
-		borderColor: COLOURS.LIGHT_VIOLET
-	},
-	borderColorBlue: {
-		borderColor: COLOURS.BLUE
-	},
-	borderColorWhite: {
-		borderColor: COLOURS.MILK_WHITE
-	},
+	
 	borderColorTealishBlue: {
 		borderColor: COLOURS.TEALISH_BLUE
 	},
-	borderColorDarkGreen: {
-		borderColor: COLOURS.DARK_GREEN
-	},
-	borderLeftColorGreen: {
-		borderLeftColor: COLOURS.TOAST_GREEN,
-	},
-	borderLeftColorRed: {
-		borderLeftColor: COLOURS.TOAST_RED,
-	},
-	borderRightColorRed: {
-		borderRightColor: COLOURS.TOAST_RED,
-	},
-
-
-
-
-	borderColorElectricViolet: {
-		borderColor: COLOURS.ELECTRIC_VIOLET
-	},
-	borderBottomColorTopaz: {
-		borderBottomColor: COLOURS.TOPAZ
-	},
-	borderBottomColorLiteGrey: {
-		borderBottomColor: COLOURS.LITE_GREY
-	},
-	borderTopColorTopaz: {
-		borderTopColor: COLOURS.TOPAZ
-	},
-
-	borderColorHaiti: {
-		borderColor: COLOURS.HAITI
-	},
-	borderColorSpringGreen: {
-		borderColor: COLOURS.SPRING_GREEN
-	},
-	borderColorBlueViolet: {
-		borderColor: COLOURS.BLUE_VIOLET
-	},
-
+	
 	// letter spacing
 	letterSpacingNormal: {
 		// letterSpacing: 0.2
@@ -487,7 +436,11 @@ export default StyleSheet.create({
 	colorPorcelain: {
 		color: COLOURS.PORCELAIN
 	},
-	
+	colorBoulder: {
+		color: COLOURS.BOULDER
+	},
+
+
 
 	// background Color
 	backgroundColorWhite: {
@@ -559,6 +512,10 @@ export default StyleSheet.create({
 	backgroundColorDune: {
 		backgroundColor: COLOURS.DUNE
 	},
+	backgroundColorLinkWater: {
+		backgroundColor: COLOURS.LINK_WATER
+	},
+	
 
 	//margin 
 	margin16: {
@@ -1531,6 +1488,9 @@ export default StyleSheet.create({
 	width263: {
 		width: CONSTANTS.Width263
 	},
+	width264: {
+		width: CONSTANTS.Width264
+	},
 	width268: {
 		width: CONSTANTS.Width268
 	},
@@ -2203,19 +2163,6 @@ export default StyleSheet.create({
 		bottom: CONSTANTS.Width30
 	},
 
-	// border color
-	borderColorTopaz: {
-		borderColor: COLOURS.TOPAZ
-	},
-	borderColorBlur: {
-		borderColor: COLOURS.BLUR
-	},
-	borderColorRed: {
-		borderColor: COLOURS.RED
-	},
-	borderColorGreen: {
-		borderColor: COLOURS.GREEN
-	},
 
 
 	// height on height dimension
@@ -2327,7 +2274,7 @@ export default StyleSheet.create({
 	left10: {
 		left: CONSTANTS.Width10
 	},
-	
+
 	// minimum widths
 	minWidth20: {
 		minWidth: CONSTANTS.Width20

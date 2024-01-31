@@ -25,13 +25,10 @@ export default function PrimaryButton(props) {
                     <ActivityIndicator color={COLORS.WHITE} size={'small'} />
                 </View>
                 :
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => props.onPress()}
-                    disabled={props.isDisabled}>
-                    <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight16,Styles.colorWhite]}>
-                        {props.label}
-                    </Text>
-                </TouchableOpacity>
+                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight16, Styles.colorWhite]}>
+                    {props.label}
+                </Text>
+
             }
         </TouchableOpacity>
     )

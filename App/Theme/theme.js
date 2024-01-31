@@ -366,64 +366,7 @@ export default StyleSheet.create({
 		...BASE.borderTopWidth1
 	},
 
-	// border Color
-	borderLeftColorGreen: {
-		...BASE.borderLeftColorGreen,
-	},
-	borderLeftColorRed: {
-		...BASE.borderLeftColorRed,
-	},
-	borderRightColorRed: {
-		...BASE.borderRightColorRed,
-	},
-	borderColorGrey: {
-		...BASE.borderColorGrey
-	},
-	borderColorWhite: {
-		...BASE.borderColorWhite
-	},
-	borderColorLightGrey: {
-		...BASE.borderColorLightGrey
-	},
-	borderColorLiteLightGrey: {
-		...BASE.borderColorLiteLightGrey
-	},
-	borderColorLightViolet: {
-		...BASE.borderColorLightViolet
-	},
-	borderColorElectricViolet: {
-		...BASE.borderColorElectricViolet
-	},
-	borderColorHaiti: {
-		...BASE.borderColorHaiti
-	},
-	borderColorDarkGreen: {
-		...BASE.borderColorDarkGreen
-	},
-	borderColorBlur: {
-		...BASE.borderColorBlur
-	},
-	borderBottomColorTopaz: {
-		...BASE.borderBottomColorTopaz
-	},
-	borderBottomColorLiteGrey: {
-		...BASE.borderBottomColorLiteGrey
-	},
-	borderTopColorTopaz: {
-		...BASE.borderTopColorTopaz
-	},
-	borderColorSpringGreen: {
-		...BASE.borderColorSpringGreen
-	},
-	borderColorBlueViolet: {
-		...BASE.borderColorBlueViolet
-	},
-	borderColorBlue: {
-		...BASE.borderColorBlue
-	},
-	borderColorTealishBlue: {
-		...BASE.borderColorTealishBlue
-	},
+
 
 	// letter spacing
 	letterSpacingNormal: {
@@ -465,25 +408,27 @@ export default StyleSheet.create({
 	colorDavyGrey: {
 		...BASE.colorDavyGrey
 	},
-	colorDavyGrey:{
+	colorDavyGrey: {
 		...BASE.colorDavyGrey
 	},
-	colorGrey:{
+	colorGrey: {
 		...BASE.colorGrey
 	},
-	colorPlatinum:{
+	colorPlatinum: {
 		...BASE.colorPlatinum
 	},
-	colorLogoBlue:{
+	colorLogoBlue: {
 		...BASE.colorLogoBlue
 	},
-	colorGreyGoose:{
+	colorGreyGoose: {
 		...BASE.colorGreyGoose
 	},
-	colorPorcelain:{
+	colorPorcelain: {
 		...BASE.colorPorcelain
 	},
-
+	colorBoulder: {
+		...BASE.colorBoulder
+	},
 	// background Color
 	backgroundColorPrimary: {
 		...BASE.backgroundColorPrimary
@@ -555,6 +500,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorDune: {
 		...BASE.backgroundColorDune
+	},
+	backgroundColorLinkWater: {
+		...BASE.backgroundColorLinkWater
 	},
 
 	//margin
@@ -1518,6 +1466,9 @@ export default StyleSheet.create({
 	width263: {
 		...BASE.width263
 	},
+	width264: {
+		...BASE.width264
+	},
 	width277: {
 		...BASE.width277
 	},
@@ -2195,14 +2146,11 @@ export default StyleSheet.create({
 	borderColorPlatinum: {
 		...BASE.borderColorPlatinum
 	},
-	borderColorTopaz: {
-		...BASE.borderColorTopaz
+	borderColorGrey: {
+		...BASE.borderColorGrey
 	},
-	borderColorRed: {
-		...BASE.borderColorRed
-	},
-	borderColorGreen: {
-		...BASE.borderColorGreen
+	borderColorTealishBlue: {
+		...BASE.borderColorTealishBlue
 	},
 
 	absoluteFill: {
@@ -2329,7 +2277,7 @@ export default StyleSheet.create({
 	left10: {
 		...BASE.left10
 	},
-	
+
 	minWidth20: {
 		...BASE.minWidth20
 	},

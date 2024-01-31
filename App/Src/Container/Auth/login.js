@@ -7,9 +7,13 @@
  */
 
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useContext } from "react";
 import { View, Text, Image, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import EncryptedStorage from 'react-native-encrypted-storage';
+
+
+
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -17,8 +21,12 @@ import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { PhoneInput, PasswordInput } from "../../Components/FormElements";
+import { AuthContext } from "../../../Navigator/route";
 
 export default function Login() {
+
+    // useContext variable
+    const { signIn } = useContext(AuthContext);
 
     // navigation declaration
     const navigation = useNavigation();
@@ -83,13 +91,14 @@ export default function Login() {
         setFocusId(data);
     };
     // handle login
-    const _handleLogin = () => {
+    async function _handleLogin() {
         setFocusId('');
         let valid = _validate();
         if (valid == true) {
             Keyboard.dismiss();
             setApiLoading(true);
-            navigation.navigate('home');
+            await EncryptedStorage.setItem('@REFRESH_TOKEN', 'refresh_token');
+            signIn();
         };
     };
 
@@ -198,7 +207,7 @@ export default function Login() {
                         {/* forgot password text */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleForgotPassword}>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                                 Have you forgotten your password?
                             </Text>
                         </TouchableOpacity>
@@ -230,12 +239,12 @@ export default function Login() {
                             onPress={_handleGmailLogin}>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.row,Styles.alignItemsCenter]}
+                                style={[Styles.row, Styles.alignItemsCenter]}
                                 onPress={_handleGmailLogin}>
 
                                 <Image source={require('../../../Assets/images/gmail.png')}
                                     resizeMode={'contain'}
-                                    style={[Styles.heightWidth24,Styles.marginRight8]} />
+                                    style={[Styles.heightWidth24, Styles.marginRight8]} />
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight16, Styles.colorLogoBlue]}>
                                     {'Continue with gmail '}
                                 </Text>
