@@ -23,7 +23,9 @@ export default function ResourcesCard(props) {
     }
 
     return (
-        <View style={[Styles.width156]}>
+        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+            onPress={() => props.onPress()}
+            style={[Styles.width156]}>
             <ImageBackground source={require('../../../Assets/images/resource1.png')}
                 style={[Styles.width156, Styles.height140, Styles.spaceBetween]}
                 imageStyle={[Styles.borderRadius6]}>
@@ -62,6 +64,6 @@ export default function ResourcesCard(props) {
                     4 hours
                 </Text>
             </View>
-        </View>
+        </TouchableOpacity>
     )
 }

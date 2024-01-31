@@ -19,7 +19,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
-import { PrimaryButton } from "../../Components/Button";
+import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
 import { PhoneInput, PasswordInput } from "../../Components/FormElements";
 import { AuthContext } from "../../../Navigator/route";
 
@@ -234,6 +234,7 @@ export default function Login() {
 
 
                         {/* login with email Button */}
+<<<<<<< HEAD
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             style={[Styles.height48, Styles.borderRadius48, Styles.borderWidth2, Styles.borderColorMercury, Styles.backgroundColorWhite, Styles.alignItemsCenter, Styles.justifyCenter]}
                             onPress={_handleGmailLogin}>
@@ -251,6 +252,12 @@ export default function Login() {
                             </TouchableOpacity>
 
                         </TouchableOpacity>
+=======
+                        <SocialLoginButton label={'Continue with gmail'}
+                            loading={false}
+                            imageSource={require('../../../Assets/images/gmail.png')}
+                            onPress={_handleGmailLogin} />
+>>>>>>> origin/sampath-dev
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleRegister} >

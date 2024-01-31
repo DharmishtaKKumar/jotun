@@ -10,8 +10,11 @@ import SalesPerformanceCard from "./sales-performance";
 import QuizCard from "./quiz";
 import ResourcesCard from "./resources";
 import PendingCourseCard from "./pending-course";
-import ProgressBar from "./progress-bar";
 import VideoCard from "./video";
 import NotificationCard from "./notification";
 
+<<<<<<< HEAD
 export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, ProgressBar, VideoCard, NotificationCard };
+=======
+export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, VideoCard };
+>>>>>>> origin/sampath-dev

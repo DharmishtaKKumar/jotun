@@ -13,8 +13,9 @@ import { useNavigation } from "@react-navigation/native";
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
-import { PendingCourseCard, ProgressBar, SalesPerformanceCard } from "../../Components/Cards";
+import { PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
 import { QuizModal } from "../../Components/Modal";
+import { ProgressBar } from "../../Components/Other";
 
 export default function Home() {
 

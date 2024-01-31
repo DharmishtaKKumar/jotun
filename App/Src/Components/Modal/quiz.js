@@ -11,7 +11,7 @@ import { View, Text, TouchableOpacity, Image, Modal, TouchableWithoutFeedback } 
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
-import { PrimaryButton } from '../Button';
+import { PrimaryButton, SecondaryButton } from '../Button';
 
 const QUESTIONARY = [
     {
@@ -201,13 +201,11 @@ export default function QuizModal(props) {
                         onPress={_handleTakeNewQuiz} />
                 </View>
 
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.marginHorizontal8, Styles.padding16, Styles.borderRadius48, Styles.borderWidth1, Styles.borderColorMercury]}
-                    onPress={() => _onClose()}>
-                    <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDavyGrey, Styles.textAlignCenter]}>
-                        Back to home
-                    </Text>
-                </TouchableOpacity>
+                <View style={[Styles.marginHorizontal8]}>
+                    <SecondaryButton label={'Back to home'}
+                        loading={false}
+                        onPress={_onClose} />
+                </View>
             </Fragment>
         )
     }

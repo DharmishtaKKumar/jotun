@@ -372,15 +372,70 @@ export default StyleSheet.create({
 	borderColorPlatinum: {
 		borderColor: COLOURS.PLATINUM
 	},
-
 	borderColorGrey: {
 		borderColor: COLOURS.GREY
 	},
-	
 	borderColorTealishBlue: {
 		borderColor: COLOURS.TEALISH_BLUE
 	},
-	
+	borderColorLightGrey: {
+		borderColor: COLOURS.LIGHT_GREY
+	},
+	borderColorLiteLightGrey: {
+		borderColor: COLOURS.LITE_LIGHT_GREY
+	},
+	borderColorLightViolet: {
+		borderColor: COLOURS.LIGHT_VIOLET
+	},
+	borderColorBlue: {
+		borderColor: COLOURS.BLUE
+	},
+	borderColorDarkPastelBlue: {
+		borderColor: COLOURS.DARK_PASTEL_BLUE
+	},
+	borderColorWhite: {
+		borderColor: COLOURS.MILK_WHITE
+	},
+	borderColorTealishBlue: {
+		borderColor: COLOURS.TEALISH_BLUE
+	},
+	borderColorDarkGreen: {
+		borderColor: COLOURS.DARK_GREEN
+	},
+	borderLeftColorGreen: {
+		borderLeftColor: COLOURS.TOAST_GREEN,
+	},
+	borderLeftColorRed: {
+		borderLeftColor: COLOURS.TOAST_RED,
+	},
+	borderRightColorRed: {
+		borderRightColor: COLOURS.TOAST_RED,
+	},
+
+
+	borderColorElectricViolet: {
+		borderColor: COLOURS.ELECTRIC_VIOLET
+	},
+	borderBottomColorTopaz: {
+		borderBottomColor: COLOURS.TOPAZ
+	},
+	borderBottomColorLiteGrey: {
+		borderBottomColor: COLOURS.LITE_GREY
+	},
+	borderTopColorTopaz: {
+		borderTopColor: COLOURS.TOPAZ
+	},
+
+	borderColorHaiti: {
+		borderColor: COLOURS.HAITI
+	},
+	borderColorSpringGreen: {
+		borderColor: COLOURS.SPRING_GREEN
+	},
+	borderColorBlueViolet: {
+		borderColor: COLOURS.BLUE_VIOLET
+	},
+
 	// letter spacing
 	letterSpacingNormal: {
 		// letterSpacing: 0.2
@@ -440,7 +495,19 @@ export default StyleSheet.create({
 		color: COLOURS.BOULDER
 	},
 
-
+	colorBlackCow: {
+		color: COLOURS.BLACK_COW
+	},
+	colorMidNight: {
+		color: COLOURS.MID_NIGHT
+	},
+	colorMirage: {
+		color: COLOURS.MIRAGE
+	},
+	colorIridium: {
+		color: COLOURS.IRIDIUM
+	},
+	
 
 	// background Color
 	backgroundColorWhite: {
@@ -515,7 +582,18 @@ export default StyleSheet.create({
 	backgroundColorLinkWater: {
 		backgroundColor: COLOURS.LINK_WATER
 	},
-	
+	backgroundColorCloudBurst: {
+		backgroundColor: COLOURS.CLOUD_BURST
+	},
+	backgroundTransparent: {
+		backgroundColor: 'transparent'
+	},
+	backgroundRoseWhite: {
+		backgroundColor: COLOURS.ROSE_WHITE
+	},
+	backgroundColorSilver: {
+		backgroundColor: COLOURS.SILVER
+	},
 
 	//margin 
 	margin16: {
@@ -721,6 +799,9 @@ export default StyleSheet.create({
 	},
 	marginBottom4: {
 		marginBottom: CONSTANTS.Width4
+	},
+	marginBottom5: {
+		marginBottom: CONSTANTS.Width5
 	},
 	marginBottom6: {
 		marginBottom: CONSTANTS.Width6
@@ -1992,6 +2073,9 @@ export default StyleSheet.create({
 	padding8: {
 		padding: CONSTANTS.Width8
 	},
+	padding6: {
+		padding: CONSTANTS.Width6
+	},
 	padding9: {
 		padding: CONSTANTS.Width9
 	},
@@ -2043,6 +2127,9 @@ export default StyleSheet.create({
 	},
 	borderRadius20: {
 		borderRadius: CONSTANTS.Width20
+	},
+	borderRadius22: {
+		borderRadius: CONSTANTS.Width22
 	},
 	borderRadius24: {
 		borderRadius: CONSTANTS.Width24

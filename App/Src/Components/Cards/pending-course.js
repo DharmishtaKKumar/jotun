@@ -11,7 +11,7 @@ import { View, Text, TouchableOpacity, ImageBackground, Image } from 'react-nati
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
-import ProgressBar from './progress-bar';
+import { ProgressBar } from '../Other';
 
 export default function PendingCourseCard(props) {
     return (
