@@ -8,16 +8,16 @@
 
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { OTPInput } from "../../Components/FormElements";
+import { DrawerContentScrollView } from "@react-navigation/drawer";
 
 export default function VerifyOtp(props) {
 
@@ -28,7 +28,7 @@ export default function VerifyOtp(props) {
     const otpRef = useRef();
 
     // useState variable
-    const [flowType, setFlowType] = useState(props.route.params?.flow);
+    const [flowType, setFlowType] = useState(props.route.params?.flow_type);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
@@ -38,7 +38,8 @@ export default function VerifyOtp(props) {
         const unsubscribe = navigation.addListener('focus', () => {
             // The screen is focused
             // Call any action
-            setFlowType(props.route.params.type);
+            setFlowType(props.route.params.flow_type);
+            console.log('type ::=>', props.route.params.flow_type);
 
         });
 
@@ -64,14 +65,14 @@ export default function VerifyOtp(props) {
         if (valid == true) {
             setOtp([]);
             Keyboard.dismiss();
+            console.log('flow type ::=>', flowType);
             if (flowType == 'login') {
                 navigation.navigate('signUp');
+            } else if (flowType == 'signup') {
+                navigation.navigate('information', { flow_type: 'signup' });
             } else {
-                navigation.navigate('information');
+                navigation.navigate('setPassword', { flow_type: 'forgot_password' });
             }
-
-        } else {
-
         }
     }
 
@@ -89,15 +90,18 @@ export default function VerifyOtp(props) {
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <Statusbar />
+            <Statusbar barStyle={'light-content'}
+                backgroundColor={'transparent'}
+                translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 style={[Styles.flexOne]}>
 
-                <ScrollView style={[Styles.flexGrowOne]}
+                <ScrollView
                     keyboardShouldPersistTaps={'always'}
                     bounces={false}
                     showsVerticalScrollIndicator={false}
+                    style={[Styles.flexGrowOne]}
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
                     {/* auth banner */}
@@ -121,19 +125,17 @@ export default function VerifyOtp(props) {
                                 </Text>
                             </Text>
                         </TouchableOpacity>
-
-
-                    </View>
-                    {/* verify code  Button */}
-                    <View style={[Styles.marginHorizontal16, Styles.marginBottom16]}>
-                        <PrimaryButton
-                            label={'Verify code'}
-                            loading={false}
-                            isDisabled={false}
-                            onPress={_handleVerifyCode} />
                     </View>
                 </ScrollView>
             </KeyboardAvoidingView>
+            {/* verify code  Button */}
+            <View style={[Styles.marginHorizontal16, Styles.marginBottom16]}>
+                <PrimaryButton
+                    label={'Verify code'}
+                    loading={false}
+                    isDisabled={false}
+                    onPress={_handleVerifyCode} />
+            </View>
         </SafeAreaView >
     )
 }

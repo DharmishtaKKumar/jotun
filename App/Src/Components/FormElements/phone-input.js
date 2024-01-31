@@ -41,7 +41,7 @@ const COUNTRY_DATA = [
     },
     {
         id: 5,
-        country_name: 'United Kingdom',
+        country_name: 'Democratic Republic of Congo',
         flag_image: require('../../../Assets/images/uk.png'),
         country_code: '+5'
     },
@@ -144,8 +144,8 @@ export default function PhoneInput(props) {
                     autoCompleteType='off'
                     autoFocus={false}
                     maxLength={10}
-                    selectionColor={COLORS.DARK_JUNGLE_GREEN}
-                    placeholderTextColor={COLORS.DARK_JUNGLE_GREEN}
+                    selectionColor={COLORS.PLATINUM}
+                    placeholderTextColor={COLORS.BOULDER}
                     cursorColor={COLORS.DARK_JUNGLE_GREEN}
                     onFocus={() => onFocus(id)}
                     onBlur={onBlur()}
@@ -157,13 +157,19 @@ export default function PhoneInput(props) {
             {/* error */}
             {props.hideError ?
                 null :
-                <View style={[Styles.height24, Styles.marginTop4]}>
+                <View style={[Styles.height20, Styles.marginTop4,Styles.marginBottom16]}>
                     {
                         (error != undefined && error.length != 0) &&
-                        <View>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorLogoRed]}
+                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                         {/* danger icon */}
+                            <Icon name={'danger'}
+                                size={CONSTANTS.Width16}
+                                color={COLORS.LOGO_RED} />
+                                
+                            {/* error message */}
+                            <Text style={[Styles.flexOne,Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed,Styles.marginTop4,Styles.marginLeft4]}
                                 numberOfLines={1}>
-                                {'* '}{error}
+                                {error}
                             </Text>
                         </View>
                     }

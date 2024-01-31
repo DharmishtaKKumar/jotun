@@ -58,7 +58,7 @@ export default function CountryModal(props) {
 
             {/* name of the  dropdown and list*/}
             <View style={[Styles.flexGrowOne, Styles.justifyCenter, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
-                <View style={[Styles.width200, Styles.height304, Styles.padding16, Styles.borderRadius4, Styles.backgroundColorWhite]}>
+                <View style={[Styles.Width250, Styles.height304, Styles.padding16, Styles.borderRadius4, Styles.backgroundColorWhite]}>
                     <FlatList data={props.data}
                         vertical={true}
                         showsVerticalScrollIndicator={false}
@@ -76,16 +76,17 @@ export default function CountryModal(props) {
                                                 style={[Styles.fullHeight, Styles.fullWidth]} />
                                         </View>
                                         {/* country name */}
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16,(selectedId == index) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}>
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, (selectedId == index) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}
+                                            numberOfLines={1}>
                                             {item.country_name}
                                         </Text>
                                     </View>
 
-                                    {
+                                    {/* {
                                         (selectedId == index) &&
                                         <View style={[Styles.width3, Styles.height25, Styles.borderRadius100, Styles.backgroundColorLogoRed]} />
 
-                                    }
+                                    } */}
                                 </TouchableOpacity>
                             )
                         }} />

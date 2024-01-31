@@ -1,21 +1,19 @@
 /*
- *   File : drawer-content.js
+ *   File : drawer.js
  *   Author URI : https://evoqins.com
  *   Description : Drawer screen for the APP
  *   Integrations :
  *   Version : v1.1
  */
 
-import React, { Fragment, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, Image, TouchableOpacity, ScrollView, StatusBar, SafeAreaView } from 'react-native';
 // import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 
-
 // manual import 
-import { Store } from '../../Store';
-import { Styles, CONSTANTS, COLORS } from '../../Theme';
-import { Statusbar } from '../../Src/Components/StatusBar';
+import { Styles, CONSTANTS, COLORS } from '../../../Theme';
+import { Statusbar } from '../../../Src/Components/StatusBar';
 
 export default function DrawerContent({ navigation }) {
 
@@ -28,9 +26,6 @@ export default function DrawerContent({ navigation }) {
 
     // useState variables
     const [navigationId, setNavigationId] = useState("");
-
-
-
 
     // scroll to top
     useEffect(() => {
@@ -90,10 +85,11 @@ export default function DrawerContent({ navigation }) {
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}
-                style={[Styles.backgroundColorWhite]}
+                style={[Styles.flexOne, Styles.backgroundColorWhite]}
+                contentContainerStyle={[Styles.flexGrowOne]}
                 ref={scrollRef}>
-                <View style={[Styles.width310]}>
-                    
+                <View style={[Styles.flexOne, Styles.width310]}>
+
                     <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorPrimary, Styles.padding24, Styles.marginBottom16]}>
@@ -101,7 +97,7 @@ export default function DrawerContent({ navigation }) {
                         <View style={[Styles.row, Styles.alignContentCenter]}>
                             {/* user profile image */}
                             <View style={[Styles.heightWidth48, Styles.borderRadius8, Styles.backgroundColorWhite, Styles.overFlow]}>
-                                <Image source={require('../../Assets/images/user-profile.png')}
+                                <Image source={require('../../../Assets/images/user-profile.png')}
                                     resizeMode={'contain'}
                                     style={[Styles.fullHeight, Styles.fullWidth]} />
                             </View>
@@ -129,73 +125,78 @@ export default function DrawerContent({ navigation }) {
                         </TouchableOpacity>
                     </View>
 
-
-                    {/* home */}
-                    <DrawerItem label={'Home'}
-                        navigationId={'home'}
-                        icon={'home'} />
-
-
-                    {/* profile */}
-                    <DrawerItem label={'Profile'}
-                        navigationId={'profile'}
-                        icon={'profile'} />
+                    <View style={[Styles.flexOne,Styles.column,Styles.spaceBetween]}>
+                        <View>
+                            {/* home */}
+                            <DrawerItem label={'Home'}
+                                navigationId={'home'}
+                                icon={'home'} />
 
 
-                    {/* learn with us */}
-                    <DrawerItem label={'Learn with us'}    //? commented for production
-                        navigationId={'learnwithus'}
-                        icon={'learn-with-us'} />
+                            {/* profile */}
+                            <DrawerItem label={'Profile'}
+                                navigationId={'profile'}
+                                icon={'profile'} />
 
 
-                    {/* my points */}
-                    <DrawerItem label={'My points'}
-                        navigationId={'mypoints'}
-                        icon={'my-points'} />
+                            {/* learn with us */}
+                            <DrawerItem label={'Learn with us'}    //? commented for production
+                                navigationId={'learnwithus'}
+                                icon={'learn-with-us'} />
 
 
-                    {/* Favorites */}
-                    <DrawerItem label={'Favorites '}
-                        navigationId={'favorites '}
-                        icon={'favorites'} />
-
-                    {/* Sales performance */}
-                    <DrawerItem label={'Sales performance '}
-                        navigationId={'salesperformance '}
-                        icon={'sales'} />
+                            {/* my points */}
+                            <DrawerItem label={'My points'}
+                                navigationId={'mypoints'}
+                                icon={'cup'} />
 
 
-                    {/* Jotun news  */}
-                    <DrawerItem label={'Jotun news'}
-                        navigationId={'jotunnews'}
-                        icon={'jotun-news'} />
+                            {/* Favorites */}
+                            <DrawerItem label={'Favorites '}
+                                navigationId={'favorites '}
+                                icon={'favorites'} />
 
-                    {/* Redemption  */}
-                    <DrawerItem label={'Redemption'}
-                        navigationId={'Redemption'}
-                        icon={'redemption'} />
+                            {/* Sales performance */}
+                            <DrawerItem label={'Sales performance '}
+                                navigationId={'salesperformance '}
+                                icon={'sales'} />
 
 
-                    {/* Settings  */}
-                    <DrawerItem label={'Settings'}
-                        navigationId={'settings'}
-                        icon={'setting'} />
+                            {/* Jotun news  */}
+                            <DrawerItem label={'Jotun news'}
+                                navigationId={'jotunnews'}
+                                icon={'jotun-news'} />
 
-                    {/* Support  */}
-                    <DrawerItem label={'Support'}
-                        navigationId={'support'}
-                        icon={'support'} />
+                            {/* Redemption  */}
+                            <DrawerItem label={'Redemption'}
+                                navigationId={'Redemption'}
+                                icon={'redemption'} />
 
-                    <View style={[Styles.marginTop39]}>
-                        {/* About us */}
-                        <DrawerItem label={'FAQ '}
-                            navigationId={'faq '}
-                            icon={'faq'} />
 
-                        {/* Support  */}
-                        <DrawerItem label={'Logout Account'}
-                            navigationId={'logout'}
-                            icon={'logout'} />
+                            {/* Settings  */}
+                            <DrawerItem label={'Settings'}
+                                navigationId={'settings'}
+                                icon={'setting'} />
+
+                            {/* Support  */}
+                            <DrawerItem label={'Support'}
+                                navigationId={'support'}
+                                icon={'support'} />
+
+                        </View>
+
+
+                        <View style={[Styles.marginTop32]}>
+                            {/* About us */}
+                            <DrawerItem label={'FAQ '}
+                                navigationId={'faq '}
+                                icon={'faq'} />
+
+                            {/* Support  */}
+                            <DrawerItem label={'Logout Account'}
+                                navigationId={'logout'}
+                                icon={'logout'} />
+                        </View>
                     </View>
                 </View>
             </ScrollView>

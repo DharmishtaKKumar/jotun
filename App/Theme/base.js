@@ -475,6 +475,12 @@ export default StyleSheet.create({
 	colorGrey: {
 		color: COLOURS.GREY
 	},
+	colorPlatinum: {
+		color: COLOURS.PLATINUM
+	},
+	colorLogoBlue: {
+		color: COLOURS.LOGO_BLUE
+	},
 	colorGreyGoose: {
 		color: COLOURS.GREY_GOOSE
 	},
@@ -2315,7 +2321,9 @@ export default StyleSheet.create({
 	right16: {
 		right: CONSTANTS.Width16
 	},
-	
+	left0: {
+		left: CONSTANTS.Width0
+	},
 	left10: {
 		left: CONSTANTS.Width10
 	},

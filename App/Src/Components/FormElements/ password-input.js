@@ -56,9 +56,9 @@ export default function PasswordInput(props) {
                     autoComplete='off'
                     autoCompleteType='off'
                     autoFocus={false}
-                    maxLength={8}
-                    selectionColor={COLORS.DARK_JUNGLE_GREEN}
-                    placeholderTextColor={COLORS.DARK_JUNGLE_GREEN}
+                    // maxLength={8}
+                    selectionColor={COLORS.PLATINUM}
+                    placeholderTextColor={COLORS.BOULDER}
                     cursorColor={COLORS.DARK_JUNGLE_GREEN}
                     onFocus={() => onFocus(id)}
                     onBlur={onBlur()}
@@ -68,7 +68,7 @@ export default function PasswordInput(props) {
                 <TouchableOpacity onPress={_handleSecureInput}>
                     <Icon name={'eye-slash'}
                         size={CONSTANTS.Width16}
-                        color={COLORS.DARK_JUNGLE_GREEN} />
+                        color={COLORS.DARK_JUNGLE_GREEN} />        
                 </TouchableOpacity>
 
             </View>
@@ -76,13 +76,19 @@ export default function PasswordInput(props) {
             {/* error */}
             {props.hideError ?
                 null :
-                <View style={[Styles.height24, Styles.marginTop4]}>
+                <View style={[Styles.height20, Styles.marginTop4,Styles.marginBottom16]}>
                     {
                         (error != undefined && error.length != 0) &&
-                        <View>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorLogoRed]}
+                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                         {/* danger icon */}
+                            <Icon name={'danger'}
+                                size={CONSTANTS.Width16}
+                                color={COLORS.LOGO_RED} />
+                                
+                            {/* error message */}
+                            <Text style={[Styles.flexOne,Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed,Styles.marginTop4,Styles.marginLeft4]}
                                 numberOfLines={1}>
-                                {'* '}{error}
+                                {error}
                             </Text>
                         </View>
                     }
