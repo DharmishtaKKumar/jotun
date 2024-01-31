@@ -13,8 +13,6 @@ import { View, Text, TouchableOpacity, ImageBackground, Image } from 'react-nati
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import ProgressBar from './progress-bar';
 
-const sam = 40;
-
 export default function PendingCourseCard(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

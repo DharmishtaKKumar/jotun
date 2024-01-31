@@ -1,9 +1,9 @@
 /**
  * File :route.js
- * Description:router file initial file of project
+ * Description: router file initial file of project
  * Author URI : https://evoqins.com
- * Integrations:NA
- * Version:1.1
+ * Integrations: NA
+ * Version:1 .1
  */
 
 import React from "react";
@@ -122,8 +122,8 @@ export default function App() {
     return (
         <ReduxProvider store={Store}>
             <NavigationContainer>
-                <Stack.Navigator headerShown='none'>
-
+                <Stack.Navigator headerShown='none'
+                    initialRouteName="DrawerScreen">
                     <Stack.Screen name="login" component={Login}
                         options={{
                             headerShown: false,
@@ -173,7 +173,7 @@ export default function App() {
                         options={{
                             headerShown: false,
                             gestureEnabled: true
-                        }} /> */}
+                        }} />
                 </Stack.Navigator>
             </NavigationContainer>
         </ReduxProvider>

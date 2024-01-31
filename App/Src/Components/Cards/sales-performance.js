@@ -32,7 +32,7 @@ export default function SalesPerformanceCard(props) {
                         Painters visited
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsFlexEnd]}>
-                        <Icon name={'profile-2'}
+                        <Icon name={'profile-group'}
                             size={CONSTANTS.Width16}
                             color={COLORS.LOGO_RED}
                             style={[Styles.marginRight4]} />
