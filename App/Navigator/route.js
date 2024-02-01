@@ -23,7 +23,7 @@ import { CONSTANTS } from "../Theme";
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
 import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
-import { CourseDetails, Learn } from "../Src/Container/Learn";
+import { CourseDetails, Learn, Quiz } from "../Src/Container/Learn";
 import { Profile } from "../Src/Container/Profile";
 import { Notification } from "../Src/Container/Other";
 
@@ -41,7 +41,7 @@ export const AuthContext = React.createContext();
 // unwanted logs
 LogBox.ignoreAllLogs();
 
-// navigation variable
+// navigation variables
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
 const Tab = createBottomTabNavigator();
@@ -59,24 +59,16 @@ function DrawerScreen() {
                 drawerType: 'front',
                 swipeEnabled: true, // drawer swiped off
             }}>
+
             <Stack.Screen name='Tabs'
                 component={Tabs}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-                
-            <Stack.Screen name='course-details'
-                component={CourseDetails}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-                
         </Drawer.Navigator>
     );
 }
-
 
 // Tab navigation 
 function Tabs() {
@@ -129,15 +121,10 @@ function Tabs() {
     );
 }
 
-
-
-
 // login function 
 function LoginStack() {
     return (
-        <Stack.Navigator headerShown='none'
-        // initialRouteName='unlockRouter'
-        >
+        <Stack.Navigator headerShown='none'>
             <Stack.Screen name="login" component={Login}
                 options={{
                     headerShown: false,
@@ -194,10 +181,25 @@ function SignIn() {
                     gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+
             <Stack.Screen name="notification" component={Notification}
                 options={{
                     headerShown: false,
                     gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='course-details'
+                component={CourseDetails}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='quiz'
+                component={Quiz}
+                options={{
+                    headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
         </Stack.Navigator>
@@ -278,7 +280,6 @@ export default function App() {
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>
                 <NavigationContainer>
-
                     {
                         (state.userToken == null) ?
                             <LoginStack />
@@ -287,68 +288,6 @@ export default function App() {
                     }
                 </NavigationContainer>
             </AuthContext.Provider>
-            
-            {/*
-                <NavigationContainer>
-                    <Stack.Navigator headerShown='none'
-                        initialRouteName="DrawerScreen">
-                        <Stack.Screen name="login"
-                            component={Login}
-                            options={{
-                                headerShown: false,
-                                gestureEnabled: true,
-                                ...TransitionPresets.SlideFromRightIOS
-                            }} />
-
-                        <Stack.Screen name="verifyOtp"
-                            component={VerifyOtp}
-                            options={{
-                                headerShown: false,
-                                gestureEnabled: true,
-                                ...TransitionPresets.SlideFromRightIOS
-                            }} />
-
-                        <Stack.Screen name="signUp"
-                            component={SignUp}
-                            options={{
-                                headerShown: false,
-                                gestureEnabled: true,
-                                ...TransitionPresets.SlideFromRightIOS
-                            }} />
-
-                        <Stack.Screen name="information"
-                            component={Information}
-                            options={{
-                                headerShown: false,
-                                gestureEnabled: true,
-                                ...TransitionPresets.SlideFromRightIOS
-                            }} />
-
-                        <Stack.Screen name="forgotPassword"
-                            component={ForgotPassword}
-                            options={{
-                                headerShown: false,
-                                gestureEnabled: true,
-                                ...TransitionPresets.SlideFromRightIOS
-                            }} />
-                            
-                        <Stack.Screen name="setPassword"
-                            component={SetPassword}
-                            options={{
-                                headerShown: false,
-                                gestureEnabled: true,
-                                ...TransitionPresets.SlideFromRightIOS
-                            }} />
-
-                        <Stack.Screen name="DrawerScreen"
-                            component={DrawerScreen}
-                            options={{
-                                headerShown: false,
-                                gestureEnabled: true
-                            }} />
-                    </Stack.Navigator>
-                </NavigationContainer>
-             */}
         </ReduxProvider>
     );
 }

@@ -2,7 +2,7 @@
  * File :course-detail.js
  * Description: Course details screen
  * Author URI : https://evoqins.com
- * Integrations: react-native-collapsible, react-native-orientation-locker
+ * Integrations: react-native-collapsible, react-native-orientation-locker, react-native-circular-progress
  * Version:1.1
  */
 
@@ -18,13 +18,15 @@ import React, { useState, useEffect, useRef, Fragment } from "react";
 import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Dimensions, StyleSheet, Share } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
+import { AnimatedCircularProgress } from 'react-native-circular-progress';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { CustomNavigation } from "../../Components/Other";
+import { CustomNavigation, VideoPlayerIos } from "../../Components/Other";
 import { ProgressBar } from "../../Components/Other";
 import VideoPlayer from '../../Components/VideoPlayer';
+import { PrimaryButton } from "../../Components/Button";
 
 // window dimensions
 const windowWidth = Dimensions.get('window').width;
@@ -53,42 +55,48 @@ const RESOURCE_VIDEOS = [
         title: 'Introduction to Jotun products',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 1,
-        time: '2 min'
+        time: '2 min',
+        can_download: true
     },
     {
         watched: false,
         title: 'Products information',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 1,
-        time: '2 min'
+        time: '2 min',
+        can_download: false
     },
     {
         watched: false,
         title: 'Lorem sit amet',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 2,
-        time: '2 min'
+        time: '2 min',
+        can_download: false
     },
     {
         watched: false,
         title: 'Lorem sit amet',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 2,
-        time: '2 min'
+        time: '2 min',
+        can_download: true
     },
     {
         watched: false,
         title: 'Lorem sit amet',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 2,
-        time: '2 min'
+        time: '2 min',
+        can_download: true
     },
     {
         watched: false,
         title: 'Lorem sit amet',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 2,
-        time: '2 min'
+        time: '2 min',
+        can_download: false
     },
 ];
 const DOWNLOAD_VIDEOS = [
@@ -113,6 +121,7 @@ export default function CourseDetails() {
     // reference declarations
     const videoPlayerRef = useRef();
     const isAndroid = useRef(Platform.OS == 'android');
+    const circularProgressBarAnimationRef = useRef();
 
     // useState variables
     const [isFavorite, setIsFavorite] = useState(false);
@@ -122,6 +131,7 @@ export default function CourseDetails() {
 
     // course info variables
     const [courseInfoSubTypeIndex, setCourseInfoSubTypeIndex] = useState(0);
+    const [videoIndex, setVideoIndex] = useState(0);
 
     // Function - handling favorite
     const _handleFavourite = () => {
@@ -166,6 +176,11 @@ export default function CourseDetails() {
     // handling accordion
     const _updateAccordion = (section) => {
         setActiveSection(section);
+    }
+
+    // Function - handling video
+    const _handleVideo = (index) => {
+        setVideoIndex(index);
     }
 
     // INLINE COMPONENT - accordion header
@@ -233,15 +248,23 @@ export default function CourseDetails() {
                                 showsVerticalScrollIndicator={false}
                                 key={'_'}
                                 keyExtractor={(item, index) => `key_${index}`}
+                                ListFooterComponent={() => (
+                                    <PrimaryButton label={'Resume course'}
+                                        loading={false}
+                                        buttonStyle={[Styles.marginTop16, Styles.borderRadius12]}
+                                        onPress={() => setIsPaused(false)} />
+                                )}
                                 renderItem={({ item, index }) => {
+                                    let is_watching = index == videoIndex;
                                     return (
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => _handleVideo(index)}
                                             style={[Styles.marginBottom12, Styles.paddingVertical4, Styles.flexOne]}>
                                             <View style={[Styles.row, Styles.spaceBetween]}>
                                                 <View style={[Styles.row, Styles.flexOne]}>
-                                                    <Icon name={'pause-circle'}
+                                                    <Icon name={is_watching ? 'pause-circle' : 'play-circle'}
                                                         size={CONSTANTS.Width24}
-                                                        color={COLORS.LOGO_RED}
+                                                        color={is_watching ? 'orange' : COLORS.LOGO_RED}
                                                         style={[Styles.marginRight8]} />
 
                                                     <View style={[Styles.column, Styles.flexOne]}>
@@ -266,12 +289,18 @@ export default function CourseDetails() {
                                                 </View>
 
                                                 {/* download button */}
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    style={[Styles.marginLeft4]}>
-                                                    <Icon name={'download'}
-                                                        size={CONSTANTS.Width16}
-                                                        color={COLORS.BALTIC_SEA} />
-                                                </TouchableOpacity>
+                                                {
+                                                    item.can_download == true ? (
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            style={[Styles.marginLeft4]}>
+                                                            <Icon name={'download'}
+                                                                size={CONSTANTS.Width16}
+                                                                color={COLORS.BALTIC_SEA} />
+                                                        </TouchableOpacity>
+                                                    ) : (
+                                                        <View style={[Styles.width20]} />
+                                                    )
+                                                }
                                             </View>
                                         </TouchableOpacity>
                                     )
@@ -364,7 +393,9 @@ export default function CourseDetails() {
     function AnnouncementsSection() {
         return (
             <View style={[Styles.paddingVertical16]}>
-                <Text>announcements</Text>
+                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+                    This course will make offline from next week. Consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
+                </Text>
             </View>
         )
     }
@@ -374,66 +405,94 @@ export default function CourseDetails() {
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
-                backgroundColor={'transparent'} />
+                backgroundColor={'transparent'}
+                hidden={fullScreenEnabled} />
 
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
-
-            <CustomNavigation title={'Course details'} />
+            {   // hide the ui above the video player when full screen is enabled
+                isAndroid.current ? !fullScreenEnabled &&
+                    <>
+                        <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+                        <CustomNavigation title={'Course details'} />
+                    </>
+                    :
+                    <>
+                        <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+                        <CustomNavigation title={'Course details'} />
+                    </>
+            }
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
+                scrollEnabled={!fullScreenEnabled}
                 keyboardShouldPersistTaps={'always'}
                 style={[Styles.fullHeight]}
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom4]}>
-                        <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
-                            Learn about Jotun interior paints
-                        </Text>
+                {
+                    !fullScreenEnabled && (
+                        <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
+                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom4]}>
+                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
+                                    Learn about Jotun interior paints
+                                </Text>
 
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _handleFavourite()}>
-                            <Icon name={'favorites'}        // TODO -  needs to change the icon also
-                                size={CONSTANTS.Width16}
-                                color={isFavorite == true ? COLORS.LOGO_RED : COLORS.WHITE} />
-                        </TouchableOpacity>
-                    </View>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
-                    </Text>
-
-                    <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16]}>
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                            Course progress
-                        </Text>
-
-                        <View style={[Styles.marginTop20, Styles.marginBottom5]}>
-                            <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                10% <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}>completed</Text>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _handleFavourite()}>
+                                    <Icon name={'favorites'}        // TODO -  needs to change the icon also
+                                        size={CONSTANTS.Width16}
+                                        color={isFavorite == true ? COLORS.LOGO_RED : COLORS.WHITE} />
+                                </TouchableOpacity>
+                            </View>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
                             </Text>
+
+                            <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16]}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
+                                    Course progress
+                                </Text>
+
+                                <View style={[Styles.marginTop20, Styles.marginBottom5]}>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
+                                        10% <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}>completed</Text>
+                                    </Text>
+                                </View>
+
+                                {/* progress bar */}
+                                <ProgressBar progress={10}
+                                    selectedColor={COLORS.LOGO_RED}
+                                    unSelectedColor={COLORS.PASTEL_PINK} />
+
+                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                                    <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
+                                        rotation={0}
+                                        size={12}
+                                        width={3}
+                                        fill={70}
+                                        tintColor={COLORS.WHITE}
+                                        duration={1000}
+                                        backgroundColor={COLORS.RHINO}
+                                        style={[Styles.marginRight8]} />
+                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
+                                        5 resources remining
+                                    </Text>
+                                </View>
+                            </View>
                         </View>
+                    )
+                }
 
-                        {/* progress bar */}
-                        <ProgressBar progress={10}
-                            selectedColor={COLORS.LOGO_RED}
-                            unSelectedColor={COLORS.PASTEL_PINK} />
-
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                5 resources remining
-                            </Text>
-                        </View>
-                    </View>
-                </View>
-
-                <View style={[Styles.height48, Styles.backgroundColorPrimary]} />
+                {!fullScreenEnabled && <View style={[Styles.height48, Styles.backgroundColorPrimary]} />}
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, { marginTop: -32 }]}>
-                    <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                        Introduction to Jotun products
-                    </Text>
+                    {
+                        !fullScreenEnabled && (
+                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                                Introduction to Jotun products
+                            </Text>
+                        )
+                    }
 
                     <View style={[Styles.marginVertical16, isAndroid.current ?
                         fullScreenEnabled ? [Styles.center, { width: windowHeight, height: windowWidth, }] : [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
@@ -459,14 +518,11 @@ export default function CourseDetails() {
                                     onEnd={() => {
                                         videoPlayerRef.current.seekTo(0);
                                         setIsPaused(true);
-                                        // setForceUpdate(new Date());
                                     }}
                                     onEnterFullscreen={() => setFullScreenEnabled(true)}
                                     onExitFullscreen={() => setFullScreenEnabled(false)} />
                             ) : (
-                                <Text>
-                                    ios video player
-                                </Text>
+                                <VideoPlayerIos video={require('../../../Assets/images/video.mp4')} />
                             )
                         }
                     </View>

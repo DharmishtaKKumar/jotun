@@ -2,13 +2,14 @@
  * File :Home.js
  * Description:home screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: react-native-orientation-locker
  * Version:1.1
  */
 
-import React, { useState } from "react";
-import { View, Text, SafeAreaView, ScrollView, ImageBackground, StatusBar, Image, TouchableOpacity, FlatList } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Text, SafeAreaView, ScrollView, ImageBackground, StatusBar, Image, TouchableOpacity, FlatList, Modal, TouchableWithoutFeedback } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Orientation from 'react-native-orientation-locker';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -24,6 +25,10 @@ export default function Home() {
 
     // useState variables
     const [quizModalVisible, setQuizModalVisible] = useState(false);
+
+    useEffect(() => {
+        Orientation.lockToPortrait();
+    }, []);
 
     const _openDrawer = () => {
         navigation.openDrawer();
@@ -209,7 +214,8 @@ export default function Home() {
                         ItemSeparatorComponent={() => <View style={[Styles.Width16]} />}
                         renderItem={({ item, index }) => {
                             return (
-                                <PendingCourseCard data={item} />
+                                <PendingCourseCard data={item}
+                                    onPress={() => (setQuizModalVisible(true))} />
                             )
                         }} />
 
@@ -217,10 +223,32 @@ export default function Home() {
                 </View>
             </ScrollView>
 
-            {
+            {/* {
                 quizModalVisible == true && (
                     <QuizModal show={quizModalVisible}
                         onClose={_handleQuizModal} />
+                )
+            } */}
+
+            {
+                quizModalVisible == true && (
+                    <Modal statusBarTranslucent
+                        animationType={"fade"}
+                        transparent={true}
+                        visible={quizModalVisible}
+                        style={[Styles.backgroundColorBlur]}
+                        onRequestClose={() => null}>
+
+                        <TouchableWithoutFeedback onPress={() => _handleQuizModal(false)}>
+                            <View style={[Styles.flexOne, Styles.backgroundColorBlur]} />
+                        </TouchableWithoutFeedback>
+
+                        {/* name of the  dropdown and list*/}
+                        <View style={[Styles.flexGrowOne, Styles.justifyFlexCenter, Styles.alignItemsCenter, Styles.backgroundColorBlur, Styles.padding16]}>
+                            <QuizModal type={1}
+                                onClose={_handleQuizModal} />
+                        </View>
+                    </Modal>
                 )
             }
         </SafeAreaView>

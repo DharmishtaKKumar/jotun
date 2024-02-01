@@ -234,30 +234,10 @@ export default function Login() {
 
 
                         {/* login with email Button */}
-<<<<<<< HEAD
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.height48, Styles.borderRadius48, Styles.borderWidth2, Styles.borderColorMercury, Styles.backgroundColorWhite, Styles.alignItemsCenter, Styles.justifyCenter]}
-                            onPress={_handleGmailLogin}>
-
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.row, Styles.alignItemsCenter]}
-                                onPress={_handleGmailLogin}>
-
-                                <Image source={require('../../../Assets/images/gmail.png')}
-                                    resizeMode={'contain'}
-                                    style={[Styles.heightWidth24, Styles.marginRight8]} />
-                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight16, Styles.colorLogoBlue]}>
-                                    {'Continue with gmail '}
-                                </Text>
-                            </TouchableOpacity>
-
-                        </TouchableOpacity>
-=======
                         <SocialLoginButton label={'Continue with gmail'}
                             loading={false}
                             imageSource={require('../../../Assets/images/gmail.png')}
                             onPress={_handleGmailLogin} />
->>>>>>> origin/sampath-dev
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleRegister} >

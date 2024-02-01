@@ -402,6 +402,9 @@ export default StyleSheet.create({
 	borderColorDarkGreen: {
 		borderColor: COLOURS.DARK_GREEN
 	},
+	borderColorLogoYellow: {
+		borderColor: COLOURS.LOGO_YELLOW,
+	},
 	borderLeftColorGreen: {
 		borderLeftColor: COLOURS.TOAST_GREEN,
 	},

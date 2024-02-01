@@ -49,6 +49,9 @@ var COLOUR = {
 	'IRIDIUM':'#3B3B3B',
 	'CARIBBEAN_GREEN':'#00CE84',
 	'VERY_LIGHT_PINK':'#FFF4F2',
+	'GREEN_WHITE':'#E8EAEA',
+	'RHINO':'#2B3A62',
+
 	'BLUR': 'rgba(0,0,0,0.5)',
 }
 

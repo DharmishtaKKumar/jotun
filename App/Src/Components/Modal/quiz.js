@@ -2,12 +2,13 @@
  * File :quiz.js
  * Description: Quiz modal component
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: react-native-circular-progress
  * Version:1.1
 */
 
-import React, { useState, useEffect, Fragment } from 'react';
-import { View, Text, TouchableOpacity, Image, Modal, TouchableWithoutFeedback } from 'react-native';
+import React, { useState, useEffect, Fragment, useRef } from 'react';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { AnimatedCircularProgress } from 'react-native-circular-progress';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
@@ -51,18 +52,47 @@ const QUESTIONARY = [
 
 export default function QuizModal(props) {
 
+    // reference variables
+    const circularProgressBarAnimationRef = useRef();
+
     // useState variables
-    const [modalVisible, setModalVisible] = useState(props.show);
-    const [quizStatus, setQuizStatus] = useState(1);
+    const [quizStatus, setQuizStatus] = useState(props.type == 1 ? 1 : 2);
     const [questionIndex, setQuestionIndex] = useState(0);
     const [answers, setAnswers] = useState([]);
+    const [timer, setTimer] = useState(30);
+
+    // type-2 variables
+    const [answeredIndex, setAnsweredIndex] = useState(null);
 
     useEffect(() => {
-        setModalVisible(props.show);
-    }, [props.show]);
+        // countdown for picking answer
+        const tick = setTimeout(() => {
+            if (quizStatus == 2 && timer > 0) {
+                setTimer(timer - 1);
+            }
+        }, 1000);
+        
+        // handling next step
+        // if (quizStatus == 2 && timer == 0){
+        //     _handleAnswer(null);
+        // }
+
+        // clearing countdown
+        return () => clearTimeout(tick);
+    }, [timer, quizStatus]);
+
+    useEffect(() => {
+        if (quizStatus == 2) {
+            setTimer(30);
+        }
+    }, [questionIndex]);
 
     const _onClose = () => {
-        props.onClose(false);
+        if (props.type == 1) {
+            props.onClose(false);
+        } else {
+            props.onClose();
+        }
     }
 
     // handling play now
@@ -74,20 +104,36 @@ export default function QuizModal(props) {
     const _handleTakeNewQuiz = () => {
         setQuestionIndex(0);
         setAnswers([]);
-        setQuizStatus(1);
+        setQuizStatus(props.type == 1 ? 1 : 2);
     }
 
     // Function - handling answer
     const _handleAnswer = (index) => {
+        if (props.type == 1) {
+            let arr = answers;
+            arr = arr.concat(index);
+            setAnswers(arr);
+            if (questionIndex == QUESTIONARY.length - 1) {
+                setQuizStatus(3);
+            } else {
+                setQuestionIndex(questionIndex + 1);
+            }
+        } else {
+            setAnsweredIndex(index);
+        }
+    }
+
+    // Function - handling primary button of type-2
+    const handlePrimaryButton = (is_last) => {
         let arr = answers;
-        arr = arr.concat(index);
-        console.log('arr |', arr);
+        arr = arr.concat(answeredIndex);
         setAnswers(arr);
-        if (questionIndex == QUESTIONARY.length - 1) {
+        if (is_last == true) {
             setQuizStatus(3);
         } else {
             setQuestionIndex(questionIndex + 1);
         }
+        setAnsweredIndex(null);
     }
 
     // INLINE COMPONENT - quiz intro card
@@ -163,13 +209,17 @@ export default function QuizModal(props) {
     function QuizOutro() {
         return (
             <Fragment>
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.position, Styles.right16, Styles.top16]}
-                    onPress={() => _onClose()}>
-                    <Icon name={'close'}
-                        size={CONSTANTS.Width24}
-                        color={COLORS.BALTIC_SEA} />
-                </TouchableOpacity>
+                {
+                    props.type == 1 && (
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.position, Styles.right16, Styles.top16]}
+                            onPress={() => _onClose()}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width24}
+                                color={COLORS.BALTIC_SEA} />
+                        </TouchableOpacity>
+                    )
+                }
 
                 <Image source={require('../../../Assets/images/trophy.png')}
                     style={[Styles.width182, Styles.height137, Styles.alignSelfCenter]}
@@ -191,7 +241,7 @@ export default function QuizModal(props) {
 
                 <View style={[Styles.marginTop16, Styles.marginBottom24]}>
                     <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                        That's so great. You have completed <Text style={[Styles.notoSansSemiBold, Styles.colorLogoYellow]}>2/3</Text> questions.
+                        That's so great. You have answered correctly <Text style={[Styles.notoSansSemiBold, Styles.colorLogoYellow]}>2/3</Text> questions.
                     </Text>
                 </View>
 
@@ -211,95 +261,142 @@ export default function QuizModal(props) {
     }
 
     return (
-        <Modal statusBarTranslucent
-            animationType={"fade"}
-            transparent={true}
-            visible={modalVisible}
-            style={[Styles.backgroundColorBlur]}
-            onRequestClose={() => null}>
+        <View style={[Styles.fullWidth, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorWhite]}>
+            {
+                quizStatus == 1 ? (
+                    <QuizIntro />
+                ) : quizStatus == 3 ? (
+                    <QuizOutro />
+                ) : (
+                    <Fragment>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom16]}>
+                            <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                <Image source={require('../../../Assets/images/question-circle.png')}
+                                    style={[Styles.heightWidth16, Styles.marginRight4]}
+                                    resizeMode={'contain'} />
 
-            <TouchableWithoutFeedback onPress={() => _onClose()}>
-                <View style={[Styles.flexOne, Styles.backgroundColorBlur]} />
-            </TouchableWithoutFeedback>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight22, Styles.colorDavyGrey]}>
+                                    {`${questionIndex + 1}/${QUESTIONARY.length}`}
+                                </Text>
+                            </View>
 
-            {/* name of the  dropdown and list*/}
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexCenter, Styles.alignItemsCenter, Styles.backgroundColorBlur, Styles.padding16]}>
-                <View style={[Styles.fullWidth, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorWhite]}>
-                    {
-                        quizStatus == 1 ? (
-                            <QuizIntro />
-                        ) : quizStatus == 3 ? (
-                            <QuizOutro />
-                        ) : (
-                            <Fragment>
-                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom16]}>
-                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                        <Image source={require('../../../Assets/images/question-circle.png')}
-                                            style={[Styles.heightWidth16, Styles.marginRight4]}
-                                            resizeMode={'contain'} />
+                            <View style={[Styles.paddingVertical4, Styles.paddingHorizontal8, Styles.borderRadius16, Styles.backgroundColorLogoYellow, Styles.row, Styles.alignItemsCenter]}>
+                                <Image source={require('../../../Assets/images/lit.png')}
+                                    style={[Styles.heightWidth16]}
+                                    resizeMode={'contain'} />
+                                <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
+                                    50 <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>points</Text>
+                                </Text>
+                            </View>
 
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight22, Styles.colorDavyGrey]}>
-                                            {`${questionIndex + 1}/${QUESTIONARY.length}`}
-                                        </Text>
-                                    </View>
-
-                                    <View style={[Styles.paddingVertical4, Styles.paddingHorizontal8, Styles.borderRadius16, Styles.backgroundColorLogoYellow, Styles.row, Styles.alignItemsCenter]}>
-                                        <Image source={require('../../../Assets/images/lit.png')}
-                                            style={[Styles.heightWidth16]}
-                                            resizeMode={'contain'} />
-                                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                            50 <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>points</Text>
-                                        </Text>
-                                    </View>
-
+                            {
+                                props.type == 1 && (
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={() => _onClose()}>
                                         <Icon name={'close'}
                                             size={CONSTANTS.Width24}
                                             color={COLORS.BALTIC_SEA} />
                                     </TouchableOpacity>
-                                </View>
+                                )
+                            }
+                        </View>
 
-                                <View style={[Styles.marginBottom28]}>
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                        {QUESTIONARY[questionIndex].question}
+                        <View style={[props.type == 2 && [Styles.position, Styles.top16, Styles.left0, Styles.right0]]}>
+                            <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
+                                rotation={0}
+                                size={60}
+                                width={1}
+                                prefill={100}
+                                fill={(timer / 30) * 100}
+                                tintColor={COLORS.LOGO_RED}
+                                duration={timer == 30 ? 0 : 1000}
+                                backgroundColor={COLORS.GREEN_WHITE}
+                                style={Styles.alignSelfCenter}
+                                children={() => <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight33, Styles.colorDarkJungleGreen]}>{timer}</Text>} />
+                        </View>
+
+
+                        <View style={[props.type == 1 ? [Styles.marginTop24] : [Styles.marginTop40, Styles.borderRadius16, Styles.paddingHorizontal8, Styles.paddingBottom16, Styles.paddingTop32, { backgroundColor: '#F1F4FB' }]]}>
+                            <View style={[Styles.marginBottom28]}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                    {QUESTIONARY[questionIndex].question}
+                                </Text>
+                            </View>
+
+                            {
+                                QUESTIONARY[questionIndex].answers.map((item, index) => {
+                                    let is_answered = false;
+                                    if (props.type == 2) {
+                                        is_answered = index == answeredIndex;
+                                    }
+                                    return (
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            key={index}
+                                            onPress={() => _handleAnswer(index)}
+                                            style={[Styles.paddingVertical8, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth1, is_answered ? [Styles.borderRightColorLogoYellow, Styles.backgroundColorEggSour, Styles.row, Styles.alignItemsCenter, Styles.spaceBetween] : [Styles.borderColorMercury], index != 4 && Styles.marginBottom8]}>
+                                            {
+                                                is_answered == true && (<Icon name={'tick'} size={CONSTANTS.Width22} color={COLORS.LOGO_YELLOW} style={[Styles.marginLeft8]} />)
+                                            }
+
+                                            <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                                {item}
+                                            </Text>
+
+                                            {
+                                                is_answered == true && (<View style={[Styles.width24]} />)
+                                            }
+                                        </TouchableOpacity>
+                                    )
+                                })
+                            }
+
+                            <View style={[Styles.padding8, Styles.row, Styles.backgroundColorLavenderMist, Styles.borderRadius16, Styles.marginTop16]}>
+                                <Icon name={'info-circle'}
+                                    size={CONSTANTS.Width16}
+                                    color={COLORS.BALTIC_SEA_DARK} />
+
+                                <View style={[Styles.marginLeft4]}>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+                                        Hint
+                                    </Text>
+                                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+                                        {QUESTIONARY[questionIndex].hint}
                                     </Text>
                                 </View>
+                            </View>
+                        </View>
 
-                                {
-                                    QUESTIONARY[questionIndex].answers.map((item, index) => {
-                                        return (
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                key={index}
-                                                onPress={() => _handleAnswer(index)}
-                                                style={[Styles.paddingVertical8, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth1, Styles.borderColorMercury, index != 4 && Styles.marginBottom8]}>
-                                                <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                    {item}
-                                                </Text>
-                                            </TouchableOpacity>
-                                        )
-                                    })
-                                }
+                        {
+                            props.type == 2 && (
+                                questionIndex != QUESTIONARY.length - 1 ? (
+                                    <View style={[Styles.marginTop16]}>
+                                        <View style={[Styles.marginBottom16]}>
+                                            <PrimaryButton label={'Next'}
+                                                loading={false}
+                                                isDisabled={answeredIndex == null}
+                                                onPress={() => handlePrimaryButton(false)} />
+                                        </View>
 
-                                <View style={[Styles.padding8, Styles.row, Styles.backgroundColorLavenderMist, Styles.borderRadius16, Styles.marginTop16]}>
-                                    <Icon name={'info-circle'}
-                                        size={CONSTANTS.Width16}
-                                        color={COLORS.BALTIC_SEA_DARK} />
-
-                                    <View style={[Styles.marginLeft4]}>
-                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                            Hint
-                                        </Text>
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                            {QUESTIONARY[questionIndex].hint}
-                                        </Text>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => _onClose()}
+                                            style={[Styles.alignSelfCenter]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight17, Styles.colorLogoBlue, { borderBottomWidth: 1, borderBottomColor: COLORS.LOGO_BLUE }]}>
+                                                Quit quiz
+                                            </Text>
+                                        </TouchableOpacity>
                                     </View>
-                                </View>
-                            </Fragment>
-                        )
-                    }
-                </View>
-            </View>
-        </Modal>
+                                ) : (
+                                    <View style={[Styles.marginTop16]}>
+                                        <PrimaryButton label={'View quiz score'}
+                                            loading={false}
+                                            onPress={() => handlePrimaryButton(true)} />
+                                    </View>
+                                )
+                            )
+                        }
+                    </Fragment>
+                )
+            }
+        </View>
     )
 }

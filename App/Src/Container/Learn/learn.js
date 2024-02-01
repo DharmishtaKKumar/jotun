@@ -59,10 +59,15 @@ export default function Learn() {
     const _handleResourceCard = () => {
         navigation.navigate('course-details');
     }
+    
+    // Function - handling video card
+    const _handleVideoCard = () => {
+        navigation.navigate('course-details');
+    }
 
     // Function - handling play now
     const _handlePlay = () => {
-        //
+        navigation.navigate('quiz');
     }
 
     return (
@@ -192,7 +197,7 @@ export default function Learn() {
                                 renderItem={({ item, index }) => {
                                     return (
                                         <View style={[Styles.marginBottom16]}>
-                                            <VideoCard onPlay={_handlePlay} />
+                                            <VideoCard onPress={_handleVideoCard} />
                                         </View>
                                     )
                                 }} />
