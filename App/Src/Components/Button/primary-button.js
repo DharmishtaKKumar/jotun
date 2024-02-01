@@ -25,9 +25,16 @@ export default function PrimaryButton(props) {
                     <ActivityIndicator color={COLORS.WHITE} size={'small'} />
                 </View>
                 :
+<<<<<<< HEAD
+                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight16, Styles.colorWhite]}>
+                    {props.label}
+                </Text>
+
+=======
                 <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite]}>
                     {props.label}
                 </Text>
+>>>>>>> origin/sampath-dev
             }
         </TouchableOpacity>
     )

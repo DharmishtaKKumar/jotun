@@ -1,0 +1,73 @@
+
+
+/* 
+    File: search-input.js
+    Description: file for search input box 
+    Author URI : https://evoqins.com
+    Integration: NA
+    Version: V1.1
+*/
+
+
+import React from "react";
+import { View, TouchableOpacity, TextInput } from "react-native";
+
+
+//manual imports
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+
+export default function SearchInput(props) {
+
+
+    // common props for text input
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, type, onFocus = () => { }, onBlur = () => { }, focusId, inputRef } = { ...props };
+
+    return (
+
+        // search text input 
+        < View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth2, Styles.borderColorMercury, Styles.paddingHorizontal16, (type == 1) ? Styles.borderRadius8 : Styles.borderRadius32]} >
+            {/* search input icon */}
+            <Icon name={'search-normal'}
+                size={CONSTANTS.Width16}
+                color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.WHITE} />
+
+            <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.paddingLeft16, Styles.alignItemsCenter, Styles.height40, (type == 1) ? [Styles.fontSize14, Styles.colorDarkJungleGreen] : [Styles.fontSize12, Styles.colorGreyGoose]]}
+                placeholder={placeholder}
+                autoCorrect={false}
+                spellCheck={false}
+                value={1}
+                allowFontScaling={false}
+                editable={true}
+                returnKeyType={'done'}
+                keyboardType={'default'}
+                autoComplete='off'
+                autoCompleteType='off'
+                autoFocus={false}
+                selectionColor={COLORS.PLATINUM}
+                placeholderTextColor={COLORS.BOULDER}
+                cursorColor={(type == 1) ? COLORS.DARK_JUNGLE_GREEN : COLORS.GREY_GOOSE}
+                onFocus={() => onFocus(id)}
+                onBlur={onBlur()}
+                onChangeText={onChangeText}
+                onSubmitEditing={onSubmitEditing} />
+
+            {/* search icon */}
+            {
+                (value.length > 0) &&
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    onPress={() => { onSubmitEditing }}>
+                    <Icon name={'arrow'}
+                        size={CONSTANTS.Width16}
+                        color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.WHITE}
+                        style={[Styles.transForm180]} />
+                </TouchableOpacity>
+            }
+        </View >
+
+    )
+}
+
+
+
+
+

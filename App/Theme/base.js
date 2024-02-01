@@ -5,6 +5,7 @@ import { StyleSheet } from 'react-native';
 import COLOURS from './colors';
 import CONSTANTS from './constants';
 import COLOUR from './colors';
+import { COLORS } from '.';
 
 export default StyleSheet.create({
 	flexOne: {
@@ -371,9 +372,11 @@ export default StyleSheet.create({
 	borderColorPlatinum: {
 		borderColor: COLOURS.PLATINUM
 	},
-
 	borderColorGrey: {
 		borderColor: COLOURS.GREY
+	},
+	borderColorTealishBlue: {
+		borderColor: COLOURS.TEALISH_BLUE
 	},
 	borderColorLightGrey: {
 		borderColor: COLOURS.LIGHT_GREY
@@ -488,6 +491,10 @@ export default StyleSheet.create({
 	colorPorcelain: {
 		color: COLOURS.PORCELAIN
 	},
+	colorBoulder: {
+		color: COLOURS.BOULDER
+	},
+
 	colorBlackCow: {
 		color: COLOURS.BLACK_COW
 	},
@@ -571,6 +578,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorDune: {
 		backgroundColor: COLOURS.DUNE
+	},
+	backgroundColorLinkWater: {
+		backgroundColor: COLOURS.LINK_WATER
 	},
 	backgroundColorCloudBurst: {
 		backgroundColor: COLOURS.CLOUD_BURST
@@ -1559,6 +1569,9 @@ export default StyleSheet.create({
 	width263: {
 		width: CONSTANTS.Width263
 	},
+	width264: {
+		width: CONSTANTS.Width264
+	},
 	width268: {
 		width: CONSTANTS.Width268
 	},
@@ -2237,19 +2250,6 @@ export default StyleSheet.create({
 		bottom: CONSTANTS.Width30
 	},
 
-	// border color
-	borderColorTopaz: {
-		borderColor: COLOURS.TOPAZ
-	},
-	borderColorBlur: {
-		borderColor: COLOURS.BLUR
-	},
-	borderColorRed: {
-		borderColor: COLOURS.RED
-	},
-	borderColorGreen: {
-		borderColor: COLOURS.GREEN
-	},
 
 
 	// height on height dimension
@@ -2361,7 +2361,7 @@ export default StyleSheet.create({
 	left10: {
 		left: CONSTANTS.Width10
 	},
-	
+
 	// minimum widths
 	minWidth20: {
 		minWidth: CONSTANTS.Width20

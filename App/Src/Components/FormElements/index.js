@@ -12,5 +12,8 @@ import PhoneInput from "./phone-input";
 import PasswordInput from "./ password-input";
 import OTPInput from "./otp-input";
 import CustomTextInput from "./text-input";
+import DatePicker from "./date-picker";
+import SearchInput from "./search-input";
+import Dropdown from "./drop-down";
 
-export { PhoneInput, PasswordInput, OTPInput, CustomTextInput }
+export { PhoneInput, PasswordInput, OTPInput, CustomTextInput, DatePicker, SearchInput, Dropdown }

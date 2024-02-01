@@ -6,16 +6,21 @@
  *   Version : v1.1
  */
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useContext } from 'react';
 import { View, Text, Image, TouchableOpacity, ScrollView, StatusBar, SafeAreaView } from 'react-native';
 // import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 
+
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../../Src/Components/StatusBar';
+import { AuthContext } from "../../../Navigator/route";
 
 export default function DrawerContent({ navigation }) {
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // drawer open variable
     const isDrawerOpen = useDrawerStatus() === 'open';
@@ -45,7 +50,9 @@ export default function DrawerContent({ navigation }) {
 
     // handle navigation 
     function _handleNavigation(navigationId) {
-
+        if (navigationId == 'logout') {
+            signOut();
+        }
         _closeDrawer();
     }
 
@@ -62,10 +69,10 @@ export default function DrawerContent({ navigation }) {
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginLeft24]}>
                         <Icon name={props.icon}
                             size={CONSTANTS.Width20}
-                            color={COLORS.BLACK} />
+                            color={(props.navigationId == 'logout') ? COLORS.LOGO_RED : COLORS.BLACK} />
 
                         {/* label */}
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft12]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.marginLeft12, (props.navigationId == 'logout') ? Styles.colorLogoRed : Styles.colorBlack]}>
                             {props.label}
                         </Text>
                     </View>
@@ -125,7 +132,7 @@ export default function DrawerContent({ navigation }) {
                         </TouchableOpacity>
                     </View>
 
-                    <View style={[Styles.flexOne,Styles.column,Styles.spaceBetween]}>
+                    <View style={[Styles.flexOne, Styles.column, Styles.spaceBetween]}>
                         <View>
                             {/* home */}
                             <DrawerItem label={'Home'}

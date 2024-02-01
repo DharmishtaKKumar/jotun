@@ -34,6 +34,11 @@ export default function Home() {
         setQuizModalVisible(status);
     }
 
+    // handle notification 
+    function _handleNotification() {
+        navigation.navigate('notification');
+    }
+
     return (
         <SafeAreaView Style={[Styles.flexOne]}
             forceInset={CONSTANTS.forceInset}>
@@ -70,7 +75,7 @@ export default function Home() {
                             resizeMode={'contain'} />
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _handleQuizModal(true)}>
+                            onPress={() => _handleNotification()}>
                             <Icon name={'notifications'}
                                 size={CONSTANTS.Width20}
                                 color={COLORS.WHITE} />

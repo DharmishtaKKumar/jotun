@@ -10,9 +10,9 @@
 import Login from "./login";
 import VerifyOtp from "./verify-otp";
 import SignUp from "./signup";
-import Information from "./info";
+import CompleteProfile from "./complete-profile";
 import SetPassword from "./set-password";
 import ForgotPassword from './forgot-password';
 
-export { Login, VerifyOtp, SignUp, Information, SetPassword, ForgotPassword };
+export { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword };
 

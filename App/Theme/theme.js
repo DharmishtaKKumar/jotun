@@ -468,23 +468,26 @@ export default StyleSheet.create({
 	colorDavyGrey: {
 		...BASE.colorDavyGrey
 	},
-	colorDavyGrey:{
+	colorDavyGrey: {
 		...BASE.colorDavyGrey
 	},
-	colorGrey:{
+	colorGrey: {
 		...BASE.colorGrey
 	},
-	colorPlatinum:{
+	colorPlatinum: {
 		...BASE.colorPlatinum
 	},
-	colorLogoBlue:{
+	colorLogoBlue: {
 		...BASE.colorLogoBlue
 	},
-	colorGreyGoose:{
+	colorGreyGoose: {
 		...BASE.colorGreyGoose
 	},
-	colorPorcelain:{
+	colorPorcelain: {
 		...BASE.colorPorcelain
+	},
+	colorBoulder: {
+		...BASE.colorBoulder
 	},
 	colorBlackCow:{
 		...BASE.colorBlackCow
@@ -570,6 +573,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorDune: {
 		...BASE.backgroundColorDune
+	},
+	backgroundColorLinkWater: {
+		...BASE.backgroundColorLinkWater
 	},
 	backgroundColorCloudBurst: {
 		...BASE.backgroundColorCloudBurst
@@ -1548,6 +1554,9 @@ export default StyleSheet.create({
 	width263: {
 		...BASE.width263
 	},
+	width264: {
+		...BASE.width264
+	},
 	width277: {
 		...BASE.width277
 	},
@@ -2231,14 +2240,11 @@ export default StyleSheet.create({
 	borderColorPlatinum: {
 		...BASE.borderColorPlatinum
 	},
-	borderColorTopaz: {
-		...BASE.borderColorTopaz
+	borderColorGrey: {
+		...BASE.borderColorGrey
 	},
-	borderColorRed: {
-		...BASE.borderColorRed
-	},
-	borderColorGreen: {
-		...BASE.borderColorGreen
+	borderColorTealishBlue: {
+		...BASE.borderColorTealishBlue
 	},
 
 	absoluteFill: {
@@ -2365,7 +2371,7 @@ export default StyleSheet.create({
 	left10: {
 		...BASE.left10
 	},
-	
+
 	minWidth20: {
 		...BASE.minWidth20
 	},
