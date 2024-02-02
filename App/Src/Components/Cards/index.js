@@ -13,8 +13,4 @@ import PendingCourseCard from "./pending-course";
 import VideoCard from "./video";
 import NotificationCard from "./notification";
 
-<<<<<<< HEAD
-export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, ProgressBar, VideoCard, NotificationCard };
-=======
-export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, VideoCard };
->>>>>>> origin/sampath-dev
+export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, VideoCard, NotificationCard };

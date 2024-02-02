@@ -24,7 +24,9 @@ export default function VideoCard(props) {
     }
 
     return (
-        <View style={[Styles.fullWidth, Styles.borderRadius16, Styles.backgroundColorTitanWhite]}>
+        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+            onPress={() => props.onPress()}
+            style={[Styles.fullWidth, Styles.borderRadius16, Styles.backgroundColorTitanWhite]}>
             <ImageBackground source={require('../../../Assets/images/resource1.png')}
                 style={[Styles.fullWidth, Styles.height149, Styles.borderRadius16, Styles.center]}
                 imageStyle={[Styles.borderRadius6]}>
@@ -89,6 +91,6 @@ export default function VideoCard(props) {
                     </View>
                 </View>
             </View>
-        </View>
+        </TouchableOpacity>
     )
 }

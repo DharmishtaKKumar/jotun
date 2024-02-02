@@ -54,8 +54,9 @@ export default function QuizCard(props) {
                 </View>
 
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    onPress={() => props.onPlay()}
                     style={[Styles.backgroundColorPrimary, Styles.paddingVertical12, Styles.paddingHorizontal16, Styles.borderRadius16, Styles.alignSelfFlexStart]}>
-                    <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight12, Styles.colorWhite]}>
+                    <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
                         Play now
                     </Text>
                 </TouchableOpacity>

@@ -427,6 +427,9 @@ export default StyleSheet.create({
 	borderColorTealishBlue: {
 		...BASE.borderColorTealishBlue
 	},
+	borderColorLogoYellow: {
+		...BASE.borderColorLogoYellow
+	},
 
 	// letter spacing
 	letterSpacingNormal: {

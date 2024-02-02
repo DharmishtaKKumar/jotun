@@ -9,6 +9,7 @@
 // manual import
 import Learn from "./learn";
 import CourseDetails from "./course-detail";
+import Quiz from "./quiz";
 
-export { Learn, CourseDetails };
+export { Learn, CourseDetails, Quiz };
 

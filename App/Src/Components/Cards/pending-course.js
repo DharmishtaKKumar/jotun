@@ -16,6 +16,7 @@ import { ProgressBar } from '../Other';
 export default function PendingCourseCard(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+            onPress={() => props.onPress()}
             style={[Styles.width283, Styles.backgroundColorEggSour, Styles.borderRadius16, Styles.padding8]}>
 
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom8]}>
