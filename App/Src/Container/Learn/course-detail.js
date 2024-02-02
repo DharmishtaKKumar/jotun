@@ -15,7 +15,7 @@ index == 2 => announcements section
 */
 
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Dimensions, StyleSheet, Share } from "react-native";
+import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -23,14 +23,10 @@ import { AnimatedCircularProgress } from 'react-native-circular-progress';
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { CustomNavigation, VideoPlayerIos } from "../../Components/Other";
+import { CustomNavigation } from "../../Components/Other";
 import { ProgressBar } from "../../Components/Other";
-import VideoPlayer from '../../Components/VideoPlayer';
 import { PrimaryButton } from "../../Components/Button";
-
-// window dimensions
-const windowWidth = Dimensions.get('window').width;
-const windowHeight = Dimensions.get('window').height;
+import { CustomVideoPlayer } from "../../Components/Video";
 
 const SECTION_DATA = [
     {
@@ -128,6 +124,7 @@ export default function CourseDetails() {
     const [fullScreenEnabled, setFullScreenEnabled] = useState(false);
     const [isPaused, setIsPaused] = useState(true);
     const [activeSection, setActiveSection] = useState([0]);
+    const [videoUrl, setVideoUrl] = useState('https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4');
 
     // course info variables
     const [courseInfoSubTypeIndex, setCourseInfoSubTypeIndex] = useState(0);
@@ -401,7 +398,7 @@ export default function CourseDetails() {
     }
 
     return (
-        <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -473,7 +470,7 @@ export default function CourseDetails() {
                                         tintColor={COLORS.WHITE}
                                         duration={1000}
                                         backgroundColor={COLORS.RHINO}
-                                        style={[Styles.marginRight8]} />
+                                        style={Styles.marginRight8} />
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
                                         5 resources remining
                                     </Text>
@@ -485,7 +482,7 @@ export default function CourseDetails() {
 
                 {!fullScreenEnabled && <View style={[Styles.height48, Styles.backgroundColorPrimary]} />}
 
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, { marginTop: -32 }]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, !fullScreenEnabled && Styles.padding16]}>
                     {
                         !fullScreenEnabled && (
                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
@@ -494,38 +491,18 @@ export default function CourseDetails() {
                         )
                     }
 
-                    <View style={[Styles.marginVertical16, isAndroid.current ?
-                        fullScreenEnabled ? [Styles.center, { width: windowHeight, height: windowWidth, }] : [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
-                        [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]
-                    ]}>
-                        {
-                            isAndroid.current ? (
-                                <VideoPlayer source={require('../../../Assets/images/video.mp4')}
-                                    ref={videoPlayerRef}
-                                    disableBack={true}
-                                    disableVolume={true}
-                                    fullscreenAutorotate={true}
-                                    fullscreenOrientation="landscape"
-                                    fullScreen={fullScreenEnabled}
-                                    // thumbnail={require('../../../Assets/images/mira-media-thumbnail.png')}
-                                    // endWithThumbnail={true}
-                                    paused={isPaused}
-                                    style={{ ...StyleSheet.absoluteFill, }}
-                                    videoStyle={(fullScreenEnabled && [{
-                                        backgroundColor: '#000', alignSelf: 'center', height: '90%',
-                                        width: '85%',
-                                    }])}
-                                    onEnd={() => {
-                                        videoPlayerRef.current.seekTo(0);
-                                        setIsPaused(true);
-                                    }}
-                                    onEnterFullscreen={() => setFullScreenEnabled(true)}
-                                    onExitFullscreen={() => setFullScreenEnabled(false)} />
-                            ) : (
-                                <VideoPlayerIos video={require('../../../Assets/images/video.mp4')} />
-                            )
-                        }
-                    </View>
+                    <CustomVideoPlayer video={videoUrl}
+                        videoPlayerRef={videoPlayerRef}
+                        isPaused={isPaused}
+                        fullScreenEnabled={fullScreenEnabled}
+                        onEnd={() => {
+                            videoPlayerRef.current.seekTo(0);
+                            setIsPaused(true);
+                        }}
+                        onFullScreen={(status) => {
+                            setFullScreenEnabled(status);
+                            setIsPaused(!status);
+                        }} />
 
                     <Accordion activeSections={activeSection}
                         sections={SECTION_DATA}

@@ -11,7 +11,7 @@ import { View, Text, Modal, TouchableOpacity } from 'react-native'
 import moment from "moment";
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
-import CalendarPicker from './CalendarPicker';
+import CalendarPicker from '../../Plugins/CalendarPicker';
 
 export default memo(CustomCalender);
 function CustomCalender(props) {

@@ -81,8 +81,7 @@ function Tabs() {
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: true,
                 tabBarStyle: {
-                    height: 68,
-                    // paddingBottom: 32,
+                    height: CONSTANTS.Width68,
                 }
             }}>
 

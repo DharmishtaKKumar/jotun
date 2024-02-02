@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 import PropTypes from 'prop-types';
 import { Utils } from './Utils';
-import Controls from '../CalendarPicker/Controls';
+import Controls from './Controls';
 
 export default function HeaderControls(props) {
   const {
