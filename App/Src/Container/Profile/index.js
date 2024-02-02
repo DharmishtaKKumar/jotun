@@ -8,5 +8,6 @@
 
 // manual import
 import Profile from "./profile";
+
 export { Profile };
 

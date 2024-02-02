@@ -24,8 +24,9 @@ import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword 
 import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, Learn, Quiz } from "../Src/Container/Learn";
+import { Notification, NotificationDetail } from "../Src/Container/Other";
 import { Profile } from "../Src/Container/Profile";
-import { Notification } from "../Src/Container/Other";
+
 
 // import icomoon
 import icoMoonConfig from '../Assets/icomoon/selection.json';
@@ -85,7 +86,6 @@ function Tabs() {
                     // paddingBottom: 32,
                 }
             }}>
-
             <Tab.Screen name='home'
                 component={Home}
                 options={({ route }) => ({
@@ -125,6 +125,7 @@ function Tabs() {
 function LoginStack() {
     return (
         <Stack.Navigator headerShown='none'>
+
             <Stack.Screen name="login" component={Login}
                 options={{
                     headerShown: false,
@@ -189,6 +190,13 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+            <Stack.Screen name='notificationDetail'
+                component={NotificationDetail}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
             <Stack.Screen name='course-details'
                 component={CourseDetails}
                 options={{
@@ -202,6 +210,7 @@ function SignIn() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+
         </Stack.Navigator>
     )
 }

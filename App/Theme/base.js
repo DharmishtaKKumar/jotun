@@ -293,6 +293,9 @@ export default StyleSheet.create({
 	lineHeight29: {
 		lineHeight: CONSTANTS.Width29
 	},
+	lineHeight30: {
+		lineHeight: CONSTANTS.Width30
+	},
 	lineHeight32: {
 		lineHeight: CONSTANTS.Width32
 	},
@@ -510,6 +513,15 @@ export default StyleSheet.create({
 	colorIridium: {
 		color: COLOURS.IRIDIUM
 	},
+	colorPurplyBlue:{
+		color:COLOURS.PURPLY_BLUE
+	},
+	colorCarminePink:{
+		color:COLOURS.CARMINE_PINK
+	},
+	colorBlack:{
+		color:COLOURS.BLACK
+	},
 	
 
 	// background Color
@@ -596,6 +608,12 @@ export default StyleSheet.create({
 	},
 	backgroundColorSilver: {
 		backgroundColor: COLOURS.SILVER
+	},
+	backgroundColorSpringWood: {
+		backgroundColor: COLOURS.SPRING_WOOD
+	},
+	backgroundColorWhiteSmoke: {
+		backgroundColor: COLOURS.WHITE_SMOKE
 	},
 
 	//margin 
@@ -1291,6 +1309,10 @@ export default StyleSheet.create({
 		width: CONSTANTS.Width104,
 		height: CONSTANTS.Width104,
 	},
+	heightWidth108: {
+		width: CONSTANTS.Width108,
+		height: CONSTANTS.Width108,
+	},
 	heightWidth116: {
 		width: CONSTANTS.Width116,
 		height: CONSTANTS.Width116,
@@ -1801,6 +1823,9 @@ export default StyleSheet.create({
 	height140: {
 		height: CONSTANTS.Width140
 	},
+	height151: {
+		height: CONSTANTS.Width151
+	},
 	height153: {
 		height: CONSTANTS.Width153
 	},
@@ -2188,6 +2213,9 @@ export default StyleSheet.create({
 	borderTopLeftRadius6: {
 		borderTopLeftRadius: CONSTANTS.Width6
 	},
+	borderBottomLeftRadius4: {
+		borderBottomLeftRadius: CONSTANTS.Width4
+	},
 	borderBottomLeftRadius6: {
 		borderBottomLeftRadius: CONSTANTS.Width6
 	},
@@ -2202,6 +2230,9 @@ export default StyleSheet.create({
 	},
 	borderBottomRightRadius6: {
 		borderBottomRightRadius: CONSTANTS.Width6
+	},
+	borderBottomRightRadius4: {
+		borderBottomRightRadius: CONSTANTS.Width4
 	},
 	borderBottomRightRadius8: {
 		borderBottomRightRadius: CONSTANTS.Width8

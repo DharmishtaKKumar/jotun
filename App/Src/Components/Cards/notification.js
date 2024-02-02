@@ -20,6 +20,7 @@ export default function NotificationCard(props) {
 
     // function handle selection 
     function _handleSelect(item) {
+        props.onSelect(item);
         //notification card navigation
     }
 
