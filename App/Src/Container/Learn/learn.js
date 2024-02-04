@@ -16,6 +16,7 @@ import { Statusbar } from "../../Components/StatusBar";
 import { QuizCard, ResourcesCard, VideoCard } from "../../Components/Cards";
 import { CustomNavigation } from "../../Components/Other";
 import { Dropdown } from "../../Components/DropDown";
+import { LearnFilterModal } from "../../Components/Modal";
 
 const UP_SKILL_TYPES = [
     'Resources',
@@ -37,6 +38,7 @@ export default function Learn() {
     const [resourceTypeVisible, setResourceTypeVisible] = useState(false);
     const [selectedTypeIndex, setSelectedTypeIndex] = useState(0);
     const [selectedResourceSubTypeIndex, setSelectedResourceSubTypeIndex] = useState(0);
+    const [filterModalVisble, setFilterModalVisble] = useState(false);
 
     const _handleDropdown = (status) => {
         setResourceTypeVisible(status);
@@ -48,6 +50,11 @@ export default function Learn() {
             setSelectedTypeIndex(index);
         }
         _handleDropdown(false);
+    }
+    
+    // Function - handling filter modal visibility
+    const _handleFilterModal = (status) => {
+        setFilterModalVisble(status);
     }
 
     // handling resource sub type selection
@@ -71,7 +78,7 @@ export default function Learn() {
     }
 
     return (
-        <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -101,6 +108,7 @@ export default function Learn() {
                     </TouchableOpacity>
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={() => _handleFilterModal(true)}
                         style={[Styles.marginLeft8, Styles.padding8, Styles.borderRadius32, Styles.backgroundColorGulfBlue]}>
                         <Icon name={'filter'}
                             size={CONSTANTS.Width24}
@@ -203,8 +211,17 @@ export default function Learn() {
                                 }} />
                         )
                     }
+                    
+                    <View style={[Styles.height64]} />
                 </View>
             </ScrollView>
+            
+            {
+                filterModalVisble == true && (
+                    <LearnFilterModal show={filterModalVisble}
+                        onClose={_handleFilterModal} />
+                )
+            }
         </SafeAreaView>
     )
 }

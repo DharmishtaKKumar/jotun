@@ -164,8 +164,14 @@ export default StyleSheet.create({
 	fullWidth: {
 		width: CONSTANTS.FullWidth
 	},
+	fullWidth85: {
+		width: '85%'
+	},
 	fullHeight: {
 		height: '100%'
+	},
+	fullHeight90: {
+		height: '90%'
 	},
 
 	// fonts
@@ -803,6 +809,9 @@ export default StyleSheet.create({
 	},
 	marginTopMinus24: {
 		marginTop: CONSTANTS.WidthMinus24
+	},
+	marginTopMinus32: {
+		marginTop: -CONSTANTS.Width32
 	},
 	marginTopMinus60: {
 		marginTop: CONSTANTS.WidthMinus60
@@ -2394,6 +2403,9 @@ export default StyleSheet.create({
 	},
 	left10: {
 		left: CONSTANTS.Width10
+	},
+	left16: {
+		left: CONSTANTS.Width16
 	},
 
 	// minimum widths

@@ -72,8 +72,14 @@ export default StyleSheet.create({
 	fullWidth: {
 		...BASE.fullWidth
 	},
+	fullWidth85: {
+		...BASE.fullWidth85
+	},
 	fullHeight: {
 		...BASE.fullHeight
+	},
+	fullHeight90: {
+		...BASE.fullHeight90
 	},
 
 	spaceBetween: {
@@ -805,6 +811,9 @@ export default StyleSheet.create({
 	},
 	marginTopMinus24: {
 		...BASE.marginTopMinus24
+	},
+	marginTopMinus32: {
+		...BASE.marginTopMinus32
 	},
 	marginTopMinus60: {
 		...BASE.marginTopMinus60
@@ -2403,6 +2412,9 @@ export default StyleSheet.create({
 	},
 	left10: {
 		...BASE.left10
+	},
+	left16: {
+		...BASE.left16
 	},
 
 	minWidth20: {

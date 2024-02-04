@@ -45,7 +45,7 @@ export default function Home() {
     }
 
     return (
-        <SafeAreaView Style={[Styles.flexOne]}
+        <SafeAreaView style={[Styles.flexOne]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -223,32 +223,10 @@ export default function Home() {
                 </View>
             </ScrollView>
 
-            {/* {
+            {
                 quizModalVisible == true && (
                     <QuizModal show={quizModalVisible}
                         onClose={_handleQuizModal} />
-                )
-            } */}
-
-            {
-                quizModalVisible == true && (
-                    <Modal statusBarTranslucent
-                        animationType={"fade"}
-                        transparent={true}
-                        visible={quizModalVisible}
-                        style={[Styles.backgroundColorBlur]}
-                        onRequestClose={() => null}>
-
-                        <TouchableWithoutFeedback onPress={() => _handleQuizModal(false)}>
-                            <View style={[Styles.flexOne, Styles.backgroundColorBlur]} />
-                        </TouchableWithoutFeedback>
-
-                        {/* name of the  dropdown and list*/}
-                        <View style={[Styles.flexGrowOne, Styles.justifyFlexCenter, Styles.alignItemsCenter, Styles.backgroundColorBlur, Styles.padding16]}>
-                            <QuizModal type={1}
-                                onClose={_handleQuizModal} />
-                        </View>
-                    </Modal>
                 )
             }
         </SafeAreaView>
