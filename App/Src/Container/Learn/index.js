@@ -10,6 +10,7 @@
 import Learn from "./learn";
 import CourseDetails from "./course-detail";
 import Quiz from "./quiz";
+import Search from "./search";
 
-export { Learn, CourseDetails, Quiz };
+export { Learn, CourseDetails, Quiz, Search };
 

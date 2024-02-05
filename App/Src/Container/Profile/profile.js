@@ -9,6 +9,7 @@
 
 import React, { Fragment, useState } from "react";
 import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, StatusBar, Image, FlatList, ImageBackground } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 
 // manual import 
@@ -19,6 +20,7 @@ import { PrimaryButton } from "../../Components/Button";
 
 // profile tab data
 const TAB_DATA = ['Training tracking', 'Rewards tracking'];
+
 // training data
 const TRAINING_DATA = [
     {
@@ -26,35 +28,40 @@ const TRAINING_DATA = [
         icon: 'book',
         title: 'No of course complete',
         count: '3',
-        status: 'courses completed'
+        status: 'courses completed',
+        navigation: 'book'
     },
     {
         id: 2,
         icon: 'up-skill',
         title: 'On going courses',
         count: '1',
-        status: '1 course in progress '
+        status: '1 course in progress ',
+        navigation: 'learning_status'
     },
     {
         id: 3,
         icon: 'cup',
         title: 'Quiz completed',
         count: '3',
-        status: 'quizzes played'
+        status: 'quizzes played',
+        navigation: 'quizzes_played'
     },
     {
         id: 4,
         icon: 'video-watch',
         title: 'Videos watched',
         count: '2',
-        status: 'Videos watched'
+        status: 'Videos watched',
+        navigation: 'videos_watched'
     },
     {
         id: 5,
         icon: 'flash',
         title: 'Flash quiz taken',
         count: '3',
-        status: 'flash quizzes played'
+        status: 'flash quizzes played',
+        navigation: 'flash_quizzes_played'
     },
 ];
 
@@ -100,16 +107,28 @@ const ACHIEVEMENTS_DATA = [
 ]
 export default function Profile() {
 
+    // navigation declaration
+    const navigation = useNavigation();
+
+    // useState variables
     const [selectedTab, setSelectedTab] = useState(0);
 
-    // function handle selected tab
+    // Function - handle selected tab
     function _handleSelectedTab(id) {
         console.log('selectd id ::=>', id);
         setSelectedTab(id);
     }
 
-    // function handle redeem
+    // Function - handle redeem
     function _handleRedeem() {
+
+    }
+
+    // Function - handle navigation
+    function _handleNavigation(navigation_screen) {
+        console.log('navigation screen name ::::=>', navigation_screen);
+        navigation.navigate(navigation_screen);
+
 
     }
 
@@ -124,7 +143,9 @@ export default function Profile() {
                 keyExtractor={(item, index) => `key_${index}`}
                 renderItem={({ item, index }) => {
                     return (
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.padding16, Styles.marginBottom16]}>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => { _handleNavigation(item.navigation) }}
+                            style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.padding16, Styles.marginBottom16]}>
                             <Icon name={item.icon}
                                 size={CONSTANTS.Width24}
                                 color={COLORS.DARK_JUNGLE_GREEN} />
@@ -146,9 +167,10 @@ export default function Profile() {
                                     color={COLORS.DARK_JUNGLE_GREEN}
                                     style={[Styles.transForm180]} />
                             </View>
-                        </View>
+                        </TouchableOpacity>
                     );
-                }} />
+                }
+                } />
 
         )
     }
@@ -277,7 +299,9 @@ export default function Profile() {
                                     </View>
 
                                     {/* redeem button */}
-                                    <PrimaryButton label={'Redeem points'}
+                                    <PrimaryButton
+                                        type={1}
+                                        label={'Redeem points'}
                                         loading={false}
                                         onPress={_handleRedeem} />
                                 </View>
@@ -291,9 +315,9 @@ export default function Profile() {
                                     {/* points earned bar */}
                                     <View style={[Styles.row, Styles.fullWidth, Styles.height24, Styles.marginTop16, Styles.borderWidth1, Styles.borderColorMercury, Styles.borderRadius16]}>
                                         {
-                                            POINT_EARN.map((item,index) => {
+                                            POINT_EARN.map((item, index) => {
                                                 return (
-                                                    <View style={[Styles.fullHeight,(index== 0)&& [Styles.borderTopLeftRadius4,Styles.borderBottomLeftRadius4],(index== POINT_EARN.length-1)&&[Styles.borderTopRightRadius4,Styles.borderBottomRightRadius4] ,{ backgroundColor: item.color, width: item.percentage }]} />
+                                                    <View style={[Styles.fullHeight, (index == 0) && [Styles.borderTopLeftRadius4, Styles.borderBottomLeftRadius4], (index == POINT_EARN.length - 1) && [Styles.borderTopRightRadius4, Styles.borderBottomRightRadius4], { backgroundColor: item.color, width: item.percentage }]} />
                                                 )
                                             })
                                         }

@@ -616,6 +616,9 @@ export default StyleSheet.create({
 	backgroundColorWhiteSmoke: {
 		...BASE.backgroundColorWhiteSmoke
 	},
+	backgroundColorEarlyDawn: {
+		...BASE.backgroundColorEarlyDawn
+	},
 
 	//margin
 	margin16: {
@@ -1491,6 +1494,9 @@ export default StyleSheet.create({
 	Width134: {
 		...BASE.Width134
 	},
+	Width136: {
+		...BASE.Width136
+	},
 	Width148: {
 		...BASE.Width148
 	},
@@ -2199,7 +2205,7 @@ export default StyleSheet.create({
 	borderBottomLeftRadius4: {
 		...BASE.borderBottomLeftRadius4
 	},
-	borderBottomLeftRadius8:{
+	borderBottomLeftRadius8: {
 		...BASE.borderBottomLeftRadius8
 	},
 	borderBottomLeftRadius12: {

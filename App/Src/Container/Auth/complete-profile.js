@@ -217,6 +217,7 @@ export default function CompleteProfile() {
                     {/* continue button */}
                     <View style={[Styles.padding16]}>
                         <PrimaryButton
+                            type={1}
                             label={'Continue'}
                             loading={apiLoading}
                             isDisabled={false}

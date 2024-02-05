@@ -1,5 +1,3 @@
-
-
 /* 
     File: search-input.js
     Description: file for search input box 
@@ -20,7 +18,7 @@ export default function SearchInput(props) {
 
 
     // common props for text input
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, type, onFocus = () => { }, onBlur = () => { }, focusId, inputRef } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, active, editable, returnKeyType, keyboardType, type, onFocus = () => { }, onBlur = () => { }, focusId, inputRef } = { ...props };
 
     return (
 
@@ -31,11 +29,11 @@ export default function SearchInput(props) {
                 size={CONSTANTS.Width16}
                 color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.WHITE} />
 
-            <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.paddingLeft16, Styles.alignItemsCenter, Styles.height40, (type == 1) ? [Styles.fontSize14, Styles.colorDarkJungleGreen] : [Styles.fontSize12, Styles.colorGreyGoose]]}
+            <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.paddingLeft16, Styles.alignItemsCenter, Styles.height40, (type == 1) ? [Styles.fontSize14, Styles.colorDarkJungleGreen] : [Styles.fontSize12, Styles.colorWhite]]}
                 placeholder={placeholder}
                 autoCorrect={false}
                 spellCheck={false}
-                value={1}
+                value={value}
                 allowFontScaling={false}
                 editable={true}
                 returnKeyType={'done'}
@@ -44,7 +42,7 @@ export default function SearchInput(props) {
                 autoCompleteType='off'
                 autoFocus={false}
                 selectionColor={COLORS.PLATINUM}
-                placeholderTextColor={ (type == 1) ? COLORS.BOULDER : COLORS.GREY_GOOSE}
+                placeholderTextColor={(type == 1) ? COLORS.BOULDER : COLORS.GREY_GOOSE}
                 cursorColor={(type == 1) ? COLORS.DARK_JUNGLE_GREEN : COLORS.GREY_GOOSE}
                 onFocus={() => onFocus(id)}
                 onBlur={onBlur()}
@@ -55,9 +53,9 @@ export default function SearchInput(props) {
             {
                 (value.length > 0) &&
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => { onSubmitEditing }}>
-                    <Icon name={'arrow'}
-                        size={CONSTANTS.Width16}
+                    onPress={() => { onSubmitEditing() }}>
+                    <Icon name={(active) ? 'close' : 'arrow'}
+                        size={(active) ? CONSTANTS.Width24 : CONSTANTS.Width16}
                         color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.WHITE}
                         style={[Styles.transForm180]} />
                 </TouchableOpacity>

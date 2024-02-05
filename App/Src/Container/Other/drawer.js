@@ -11,13 +11,14 @@ import { View, Text, Image, TouchableOpacity, ScrollView, StatusBar, SafeAreaVie
 // import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 
-
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../../Src/Components/StatusBar';
 import { AuthContext } from "../../../Navigator/route";
 
 export default function DrawerContent({ navigation }) {
+
+    
 
     // useContext variable
     const { signOut } = useContext(AuthContext);
@@ -50,8 +51,11 @@ export default function DrawerContent({ navigation }) {
 
     // handle navigation 
     function _handleNavigation(navigationId) {
+        console.log('navigationid ::=>', navigationId);
         if (navigationId == 'logout') {
             signOut();
+        } else {
+            navigation.navigate(navigationId);
         }
         _closeDrawer();
     }
@@ -160,7 +164,7 @@ export default function DrawerContent({ navigation }) {
 
                             {/* Favorites */}
                             <DrawerItem label={'Favorites '}
-                                navigationId={'favorites '}
+                                navigationId={'favorites'}
                                 icon={'favorites'} />
 
                             {/* Sales performance */}

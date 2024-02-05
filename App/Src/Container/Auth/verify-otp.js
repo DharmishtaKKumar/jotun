@@ -131,6 +131,7 @@ export default function VerifyOtp(props) {
             {/* verify code  Button */}
             <View style={[Styles.marginHorizontal16, Styles.marginBottom16]}>
                 <PrimaryButton
+                    type={1}
                     label={'Verify code'}
                     loading={false}
                     isDisabled={false}

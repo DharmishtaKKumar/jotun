@@ -621,6 +621,9 @@ export default StyleSheet.create({
 	backgroundColorWhiteSmoke: {
 		backgroundColor: COLOURS.WHITE_SMOKE
 	},
+	backgroundColorEarlyDawn: {
+		backgroundColor: COLOURS.EARLY_DAWN
+	},
 
 	//margin 
 	margin16: {
@@ -1530,6 +1533,9 @@ export default StyleSheet.create({
 	},
 	Width134: {
 		width: CONSTANTS.Width134
+	},
+	Width136: {
+		width: CONSTANTS.Width136
 	},
 	Width140: {
 		width: CONSTANTS.Width140
