@@ -1,5 +1,5 @@
 /**
- * File : profile.js
+ * File :profile.js
  * Description: profile screen
  * Author URI : https://evoqins.com
  * Integrations:NA
@@ -7,14 +7,352 @@
  */
 
 
-import React from "react";
-import { View, Text } from "react-native";
+import React, { Fragment, useState } from "react";
+import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, StatusBar, Image, FlatList, ImageBackground } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 
+// manual import 
+import { CONSTANTS, Styles, COLORS } from "../../../Theme";
+import { CustomNavigation, Chip } from "../../Components/Other";
+import { Statusbar } from "../../Components/StatusBar";
+import { PrimaryButton } from "../../Components/Button";
+
+// profile tab data
+const TAB_DATA = ['Training tracking', 'Rewards tracking'];
+
+// training data
+const TRAINING_DATA = [
+    {
+        id: 1,
+        icon: 'book',
+        title: 'No of course complete',
+        count: '3',
+        status: 'courses completed',
+        navigation: 'book'
+    },
+    {
+        id: 2,
+        icon: 'up-skill',
+        title: 'On going courses',
+        count: '1',
+        status: '1 course in progress ',
+        navigation: 'learning_status'
+    },
+    {
+        id: 3,
+        icon: 'cup',
+        title: 'Quiz completed',
+        count: '3',
+        status: 'quizzes played',
+        navigation: 'quizzes_played'
+    },
+    {
+        id: 4,
+        icon: 'video-watch',
+        title: 'Videos watched',
+        count: '2',
+        status: 'Videos watched',
+        navigation: 'videos_watched'
+    },
+    {
+        id: 5,
+        icon: 'flash',
+        title: 'Flash quiz taken',
+        count: '3',
+        status: 'flash quizzes played',
+        navigation: 'flash_quizzes_played'
+    },
+];
+
+// point earn data
+const POINT_EARN = [
+    {
+        id: 1,
+        name: 'Quiz',
+        percentage: '20%',
+        color: '#718AD1'
+    },
+    {
+        id: 2,
+        name: 'Resources',
+        percentage: '40%',
+        color: '#4A6AC5'
+    },
+    {
+        id: 3,
+        name: 'Videos',
+        percentage: '40%',
+        color: '#324D99'
+    },
+];
+
+// achievements data
+const ACHIEVEMENTS_DATA = [
+    {
+        id: 1,
+        name: 'Completed courses',
+        score: '150'
+    },
+    {
+        id: 2,
+        name: 'Videos watched',
+        score: '150'
+    },
+    {
+        id: 3,
+        name: 'Completed quiz',
+        score: '150'
+    },
+]
 export default function Profile() {
+
+    // navigation declaration
+    const navigation = useNavigation();
+
+    // useState variables
+    const [selectedTab, setSelectedTab] = useState(0);
+
+    // Function - handle selected tab
+    function _handleSelectedTab(id) {
+        console.log('selectd id ::=>', id);
+        setSelectedTab(id);
+    }
+
+    // Function - handle redeem
+    function _handleRedeem() {
+
+    }
+
+    // Function - handle navigation
+    function _handleNavigation(navigation_screen) {
+        console.log('navigation screen name ::::=>', navigation_screen);
+        navigation.navigate(navigation_screen);
+
+
+    }
+
+    // INLINE COMPONENT - TRAINING TRACKING
+    function TrainingTracking(props) {
+        return (
+            <FlatList data={props.data}
+                bounces={false}
+                horizontal={false}
+                overScrollMode={'never'}
+                showsHorizontalScrollIndicator={false}
+                keyExtractor={(item, index) => `key_${index}`}
+                renderItem={({ item, index }) => {
+                    return (
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => { _handleNavigation(item.navigation) }}
+                            style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.padding16, Styles.marginBottom16]}>
+                            <Icon name={item.icon}
+                                size={CONSTANTS.Width24}
+                                color={COLORS.DARK_JUNGLE_GREEN} />
+
+                            <View style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginLeft16]}>
+                                <View >
+                                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorPurplyBlue]}>
+                                        {item.title}
+                                    </Text>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorLogoRed, Styles.paddingTop8]}>
+                                        {item.count}{' '}
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey]}>
+                                            {item.status}
+                                        </Text>
+                                    </Text>
+                                </View>
+                                <Icon name={'arrow'}
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.DARK_JUNGLE_GREEN}
+                                    style={[Styles.transForm180]} />
+                            </View>
+                        </TouchableOpacity>
+                    );
+                }
+                } />
+
+        )
+    }
+
     return (
-        <View>
-            <Text>Profile Screen</Text>
-        </View>
+        <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+            forceInset={CONSTANTS.forceInset}>
+
+            <Statusbar barStyle={'light-content'}
+                backgroundColor={'transparent'} />
+
+            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+
+            <CustomNavigation title={'Profile'} />
+
+            <ScrollView showsVerticalScrollIndicator={false}
+                bounces={false}
+                keyboardShouldPersistTaps={'always'}
+                style={[Styles.fullHeight]}
+                contentContainerStyle={[Styles.flexGrowOne]}
+                overScrollMode={'never'}>
+
+                {/* profile detail */}
+                <View style={[Styles.backgroundColorPrimary, Styles.center]}>
+                    <View style={[Styles.heightWidth104]}>
+                        {/* user profile image */}
+                        <Image source={require('../../../Assets/images/user-profile.png')}
+                            resizeMode="contain"
+                            style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhite]} />
+
+                        {/* profile edit button */}
+                        <TouchableOpacity style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite, Styles.position, Styles.bottomMinus10, Styles.right0, Styles.center]}>
+                            <View style={[Styles.backgroundColorWhiteSmoke, Styles.heightWidth24, Styles.borderRadius100, Styles.center]}>
+                                <Icon name={'edit'}
+                                    size={CONSTANTS.Width16}
+                                    color={COLORS.BLACK} />
+                            </View>
+
+
+                        </TouchableOpacity>
+                    </View>
+
+                    {/* user name */}
+                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize22, Styles.lineHeight30, Styles.colorWhite]}>
+                        John Marcus
+                    </Text>
+
+                    {/* user email and phone number */}
+                    <View style={[Styles.row]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite, Styles.marginRight4]}>
+                            johnmarcus@gmail.com
+                        </Text>
+
+                        <View style={[Styles.width1, Styles.backgroundColorWhite]} />
+
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite, Styles.marginLeft4]}>
+                            +01 234 567 89
+                        </Text>
+                        <Icon name={'edit'}
+                            size={CONSTANTS.Width16}
+                            color={COLORS.WHITE} />
+                    </View>
+
+                    {/* store name */}
+                    <View style={[Styles.row]}>
+                        <Icon name={'company'}
+                            size={CONSTANTS.Width16}
+                            color={COLORS.WHITE} />
+                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite, Styles.marginLeft4]}>
+                            Multicolor Marha Trading
+                        </Text>
+                    </View>
+
+                    <View style={[Styles.height64]} />
+                </View>
+
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, { marginTop: -32 }]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.marginBottom12]}>
+                        {
+                            TAB_DATA.map((item, index) => {
+                                return (
+                                    <Chip key={index}
+                                        type={2}
+                                        item={item}
+                                        isActive={index == selectedTab}
+                                        isDisabled={false}
+                                        onPress={() => { _handleSelectedTab(index) }} />
+                                )
+                            })
+                        }
+                    </View>
+
+                    {
+                        (selectedTab == 0) ?
+                            // training tracking component 
+                            <Fragment>
+                                < TrainingTracking data={TRAINING_DATA} />
+                            </Fragment>
+                            :
+                            <View style={[]}>
+                                <View style={[Styles.width328, Styles.padding16, Styles.borderRadius16, { backgroundColor: '#B1BFE6' }]} >
+                                    <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                        Total earned points
+                                    </Text>
+                                    {/* achievements  */}
+                                    <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween, Styles.marginVertical16]}>
+                                        {
+                                            ACHIEVEMENTS_DATA.map((item) => {
+                                                return (
+                                                    <View >
+                                                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                            <Image source={require('../../../Assets/images/lit.png')}
+                                                                resizeMode="contain"
+                                                                style={[Styles.heightWidth16]} />
+                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorCarminePink]}>
+                                                                {item.score}
+                                                            </Text>
+                                                        </View>
+                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
+                                                            {item.name}
+                                                        </Text>
+                                                    </View>
+                                                )
+                                            })
+                                        }
+                                    </View>
+
+                                    {/* redeem button */}
+                                    <PrimaryButton
+                                        type={1}
+                                        label={'Redeem points'}
+                                        loading={false}
+                                        onPress={_handleRedeem} />
+                                </View>
+
+                                {/* point break down */}
+                                <View style={[Styles.borderWidth1, Styles.borderColorMercury, Styles.borderRadius16, Styles.padding16, Styles.marginTop16]}>
+                                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack]}>
+                                        Points earned breakdown
+                                    </Text>
+
+                                    {/* points earned bar */}
+                                    <View style={[Styles.row, Styles.fullWidth, Styles.height24, Styles.marginTop16, Styles.borderWidth1, Styles.borderColorMercury, Styles.borderRadius16]}>
+                                        {
+                                            POINT_EARN.map((item, index) => {
+                                                return (
+                                                    <View style={[Styles.fullHeight, (index == 0) && [Styles.borderTopLeftRadius4, Styles.borderBottomLeftRadius4], (index == POINT_EARN.length - 1) && [Styles.borderTopRightRadius4, Styles.borderBottomRightRadius4], { backgroundColor: item.color, width: item.percentage }]} />
+                                                )
+                                            })
+                                        }
+                                    </View>
+
+                                    {/* point break list */}
+                                    <View style={[Styles.marginTop16]}>
+                                        <FlatList data={POINT_EARN}
+                                            bounces={false}
+                                            horizontal={false}
+                                            overScrollMode={'never'}
+                                            showsHorizontalScrollIndicator={false}
+                                            keyExtractor={(item, index) => `key_${index}`}
+                                            renderItem={({ item, index }) => {
+                                                return (
+                                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16]}>
+                                                        {/* color */}
+                                                        <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color }]} />
+                                                        {/* name */}
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorDavyGrey, Styles.paddingLeft8]}>
+                                                            {item.name}
+                                                        </Text>
+                                                        {/* percentage */}
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
+                                                            {item.percentage}
+                                                        </Text>
+                                                    </View>
+                                                );
+                                            }} />
+                                    </View>
+                                </View>
+                            </View>
+                    }
+                </View>
+            </ScrollView>
+        </SafeAreaView >
     )
 }

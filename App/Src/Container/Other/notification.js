@@ -9,12 +9,15 @@
 
 import React, { useState } from "react";
 import { View, Text, SafeAreaView, StatusBar, ScrollView, TouchableOpacity } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+
 
 // manual imports
-import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { NotificationCard } from "../../Components/Cards";
 import { SearchInput } from "../../Components/FormElements";
+import { CustomNavigation } from "../../Components/Other";
 
 // notification card data
 const NOTIFICATION_DATA = [
@@ -46,6 +49,9 @@ const NOTIFICATION_DATA = [
 
 export default function Notification() {
 
+    // navigation declaration
+    const navigation = useNavigation();
+
     // useState variables
     const [searchValue, setSearchValue] = useState('');
     const [focusId, setFocusId] = useState('');
@@ -65,12 +71,25 @@ export default function Notification() {
 
     }
 
+    // function handle notification
+    function _handleNotification() {
+        console.log('notification detail ');
+
+        navigation.navigate('notificationDetail');
+
+    }
+
     return (
-        <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
+            {/* status bar */}
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
+
+            {/* header tab */}
+            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            <CustomNavigation title={'Notifications'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -78,20 +97,8 @@ export default function Notification() {
                 style={[Styles.fullHeight]}
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
-                <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
 
                 <View style={[Styles.backgroundColorPrimary]}>
-                    {/* header tab */}
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16, Styles.backgroundColorPrimary]}>
-                        <Icon name={'arrow-left'}
-                            size={CONSTANTS.Width24}
-                            color={COLORS.WHITE}
-                            style={[Styles.marginRight8]} />
-
-                        <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                            Notifications
-                        </Text>
-                    </View>
 
                     {/* search input */}
                     <View style={[Styles.marginHorizontal16]}>
@@ -107,8 +114,8 @@ export default function Notification() {
                             onChangeText={value => {
                                 setSearchValue(value);
                             }} />
-
                     </View>
+
                     <View style={[Styles.height64]} />
                 </View>
 
@@ -118,7 +125,8 @@ export default function Notification() {
 
                     {/* notification card */}
                     <NotificationCard
-                        data={NOTIFICATION_DATA} />
+                        data={NOTIFICATION_DATA}
+                        onSelect={_handleNotification} />
 
                 </View>
             </ScrollView>

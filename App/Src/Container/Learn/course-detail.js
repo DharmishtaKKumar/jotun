@@ -246,9 +246,11 @@ export default function CourseDetails() {
                                 key={'_'}
                                 keyExtractor={(item, index) => `key_${index}`}
                                 ListFooterComponent={() => (
-                                    <PrimaryButton label={'Resume course'}
+                                    <PrimaryButton
+                                        type={1}
+                                        label={'Resume course'}
                                         loading={false}
-                                        buttonStyle={[Styles.marginTop16, Styles.borderRadius12]}
+                                        
                                         onPress={() => setIsPaused(false)} />
                                 )}
                                 renderItem={({ item, index }) => {

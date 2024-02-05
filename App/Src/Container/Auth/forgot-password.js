@@ -120,6 +120,7 @@ export default function ForgotPassword() {
                 {/* Send code Button */}
                 <View style={[Styles.margin16]}>
                     <PrimaryButton
+                        type={1}
                         label={'Send Code'}
                         loading={false}
                         isDisabled={false}

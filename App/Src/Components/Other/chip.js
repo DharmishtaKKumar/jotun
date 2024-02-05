@@ -25,23 +25,25 @@ export default function Chip(props) {
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             disabled={props.isDisabled}
             style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius20,
-                props.type == 1 && [,Styles.backgroundColorPeriwinkleGrey, props.icon ? [Styles.padding6, Styles.marginRight8] : [Styles.paddingHorizontal6, Styles.paddingVertical4, Styles.marginRight4]],
-                props.type == 2 && [Styles.padding8, Styles.marginRight8, props.isActive ? [Styles.backgroundColorPalePeach] : [Styles.borderWidth1, Styles.borderColorDarkPastelBlue]]
+            props.type == 1 && [, Styles.backgroundColorPeriwinkleGrey, props.icon ? [Styles.padding6, Styles.marginRight8] : [Styles.paddingHorizontal6, Styles.paddingVertical4, Styles.marginRight4]],
+            props.type == 2 && [Styles.padding8, Styles.marginRight8, props.isActive ? [Styles.backgroundColorPalePeach] : [Styles.borderWidth1, Styles.borderColorDarkPastelBlue]],
+            props.type == 3 && [Styles.padding8, Styles.marginRight8, props.isActive ? [Styles.backgroundColorLogoRed] : [Styles.borderWidth1, Styles.borderColorDarkPastelBlue, Styles.borderColorWhite]]
             ]}
             onPress={() => handlePress()}>
             {
                 props.icon && (
                     <Icon name={props.icon}
                         size={CONSTANTS.Width12}
-                        color={COLORS.BALTIC_SEA_DARK}
+                        color={props.isActive ? COLORS.WHITE : COLORS.BALTIC_SEA_DARK}
                         style={[Styles.marginRight4]} />
                 )
             }
 
             <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen,
-                    props.type == 1 && [Styles.notoSansRegular],
-                    props.type == 2 && [Styles.notoSansMedium]
-                ]}>
+            props.type == 1 && [Styles.notoSansRegular],
+            props.type == 2 && [Styles.notoSansMedium],
+            props.type == 3 && [Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, props.isActive ? Styles.colorWhite : Styles.colorDarkJungleGreen]
+            ]}>
                 {props.item}
             </Text>
         </TouchableOpacity>

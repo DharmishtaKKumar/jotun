@@ -2,7 +2,7 @@
  * File :route.js
  * Description: router file initial file of project
  * Author URI : https://evoqins.com
- * Integrations: NA
+ * Integrations: react-native-encrypted-storage
  * Version:1 .1
  */
 
@@ -23,9 +23,10 @@ import { CONSTANTS } from "../Theme";
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
 import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
-import { CourseDetails, Learn, Quiz } from "../Src/Container/Learn";
-import { Profile } from "../Src/Container/Profile";
-import { Notification } from "../Src/Container/Other";
+import { CourseDetails, Learn, Quiz, Search } from "../Src/Container/Learn";
+import { Notification, NotificationDetail } from "../Src/Container/Other";
+import { Profile, LearningStatus, Favorites } from "../Src/Container/Profile";
+
 
 // import icomoon
 import icoMoonConfig from '../Assets/icomoon/selection.json';
@@ -84,7 +85,6 @@ function Tabs() {
                     height: CONSTANTS.Width68,
                 }
             }}>
-
             <Tab.Screen name='home'
                 component={Home}
                 options={({ route }) => ({
@@ -124,6 +124,7 @@ function Tabs() {
 function LoginStack() {
     return (
         <Stack.Navigator headerShown='none'>
+
             <Stack.Screen name="login" component={Login}
                 options={{
                     headerShown: false,
@@ -188,6 +189,13 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+            <Stack.Screen name='notificationDetail'
+                component={NotificationDetail}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
             <Stack.Screen name='course-details'
                 component={CourseDetails}
                 options={{
@@ -201,6 +209,28 @@ function SignIn() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+
+            <Stack.Screen name='search'
+                component={Search}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='learning_status'
+                component={LearningStatus}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='favorites'
+                component={Favorites}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
         </Stack.Navigator>
     )
 }
@@ -234,25 +264,28 @@ export default function App() {
                 case 'LOGIN':
                     return {
                         ...prevState,
+                        isLoading: false,
                         userToken: null,
                         isSignup: false,
                     };
                 case 'SIGN_IN':
                     return {
                         ...prevState,
+                        isLoading: false,
                         userToken: action.token,
                         isSignup: true,
                     };
                 case 'SIGN_OUT':
                     return {
                         ...prevState,
+                        isLoading: false,
                         userToken: null,
                         isSignup: false,
                     };
             }
         },
         {
-
+            isLoading: true,
             userToken: null,
             isSignup: false,
         }
@@ -280,10 +313,13 @@ export default function App() {
             <AuthContext.Provider value={authContext}>
                 <NavigationContainer>
                     {
-                        (state.userToken == null) ?
-                            <LoginStack />
-                            :
-                            <SignIn />
+                        (state.isLoading == false) &&
+                        (
+                            (state.userToken == null) ?
+                                <LoginStack />
+                                :
+                                <SignIn />
+                        )
                     }
                 </NavigationContainer>
             </AuthContext.Provider>

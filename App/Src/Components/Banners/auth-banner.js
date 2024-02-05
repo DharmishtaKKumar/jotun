@@ -38,7 +38,7 @@ export default function AuthBanner(props) {
                 <View style={[Styles.alignItemsCenter]}>
 
                     {/* logo */}
-                    <View style={[Styles.justifyCenter, Styles.width127, Styles.height37,]}>
+                    <View style={[Styles.justifyCenter, Styles.width127, Styles.height37]}>
                         <Image source={require('../../../Assets/images/logo.png')}
                             resizeMode={'contain'}
                             style={[Styles.fullHeight, Styles.fullWidth]} />

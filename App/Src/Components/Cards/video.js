@@ -41,9 +41,9 @@ export default function VideoCard(props) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleFavourite()}
                     style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
-                    <Icon name={'favorites'}        // TODO -  needs to change the icon also
+                    <Icon name={isFavorite == true ? 'favorites-fill' : 'favorites'}
                         size={CONSTANTS.Width16}
-                        color={isFavorite == true ? COLORS.LOGO_RED : COLORS.WHITE} />
+                        color={isFavorite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                 </TouchableOpacity>
             </ImageBackground>
 

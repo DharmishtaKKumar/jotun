@@ -216,6 +216,7 @@ export default function Login() {
                         {/* primary  login button */}
                         <View style={[Styles.marginTop57]}>
                             <PrimaryButton
+                                type={1}
                                 label={'Login'}
                                 loading={false}
                                 isDisabled={false}
