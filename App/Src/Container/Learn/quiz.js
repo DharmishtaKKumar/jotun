@@ -15,7 +15,7 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
-import { QuizModal } from "../../Components/Modal";
+import QuizQuestionary from "../../Components/Cards/quiz-questionary";
 
 export default function Quiz() {
     
@@ -28,7 +28,7 @@ export default function Quiz() {
     }
     
     return (
-        <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -47,7 +47,8 @@ export default function Quiz() {
                 <View style={[Styles.height48, Styles.backgroundColorPrimary]} />
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
-                    <QuizModal type={2}
+                    
+                    <QuizQuestionary type={2}
                         onClose={_handleBack} />
                 </View>
             </ScrollView>

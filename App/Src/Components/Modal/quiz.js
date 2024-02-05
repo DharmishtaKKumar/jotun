@@ -6,49 +6,12 @@
  * Version:1.1
 */
 
-import React, { useState, useEffect, Fragment, useRef } from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
-import { AnimatedCircularProgress } from 'react-native-circular-progress';
+import React from 'react';
+import { View, Modal, TouchableWithoutFeedback, StatusBar } from 'react-native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
-import { PrimaryButton, SecondaryButton } from '../Button';
-
-const QUESTIONARY = [
-    {
-        question: 'What is the primary purpose of primer in painting?',
-        answers: [
-            'Adds shine',
-            'Promotes adhesion',
-            'Dries quick',
-            'Changes color',
-        ],
-        correct_answer_index: 0,
-        hint: 'Enhances paints grip for a smooth and durablefinish.'
-    },
-    {
-        question: 'Which base color can be added to create various shades?',
-        answers: [
-            'White',
-            'Black',
-            'Yellow',
-            'Red',
-        ],
-        correct_answer_index: 3,
-        hint: 'Lightens and adjusts tones without changing the hue.'
-    },
-    {
-        question: 'How does humidity affect paint drying?',
-        answers: [
-            'Speeds up drying',
-            'Has no effect',
-            'Slows down drying',
-            'Changes paint color',
-        ],
-        correct_answer_index: 2,
-        hint: 'Moisture can extend drying time, affecting the finish quality.'
-    },
-];
+import QuizQuestionary from '../Cards/quiz-questionary';
 
 export default function QuizModal(props) {
 
@@ -265,146 +228,24 @@ export default function QuizModal(props) {
     }
 
     return (
-        <View style={[Styles.fullWidth, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorWhite]}>
-            {
-                quizStatus == 1 ? (
-                    <QuizIntro />
-                ) : quizStatus == 3 ? (
-                    <QuizOutro />
-                ) : (
-                    <Fragment>
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom16]}>
-                            <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                <Image source={require('../../../Assets/images/question-circle.png')}
-                                    style={[Styles.heightWidth16, Styles.marginRight4]}
-                                    resizeMode={'contain'} />
+        <Modal statusBarTranslucent
+            animationType={"fade"}
+            transparent={true}
+            visible={props.show}
+            style={[Styles.backgroundColorBlur]}
+            onRequestClose={() => null}>
 
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight22, Styles.colorDavyGrey]}>
-                                    {`${questionIndex + 1}/${QUESTIONARY.length}`}
-                                </Text>
-                            </View>
+            <TouchableWithoutFeedback onPress={() => props.onClose(false)}>
+                <View style={[Styles.flexOne, Styles.backgroundColorBlur]} />
+            </TouchableWithoutFeedback>
 
-                            <View style={[Styles.paddingVertical4, Styles.paddingHorizontal8, Styles.borderRadius16, Styles.backgroundColorLogoYellow, Styles.row, Styles.alignItemsCenter]}>
-                                <Image source={require('../../../Assets/images/lit.png')}
-                                    style={[Styles.heightWidth16]}
-                                    resizeMode={'contain'} />
-                                <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                    50 <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>points</Text>
-                                </Text>
-                            </View>
+            {/* name of the  dropdown and list*/}
+            <View style={[Styles.flexGrowOne, Styles.justifyFlexCenter, Styles.alignItemsCenter, Styles.backgroundColorBlur, Styles.padding16]}>
+                <View style={[{ height: StatusBar.currentHeight }]} />
 
-                            {
-                                props.type == 1 && (
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => _onClose()}>
-                                        <Icon name={'close'}
-                                            size={CONSTANTS.Width24}
-                                            color={COLORS.BALTIC_SEA} />
-                                    </TouchableOpacity>
-                                )
-                            }
-                        </View>
-
-                        <View style={[props.type == 2 && [Styles.position, Styles.top16, Styles.left0, Styles.right0]]}>
-                            <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
-                                rotation={0}
-                                size={60}
-                                width={1}
-                                prefill={100}
-                                fill={(timer / 30) * 100}
-                                tintColor={COLORS.LOGO_RED}
-                                duration={timer == 30 ? 0 : 1000}
-                                backgroundColor={COLORS.GREEN_WHITE}
-                                style={Styles.alignSelfCenter}
-                                children={() => <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight33, Styles.colorDarkJungleGreen]}>{timer}</Text>} />
-                        </View>
-
-
-                        <View style={[props.type == 1 ? [Styles.marginTop24] : [Styles.marginTop40, Styles.borderRadius16, Styles.paddingHorizontal8, Styles.paddingBottom16, Styles.paddingTop32, { backgroundColor: '#F1F4FB' }]]}>
-                            <View style={[Styles.marginBottom28]}>
-                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                    {QUESTIONARY[questionIndex].question}
-                                </Text>
-                            </View>
-
-                            {
-                                QUESTIONARY[questionIndex].answers.map((item, index) => {
-                                    let is_answered = false;
-                                    if (props.type == 2) {
-                                        is_answered = index == answeredIndex;
-                                    }
-                                    return (
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            key={index}
-                                            onPress={() => _handleAnswer(index)}
-                                            style={[Styles.paddingVertical8, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth1, is_answered ? [Styles.borderRightColorLogoYellow, Styles.backgroundColorEggSour, Styles.row, Styles.alignItemsCenter, Styles.spaceBetween] : [Styles.borderColorMercury], index != 4 && Styles.marginBottom8]}>
-                                            {
-                                                is_answered == true && (<Icon name={'tick'} size={CONSTANTS.Width22} color={COLORS.LOGO_YELLOW} style={[Styles.marginLeft8]} />)
-                                            }
-
-                                            <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                {item}
-                                            </Text>
-
-                                            {
-                                                is_answered == true && (<View style={[Styles.width24]} />)
-                                            }
-                                        </TouchableOpacity>
-                                    )
-                                })
-                            }
-
-                            <View style={[Styles.padding8, Styles.row, Styles.backgroundColorLavenderMist, Styles.borderRadius16, Styles.marginTop16]}>
-                                <Icon name={'info-circle'}
-                                    size={CONSTANTS.Width16}
-                                    color={COLORS.BALTIC_SEA_DARK} />
-
-                                <View style={[Styles.marginLeft4]}>
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                        Hint
-                                    </Text>
-                                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                        {QUESTIONARY[questionIndex].hint}
-                                    </Text>
-                                </View>
-                            </View>
-                        </View>
-
-                        {
-                            props.type == 2 && (
-                                questionIndex != QUESTIONARY.length - 1 ? (
-                                    <View style={[Styles.marginTop16]}>
-                                        <View style={[Styles.marginBottom16]}>
-                                            <PrimaryButton
-                                                type={1}
-                                                label={'Next'}
-                                                loading={false}
-                                                isDisabled={answeredIndex == null}
-                                                onPress={() => handlePrimaryButton(false)} />
-                                        </View>
-
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            onPress={() => _onClose()}
-                                            style={[Styles.alignSelfCenter]}>
-                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight17, Styles.colorLogoBlue, { borderBottomWidth: 1, borderBottomColor: COLORS.LOGO_BLUE }]}>
-                                                Quit quiz
-                                            </Text>
-                                        </TouchableOpacity>
-                                    </View>
-                                ) : (
-                                    <View style={[Styles.marginTop16]}>
-                                        <PrimaryButton
-                                            type={1}
-                                            label={'View quiz score'}
-                                            loading={false}
-                                            onPress={() => handlePrimaryButton(true)} />
-                                    </View>
-                                )
-                            )
-                        }
-                    </Fragment>
-                )
-            }
-        </View>
+                <QuizQuestionary type={1}
+                    onClose={props.onClose} />
+            </View>
+        </Modal>
     )
 }

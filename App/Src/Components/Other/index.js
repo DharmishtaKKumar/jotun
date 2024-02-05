@@ -9,6 +9,5 @@
 import CustomNavigation from "./navigation";
 import Chip from "./chip";
 import ProgressBar from "./progress-bar";
-import VideoPlayerIos from "./video-player-ios";
 
-export { CustomNavigation, Chip, ProgressBar, VideoPlayerIos };
+export { CustomNavigation, Chip, ProgressBar };

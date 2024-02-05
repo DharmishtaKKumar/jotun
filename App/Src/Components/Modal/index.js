@@ -10,6 +10,7 @@
 import CountryModal from "./country";
 import SearchStore from "./search-store";
 import QuizModal from "./quiz";
-import CustomCalender from './Calender'
+import CustomCalender from './calender'
+import LearnFilterModal from "./filter";
 
-export { CountryModal, SearchStore, QuizModal, CustomCalender };
+export { CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal };
