@@ -198,7 +198,7 @@ export default function SetPassword(props) {
                         {/* Confirm password */}
                         <PasswordInput
                             id={'confirmPassword'}
-                            label={(flowType == 'signup') ? 'Confirm password' :'Confirm new password'}
+                            label={(flowType == 'signup') ? 'Confirm password' : 'Confirm new password'}
                             placeholder={'Re-enter your password'}
                             value={confirmPassword}
                             focusId={focusId}
@@ -250,6 +250,7 @@ export default function SetPassword(props) {
                 {/* Continue Button */}
                 <View style={[Styles.padding16]}>
                     <PrimaryButton
+                        type={1}
                         label={'Continue'}
                         loading={false}
                         isDisabled={false}

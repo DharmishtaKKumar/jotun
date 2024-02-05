@@ -71,7 +71,7 @@ export default function QuizModal(props) {
                 setTimer(timer - 1);
             }
         }, 1000);
-        
+
         // handling next step
         // if (quizStatus == 2 && timer == 0){
         //     _handleAnswer(null);
@@ -189,7 +189,9 @@ export default function QuizModal(props) {
                 </View>
 
                 <View style={[Styles.marginHorizontal8, Styles.marginBottom8]}>
-                    <PrimaryButton label={'Play now'}
+                    <PrimaryButton
+                        type={1}
+                        label={'Play now'}
                         loading={false}
                         onPress={_handlePlayNow} />
                 </View>
@@ -246,7 +248,9 @@ export default function QuizModal(props) {
                 </View>
 
                 <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
-                    <PrimaryButton label={'Take new quiz'}
+                    <PrimaryButton
+                        type={1}
+                        label={'Take new quiz'}
                         loading={false}
                         onPress={_handleTakeNewQuiz} />
                 </View>
@@ -371,7 +375,9 @@ export default function QuizModal(props) {
                                 questionIndex != QUESTIONARY.length - 1 ? (
                                     <View style={[Styles.marginTop16]}>
                                         <View style={[Styles.marginBottom16]}>
-                                            <PrimaryButton label={'Next'}
+                                            <PrimaryButton
+                                                type={1}
+                                                label={'Next'}
                                                 loading={false}
                                                 isDisabled={answeredIndex == null}
                                                 onPress={() => handlePrimaryButton(false)} />
@@ -387,7 +393,9 @@ export default function QuizModal(props) {
                                     </View>
                                 ) : (
                                     <View style={[Styles.marginTop16]}>
-                                        <PrimaryButton label={'View quiz score'}
+                                        <PrimaryButton
+                                            type={1}
+                                            label={'View quiz score'}
                                             loading={false}
                                             onPress={() => handlePrimaryButton(true)} />
                                     </View>

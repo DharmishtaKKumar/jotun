@@ -13,7 +13,7 @@ import { View, Text, TouchableOpacity, ImageBackground } from 'react-native';
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 
 export default function ResourcesCard(props) {
-    
+
     // useState variables
     const [isFavorite, setIsFavorite] = useState(false);
 
@@ -41,9 +41,9 @@ export default function ResourcesCard(props) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleFavourite()}
                     style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
-                    <Icon name={'favorites'}        // TODO -  needs to change the icon also
+                    <Icon name={isFavorite == true ? 'favorites-fill' : 'favorites'}
                         size={CONSTANTS.Width16}
-                        color={isFavorite == true ? COLORS.LOGO_RED : COLORS.WHITE} />
+                        color={isFavorite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                 </TouchableOpacity>
             </ImageBackground>
 

@@ -8,6 +8,8 @@
 
 // manual import
 import Profile from "./profile";
+import LearningStatus from "./learning-status";
+import Favorites from "./favourites";
 
-export { Profile };
+export { Profile, LearningStatus, Favorites };
 

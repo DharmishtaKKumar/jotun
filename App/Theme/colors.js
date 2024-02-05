@@ -55,6 +55,7 @@ var COLOUR = {
 	'PURPLY_BLUE':'#22212E',
 	'CARMINE_PINK':'#E64649',
 	'WHITE_SMOKE':'#F5F5F5',
+	'EARLY_DAWN':'#FFF8EB',
 
 	'BLUR': 'rgba(0,0,0,0.5)',
 }

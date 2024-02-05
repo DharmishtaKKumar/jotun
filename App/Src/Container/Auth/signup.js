@@ -129,6 +129,7 @@ export default function SignUp() {
                         {/* primary  sign up button */}
                         <View style={[Styles.marginTop135]}>
                             <PrimaryButton
+                                type={1}
                                 label={'Sign up with phone'}
                                 loading={false}
                                 isDisabled={false}
@@ -147,6 +148,7 @@ export default function SignUp() {
 
                         {/* continue with gmail button */}
                         <PrimaryButton
+                            type={1}
                             label={'Continue with gmail'}
                             loading={false}
                             isDisabled={false}

@@ -25,7 +25,7 @@ export default function PrimaryButton(props) {
                     <ActivityIndicator color={COLORS.WHITE} size={'small'} />
                 </View>
                 :
-                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite]}>
+                <Text style={[Styles.notoSansMedium, Styles.colorWhite, (props.type == 1) ? [Styles.fontSize16, Styles.lineHeight22] : [Styles.fontSize12, Styles.lineHeight16]]}>
                     {props.label}
                 </Text>
             }

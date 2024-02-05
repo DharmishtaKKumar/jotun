@@ -29,7 +29,7 @@ const RESOURCES_SUB_TYPES = [
 ];
 
 export default function Learn() {
-    
+
     // navigation variable
     const navigation = useNavigation();
 
@@ -41,10 +41,10 @@ export default function Learn() {
     const _handleDropdown = (status) => {
         setResourceTypeVisible(status);
     }
-    
+
     const _selectUpSkillType = (type) => {
         let index = UP_SKILL_TYPES.findIndex(item => item == type);
-        if (index != -1)  {
+        if (index != -1) {
             setSelectedTypeIndex(index);
         }
         _handleDropdown(false);
@@ -54,12 +54,12 @@ export default function Learn() {
     const _handleResourceSubType = (index) => {
         setSelectedResourceSubTypeIndex(index);
     }
-    
+
     // Function - handling resource card
     const _handleResourceCard = () => {
         navigation.navigate('course-details');
     }
-    
+
     // Function - handling video card
     const _handleVideoCard = () => {
         navigation.navigate('course-details');
@@ -68,6 +68,11 @@ export default function Learn() {
     // Function - handling play now
     const _handlePlay = () => {
         navigation.navigate('quiz');
+    }
+
+    // Function - handle search
+    function _handleSearch() {
+        navigation.navigate('search');
     }
 
     return (
@@ -89,6 +94,7 @@ export default function Learn() {
                 overScrollMode={'never'}>
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorPrimary]}>
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={_handleSearch}
                         style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.padding12, Styles.borderRadius32, Styles.borderWidth1, Styles.borderColorPlatinum]}>
                         <Icon name={'search-normal'}
                             size={CONSTANTS.Width16}
@@ -123,7 +129,7 @@ export default function Learn() {
                             color={COLORS.WHITE}
                             style={[Styles.marginLeft8]} />
                     </TouchableOpacity>
-                    
+
                     <Dropdown visible={resourceTypeVisible}
                         options={UP_SKILL_TYPES}
                         defaultIndex={selectedTypeIndex}
