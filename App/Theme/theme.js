@@ -1031,6 +1031,9 @@ export default StyleSheet.create({
 	marginRight11: {
 		...BASE.marginRight11
 	},
+	marginRight12: {
+		...BASE.marginRight12
+	},
 	marginRight16: {
 		...BASE.marginRight16
 	},

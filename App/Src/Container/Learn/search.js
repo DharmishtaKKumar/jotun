@@ -36,6 +36,12 @@ export default function Search() {
         _getRecentSearchData();
     }, []);
 
+    // get initial recent search data 
+    useEffect(() => {
+        _getRecentSearchData();
+    }, [searchActive]);
+
+
 
     // useState variables
     const [searchValue, setSearchValue] = useState('');
@@ -48,8 +54,8 @@ export default function Search() {
     async function _getRecentSearchData() {
         var recent_search_data = await EncryptedStorage.getItem('@RECENT_SEARCH');
         if (recent_search_data != null) {
-            console.log('data is null');
-            setRecentSearchData(recent_search_data);
+            console.log('data is null', recent_search_data);
+            setRecentSearchData(JSON.parse(recent_search_data));
         }
     }
 
@@ -66,24 +72,14 @@ export default function Search() {
 
     // Function - handle search
     async function _handleSearch() {
-
         setSearchActive(!searchActive);
-        console.log('handle search', recentSearchData);
-        
-
-        // if (recentSearchData.length == 0) {
-        //     console.log('print 1');
-        //     let new_search = ['sales', 'skill development'];
-        //     let string = JSON.stringify(new_search);
-        //     await EncryptedStorage.setItem('@RECENT_SEARCH', string);
-        // } else {
-        //     var new_data = recentSearchData;
-        //     console.log('new data :;=>', new_data);
-        //     new_data.push('top selling');
-        //     console.log('new_arry ::=>', new_data);
-        // }
-
-        
+        var new_data = recentSearchData;
+        if (searchActive) {
+            new_data.push(searchValue);
+            console.log('new user data ::=>', new_data);
+            console.log('active data ::=>');
+            await EncryptedStorage.setItem('@RECENT_SEARCH', JSON.stringify(new_data));
+        }
     }
 
     // Function - handle popular search
@@ -92,18 +88,18 @@ export default function Search() {
         console.log('search data ::=>', data);
     }
 
-    // Function -  handle clear all
-    function _handleClearAll() {
-
-
+    // Function - handle clear all recent search 
+    async function _handleClearAll() {
+        setRecentSearchData([]);
+        var new_data = await EncryptedStorage.removeItem('@RECENT_SEARCH');
+        console.log('remove all button is working', new_data);
+        _getRecentSearchData();
     }
 
     // Function - handle recent search
     function _handleRecentSearch() {
 
     }
-
-
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
@@ -179,37 +175,42 @@ export default function Search() {
                                         })
                                     }
                                 </View>
-
-                                {/* recent search */}
-                                <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexEnd, Styles.marginTop16]}>
-                                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                        Recent searches
-                                    </Text>
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={_handleClearAll}>
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLogoRed]}>
-                                            Clear all
-                                        </Text>
-                                    </TouchableOpacity>
+                                <View>
+                                    {
+                                        (recentSearchData.length > 0) &&
+                                        <View>
+                                            <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexEnd, Styles.marginTop16]}>
+                                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                                    Recent searches
+                                                </Text>
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={_handleClearAll}>
+                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLogoRed]}>
+                                                        Clear all
+                                                    </Text>
+                                                </TouchableOpacity>
+                                            </View>
+                                            <View>
+                                                {recentSearchData.map((item) => {
+                                                    return (
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexEnd, Styles.paddingTop16]}
+                                                            onPress={_handleRecentSearch}>
+                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                                                {item}
+                                                            </Text>
+                                                            <Icon name={'link'}
+                                                                size={CONSTANTS.Width16}
+                                                                color={COLORS.DARK_JUNGLE_GREEN} />
+                                                        </TouchableOpacity>
+                                                    );
+                                                })}
+                                            </View>
+                                        </View>
+                                    }
                                 </View>
 
-                                {/* recent search list */}
-                                {
-                                    RECENT_SEARCH_DATA.map((item) => {
-                                        return (
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexEnd, Styles.paddingTop16]}
-                                                onPress={_handleRecentSearch}>
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                    {item}
-                                                </Text>
-                                                <Icon name={'link'}
-                                                    size={CONSTANTS.Width16}
-                                                    color={COLORS.DARK_JUNGLE_GREEN} />
-                                            </TouchableOpacity>
-                                        )
-                                    })
-                                }
+
                             </Fragment>
                             :
                             <Fragment>
@@ -244,6 +245,6 @@ export default function Search() {
 
                 </View>
             </ScrollView>
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }
