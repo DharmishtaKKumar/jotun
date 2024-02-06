@@ -1,0 +1,209 @@
+/**
+ * File : faq.js
+ * Description: faq's screen
+ * Author URI : https://evoqins.com
+ * Integrations: NA
+ * Version: 1.1
+ */
+
+import React, { useState } from "react";
+import { View, Text, SafeAreaView, StatusBar, ScrollView, TouchableOpacity, FlatList } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+
+// manual imports
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { Statusbar } from "../../Components/StatusBar";
+import { Chip, CustomNavigation } from "../../Components/Other";
+import { SearchInput } from "../../Components/FormElements";
+
+const FAQS = [
+    {
+        question: 'What does Lorem mean?',
+        answer: 'Lorem ipsum dolor sit amet, consectetur adipisici elit is dummy text that is not meant to mean anything. It is used as a placeholder in magazine layouts, for example, in order to give an impression of the finished document. The text is intentionally unintelligible so that the viewer is not.',
+        id: 1
+    },
+    {
+        question: 'How do I provide feedback or help?',
+        answer: 'Lorem ipsum dolor sit amet, consectetur adipisici elit is dummy text that is not meant to mean anything. It is used as a placeholder in magazine layouts, for example, in order to give an impression of the finished document. The text is intentionally unintelligible so that the viewer is not.',
+        id: 1
+    },
+    {
+        question: 'What does Lorem mean?',
+        answer: 'Lorem ipsum dolor sit amet, consectetur adipisici elit is dummy text that is not meant to mean anything. It is used as a placeholder in magazine layouts, for example, in order to give an impression of the finished document. The text is intentionally unintelligible so that the viewer is not.',
+        id: 4
+    },
+    {
+        question: 'How do I provide feedback or help?',
+        answer: 'Lorem ipsum dolor sit amet, consectetur adipisici elit is dummy text that is not meant to mean anything. It is used as a placeholder in magazine layouts, for example, in order to give an impression of the finished document. The text is intentionally unintelligible so that the viewer is not.',
+        id: 1
+    },
+    {
+        question: 'What does Lorem mean?',
+        answer: 'Lorem ipsum dolor sit amet, consectetur adipisici elit is dummy text that is not meant to mean anything. It is used as a placeholder in magazine layouts, for example, in order to give an impression of the finished document. The text is intentionally unintelligible so that the viewer is not.',
+        id: 2
+    },
+    {
+        question: 'How do I provide feedback or help?',
+        answer: 'Lorem ipsum dolor sit amet, consectetur adipisici elit is dummy text that is not meant to mean anything. It is used as a placeholder in magazine layouts, for example, in order to give an impression of the finished document. The text is intentionally unintelligible so that the viewer is not.',
+        id: 2
+    },
+    {
+        question: 'What does Lorem mean?',
+        answer: 'Lorem ipsum dolor sit amet, consectetur adipisici elit is dummy text that is not meant to mean anything. It is used as a placeholder in magazine layouts, for example, in order to give an impression of the finished document. The text is intentionally unintelligible so that the viewer is not.',
+        id: 3
+    },
+    {
+        question: 'How do I provide feedback or help?',
+        answer: 'Lorem ipsum dolor sit amet, consectetur adipisici elit is dummy text that is not meant to mean anything. It is used as a placeholder in magazine layouts, for example, in order to give an impression of the finished document. The text is intentionally unintelligible so that the viewer is not.',
+        id: 3
+    },
+];
+
+const FAQ_TYPES = [
+    {
+        id: null,
+        title: 'All'
+    },
+    {
+        id: 1,
+        title: 'Getting Started'
+    },
+    {
+        id: 2,
+        title: 'Features & Modules'
+    },
+    {
+        id: 3,
+        title: 'Progress tracking'
+    },
+    {
+        id: 4,
+        title: 'Greetings'
+    },
+];
+
+export default function FAQ(props) {
+
+    // navigation variable
+    const navigation = useNavigation();
+
+    // useState variables
+    const [searchValue, setSearchValue] = useState('');
+    const [searchActive, setSearchActive] = useState(false);
+    const [focusId, setFocusId] = useState('');
+    const [faqsData, setFaqsData] = useState(FAQS);
+    const [selectedType, setSelectedType] = useState(null);
+
+    // Function - text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    }
+
+    // Function - text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
+    // Function - handle search
+    async function _handleSearch() {
+        setSearchActive(!searchActive);
+    }
+
+    // Function - handling faq detail navigation
+    const _handleFaqDetail = (index) => {
+        navigation.navigate('faq-detail', { data: faqsData[index] });
+    }
+
+    // Function - handling faq type change
+    const _handleFAQTypeChange = (id) => {
+        setSelectedType(id);
+        if (id == null) {
+            setFaqsData(FAQS);
+        } else {
+            setFaqsData(FAQS.filter((item) => item.id == id));
+        }
+    }
+
+    return (
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+            forceInset={CONSTANTS.forceInset}>
+
+            {/* status bar */}
+            <Statusbar barStyle={'light-content'}
+                backgroundColor={'transparent'} />
+
+            {/* header tab */}
+            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            <CustomNavigation title={'FAQ'} />
+
+            <ScrollView showsVerticalScrollIndicator={false}
+                bounces={false}
+                keyboardShouldPersistTaps={'always'}
+                style={[Styles.fullHeight]}
+                contentContainerStyle={[Styles.flexGrowOne]}
+                overScrollMode={'never'}>
+
+                <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
+
+                    {/* search input */}
+                    <SearchInput type={2}
+                        id={'search'}
+                        placeholder={'Search by your queries'}
+                        value={searchValue}
+                        focusId={focusId}
+                        active={searchActive}
+                        onFocus={() => _onFocusAnimation('search')}
+                        onEndEditing={() => _onBlurAnimation()}
+                        onSubmitEditing={_handleSearch}
+                        onChangeText={value => setSearchValue(value)} />
+
+                    <View style={[Styles.height64]} />
+                </View>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
+
+                    <View style={[Styles.marginBottom24]}>
+                        <FlatList data={FAQ_TYPES}
+                            bounces={false}
+                            overScrollMode={'never'}
+                            horizontal={true}
+                            showsHorizontalScrollIndicator={false}
+                            keyExtractor={(item, index) => `key_${index}`}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <Chip type={2}
+                                        item={item.title}
+                                        isActive={item.id == selectedType}
+                                        isDisabled={false}
+                                        onPress={() => _handleFAQTypeChange(item.id)} />
+                                )
+                            }} />
+                    </View>
+
+                    <FlatList data={faqsData}
+                        bounces={false}
+                        overScrollMode={'never'}
+                        keyboardShouldPersistTaps={'always'}
+                        showsVerticalScrollIndicator={false}
+                        keyExtractor={(item, index) => `key_${index}`}
+                        ItemSeparatorComponent={() => <View style={[Styles.marginBottom8]} />}
+                        renderItem={({ item, index }) => {
+                            return (
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _handleFaqDetail(index)}
+                                    style={[Styles.borderRadius8, Styles.borderWidth1, Styles.borderColorLightGrey, Styles.padding10, Styles.rowCenter, Styles.spaceBetween]}>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                        {item.question}
+                                    </Text>
+
+                                    <Icon name={'arrow'}
+                                        size={CONSTANTS.Width16}
+                                        color={COLORS.BALTIC_SEA}
+                                        style={[Styles.transForm180]} />
+                                </TouchableOpacity>
+                            )
+                        }} />
+                </View>
+            </ScrollView>
+        </SafeAreaView>
+    )
+}

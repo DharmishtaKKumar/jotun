@@ -12,5 +12,6 @@ import SearchStore from "./search-store";
 import QuizModal from "./quiz";
 import CustomCalender from './calender'
 import LearnFilterModal from "./filter";
+import RedeemStatusModal from "./redeem-status";
 
-export { CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal };
+export { CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal };

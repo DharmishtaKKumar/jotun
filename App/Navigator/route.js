@@ -17,7 +17,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { TabElement } from "./Tab";
-import { DrawerContent } from "../Src/Container/Other";
+import { DrawerContent, FAQ, FAQDetail, Settings } from "../Src/Container/Other";
 import { CONSTANTS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
@@ -25,7 +25,7 @@ import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, Learn, Quiz, Search } from "../Src/Container/Learn";
 import { Notification, NotificationDetail } from "../Src/Container/Other";
-import { Profile, LearningStatus, Favorites } from "../Src/Container/Profile";
+import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing } from "../Src/Container/Profile";
 
 
 // import icomoon
@@ -124,7 +124,6 @@ function Tabs() {
 function LoginStack() {
     return (
         <Stack.Navigator headerShown='none'>
-
             <Stack.Screen name="login" component={Login}
                 options={{
                     headerShown: false,
@@ -231,6 +230,40 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+            <Stack.Screen name='settings'
+                component={Settings}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='faq'
+                component={FAQ}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='faq-detail'
+                component={FAQDetail}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='sales-performance'
+                component={SalesPerformance}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='coupons-redemptions'
+                component={CouponsRedemptionsListing}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
         </Stack.Navigator>
     )
 }

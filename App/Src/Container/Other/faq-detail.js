@@ -1,0 +1,103 @@
+/**
+ * File : faq-detail.js
+ * Description: faq details
+ * Author URI : https://evoqins.com
+ * Integrations: NA
+ * Version: 1.1
+ */
+
+import React, { useState } from "react";
+import { View, Text, SafeAreaView, StatusBar, ScrollView, TouchableOpacity, ImageBackground } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+
+// manual imports
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { Statusbar } from "../../Components/StatusBar";
+import { CustomNavigation } from "../../Components/Other";
+
+export default function FAQDetail(props) {
+
+    // useState variables
+    const [data, setData] = useState(props.route.params.data);
+
+    return (
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+            forceInset={CONSTANTS.forceInset}>
+
+            {/* status bar */}
+            <Statusbar barStyle={'light-content'}
+                backgroundColor={'transparent'} />
+
+            {/* header tab */}
+            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            <CustomNavigation title={'FAQ'} />
+
+            <ScrollView showsVerticalScrollIndicator={false}
+                bounces={false}
+                keyboardShouldPersistTaps={'always'}
+                style={[Styles.fullHeight]}
+                contentContainerStyle={[Styles.flexGrowOne]}
+                overScrollMode={'never'}>
+
+                <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
+                </View>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
+
+                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                        {data.question}
+                    </Text>
+
+                    <View style={[Styles.marginTop16, Styles.marginBottom32]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                            {data.answer}
+                        </Text>
+                    </View>
+
+
+                    <ImageBackground source={require('../../../Assets/images/quiz-bg.png')}
+                        style={[Styles.fullWidth]}
+                        imageStyle={[Styles.borderRadius16, Styles.backgroundColorSoftPeach, { tintColor: COLORS.GEYSER, opacity: 0.66 }]}>
+                        <View style={[Styles.padding16]}>
+                            <View style={[Styles.rowCenter, Styles.backgroundColorPeriwinkleGrey, Styles.paddingHorizontal10, Styles.paddingVertical5, Styles.borderRadius42, Styles.alignSelfFlexStart, Styles.marginBottom16]}>
+                                <Icon name={'message-question'}
+                                    size={CONSTANTS.Width16}
+                                    color={COLORS.BALTIC_SEA}
+                                    style={[Styles.marginRight4]} />
+                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                    Need more help?
+                                </Text>
+                            </View>
+
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                Can't find an answer to your question? Our support team is ready to assist you.
+                            </Text>
+
+                            <View style={[Styles.rowCenter, Styles.marginTop16]}>
+                                <View style={[Styles.heightWidth24, Styles.center, Styles.borderRadius5, Styles.backgroundColorFog, Styles.marginRight8]}>
+                                    <Icon name={'sms'}
+                                        size={CONSTANTS.Width18}
+                                        color={COLORS.BALTIC_SEA} />
+                                </View>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                    support@jotun.com
+                                </Text>
+                            </View>
+
+                            <View style={[Styles.rowCenter, Styles.marginTop4]}>
+                                <View style={[Styles.heightWidth24, Styles.center, Styles.borderRadius5, Styles.backgroundColorFog, Styles.marginRight8]}>
+                                    <Icon name={'call-calling'}
+                                        size={CONSTANTS.Width18}
+                                        color={COLORS.BALTIC_SEA} />
+                                </View>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                    1800-123-456
+                                </Text>
+                            </View>
+                        </View>
+                    </ImageBackground>
+                </View>
+            </ScrollView>
+        </SafeAreaView>
+    )
+}

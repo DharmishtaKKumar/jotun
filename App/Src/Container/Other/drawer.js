@@ -18,20 +18,15 @@ import { AuthContext } from "../../../Navigator/route";
 
 export default function DrawerContent({ navigation }) {
 
-    
-
     // useContext variable
     const { signOut } = useContext(AuthContext);
 
     // drawer open variable
     const isDrawerOpen = useDrawerStatus() === 'open';
 
-
     // useRef variable
     const scrollRef = useRef(null);
 
-    // useState variables
-    const [navigationId, setNavigationId] = useState("");
 
     // scroll to top
     useEffect(() => {
@@ -143,24 +138,20 @@ export default function DrawerContent({ navigation }) {
                                 navigationId={'home'}
                                 icon={'home'} />
 
-
                             {/* profile */}
                             <DrawerItem label={'Profile'}
                                 navigationId={'profile'}
                                 icon={'profile'} />
-
 
                             {/* learn with us */}
                             <DrawerItem label={'Learn with us'}    //? commented for production
                                 navigationId={'learnwithus'}
                                 icon={'learn-with-us'} />
 
-
                             {/* my points */}
                             <DrawerItem label={'My points'}
                                 navigationId={'mypoints'}
                                 icon={'cup'} />
-
 
                             {/* Favorites */}
                             <DrawerItem label={'Favorites '}
@@ -169,9 +160,8 @@ export default function DrawerContent({ navigation }) {
 
                             {/* Sales performance */}
                             <DrawerItem label={'Sales performance '}
-                                navigationId={'salesperformance '}
+                                navigationId={'sales-performance'}
                                 icon={'sales'} />
-
 
                             {/* Jotun news  */}
                             <DrawerItem label={'Jotun news'}
@@ -180,9 +170,8 @@ export default function DrawerContent({ navigation }) {
 
                             {/* Redemption  */}
                             <DrawerItem label={'Redemption'}
-                                navigationId={'Redemption'}
+                                navigationId={'coupons-redemptions'}
                                 icon={'redemption'} />
-
 
                             {/* Settings  */}
                             <DrawerItem label={'Settings'}
@@ -199,8 +188,8 @@ export default function DrawerContent({ navigation }) {
 
                         <View style={[Styles.marginTop32]}>
                             {/* About us */}
-                            <DrawerItem label={'FAQ '}
-                                navigationId={'faq '}
+                            <DrawerItem label={'FAQ'}
+                                navigationId={'faq'}
                                 icon={'faq'} />
 
                             {/* Support  */}
