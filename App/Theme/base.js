@@ -997,6 +997,9 @@ export default StyleSheet.create({
 	marginRight11: {
 		marginRight: CONSTANTS.Width11
 	},
+	marginRight12: {
+		marginRight: CONSTANTS.Width12
+	},
 	marginRight16: {
 		marginRight: CONSTANTS.Width16
 	},
