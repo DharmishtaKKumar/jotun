@@ -12,5 +12,7 @@ import ResourcesCard from "./resources";
 import PendingCourseCard from "./pending-course";
 import VideoCard from "./video";
 import NotificationCard from "./notification";
+import CouponCard from "./coupon";
+import RedemptionHistoryCard from "./redemption-history";
 
-export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, VideoCard, NotificationCard };
+export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, VideoCard, NotificationCard, CouponCard, RedemptionHistoryCard };

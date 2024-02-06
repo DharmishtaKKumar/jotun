@@ -10,6 +10,8 @@
 import Profile from "./profile";
 import LearningStatus from "./learning-status";
 import Favorites from "./favourites";
+import SalesPerformance from "./sales-performance";
+import CouponsRedemptionsListing from "./coupons";
 
-export { Profile, LearningStatus, Favorites };
+export { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing };
 

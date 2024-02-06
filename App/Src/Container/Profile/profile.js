@@ -195,7 +195,7 @@ export default function Profile() {
 
                 {/* profile detail */}
                 <View style={[Styles.backgroundColorPrimary, Styles.center]}>
-                    <View style={[Styles.heightWidth104]}>
+                    <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
                         {/* user profile image */}
                         <Image source={require('../../../Assets/images/user-profile.png')}
                             resizeMode="contain"
@@ -208,8 +208,6 @@ export default function Profile() {
                                     size={CONSTANTS.Width16}
                                     color={COLORS.BLACK} />
                             </View>
-
-
                         </TouchableOpacity>
                     </View>
 
@@ -219,7 +217,7 @@ export default function Profile() {
                     </Text>
 
                     {/* user email and phone number */}
-                    <View style={[Styles.row]}>
+                    <View style={[Styles.row, Styles.marginTop4, Styles.marginBottom8]}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite, Styles.marginRight4]}>
                             johnmarcus@gmail.com
                         </Text>
@@ -351,6 +349,8 @@ export default function Profile() {
                                 </View>
                             </View>
                     }
+                    
+                    <View style={[Styles.height64]} />
                 </View>
             </ScrollView>
         </SafeAreaView >
