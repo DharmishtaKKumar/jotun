@@ -191,7 +191,10 @@ export default function Home() {
                 <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
 
                     {/* sales performance */}
-                    <SalesPerformanceCard />
+                    <View style={[Styles.padding16]}>
+                        <SalesPerformanceCard label={'My sales performance'}
+                            type={1} />
+                    </View>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginBottom16, Styles.marginTop8, Styles.paddingHorizontal16]}>
                         <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>

@@ -56,6 +56,10 @@ var COLOUR = {
 	'CARMINE_PINK':'#E64649',
 	'WHITE_SMOKE':'#F5F5F5',
 	'EARLY_DAWN':'#FFF8EB',
+	'FOG':'#D6D5FF',
+	'LIGHT_GREY':'#D9D9D9',
+	'OASIS':'#FDEECD',
+	'WATER':'#EFF3FF',
 
 	'BLUR': 'rgba(0,0,0,0.5)',
 }

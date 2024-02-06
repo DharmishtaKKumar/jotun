@@ -1,29 +1,45 @@
 /**
- * File :index.js
- * Description: index file for card components
+ * File :sales-performance.js
+ * Description: sales performance card
  * Author URI : https://evoqins.com
  * Integrations:NA
  * Version:1.1
 */
 
-import React, { useState } from 'react';
+import React, { useState, Fragment } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 
 export default function SalesPerformanceCard(props) {
+    
+    // navigation variable
+    const navigation = useNavigation();
+    
+    // Function - handling navigation
+    const _hanldeSeeAll = () => {
+        navigation.navigate('sales-performance');
+    }
+    
     return (
-        <View style={[Styles.padding16]}>
+        <Fragment>
             <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginBottom16]}>
                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                    My sales performance
+                    {props.label}
                 </Text>
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed]}>
-                        See all
-                    </Text>
-                </TouchableOpacity>
+
+                {
+                    props.type == 1 && (
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _hanldeSeeAll()}>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed]}>
+                                See all
+                            </Text>
+                        </TouchableOpacity>
+                    )
+                }
             </View>
 
             <View style={[Styles.backgroundColorSoftPeach, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
@@ -70,6 +86,6 @@ export default function SalesPerformanceCard(props) {
                     </View>
                 </View>
             </View>
-        </View>
+        </Fragment>
     )
 }

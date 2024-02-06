@@ -35,7 +35,7 @@ function CustomCalender(props) {
         console.log('min data new ::=>',props.minDate);
     }, [props.minDate]);
 
-    // programmetically selecting the date if the selected date is available
+    // programmatically selecting the date if the selected date is available
     useEffect(() => {
         var date = props.dateSelected;
         console.log(dateSelected)

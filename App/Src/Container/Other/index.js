@@ -10,6 +10,9 @@
 import DrawerContent from "./drawer";
 import Notification from "./notification";
 import NotificationDetail from "./notification-detail";
+import Settings from "./settings";
+import FAQ from "./faq";
+import FAQDetail from "./faq-detail";
 
-export { DrawerContent, Notification, NotificationDetail }
+export { DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail };
 
