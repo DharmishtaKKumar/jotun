@@ -106,6 +106,11 @@ export default function FAQ(props) {
 
     // Function - handle search
     async function _handleSearch() {
+        if (searchActive) {
+            setSearchValue('');
+        } else {
+            console.log('call api');
+        }
         setSearchActive(!searchActive);
     }
 

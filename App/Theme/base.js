@@ -1003,6 +1003,9 @@ export default StyleSheet.create({
 	marginRight8: {
 		marginRight: CONSTANTS.Width8
 	},
+	marginRight10: {
+		marginRight: CONSTANTS.Width10
+	},
 	marginRight11: {
 		marginRight: CONSTANTS.Width11
 	},
@@ -2459,6 +2462,11 @@ export default StyleSheet.create({
 	},
 	minWidth102: {
 		minWidth: CONSTANTS.Width102
-	}
+	},
+	
+	// minimum heights
+	minHeight178: {
+		minHeight: CONSTANTS.Width178
+	},
 
 })

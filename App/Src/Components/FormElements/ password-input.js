@@ -41,7 +41,7 @@ export default function PasswordInput(props) {
             {/* phone text input */}
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth2, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16]}>
 
-                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48]}
+                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48]}
                     placeholder={placeholder}
                     autoCorrect={false}
                     spellCheck={false}
@@ -61,14 +61,14 @@ export default function PasswordInput(props) {
                     placeholderTextColor={COLORS.BOULDER}
                     cursorColor={COLORS.DARK_JUNGLE_GREEN}
                     onFocus={() => onFocus(id)}
-                    onBlur={onBlur()}
+                    onBlur={() => onBlur()}
                     onChangeText={onChangeText}
                     onSubmitEditing={onSubmitEditing}
                 />
                 <TouchableOpacity onPress={_handleSecureInput}>
                     <Icon name={'eye-slash'}
                         size={CONSTANTS.Width16}
-                        color={COLORS.DARK_JUNGLE_GREEN} />        
+                        color={COLORS.DARK_JUNGLE_GREEN} />
                 </TouchableOpacity>
 
             </View>
@@ -76,17 +76,17 @@ export default function PasswordInput(props) {
             {/* error */}
             {props.hideError ?
                 null :
-                <View style={[Styles.height20, Styles.marginTop4,Styles.marginBottom16]}>
+                <View style={[Styles.height20, Styles.marginTop4, Styles.marginBottom16]}>
                     {
                         (error != undefined && error.length != 0) &&
                         <View style={[Styles.row, Styles.alignItemsCenter]}>
-                         {/* danger icon */}
+                            {/* danger icon */}
                             <Icon name={'danger'}
                                 size={CONSTANTS.Width16}
                                 color={COLORS.LOGO_RED} />
-                                
+
                             {/* error message */}
-                            <Text style={[Styles.flexOne,Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed,Styles.marginTop4,Styles.marginLeft4]}
+                            <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
                                 numberOfLines={1}>
                                 {error}
                             </Text>

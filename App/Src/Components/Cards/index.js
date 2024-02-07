@@ -14,5 +14,6 @@ import VideoCard from "./video";
 import NotificationCard from "./notification";
 import CouponCard from "./coupon";
 import RedemptionHistoryCard from "./redemption-history";
+import NewsCard from "./news";
 
-export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, VideoCard, NotificationCard, CouponCard, RedemptionHistoryCard };
+export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, VideoCard, NotificationCard, CouponCard, RedemptionHistoryCard, NewsCard };

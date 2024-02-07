@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
@@ -99,6 +99,7 @@ export default function SignUp() {
 
                     {/* auth banner */}
                     <AuthBanner bannerTitle={`Enter the gateway ${"\n"}to possibilities`} />
+
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
 
                         {/* phone input */}
@@ -128,8 +129,7 @@ export default function SignUp() {
 
                         {/* primary  sign up button */}
                         <View style={[Styles.marginTop135]}>
-                            <PrimaryButton
-                                type={1}
+                            <PrimaryButton type={1}
                                 label={'Sign up with phone'}
                                 loading={false}
                                 isDisabled={false}
@@ -147,8 +147,7 @@ export default function SignUp() {
 
 
                         {/* continue with gmail button */}
-                        <PrimaryButton
-                            type={1}
+                        <PrimaryButton type={1}
                             label={'Continue with gmail'}
                             loading={false}
                             isDisabled={false}
@@ -157,7 +156,8 @@ export default function SignUp() {
 
                         {/* login with email Button */}
 
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} >
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => navigation.navigate('login')}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
                                 I have an account?
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
@@ -165,9 +165,7 @@ export default function SignUp() {
                                 </Text>
                             </Text>
                         </TouchableOpacity>
-
                     </View>
-
                 </ScrollView>
             </KeyboardAvoidingView>
         </SafeAreaView >

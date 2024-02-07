@@ -1028,6 +1028,9 @@ export default StyleSheet.create({
 	marginRight8: {
 		...BASE.marginRight8
 	},
+	marginRight10: {
+		...BASE.marginRight10
+	},
 	marginRight11: {
 		...BASE.marginRight11
 	},
@@ -2452,6 +2455,7 @@ export default StyleSheet.create({
 		...BASE.left16
 	},
 
+	// minimum widths
 	minWidth20: {
 		...BASE.minWidth20
 	},
@@ -2466,6 +2470,11 @@ export default StyleSheet.create({
 	},
 	minWidth102: {
 		...BASE.minWidth102
+	},
+	
+	// minimum heights
+	minHeight178: {
+		...BASE.minHeight178
 	},
 
 })

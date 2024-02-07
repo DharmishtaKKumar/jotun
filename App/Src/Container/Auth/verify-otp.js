@@ -8,7 +8,7 @@
 
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
@@ -17,7 +17,6 @@ import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { OTPInput } from "../../Components/FormElements";
-import { DrawerContentScrollView } from "@react-navigation/drawer";
 
 export default function VerifyOtp(props) {
 
@@ -51,11 +50,12 @@ export default function VerifyOtp(props) {
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
-        if (status == true) {
-            setOtp(data);
-        } else {
-            setOtp('')
-        }
+        setOtp(data);
+        // if (status == true) {
+
+        // } else {
+        //     setOtp('')
+        // }
     }
 
     // verify code/otp handle button function 
@@ -67,11 +67,11 @@ export default function VerifyOtp(props) {
             Keyboard.dismiss();
             console.log('flow type ::=>', flowType);
             if (flowType == 'login') {
-                navigation.navigate('signUp');
+                navigation.replace('signUp');
             } else if (flowType == 'signup') {
-                navigation.navigate('completeProfile', { flow_type: 'signup' });
+                navigation.replace('completeProfile', { flow_type: 'signup' });
             } else {
-                navigation.navigate('setPassword', { flow_type: 'forgot_password' });
+                navigation.replace('setPassword', { flow_type: 'forgot_password' });
             }
         }
     }
@@ -94,7 +94,7 @@ export default function VerifyOtp(props) {
                 backgroundColor={'transparent'}
                 translucent={true} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne]}>
 
                 <ScrollView
@@ -128,10 +128,10 @@ export default function VerifyOtp(props) {
                     </View>
                 </ScrollView>
             </KeyboardAvoidingView>
+
             {/* verify code  Button */}
             <View style={[Styles.marginHorizontal16, Styles.marginBottom16]}>
-                <PrimaryButton
-                    type={1}
+                <PrimaryButton type={1}
                     label={'Verify code'}
                     loading={false}
                     isDisabled={false}
