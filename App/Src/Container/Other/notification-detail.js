@@ -38,7 +38,7 @@ export default function NotificationDetail() {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.height64, Styles.backgroundColorPrimary]} />
+                <View style={[Styles.height36, Styles.backgroundColorPrimary]} />
 
 
                 {/* notification data */}

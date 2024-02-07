@@ -9,14 +9,13 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { View, Text, TouchableOpacity, SafeAreaView, StatusBar, ScrollView } from "react-native";
-import { GiftedChat, InputToolbar, Send, Composer, Bubble, UserAvatar, Avatar, Actions } from 'react-native-gifted-chat'
+import { GiftedChat, InputToolbar, Send, Composer, Bubble } from '../../Plugins/GiftedChat';
 
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
-import { Image } from "react-native-svg";
 
 
 export default function Chat() {
@@ -24,7 +23,6 @@ export default function Chat() {
     // useState variable
     const [messages, setMessages] = useState('');
     const [textMessage, setTextMessage] = useState('');
-
 
     // initial set chat data
     useEffect(() => {
@@ -41,7 +39,6 @@ export default function Chat() {
         ])
     }, []);
 
-
     // Function - handle message
     const _handleMessage = useCallback((messages = []) => {
         setMessages((previousMessages) => GiftedChat.append(previousMessages, messages))
@@ -53,13 +50,13 @@ export default function Chat() {
         return (
             <InputToolbar
                 {...props}
-                containerStyle={[Styles.backgroundColorWhite, Styles.borderWidth1, Styles.borderColorPlatinum, Styles.borderRadius32]}
+                containerStyle={[Styles.backgroundColorWhite, Styles.borderWidth1, Styles.borderColorPlatinum, Styles.borderRadius32, Styles.marginHorizontal16, Styles.marginBottom16]}
             />
-
         );
     };
     // INLINE COMPONENT - Custom send button of chat
     const CustomSendButton = (props) => {
+        // console.log('value of props ::=>', props);
         return (
             <Send {...props}
                 containerStyle={{ borderWidth: 0 }}>
@@ -68,8 +65,10 @@ export default function Chat() {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     style={[Styles.fullHeight, Styles.Width40, Styles.center]}
                     onPress={() => {
-                        setTextMessage('');
-                        _handleMessage(props);
+                        if (textMessage.length != 0) {
+                            setTextMessage('');
+                            _handleMessage(props);
+                        }
                     }} >
                     <Icon name={'send'}
                         size={CONSTANTS.Width16}
@@ -93,71 +92,18 @@ export default function Chat() {
         return (
             <Bubble
                 {...props}
-                // containerStyle={{
-                //     right: {
-                //         flex:1,
-                //         flexDirection:'column',
-                //         borderWidth: 1, position: 'absolute',
-                //         left:0
-                //     }
-                // }}
+                containerStyle={{ marginBottom: 8 }}
                 textStyle={{
                     right: { fontFamily: 'NotoSans-Medium', fontSize: 12, lineHeight: 16, color: '#FFFFFF', paddingHorizontal: 16, paddingVertical: 6 },
                     left: { fontFamily: 'NotoSans-Regular', fontSize: 12, lineHeight: 16, color: '#212121', paddingHorizontal: 16, paddingVertical: 6 }
                 }}
                 wrapperStyle={{
-                    right: { backgroundColor: '#213366', borderTopLeftRadius: 24, borderTopRightRadius: 24, borderBottomLeftRadius: 24, borderBottomRightRadius: 0 },
+                    right: { backgroundColor: '#213366', borderTopLeftRadius: 24, borderTopRightRadius: 24, borderBottomLeftRadius: 24, borderBottomRightRadius: 0, },
                     left: { backgroundColor: '#F5F5F5', borderTopLeftRadius: 24, borderTopRightRadius: 24, borderBottomLeftRadius: 0, borderBottomRightRadius: 24, borderColor: '#E02126', borderWidth: 0.25 },
                 }}
             />
         )
-
     }
-
-    const CustomAvatar = (props) => {
-        console.log('custom avatar ::=>', props)
-        return (
-            <Avatar
-                {...props}
-            />
-        )
-    }
-
-
-    const renderAvatar = (props, avatarUrl) => {
-        console.log('avatarUrl ::=>', avatarUrl);
-        if (avatarUrl) {
-            return (
-                <Image
-                    source={require('../../../Assets/images/uk.png')}
-                    style={{
-                        width: 40,  // Set the desired width
-                        height: 40, // Set the desired height
-                        borderRadius: 7, // Adjust border radius as needed
-                        marginRight: 0,  // Add any additional styling here
-                    }}
-                />
-            );
-        }
-        return null;
-    };
-
-    // Function - image picker
-    function renderActions(props) {
-        return (
-            <Actions
-                {...props}
-                // options={{
-                //     ['Send Image']: handlePickImage,
-                // }}
-                icon={() => (
-                    <Icon name={'home'} size={28} color={COLORS.RED} />
-                )}
-                onSend={args => console.log(args)}
-            />
-        )
-    }
-
 
     return (
         <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
@@ -183,15 +129,16 @@ export default function Chat() {
 
 
                 {/* chat container */}
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, Styles.marginBottom86, { marginTop: -32 }]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginBottom86, { marginTop: -32 }]}>
 
-                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.padding16,]}>
                         Chat with admin
                     </Text>
 
                     <GiftedChat
-                        text={textMessage}
 
+                        textInputStyle={{ color: 'red' }}
+                        text={textMessage}
                         messages={messages}
                         placeholder='Write a message'
                         user={{
@@ -200,11 +147,10 @@ export default function Chat() {
                             avatar: require('../../../Assets/images/user-profile.png'),
                         }}
                         alwaysShowSend
-                        renderAvatarOnTop={true}
+                        renderAvatarOnTop={false}
                         autoCorrect={true}
+                        showAvatarForEveryMessage={false}
                         showUserAvatar={true}
-                        showAvatarForEveryMessage={true}
-                        imageStyle={(props) => { CustomAvatar(props) }}
                         renderInputToolbar={(props) => CustomInputToolbar(props)} // custom text input 
                         renderSend={(props) => CustomSendButton(props)} // custom send message button
                         renderComposer={(props) => CustomText(props)} // custom text input text style
@@ -212,13 +158,13 @@ export default function Chat() {
                         onInputTextChanged={(value) => {
                             setTextMessage(value);
                         }}                          // handle on change text input value
-                    // renderAvatar={(props) => renderAvatar(props, messages[0].user.avatar)}
-                    // renderActions={renderActions} for image send
-
-                    // keyboardShouldPersistTaps={'never'}
-
-                    // renderAvatar={(props) => { CustomAvatar(props) }}
-
+                        messagesContainerStyle={{ paddingHorizontal: 8 }}
+                        textInputProps={{
+                            selectionColor: '#E6E6E6',
+                            placeholderTextColor: '#797979',
+                            cursorColor: '#212121',
+                            maxLength:100,
+                        }} // text input style
                     />
 
 

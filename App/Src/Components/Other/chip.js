@@ -24,8 +24,8 @@ export default function Chip(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             disabled={props.isDisabled}
-            style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius20,
-            props.type == 1 && [, Styles.backgroundColorPeriwinkleGrey, props.icon ? [Styles.padding6, Styles.marginRight8] : [Styles.paddingHorizontal6, Styles.paddingVertical4, Styles.marginRight4]],
+            style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius48,
+            props.type == 1 && [Styles.backgroundColorPeriwinkleGrey, props.icon ? [Styles.padding6, Styles.marginRight8] : [Styles.paddingHorizontal6, Styles.paddingVertical4, Styles.marginRight4]],
             props.type == 2 && [Styles.padding8, Styles.marginRight8, props.isActive ? [Styles.backgroundColorPalePeach] : [Styles.borderWidth1, Styles.borderColorDarkPastelBlue]],
             props.type == 3 && [Styles.padding8, Styles.marginRight8, props.isActive ? [Styles.backgroundColorLogoRed] : [Styles.borderWidth1, Styles.borderColorDarkPastelBlue]]
             ]}
