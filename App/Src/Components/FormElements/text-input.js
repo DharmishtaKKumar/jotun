@@ -8,7 +8,7 @@
 
 
 import React, { Fragment } from 'react';
-import { View, Text, TextInput, TouchableOpacity } from 'react-native';
+import { View, Text, TextInput } from 'react-native';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";

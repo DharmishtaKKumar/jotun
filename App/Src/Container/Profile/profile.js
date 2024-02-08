@@ -245,7 +245,7 @@ export default function Profile() {
                     <View style={[Styles.height64]} />
                 </View>
 
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, { marginTop: -32 }]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16,Styles.paddingBottom56, { marginTop: -32 }]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.marginBottom12]}>
                         {
                             TAB_DATA.map((item, index) => {
