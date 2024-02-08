@@ -218,7 +218,7 @@ export default function ResetPassword(props) {
                             keyboardType={'default'}
                             onFocus={() => _onFocusAnimation('confirmNewPassword')}
                             onEndEditing={() => _onFocusAnimation('')}
-                            onSubmitEditing={() => confirmNewPasswordRef.current.blur()}
+                            onSubmitEditing={() => _onFocusAnimation('')}
                             onChangeText={(value) => {
                                 setConfirmNewPassword(value);
                             }} />

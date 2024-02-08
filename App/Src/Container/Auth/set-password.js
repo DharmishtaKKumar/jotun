@@ -177,9 +177,8 @@ export default function SetPassword(props) {
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
 
                         {/* password input */}
-                        <PasswordInput
-                            id={'password'}
-                            label={(flowType == 'signup') ? 'password' : 'Enter new password'}
+                        <PasswordInput id={'password'}
+                            label={(flowType == 'signup') ? 'password*' : 'Enter new password*'}
                             placeholder={'Enter your password'}
                             value={password}
                             focusId={focusId}
@@ -196,9 +195,8 @@ export default function SetPassword(props) {
                             }}
                         />
                         {/* Confirm password */}
-                        <PasswordInput
-                            id={'confirmPassword'}
-                            label={(flowType == 'signup') ? 'Confirm password' : 'Confirm new password'}
+                        <PasswordInput id={'confirmPassword'}
+                            label={(flowType == 'signup') ? 'Confirm password*' : 'Confirm new password*'}
                             placeholder={'Re-enter your password'}
                             value={confirmPassword}
                             focusId={focusId}
@@ -209,7 +207,7 @@ export default function SetPassword(props) {
                             keyboardType={'default'}
                             onFocus={() => _onFocusAnimation('confirmPassword')}
                             onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => _handleContinue()}
+                            onSubmitEditing={() => _onBlurAnimation()}
                             onChangeText={(value) => {
                                 setConfirmPassword(value);
                             }}

@@ -16,7 +16,7 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 export default function SocialLoginButton(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            style={[Styles.height48, Styles.borderRadius48, Styles.alignItemsCenter, Styles.justifyCenter, Styles.backgroundColorWhite, Styles.borderWidth1, Styles.borderColorMercury]}
+            style={[Styles.height48, Styles.borderRadius48, Styles.alignItemsCenter, Styles.justifyCenter, Styles.backgroundColorWhite, Styles.borderWidth3, Styles.borderColorMercury]}
             onPress={() => props.onPress()}
             disabled={props.isDisabled || props.loading}>
             {(props.loading) ?

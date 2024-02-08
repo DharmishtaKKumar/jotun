@@ -179,7 +179,7 @@ export default function CompleteProfile() {
 
                         {/* name input */}
                         <CustomTextInput id={'name'}
-                            label={'Name'}
+                            label={'Name*'}
                             placeholder={'Aiden Declan'}
                             value={name}
                             autoCapitalize='words'
@@ -200,16 +200,15 @@ export default function CompleteProfile() {
                             }} />
 
                         {/* date picker */}
-                        <DatePicker label={'Date of birth'}
+                        <DatePicker label={'Date of birth*'}
                             maxDate={maxDate}
                             value={dateOfBirth}
                             error={dateOfBirthError}
                             onConfirm={_handleDate} />
 
                         {/* store dropdown*/}
-                        <Dropdown
-                            value={STORE_DATA[selectedStore].name}
-                            label={'Select your store'}
+                        <Dropdown value={STORE_DATA[selectedStore].name}
+                            label={'Select your store*'}
                             placeholder={'Jotun auth dealer (Marvel paints)'}
                             error={selectedStoreError}
                             onSelection={_handleModal} />

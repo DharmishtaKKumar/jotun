@@ -18,6 +18,7 @@ import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
 import { PhoneInput, PasswordInput } from "../../Components/FormElements";
 import { AuthContext } from "../../../Navigator/route";
+import { Store } from "../../../Store";
 
 export default function Login() {
 
@@ -40,30 +41,17 @@ export default function Login() {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
 
-    //
-    useEffect(() => {
-        scrollRef.current.scrollTo({
-            x: 0,
-            y: 0, // Required
-            animated: true
-        });
-    }, [])
-
     // initial set screen
     useEffect(() => {
+        Store.dispatch({type: 'PROFILE', payload: {name: 'sam'}});
         const unsubscribe = navigation.addListener('focus', () => {
-            // The screen is focused
-            // Call any action
             scrollRef.current.scrollTo({
                 x: 0,
                 y: 0, // Required
                 animated: true
             });
-
         });
-        // Return the function to unsubscribe from the event so it gets removed on unmount
         return unsubscribe;
-
     }, [navigation]);
 
     // clear phone input error 
@@ -95,6 +83,7 @@ export default function Login() {
             setApiLoading(true);
             await EncryptedStorage.setItem('@REFRESH_TOKEN', 'refresh_token');
             signIn();
+            setApiLoading(false);
         };
     };
 
@@ -163,9 +152,8 @@ export default function Login() {
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
 
                         {/* phone input */}
-                        <PhoneInput
-                            id={'phone'}
-                            label={'Phone number'}
+                        <PhoneInput id={'phone'}
+                            label={'Phone number*'}
                             placeholder={'(250) 555-0199'}
                             value={phone}
                             focusId={focusId}
@@ -182,9 +170,8 @@ export default function Login() {
                             }} />
 
                         {/* password input */}
-                        <PasswordInput
-                            id={'password'}
-                            label={'Enter password'}
+                        <PasswordInput id={'password'}
+                            label={'Enter password*'}
                             placeholder={'Enter your password'}
                             value={password}
                             focusId={focusId}
@@ -195,7 +182,7 @@ export default function Login() {
                             keyboardType={'default'}
                             onFocus={() => _onFocusAnimation('password')}
                             onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => _handleLogin()}
+                            onSubmitEditing={() => _onBlurAnimation()}
                             onChangeText={(value) => {
                                 setPassword(value);
                             }} />
@@ -212,7 +199,7 @@ export default function Login() {
                         <View style={[Styles.marginTop57]}>
                             <PrimaryButton type={1}
                                 label={'Login'}
-                                loading={false}
+                                loading={apiLoading}
                                 isDisabled={false}
                                 onPress={_handleLogin} />
                         </View>
@@ -228,7 +215,7 @@ export default function Login() {
 
 
                         {/* login with email Button */}
-                        <SocialLoginButton label={'Continue with gmail'}
+                        <SocialLoginButton label={'Login with gmail'}
                             loading={false}
                             imageSource={require('../../../Assets/images/gmail.png')}
                             onPress={_handleGmailLogin} />
@@ -236,9 +223,9 @@ export default function Login() {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleRegister} >
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
-                                Don’t have an account?
+                                Don’t have an account?{' '}
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
-                                    {' '}Register
+                                    Register
                                 </Text>
                             </Text>
                         </TouchableOpacity>
