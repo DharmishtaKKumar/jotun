@@ -8,7 +8,7 @@
 
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView } from "react-native";
+import { View, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
@@ -82,7 +82,7 @@ export default function ForgotPassword() {
                 backgroundColor={'transparent'}
                 translucent={true} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
                 <ScrollView
@@ -113,14 +113,13 @@ export default function ForgotPassword() {
                             onSubmitEditing={() => _handleSendCode()}
                             onChangeText={(value) => {
                                 setPhone(value);
-                            }}
-                        />
+                            }} />
                     </View>
                 </ScrollView>
+
                 {/* Send code Button */}
                 <View style={[Styles.margin16]}>
-                    <PrimaryButton
-                        type={1}
+                    <PrimaryButton type={1}
                         label={'Send Code'}
                         loading={false}
                         isDisabled={false}

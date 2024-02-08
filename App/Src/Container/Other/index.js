@@ -13,6 +13,8 @@ import NotificationDetail from "./notification-detail";
 import Settings from "./settings";
 import FAQ from "./faq";
 import FAQDetail from "./faq-detail";
+import NewsListing from "./news-listing";
+import NewsDetail from "./news-detail";
 
-export { DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail };
+export { DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail };
 

@@ -6,16 +6,12 @@
  * Version:1.1
  */
 
-
 import React, { useState, useRef, useEffect, useContext } from "react";
-import { View, Text, Image, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView } from "react-native";
+import { View, Text, Image, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
 
-
-
-
-// manual import
+// manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
@@ -161,8 +157,9 @@ export default function Login() {
                     ref={scrollRef}>
 
                     {/* auth banner */}
+                    <AuthBanner bannerTitle={`Welcome back! ${"\n"}You’ve been missed.`}
+                        canGoBack={false} />
 
-                    <AuthBanner bannerTitle={`Welcome back! ${"\n"}You’ve been missed.`} />
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
 
                         {/* phone input */}
@@ -182,8 +179,7 @@ export default function Login() {
                             onSubmitEditing={() => passwordRef.current.focus()}
                             onChangeText={(value) => {
                                 setPhone(value);
-                            }}
-                        />
+                            }} />
 
                         {/* password input */}
                         <PasswordInput
@@ -202,8 +198,8 @@ export default function Login() {
                             onSubmitEditing={() => _handleLogin()}
                             onChangeText={(value) => {
                                 setPassword(value);
-                            }}
-                        />
+                            }} />
+
                         {/* forgot password text */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleForgotPassword}>
@@ -212,16 +208,13 @@ export default function Login() {
                             </Text>
                         </TouchableOpacity>
 
-
                         {/* primary  login button */}
                         <View style={[Styles.marginTop57]}>
-                            <PrimaryButton
-                                type={1}
+                            <PrimaryButton type={1}
                                 label={'Login'}
                                 loading={false}
                                 isDisabled={false}
                                 onPress={_handleLogin} />
-
                         </View>
 
                         {/* or text */}

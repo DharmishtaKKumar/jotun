@@ -17,12 +17,20 @@ import { CustomNavigation } from "../../Components/Other";
 
 export default function Settings(props) {
     
+    // navigation variable
+    const navigation = useNavigation();
+    
     // useState variables
     const [notificationsEnabled, setNotificationsEnabled] = useState(true);
     
     // Function - handling notifications switch
     const _handleNotifications = () => {
         setNotificationsEnabled(!notificationsEnabled);
+    }
+    
+    // Function - handling navigation
+    const _handleNavigation = () => {
+        navigation.navigate('reset-password');
     }
     
     return (
@@ -72,7 +80,8 @@ export default function Settings(props) {
                         </View>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.rowCenter, Styles.spaceBetween]}>
+                            style={[Styles.rowCenter, Styles.spaceBetween]}
+                            onPress={() => _handleNavigation('reset-password')}>
                             <View style={[Styles.rowCenter]}>
                                 <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorFog, Styles.marginRight16]}>
                                     <Icon name={'security-safe'}

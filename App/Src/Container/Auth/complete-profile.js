@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, KeyboardAvoidingView, ScrollView, SafeAreaView, Keyboard } from "react-native";
+import { View, KeyboardAvoidingView, ScrollView, SafeAreaView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
@@ -186,7 +186,7 @@ export default function CompleteProfile() {
                             focusId={focusId}
                             editable={true}
                             inputRef={nameRef}
-                            returnKeyType={'next'}
+                            returnKeyType={'done'}
                             keyboardType={'default'}
                             secureTextEntry={false}
                             autoCompleteType={'off'}
@@ -214,10 +214,10 @@ export default function CompleteProfile() {
                             error={selectedStoreError}
                             onSelection={_handleModal} />
                     </View>
+
                     {/* continue button */}
                     <View style={[Styles.padding16]}>
-                        <PrimaryButton
-                            type={1}
+                        <PrimaryButton type={1}
                             label={'Continue'}
                             loading={apiLoading}
                             isDisabled={false}
@@ -229,8 +229,7 @@ export default function CompleteProfile() {
             {/* store modal */}
             {
                 (showStoreModal) &&
-                <SearchStore
-                    show={showStoreModal}
+                <SearchStore show={showStoreModal}
                     data={STORE_DATA}
                     selectedId={selectedStore}
                     onClose={_handleCloseModal}

@@ -43,16 +43,20 @@ export default function AuthBanner(props) {
                             resizeMode={'contain'}
                             style={[Styles.fullHeight, Styles.fullWidth]} />
                     </View>
-                    {/* back button */}
-                    <View style={[Styles.position,Styles.left0,Styles.top8]}>
-                        <TouchableOpacity
-                            onPress={() => _handleGoBack()}>
-                            <Icon name={'arrow'}
-                                size={CONSTANTS.Width24}
-                                color={COLORS.WHITE} />
-                        </TouchableOpacity>
-                    </View>
 
+                    {/* back button */}
+                    {
+                        props.canGoBack != false && (
+                            <View style={[Styles.position, Styles.left0, Styles.top8]}>
+                                <TouchableOpacity
+                                    onPress={() => _handleGoBack()}>
+                                    <Icon name={'arrow'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.WHITE} />
+                                </TouchableOpacity>
+                            </View>
+                        )
+                    }
                 </View>
 
                 {/* auth banner title */}

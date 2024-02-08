@@ -8,7 +8,7 @@
 
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, KeyboardAvoidingView, ScrollView, Keyboard, FlatList, SafeAreaView } from "react-native";
+import { View, Text, KeyboardAvoidingView, ScrollView, Keyboard, FlatList, SafeAreaView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
@@ -85,6 +85,7 @@ export default function SetPassword(props) {
         if (valid == true) {
             Keyboard.dismiss();
             setApiLoading(true);
+            navigation.popToTop();
             navigation.navigate('login');
         };
     };
@@ -162,11 +163,10 @@ export default function SetPassword(props) {
                 backgroundColor={'transparent'}
                 translucent={true} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne]}>
 
-                <ScrollView
-                    keyboardShouldPersistTaps={'always'}
+                <ScrollView keyboardShouldPersistTaps={'always'}
                     bounces={false}
                     showsVerticalScrollIndicator={false}
                     style={[Styles.flexGrowOne]}
@@ -242,22 +242,20 @@ export default function SetPassword(props) {
                                             {item}
                                         </Text>
                                     </View>
-
                                 )
                             }} />
                     </View>
                 </ScrollView>
+
                 {/* Continue Button */}
                 <View style={[Styles.padding16]}>
-                    <PrimaryButton
-                        type={1}
+                    <PrimaryButton type={1}
                         label={'Continue'}
                         loading={false}
                         isDisabled={false}
                         onPress={_handleContinue} />
                 </View>
             </KeyboardAvoidingView>
-
         </SafeAreaView >
     )
 }

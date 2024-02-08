@@ -17,7 +17,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { TabElement } from "./Tab";
-import { DrawerContent, FAQ, FAQDetail, Settings } from "../Src/Container/Other";
+import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings } from "../Src/Container/Other";
 import { CONSTANTS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
@@ -25,7 +25,7 @@ import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, Learn, Quiz, Search } from "../Src/Container/Learn";
 import { Notification, NotificationDetail } from "../Src/Container/Other";
-import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing } from "../Src/Container/Profile";
+import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword } from "../Src/Container/Profile";
 
 
 // import icomoon
@@ -260,6 +260,27 @@ function SignIn() {
 
             <Stack.Screen name='coupons-redemptions'
                 component={CouponsRedemptionsListing}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='reset-password'
+                component={ResetPassword}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='news-listing'
+                component={NewsListing}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='news-detail'
+                component={NewsDetail}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
