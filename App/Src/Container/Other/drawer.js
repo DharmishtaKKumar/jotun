@@ -165,7 +165,7 @@ export default function DrawerContent({ navigation }) {
 
                             {/* Jotun news  */}
                             <DrawerItem label={'Jotun news'}
-                                navigationId={'jotunnews'}
+                                navigationId={'news-listing'}
                                 icon={'jotun-news'} />
 
                             {/* Redemption  */}

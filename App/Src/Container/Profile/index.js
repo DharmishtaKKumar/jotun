@@ -12,6 +12,7 @@ import LearningStatus from "./learning-status";
 import Favorites from "./favourites";
 import SalesPerformance from "./sales-performance";
 import CouponsRedemptionsListing from "./coupons";
+import ResetPassword from "./reset-password";
 
-export { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing };
+export { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword };
 
