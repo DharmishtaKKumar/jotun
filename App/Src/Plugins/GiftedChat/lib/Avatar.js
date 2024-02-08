@@ -16,7 +16,7 @@ const styles = {
             height: 24, // change image height
             width: 24,  // chnage image width
             borderRadius: 18, // chnage border radius
-            backgroundColor: 'white'
+            backgroundColor: 'transparent'
         },
     }),
     right: StyleSheet.create({
@@ -35,7 +35,7 @@ const styles = {
             height: 24, // change image height
             width: 24,  // chnage image width
             borderRadius: 18, // chnage border radius
-            backgroundColor: 'white'
+            backgroundColor: 'transparent'
         },
     }),
 };

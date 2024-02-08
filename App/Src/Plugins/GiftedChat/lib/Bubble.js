@@ -283,7 +283,8 @@ export default class Bubble extends React.Component {
                 bottomContainerStyle && bottomContainerStyle[position],
             ]}>
                 {this.renderUsername()}
-                {this.renderTime()}
+                {/* {this.renderTime()}   */}
+                {/* remove the time from messsage  */}
                 {this.renderTicks()}
               </View>
             </View>

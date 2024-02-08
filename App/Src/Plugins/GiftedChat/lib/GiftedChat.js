@@ -321,46 +321,44 @@ function GiftedChat(props) {
             return renderInputToolbar(inputToolbarProps);
         }
         return (
-            <View>
-                <InputToolbar {...inputToolbarProps} />;
-            </View>
+            <InputToolbar {...inputToolbarProps} />
         )
 
 
-    };
-    const _renderChatFooter = () => {
-        if (renderChatFooter) {
-            return renderChatFooter();
-        }
-        return null;
-    };
-    const _renderLoading = () => {
-        if (renderLoading) {
-            return renderLoading();
-        }
-        return null;
-    };
-    const contextValues = useMemo(() => ({
-        actionSheet: actionSheet || (() => { var _a; return (_a = actionSheetRef.current) === null || _a === void 0 ? void 0 : _a.getContext(); }),
-        getLocale: () => locale,
-    }), [actionSheet, locale]);
-    if (state.isInitialized === true) {
-        return (<GiftedChatContext.Provider value={contextValues}>
-            <View testID={TEST_ID.WRAPPER} style={styles.wrapper}>
-                <ActionSheetProvider ref={actionSheetRef}>
-                    <View style={styles.container} onLayout={onMainViewLayout}>
-
-                        {renderMessages()}
-                        {_renderInputToolbar()}
-
-                    </View>
-                </ActionSheetProvider>
-            </View>
-        </GiftedChatContext.Provider>);
+};
+const _renderChatFooter = () => {
+    if (renderChatFooter) {
+        return renderChatFooter();
     }
-    return (<View testID={TEST_ID.LOADING_WRAPPER} style={styles.container} onLayout={onInitialLayoutViewLayout}>
-        {_renderLoading()}
-    </View>);
+    return null;
+};
+const _renderLoading = () => {
+    if (renderLoading) {
+        return renderLoading();
+    }
+    return null;
+};
+const contextValues = useMemo(() => ({
+    actionSheet: actionSheet || (() => { var _a; return (_a = actionSheetRef.current) === null || _a === void 0 ? void 0 : _a.getContext(); }),
+    getLocale: () => locale,
+}), [actionSheet, locale]);
+if (state.isInitialized === true) {
+    return (<GiftedChatContext.Provider value={contextValues}>
+        <View testID={TEST_ID.WRAPPER} style={styles.wrapper}>
+            <ActionSheetProvider ref={actionSheetRef}>
+                <View style={styles.container} onLayout={onMainViewLayout}>
+
+                    {renderMessages()}
+                    {_renderInputToolbar()}
+
+                </View>
+            </ActionSheetProvider>
+        </View>
+    </GiftedChatContext.Provider>);
+}
+return (<View testID={TEST_ID.LOADING_WRAPPER} style={styles.container} onLayout={onInitialLayoutViewLayout}>
+    {_renderLoading()}
+</View>);
 }
 GiftedChat.propTypes = {
     messages: PropTypes.arrayOf(PropTypes.object),

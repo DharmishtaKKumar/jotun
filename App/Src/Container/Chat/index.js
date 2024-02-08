@@ -8,5 +8,6 @@
 
 // manual import
 import Chat from "./chat";
-export { Chat };
+import Example from "./example";
+export { Chat, Example };
 

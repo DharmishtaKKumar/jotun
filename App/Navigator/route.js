@@ -22,7 +22,7 @@ import { CONSTANTS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
 import { Home } from "../Src/Container/Home";
-import { Chat } from "../Src/Container/Chat";
+import { Chat, Example } from "../Src/Container/Chat";
 import { CourseDetails, Learn, Quiz, Search } from "../Src/Container/Learn";
 import { Notification, NotificationDetail } from "../Src/Container/Other";
 import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword } from "../Src/Container/Profile";
@@ -95,6 +95,14 @@ function Tabs() {
 
             <Tab.Screen name='chat'
                 component={Chat}
+                options={({ route }) => ({
+                    tabBarIcon: ({ tintColor, focused }) => (
+                        <TabElement index={1} isFocused={focused} />
+                    )
+                })} />
+
+            <Tab.Screen name='example'
+                component={Example}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
                         <TabElement index={1} isFocused={focused} />
