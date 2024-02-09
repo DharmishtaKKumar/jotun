@@ -75,7 +75,7 @@ export default function PasswordInput(props) {
             {/* error */}
             {props.hideError ?
                 null :
-                <View style={[Styles.height20, Styles.marginTop4, Styles.marginBottom16]}>
+                <View style={[Styles.height16, Styles.marginTop4, Styles.marginBottom16]}>
                     {
                         (error != undefined && error.length != 0) &&
                         <View style={[Styles.row, Styles.alignItemsCenter]}>

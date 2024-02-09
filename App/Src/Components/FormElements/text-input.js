@@ -6,7 +6,6 @@
 */
 
 
-
 import React, { Fragment } from 'react';
 import { View, Text, TextInput } from 'react-native';
 
@@ -15,7 +14,8 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
 export default function CustomTextInput(props) {
 
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, autoFocus, returnKeyType, keyboardType, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, error, focusId, inputRef, validInput } = { ...props };
+    // props variables
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, autoFocus, returnKeyType, keyboardType, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, error, focusId, inputRef } = { ...props };
 
     return (
         <Fragment>
@@ -30,7 +30,7 @@ export default function CustomTextInput(props) {
 
             {/* text input */}
             <View style={[Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorSilverSand]]}>
-                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48]}
+                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48]}
                     autoCorrect={false}
                     spellCheck={false}
                     placeholder={placeholder}
@@ -58,7 +58,7 @@ export default function CustomTextInput(props) {
             {/* error */}
             {props.hideError ?
                 null :
-                <View style={[Styles.height20, Styles.marginTop4, Styles.marginBottom16]}>
+                <View style={[Styles.height16, Styles.marginTop4, Styles.marginBottom16]}>
                     {
                         (error != undefined && error.length != 0) &&
                         <View style={[Styles.row, Styles.alignItemsCenter]}>

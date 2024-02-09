@@ -145,7 +145,7 @@ export default function OTPInput(props) {
             {/* error */}
             {props.hideError ?
                 null :
-                <View style={[Styles.height16, Styles.marginTop4, Styles.marginBottom12]}>
+                <View style={[Styles.height16, Styles.marginTop4, Styles.marginBottom16]}>
                     {
                         (props.error != undefined && props.error.length != 0) &&
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginLeft27]}>
@@ -155,7 +155,7 @@ export default function OTPInput(props) {
                                 color={COLORS.LOGO_RED} />
 
                             {/* error message */}
-                            <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
+                            <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
                                 numberOfLines={1}>
                                 {props.error}
                             </Text>

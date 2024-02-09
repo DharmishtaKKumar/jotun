@@ -2,7 +2,7 @@
  * File : complete-profile.js
  * Description: complete profile screen
  * Author URI : https://evoqins.com
- * Integrations:@react-navigation/native"
+ * Integrations: @react-navigation/native
  * Version:1.1
  */
 
@@ -57,7 +57,7 @@ export default function CompleteProfile() {
     const [nameError, setNameError] = useState('');
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
-    const [minorStatus, setMinorStatus] = useState(false);
+    // const [minorStatus, setMinorStatus] = useState(false);
     const [selectedStore, setSelectedStore] = useState(1);
     const [selectedStoreError, setSelectedStoreError] = useState('');
     const [focusId, setFocusId] = useState('');
@@ -90,7 +90,7 @@ export default function CompleteProfile() {
         let valid = _validate();
         if (valid == true) {
             Keyboard.dismiss();
-            setApiLoading(true);
+            // setApiLoading(true);
             navigation.navigate('setPassword', { flow_type: 'signup' });
         };
         // setShowStoreModal(true);
@@ -129,11 +129,11 @@ export default function CompleteProfile() {
         setDateOfBirthError('');
         setDateOfBirth(date.string);
         let age = _getAge(date.date);  // checking minor status
-        if (age < 18) {
-            setMinorStatus(true);
-        } else {
-            setMinorStatus(false);
-        }
+        // if (age < 18) {
+        //     setMinorStatus(true);
+        // } else {
+        //     setMinorStatus(false);
+        // }
     }
 
     // validate 
@@ -174,8 +174,8 @@ export default function CompleteProfile() {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`Enter the gateway ${"\n"}to possibilities`} />
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
+                    <AuthBanner bannerTitle={`Add additional information ${"\n"}about yourself`} />
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40,Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* name input */}
                         <CustomTextInput id={'name'}

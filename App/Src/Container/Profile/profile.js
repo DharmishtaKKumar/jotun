@@ -8,7 +8,7 @@
 
 
 import React, { Fragment, useState } from "react";
-import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, StatusBar, Image, FlatList, ImageBackground } from "react-native";
+import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, StatusBar, Image, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 
@@ -70,19 +70,19 @@ const POINT_EARN = [
     {
         id: 1,
         name: 'Quiz',
-        percentage: '20%',
+        percentage: 20,
         color: '#718AD1'
     },
     {
         id: 2,
         name: 'Resources',
-        percentage: '40%',
+        percentage: 40,
         color: '#4A6AC5'
     },
     {
         id: 3,
         name: 'Videos',
-        percentage: '40%',
+        percentage: 40,
         color: '#324D99'
     },
 ];
@@ -145,7 +145,7 @@ export default function Profile() {
                     return (
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => { _handleNavigation(item.navigation) }}
-                            style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.padding16, Styles.marginBottom16]}>
+                            style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.paddingLeft8, Styles.paddingTop12, Styles.paddingBottom9, Styles.paddingRight16, Styles.marginBottom8]}>
                             <Icon name={item.icon}
                                 size={CONSTANTS.Width24}
                                 color={COLORS.DARK_JUNGLE_GREEN} />
@@ -155,7 +155,7 @@ export default function Profile() {
                                     <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorPurplyBlue]}>
                                         {item.title}
                                     </Text>
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorLogoRed, Styles.paddingTop8]}>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorLogoRed, Styles.paddingTop4]}>
                                         {item.count}{' '}
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey]}>
                                             {item.status}
@@ -163,7 +163,7 @@ export default function Profile() {
                                     </Text>
                                 </View>
                                 <Icon name={'arrow'}
-                                    size={CONSTANTS.Width24}
+                                    size={CONSTANTS.Width16}
                                     color={COLORS.DARK_JUNGLE_GREEN}
                                     style={[Styles.transForm180]} />
                             </View>
@@ -194,15 +194,19 @@ export default function Profile() {
                 overScrollMode={'never'}>
 
                 {/* profile detail */}
-                <View style={[Styles.backgroundColorPrimary, Styles.center]}>
-                    <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
-                        {/* user profile image */}
-                        <Image source={require('../../../Assets/images/user-profile.png')}
-                            resizeMode="contain"
-                            style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhite]} />
-
+                <View style={[Styles.backgroundColorPrimary, Styles.center, Styles.paddingTop8]}>
+                    {/* profile image container */}
+                    <View style={[Styles.heightWidth108]}>
+                        <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
+                            {/* user profile image */}
+                            <Image source={require('../../../Assets/images/user-profile.png')}
+                                resizeMode="contain"
+                                style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhite]} />
+                        </View>
                         {/* profile edit button */}
-                        <TouchableOpacity style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite, Styles.position, Styles.bottomMinus10, Styles.right0, Styles.center]}>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite, Styles.position, Styles.bottom0, Styles.right0, Styles.center]}
+                            onPress={() => { null }}>
                             <View style={[Styles.backgroundColorWhiteSmoke, Styles.heightWidth24, Styles.borderRadius100, Styles.center]}>
                                 <Icon name={'edit'}
                                     size={CONSTANTS.Width16}
@@ -211,20 +215,21 @@ export default function Profile() {
                         </TouchableOpacity>
                     </View>
 
+
                     {/* user name */}
-                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize22, Styles.lineHeight30, Styles.colorWhite]}>
+                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize22, Styles.lineHeight30, Styles.colorWhite, Styles.marginTop8]}>
                         John Marcus
                     </Text>
 
                     {/* user email and phone number */}
-                    <View style={[Styles.row, Styles.marginTop4, Styles.marginBottom8]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4, Styles.marginBottom8]}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite, Styles.marginRight4]}>
                             johnmarcus@gmail.com
                         </Text>
 
-                        <View style={[Styles.width1, Styles.backgroundColorWhite]} />
+                        <View style={[Styles.width1, Styles.height15, Styles.backgroundColorWhite]} />
 
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite, Styles.marginLeft4]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite, Styles.marginLeft4, Styles.marginRight4]}>
                             +01 234 567 89
                         </Text>
                         <Icon name={'edit'}
@@ -245,8 +250,8 @@ export default function Profile() {
                     <View style={[Styles.height64]} />
                 </View>
 
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16,Styles.paddingBottom56, { marginTop: -32 }]}>
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.marginBottom12]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.padding16, Styles.paddingBottom56, { marginTop: -32 }]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.marginBottom24]}>
                         {
                             TAB_DATA.map((item, index) => {
                                 return (
@@ -269,17 +274,33 @@ export default function Profile() {
                             </Fragment>
                             :
                             <View style={[]}>
-                                <View style={[Styles.width328, Styles.padding16, Styles.borderRadius16, { backgroundColor: '#B1BFE6' }]} >
-                                    <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                        Total earned points
-                                    </Text>
+                                <View style={[Styles.paddingHorizontal24, Styles.paddingVertical16, Styles.borderRadius16, { backgroundColor: '#B1BFE6' }]} >
+                                    <View style={[Styles.center, Styles.marginTop11]}>
+                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                            Total earned points
+                                        </Text>
+                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
+                                            <Image source={require('../../../Assets/images/lit.png')}
+                                                resizeMode="contain"
+                                                style={[Styles.heightWidth24]} />
+                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorCarminePink]}>
+                                                560
+                                            </Text>
+                                        </View>
+
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginTop14]}>
+                                            Achievements
+                                        </Text>
+
+                                    </View>
+
                                     {/* achievements  */}
-                                    <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween, Styles.marginVertical16]}>
+                                    <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween, Styles.marginTop13, Styles.marginBottom19, Styles.paddingHorizontal14]}>
                                         {
                                             ACHIEVEMENTS_DATA.map((item) => {
                                                 return (
-                                                    <View >
-                                                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                    <View style={[Styles.center]}>
+                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
                                                             <Image source={require('../../../Assets/images/lit.png')}
                                                                 resizeMode="contain"
                                                                 style={[Styles.heightWidth16]} />
@@ -305,17 +326,17 @@ export default function Profile() {
                                 </View>
 
                                 {/* point break down */}
-                                <View style={[Styles.borderWidth1, Styles.borderColorMercury, Styles.borderRadius16, Styles.padding16, Styles.marginTop16]}>
+                                <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.padding16, Styles.marginTop16]}>
                                     <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack]}>
                                         Points earned breakdown
                                     </Text>
 
                                     {/* points earned bar */}
-                                    <View style={[Styles.row, Styles.fullWidth, Styles.height24, Styles.marginTop16, Styles.borderWidth1, Styles.borderColorMercury, Styles.borderRadius16]}>
+                                    <View style={[Styles.row, Styles.fullWidth, Styles.height24, Styles.marginTop16, Styles.borderRadius16]}>
                                         {
                                             POINT_EARN.map((item, index) => {
                                                 return (
-                                                    <View style={[Styles.fullHeight, (index == 0) && [Styles.borderTopLeftRadius4, Styles.borderBottomLeftRadius4], (index == POINT_EARN.length - 1) && [Styles.borderTopRightRadius4, Styles.borderBottomRightRadius4], { backgroundColor: item.color, width: item.percentage }]} />
+                                                    <View style={[Styles.fullHeight, Styles.borderRadius4,{ backgroundColor: item.color, width: item.percentage + '%', marginLeft:-4}]} />
                                                 )
                                             })
                                         }
@@ -331,11 +352,11 @@ export default function Profile() {
                                             keyExtractor={(item, index) => `key_${index}`}
                                             renderItem={({ item, index }) => {
                                                 return (
-                                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16]}>
+                                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12]}>
                                                         {/* color */}
-                                                        <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color }]} />
+                                                        <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color}]} />
                                                         {/* name */}
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorDavyGrey, Styles.paddingLeft8]}>
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorDavyGrey, Styles.paddingLeft4]}>
                                                             {item.name}
                                                         </Text>
                                                         {/* percentage */}
@@ -349,7 +370,7 @@ export default function Profile() {
                                 </View>
                             </View>
                     }
-                    
+
                     <View style={[Styles.height64]} />
                 </View>
             </ScrollView>

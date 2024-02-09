@@ -52,12 +52,12 @@ export default function SignUp() {
         let valid = _validate();
         if (valid == true) {
             Keyboard.dismiss();
-            setApiLoading(true);
+            // setApiLoading(true);
             navigation.navigate('verifyOtp', { flow_type: 'signup' });
         };
     };
 
-    // function validate  
+    // Function - validate input field 
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
@@ -71,7 +71,7 @@ export default function SignUp() {
         return true;
     };
 
-    // handle gmail login
+    // Function - handle gmail login
     function _handleGmailLogin() {
 
     }
@@ -100,12 +100,12 @@ export default function SignUp() {
                     {/* auth banner */}
                     <AuthBanner bannerTitle={`Enter the gateway ${"\n"}to possibilities`} />
 
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* phone input */}
                         <PhoneInput id={'phone'}
                             label={'Phone number*'}
-                            placeholder={'(250) 555-0199'}
+                            placeholder={'983-456-7890'}
                             value={phone}
                             focusId={focusId}
                             editable={true}
@@ -137,11 +137,11 @@ export default function SignUp() {
 
                         {/* or text */}
                         <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginVertical16]}>
-                            <View style={[Styles.width24, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4]} />
+                            <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4]} />
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey]}>
                                 Or
                             </Text>
-                            <View style={[Styles.width24, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft2]} />
+                            <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft2]} />
                         </View>
 
                         {/* continue with gmail button */}
@@ -154,7 +154,7 @@ export default function SignUp() {
                             onPress={() => navigation.navigate('login')}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
                                 I have an account?{' '}
-                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
                                     Login
                                 </Text>
                             </Text>

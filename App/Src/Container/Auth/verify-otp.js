@@ -2,7 +2,7 @@
  * File : verify-otp.js
  * Description: verify otp screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations:@react-navigation/native
  * Version:1.1
  */
 
@@ -30,16 +30,13 @@ export default function VerifyOtp(props) {
     const [flowType, setFlowType] = useState(props.route.params?.flow_type);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
-    const [apiLoading, setApiLoading] = useState(false);
+    const [apiLoading, cp] = useState(false);
 
     // initial set flow type
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             // The screen is focused
-            // Call any action
             setFlowType(props.route.params.flow_type);
-            console.log('type ::=>', props.route.params.flow_type);
-
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount
@@ -47,7 +44,7 @@ export default function VerifyOtp(props) {
 
     }, [navigation]);
 
-    // handle update OTP
+    // Function - handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
         setOtp(data);
@@ -58,14 +55,13 @@ export default function VerifyOtp(props) {
         // }
     }
 
-    // verify code/otp handle button function 
+    // Function -  verify code/otp handle button function 
     function _handleVerifyCode() {
         Keyboard.dismiss();
         let valid = _validateFields();
         if (valid == true) {
             setOtp([]);
             Keyboard.dismiss();
-            console.log('flow type ::=>', flowType);
             if (flowType == 'login') {
                 navigation.replace('signUp');
             } else if (flowType == 'signup') {
@@ -107,7 +103,7 @@ export default function VerifyOtp(props) {
                     {/* auth banner */}
                     <AuthBanner bannerTitle={`Enter verification ${"\n"}code`} />
 
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* otp input */}
                         <View style={[Styles.marginTop16]}>
@@ -120,7 +116,7 @@ export default function VerifyOtp(props) {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} >
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                                 Don’t receive the OTP?{' '}
-                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine]}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine]}>
                                     Resend now
                                 </Text>
                             </Text>
