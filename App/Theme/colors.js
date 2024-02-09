@@ -63,6 +63,10 @@ var COLOUR = {
 	'HAWKES_BLUE':'#D8DFF2',
 	'DEEP_SAPHIRE':'#0E2D6D',
 	'SILVER_SAND':'#bdc2c2',
+	'ALICE_BLUE':'#F4F6F9',
+	'DAWN_PINK':'#E6E8EC',
+	'ONYX':'#181614',
+	'CATSKILL_WHITE':'#F1F4FB',
 
 	'BLUR': 'rgba(0,0,0,0.5)',
 }

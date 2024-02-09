@@ -57,6 +57,7 @@ const RESOURCE_VIDEOS = [
         time: '2 min',
         has_docs: true,
         doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
+        is_downloading: false,
     },
     {
         watched: false,
@@ -85,6 +86,7 @@ const RESOURCE_VIDEOS = [
         time: '2 min',
         has_docs: true,
         doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
+        is_downloading: false,
     },
     {
         watched: false,
@@ -95,6 +97,7 @@ const RESOURCE_VIDEOS = [
         time: '2 min',
         has_docs: true,
         doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
+        is_downloading: false,
     },
     {
         watched: false,
@@ -106,22 +109,22 @@ const RESOURCE_VIDEOS = [
         has_docs: false,
     },
 ];
-const DOWNLOAD_VIDEOS = [
+const DOWNLOADS = [
     {
-        watched: true,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
+        is_downloaded: true,
         title: 'Introduction to Jotun products',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 1,
-        time: '2 min'
+        time: '2 min',
+        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
+        is_downloading: false,
     },
     {
-        watched: false,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
+        is_downloaded: false,
         title: 'Products information',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 1,
-        time: '2 min'
+        time: '2 min',
+        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
+        is_downloading: false,
     },
 ];
 
@@ -139,12 +142,13 @@ export default function CourseDetails() {
     const [isPaused, setIsPaused] = useState(true);
     const [activeSection, setActiveSection] = useState([0]);
     const [videoUrl, setVideoUrl] = useState(RESOURCE_VIDEOS[0].video);
-    const [downloadingIndex, setDownloadingIndex] = useState(null);
-    const [downloading, setDownloading] = useState(false);
 
     // course info variables
     const [courseInfoSubTypeIndex, setCourseInfoSubTypeIndex] = useState(0);
     const [videoIndex, setVideoIndex] = useState(0);
+    const [resourceVideos, setResourceVideos] = useState(RESOURCE_VIDEOS);
+    const [downloads, setDownloads] = useState(DOWNLOADS);
+    const [update, setUpdate] = useState(new Date());
 
     useEffect(() => {
         if (isAndroid.current) {
@@ -199,7 +203,7 @@ export default function CourseDetails() {
     // Function - handling video
     const _handleVideo = (index) => {
         setVideoIndex(index);
-        setVideoUrl(RESOURCE_VIDEOS[index].video);
+        setVideoUrl(resourceVideos[index].video);
         videoPlayerRef.current.seekTo(0);
         _scrollToVideoPlayer();
         setIsPaused(false);
@@ -225,8 +229,25 @@ export default function CourseDetails() {
         }
     }
 
+    // Function - handling loaders of downloads and resources
+    const _updateLoader = (type, index, status) => {
+        if (type == 1) {
+            let arr = resourceVideos;
+            arr[index].is_downloading = status;
+            setResourceVideos(arr);
+        } else {
+            let arr = downloads;
+            arr[index].is_downloading = status;
+            if (status == false) {
+                arr[index].is_downloaded = true;
+            }
+            setDownloads(arr);
+        }
+        setUpdate(new Date());
+    }
+
     // Function - downloading docs
-    const _downloadDocs = async (index) => {
+    const _downloadDocs = async (index, type) => {
         const { config, fs } = RNFetchBlob;
         if (Platform.OS == 'android') {
             let is_permission_enabled = await _checkPermission();
@@ -235,9 +256,8 @@ export default function CourseDetails() {
             }
         }
 
-        setDownloadingIndex(index);
-        setDownloading(true);
-        let file_url = RESOURCE_VIDEOS[index].doc_url;
+        _updateLoader(type, index, true);
+        let file_url = type == 1 ? resourceVideos[index].doc_url : downloads[index].doc_url;
         let fileName = file_url.substring(file_url.lastIndexOf('/') + 1, file_url.length).split('?')[0].trim();     //get file name from link
         let RootDir = fs.dirs.DownloadDir;  //assigns rootdir to downloads folder
         let options = {
@@ -256,22 +276,19 @@ export default function CourseDetails() {
                 if (Platform.OS === 'ios') {
                     RNFetchBlob.ios.openDocument(res.data);
                     setTimeout(() => {
-                        setDownloading(false);
-                    }, 800);
+                        _updateLoader(type, index, false);
+                    }, 1000);
                 } else {
                     setTimeout(() => {
-                        setDownloading(false);
-                    }, 800);
+                        _updateLoader(type, index, false);
+                    }, 1000);
                 }
             })
             .catch((err) => {
                 setTimeout(() => {
-                    setDownloading(false);
-                }, 800);
+                    _updateLoader(type, index, false);
+                }, 1000);
             });
-        setTimeout(() => {
-            setDownloadingIndex(null);
-        }, 800);
     }
 
     // INLINE COMPONENT - accordion header
@@ -312,7 +329,7 @@ export default function CourseDetails() {
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     key={index}
                                     onPress={() => setCourseInfoSubTypeIndex(index)}
-                                    style={[Styles.padding8, Styles.borderRadius32, Styles.marginRight8, index == courseInfoSubTypeIndex && Styles.backgroundColorPalePeach]}>
+                                    style={[Styles.paddingHorizontal8, Styles.height26, Styles.center, Styles.borderRadius32, Styles.marginRight8, index == courseInfoSubTypeIndex && Styles.backgroundColorPalePeach]}>
                                     <Text style={[Styles.notoSansSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                         {item}
                                     </Text>
@@ -331,7 +348,7 @@ export default function CourseDetails() {
                                 </Text>
                             </View>
 
-                            <FlatList data={RESOURCE_VIDEOS}
+                            <FlatList data={resourceVideos}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 keyboardShouldPersistTaps={'always'}
@@ -353,31 +370,23 @@ export default function CourseDetails() {
                                     return (
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             onPress={() => _handleVideo(index)}
-                                            style={[Styles.marginBottom12, Styles.paddingVertical4, Styles.flexOne]}>
-                                            <View style={[Styles.row, Styles.spaceBetween]}>
-                                                <View style={[Styles.row, Styles.flexOne]}>
-                                                    <Icon name={is_watching ? 'pause-circle' : 'play-circle'}
+                                            style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}>
+                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
+                                                <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                    <Icon name={is_watching ? 'pause-circle' : (item.watched == true ? 'tick-circle' : 'play-circle')}
                                                         size={CONSTANTS.Width24}
-                                                        color={is_watching ? 'orange' : COLORS.LOGO_RED}
+                                                        color={is_watching ? 'orange' : (item.watched == true ? COLORS.CARIBBEAN_GREEN : COLORS.LOGO_RED)}
                                                         style={[Styles.marginRight8]} />
 
-                                                    <View style={[Styles.column, Styles.flexOne]}>
-                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom6]}>
-                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                                                {item.title}
-                                                            </Text>
+                                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
+                                                            {item.title}
+                                                        </Text>
 
-                                                            <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
+                                                        <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
 
-                                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
-                                                                {item.type == 2 && 'Video '}{item.time}{item.type == 1 && ' read'}
-                                                            </Text>
-                                                        </View>
-
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
-                                                            numberOfLines={2}
-                                                            ellipsizeMode={'tail'}>
-                                                            {item.description} {item.description}
+                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
+                                                            {item.type == 2 && 'Video '}{item.time}{item.type == 1 && ' read'}
                                                         </Text>
                                                     </View>
                                                 </View>
@@ -385,7 +394,7 @@ export default function CourseDetails() {
                                                 {/* download button */}
                                                 {
                                                     item.has_docs == true ? (
-                                                        (downloadingIndex == index && downloading == true) ? (
+                                                        item.is_downloading == true ? (
                                                             <View style={[Styles.marginLeft4]}>
                                                                 <ActivityIndicator size={CONSTANTS.Width16}
                                                                     color={COLORS.PRIMARY_COLOR} />
@@ -393,7 +402,7 @@ export default function CourseDetails() {
                                                         ) : (
                                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                 style={[Styles.marginLeft4]}
-                                                                onPress={() => _downloadDocs(index)}>
+                                                                onPress={() => _downloadDocs(index, 1)}>
                                                                 <Icon name={'download'}
                                                                     size={CONSTANTS.Width16}
                                                                     color={COLORS.BALTIC_SEA} />
@@ -404,13 +413,21 @@ export default function CourseDetails() {
                                                     )
                                                 }
                                             </View>
+
+                                            <View style={[Styles.paddingRight24, Styles.paddingLeft32]}>
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
+                                                    numberOfLines={2}
+                                                    ellipsizeMode={'tail'}>
+                                                    {item.description} {item.description}
+                                                </Text>
+                                            </View>
                                         </TouchableOpacity>
                                     )
                                 }} />
                         </Fragment>
                     ) : courseInfoSubTypeIndex == 1 ? (
                         <Fragment>
-                            <FlatList data={DOWNLOAD_VIDEOS}
+                            <FlatList data={downloads}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 keyboardShouldPersistTaps={'always'}
@@ -420,44 +437,54 @@ export default function CourseDetails() {
                                 keyExtractor={(item, index) => `key_${index}`}
                                 renderItem={({ item, index }) => {
                                     return (
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            style={[Styles.marginBottom12, Styles.paddingVertical4, Styles.flexOne]}>
-                                            <View style={[Styles.row, Styles.spaceBetween]}>
-                                                <View style={[Styles.row, Styles.flexOne]}>
-                                                    <Icon name={'tick-circle'}
+                                        <View style={[Styles.marginBottom12, Styles.paddingVertical4, Styles.flexOne]}>
+                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
+                                                <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                    <Icon name={item.is_downloaded ? 'tick-circle' : 'radio-unchecked'}
                                                         size={CONSTANTS.Width24}
-                                                        color={COLORS.CARIBBEAN_GREEN}
+                                                        color={item.is_downloaded ? COLORS.CARIBBEAN_GREEN : COLORS.BALTIC_SEA}
                                                         style={[Styles.marginRight8]} />
 
-                                                    <View style={[Styles.column, Styles.flexOne]}>
-                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom6]}>
-                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                                                {item.title}
-                                                            </Text>
+                                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
+                                                            {item.title}
+                                                        </Text>
 
-                                                            <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
+                                                        <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
 
-                                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
-                                                                {item.type == 2 && 'Video '}{item.time}{item.type == 1 && ' read'}
-                                                            </Text>
-                                                        </View>
-
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
-                                                            numberOfLines={2}
-                                                            ellipsizeMode={'tail'}>
-                                                            {item.description} {item.description}
+                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
+                                                            {item.time}{' read'}
                                                         </Text>
                                                     </View>
                                                 </View>
 
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    style={[Styles.marginLeft4]}>
-                                                    <Icon name={'download'}
-                                                        size={CONSTANTS.Width16}
-                                                        color={COLORS.BALTIC_SEA} />
-                                                </TouchableOpacity>
+                                                {/* download button */}
+                                                {
+                                                    item.is_downloading == true ? (
+                                                        <View style={[Styles.marginLeft4]}>
+                                                            <ActivityIndicator size={CONSTANTS.Width16}
+                                                                color={COLORS.PRIMARY_COLOR} />
+                                                        </View>
+                                                    ) : (
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            style={[Styles.marginLeft4]}
+                                                            onPress={() => _downloadDocs(index, 2)}>
+                                                            <Icon name={'download'}
+                                                                size={CONSTANTS.Width16}
+                                                                color={COLORS.BALTIC_SEA} />
+                                                        </TouchableOpacity>
+                                                    )
+                                                }
                                             </View>
-                                        </TouchableOpacity>
+
+                                            <View style={[Styles.paddingRight24, Styles.paddingLeft32]}>
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
+                                                    numberOfLines={2}
+                                                    ellipsizeMode={'tail'}>
+                                                    {item.description} {item.description}
+                                                </Text>
+                                            </View>
+                                        </View>
                                     )
                                 }} />
                         </Fragment>
@@ -535,16 +562,16 @@ export default function CourseDetails() {
                 {
                     !fullScreenEnabled && (
                         <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
-                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom4]}>
+                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop14, Styles.marginBottom4]}>
                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
                                     Learn about Jotun interior paints
                                 </Text>
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={() => _handleFavourite()}>
-                                    <Icon name={'favorites'}        // TODO -  needs to change the icon also
+                                    <Icon name={isFavorite == true ? 'favorites-fill' : 'favorites'}
                                         size={CONSTANTS.Width16}
-                                        color={isFavorite == true ? COLORS.LOGO_RED : COLORS.WHITE} />
+                                        color={isFavorite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                                 </TouchableOpacity>
                             </View>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
@@ -586,7 +613,7 @@ export default function CourseDetails() {
                     )
                 }
 
-                {!fullScreenEnabled && <View style={[Styles.height48, Styles.backgroundColorPrimary]} />}
+                {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, !fullScreenEnabled && Styles.padding16]}>
                     {
@@ -616,8 +643,6 @@ export default function CourseDetails() {
                         renderHeader={RenderHeader}
                         renderContent={(section, index, is_active) => index == 0 ? <CourseSection /> : index == 1 ? <NotesSection /> : <AnnouncementsSection />}
                         onChange={_updateAccordion} />
-
-                    <View style={[Styles.height84]} />
                 </View>
             </ScrollView>
         </SafeAreaView>

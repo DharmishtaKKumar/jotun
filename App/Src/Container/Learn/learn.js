@@ -26,7 +26,7 @@ const UP_SKILL_TYPES = [
 
 const RESOURCES_SUB_TYPES = [
     'Jotun products',
-    'New skills'
+    'New skills',
 ];
 
 export default function Learn() {
@@ -90,7 +90,6 @@ export default function Learn() {
                 backgroundColor={'transparent'} />
 
             <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
-
             <CustomNavigation title={'Upskill yourself'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
@@ -101,8 +100,8 @@ export default function Learn() {
                 overScrollMode={'never'}>
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorPrimary]}>
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={_handleSearch}
-                        style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.padding12, Styles.borderRadius32, Styles.borderWidth1, Styles.borderColorPlatinum]}>
+                        onPress={() => _handleSearch()}
+                        style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.height40, Styles.paddingHorizontal12, Styles.borderRadius32, Styles.borderWidth3, Styles.borderColorPlatinum]}>
                         <Icon name={'search-normal'}
                             size={CONSTANTS.Width16}
                             color={COLORS.WHITE}
@@ -124,11 +123,11 @@ export default function Learn() {
 
                 <View style={[Styles.height64, Styles.backgroundColorPrimary]} />
 
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, { marginTop: -32 }]}>
+                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, Styles.marginTopMinus32]}>
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _handleDropdown(true)}
-                        style={[Styles.row, Styles.alignItemsCenter, Styles.paddingVertical12, Styles.paddingHorizontal16, Styles.backgroundColorDune, Styles.borderRadius24, Styles.alignSelfFlexStart, Styles.marginTop8, Styles.marginBottom16]}>
+                        style={[Styles.row, Styles.alignItemsCenter, Styles.height32, Styles.paddingHorizontal16, Styles.backgroundColorDune, Styles.borderRadius24, Styles.alignSelfFlexStart, Styles.marginTop8, Styles.marginBottom16]}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorPorcelain]}>
                             {UP_SKILL_TYPES[selectedTypeIndex]}
                         </Text>
@@ -154,7 +153,7 @@ export default function Learn() {
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                 key={index}
                                                 onPress={() => _handleResourceSubType(index)}
-                                                style={[Styles.padding8, Styles.borderRadius32, Styles.marginRight8, index == selectedResourceSubTypeIndex && Styles.backgroundColorPalePeach]}>
+                                                style={[Styles.paddingHorizontal8, Styles.height26, Styles.center, Styles.borderRadius32, Styles.marginRight8, index == selectedResourceSubTypeIndex && Styles.backgroundColorPalePeach]}>
                                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                                     {item}
                                                 </Text>
@@ -194,7 +193,7 @@ export default function Learn() {
                                 keyExtractor={(item, i) => `key-${i}`}
                                 renderItem={({ item, index }) => {
                                     return (
-                                        <View style={[Styles.marginBottom16]}>
+                                        <View style={[Styles.marginBottom12]}>
                                             <QuizCard onPlay={_handlePlay} />
                                         </View>
                                     )
@@ -210,7 +209,7 @@ export default function Learn() {
                                 keyExtractor={(item, index) => `key_-${index}`}
                                 renderItem={({ item, index }) => {
                                     return (
-                                        <View style={[Styles.marginBottom16]}>
+                                        <View style={[Styles.marginBottom8]}>
                                             <VideoCard onPress={_handleVideoCard} />
                                         </View>
                                     )
@@ -218,7 +217,6 @@ export default function Learn() {
                         )
                     }
                     
-                    <View style={[Styles.height64]} />
                 </View>
             </ScrollView>
             

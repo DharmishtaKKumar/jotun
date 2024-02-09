@@ -124,14 +124,14 @@ export default function LearnFilterModal(props) {
 
             {/* name of the  dropdown and list*/}
             <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.padding24, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16, Styles.backgroundColorWhite]}>
+                <View style={[Styles.padding24, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16, Styles.backgroundColorAliceBlue]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom12]}>
-                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight26, { color: '#181614' }]}>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorOnyx]}>
                             Filter
                         </Text>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.heightWidth32, Styles.center, Styles.borderRadius24, { backgroundColor: '#E6E8EC' }]}
+                            style={[Styles.heightWidth32, Styles.center, Styles.borderRadius24, Styles.backgroundColorDawnPink]}
                             onPress={() => _onClose()}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}

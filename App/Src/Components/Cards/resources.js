@@ -28,7 +28,7 @@ export default function ResourcesCard(props) {
             style={[Styles.width156]}>
             <ImageBackground source={require('../../../Assets/images/resource1.png')}
                 style={[Styles.width156, Styles.height140, Styles.spaceBetween]}
-                imageStyle={[Styles.borderRadius6]}>
+                imageStyle={[Styles.borderRadius4]}>
 
                 {/* new tag */}
                 <View style={[Styles.paddingVertical4, Styles.paddingHorizontal16, Styles.borderRadius16, Styles.backgroundColorLogoYellow, Styles.alignSelfFlexStart, Styles.top10, Styles.left10]}>

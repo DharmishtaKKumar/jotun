@@ -23,29 +23,18 @@ import { Store } from "../../../Store";
 const MARKETING_BANNERS = [
     {
         id: 1,
-        bg_image: require('../../../Assets/images/banner-bg1.png'),
+        image: require('../../../Assets/images/banner-bg1.png'),
         type: 1,
-        image: require('../../../Assets/images/banner-img.png'),
-        title: 'September Sales Mania',
-        description: 'Sell 200 drums of Jotashield this month and get amazing prizes.',
-        button_text: 'Enroll now',
     },
     {
         id: 2,
-        bg_image: require('../../../Assets/images/banner-bg2.png'),
-        type: 2,
-        image: require('../../../Assets/images/banner-img.png'),
-        title: 'Book a site with us',
-        description: 'Lorem ipsum dolor sit elit ametconsectetur adipiscing.',
-        button_text: 'Enroll now',
+        image: require('../../../Assets/images/banner-bg2.png'),
+        type: 1,
     },
     {
         id: 3,
-        bg_image: require('../../../Assets/images/banner-bg1.png'),
-        type: 3,
-        title: 'September Sales Mania',
-        description: 'Sell 200 drums of Jotashield this month and get amazing prizes.',
-        button_text: 'Enroll now',
+        image: require('../../../Assets/images/banner-bg1.png'),
+        type: 2,
     },
 ];
 
@@ -252,6 +241,7 @@ export default function Home() {
                             )
                         }} />
 
+                    {/* banners dot indicators */}
                     <View style={[Styles.row, Styles.center, Styles.marginBottom8]}>
                         {
                             MARKETING_BANNERS.map((item, index) => <View key={index} style={[Styles.heightWidth4, Styles.borderRadius8, Styles.backgroundColorHawkesBlue, Styles.marginRight3, index == bannerIndex && [Styles.width12, Styles.backgroundColorDeepSaphire]]} />)
