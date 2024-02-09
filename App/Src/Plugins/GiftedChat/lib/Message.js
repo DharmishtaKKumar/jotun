@@ -101,7 +101,7 @@ export default class Message extends React.Component {
                 {this.renderDay()}
                 {currentMessage.system ? (this.renderSystemMessage()) : (<View style={[
                     styles[position].container,
-                    { marginBottom: sameUser ? 2 : 10 },
+                    { marginBottom: sameUser ? -35 : 10 }, // add padding -35 to maintain padding of message box after hiding avatar
                     !this.props.inverted && { marginBottom: 2 },
                     containerStyle && containerStyle[position],
                 ]}>

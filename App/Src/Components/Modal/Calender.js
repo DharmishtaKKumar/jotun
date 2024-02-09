@@ -16,6 +16,7 @@ import CalendarPicker from '../../Plugins/CalendarPicker';
 export default memo(CustomCalender);
 function CustomCalender(props) {
 
+    // useRef variable
     const calendarRef = useRef();
     const firstRun = useRef(true);
 

@@ -101,6 +101,7 @@ function Tabs() {
                     )
                 })} />
 
+
             <Tab.Screen name='learn'
                 component={Learn}
                 options={({ route }) => ({
