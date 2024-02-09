@@ -531,6 +531,9 @@ export default StyleSheet.create({
 	colorBlack: {
 		...BASE.colorBlack
 	},
+	colorOnyx: {
+		...BASE.colorOnyx
+	},
 
 	// background Color
 	backgroundColorPrimary: {
@@ -557,7 +560,6 @@ export default StyleSheet.create({
 	backgroundColorMercury: {
 		...BASE.backgroundColorMercury
 	},
-
 	backgroundColorBlueChalk: {
 		...BASE.backgroundColorBlueChalk
 	},
@@ -641,6 +643,15 @@ export default StyleSheet.create({
 	},
 	backgroundColorDeepSaphire: {
 		...BASE.backgroundColorDeepSaphire
+	},
+	backgroundColorAliceBlue: {
+		...BASE.backgroundColorAliceBlue
+	},
+	backgroundColorDawnPink: {
+		...BASE.backgroundColorDawnPink
+	},
+	backgroundColorCatskillWhite: {
+		...BASE.backgroundColorCatskillWhite
 	},
 
 	//margin

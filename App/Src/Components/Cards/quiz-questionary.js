@@ -228,7 +228,7 @@ export default function QuizQuestionary(props) {
 
                 <View style={[Styles.row, Styles.center, Styles.marginTop24, Styles.marginBottom12]}>
                     <Text style={[Styles.playfairDisplayRegular, Styles.fontSize20, Styles.colorDarkJungleGreen]}>
-                        Congratulations
+                        Congratulations 🎉
                     </Text>
                 </View>
 
@@ -247,7 +247,8 @@ export default function QuizQuestionary(props) {
                 </View>
 
                 <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
-                    <PrimaryButton label={'Take new quiz'}
+                    <PrimaryButton type={1}
+                        label={'Take new quiz'}
                         loading={false}
                         onPress={_handleTakeNewQuiz} />
                 </View>
@@ -306,7 +307,7 @@ export default function QuizQuestionary(props) {
                             }
                         </View>
 
-                        <View style={[props.type == 2 && [Styles.position, Styles.top16, Styles.left0, Styles.right0]]}>
+                        <View style={[props.type == 2 && [Styles.position, Styles.top0, Styles.left0, Styles.right0]]}>
                             <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
                                 rotation={0}
                                 size={60}
@@ -321,8 +322,8 @@ export default function QuizQuestionary(props) {
                                 children={() => <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight33, Styles.colorDarkJungleGreen]}>{timer}</Text>} />
                         </View>
 
-                        <View style={[props.type == 1 ? [Styles.marginTop24] : [Styles.marginTop40, Styles.borderRadius16, Styles.paddingHorizontal8, Styles.paddingBottom16, Styles.paddingTop32, { backgroundColor: '#F1F4FB' }]]}>
-                            <View style={[Styles.marginBottom28]}>
+                        <View style={[props.type == 1 ? [Styles.marginTop24] : [Styles.marginTop40, Styles.borderRadius16, Styles.paddingHorizontal8, Styles.paddingBottom16, Styles.paddingTop24, Styles.backgroundColorCatskillWhite]]}>
+                            <View style={[Styles.marginBottom24]}>
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                                     {QUESTIONARY[questionIndex].question}
                                 </Text>
@@ -339,12 +340,12 @@ export default function QuizQuestionary(props) {
                                             key={index}
                                             disabled={timer == 0}
                                             onPress={() => _handleAnswer(index)}
-                                            style={[Styles.height40, Styles.center, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth1, is_answered ? [Styles.borderRightColorLogoYellow, Styles.backgroundColorEggSour] : [Styles.borderColorMercury], index != 4 && Styles.marginBottom8]}>
+                                            style={[Styles.height40, Styles.center, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth3, is_answered ? [Styles.borderColorLogoYellow, Styles.backgroundColorEggSour] : [Styles.borderColorMercury], index != 4 && Styles.marginBottom8]}>
                                             {
                                                 is_answered == true && (<Icon name={'tick'} size={CONSTANTS.Width24} color={COLORS.LOGO_YELLOW} style={[Styles.position, Styles.left16]} />)
                                             }
 
-                                            <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter, (answeredIndex != null && is_answered == false) && [Styles.colorDavyGrey]]}>
                                                 {item}
                                             </Text>
                                         </TouchableOpacity>
@@ -372,16 +373,15 @@ export default function QuizQuestionary(props) {
                             props.type == 2 && (
                                 questionIndex != QUESTIONARY.length - 1 ? (
                                     <View style={[Styles.marginTop16]}>
-                                        <View style={[Styles.marginBottom16]}>
-                                            <PrimaryButton label={'Next'}
-                                                loading={false}
-                                                isDisabled={timer == 0 ? false : answeredIndex == null}
-                                                onPress={() => handlePrimaryButton(false)} />
-                                        </View>
+                                        <PrimaryButton type={1}
+                                            label={'Next'}
+                                            loading={false}
+                                            isDisabled={timer == 0 ? false : answeredIndex == null}
+                                            onPress={() => handlePrimaryButton(false)} />
 
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             onPress={() => _onClose()}
-                                            style={[Styles.alignSelfCenter]}>
+                                            style={[Styles.alignSelfCenter, Styles.padding16]}>
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight17, Styles.colorLogoBlue, { borderBottomWidth: 1, borderBottomColor: COLORS.LOGO_BLUE }]}>
                                                 Quit quiz
                                             </Text>
@@ -389,7 +389,8 @@ export default function QuizQuestionary(props) {
                                     </View>
                                 ) : (
                                     <View style={[Styles.marginTop16]}>
-                                        <PrimaryButton label={'View quiz score'}
+                                        <PrimaryButton type={1}
+                                            label={'View quiz score'}
                                             loading={false}
                                             onPress={() => handlePrimaryButton(true)} />
                                     </View>

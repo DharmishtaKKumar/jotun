@@ -52,7 +52,7 @@ export default function VideoCard(props) {
                     Learn about Jotun interior paints
                 </Text>
 
-                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.marginBottom12]}>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12, Styles.marginTop8, Styles.flexWrap]}>
                     {
                         ['Paints', 'Interior', 'Interior wall paints'].map((item, index) => {
                             return (

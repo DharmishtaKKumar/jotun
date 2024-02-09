@@ -19,8 +19,8 @@ export default function QuizCard(props) {
             imageStyle={[Styles.borderRadius16, { backgroundColor: COLORS.FLORAL_WHITE, tintColor: COLORS.BLEACH_WHITE }]}>
             <View style={[Styles.padding16]}>
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom20]}>
-                    <View style={[Styles.padding8, Styles.borderRadius42, { backgroundColor: COLORS.PALE_PEACH }]}>
-                        <Text style={[Styles.notoSansSemiBold, Styles.fontSize10, Styles.lineHeight12, Styles.colorDarkJungleGreen]}>
+                    <View style={[Styles.padding8, Styles.height26, Styles.center, Styles.borderRadius42, Styles.backgroundColorPalePeach]}>
+                        <Text style={[Styles.notoSansSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                             Daily Quiz
                         </Text>
                     </View>
@@ -55,7 +55,7 @@ export default function QuizCard(props) {
 
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => props.onPlay()}
-                    style={[Styles.backgroundColorPrimary, Styles.paddingVertical12, Styles.paddingHorizontal16, Styles.borderRadius16, Styles.alignSelfFlexStart]}>
+                    style={[Styles.backgroundColorPrimary, Styles.height36, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius16, Styles.alignSelfFlexStart]}>
                     <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
                         Play now
                     </Text>
