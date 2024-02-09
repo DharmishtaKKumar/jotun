@@ -34,7 +34,7 @@ export default function AuthBanner(props) {
 
             <View style={{ height: StatusBar.currentHeight }} />
 
-            <View style={[Styles.padding16, Styles.marginBottom32]}>
+            <View style={[Styles.padding16,Styles.marginBottom40]}>
                 <View style={[Styles.alignItemsCenter]}>
 
                     {/* logo */}
