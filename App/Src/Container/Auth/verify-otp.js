@@ -118,10 +118,10 @@ export default function VerifyOtp(props) {
 
                         {/* resend otp button */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} >
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginTop32]}>
-                                Don’t receive the OTP?
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                Don’t receive the OTP?{' '}
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine]}>
-                                    {' '}Resend now
+                                    Resend now
                                 </Text>
                             </Text>
                         </TouchableOpacity>
