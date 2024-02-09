@@ -23,7 +23,7 @@ export default function SearchInput(props) {
     return (
 
         // search text input 
-        < View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth2, Styles.borderColorMercury, Styles.paddingHorizontal16, (type == 1) ? Styles.borderRadius8 : Styles.borderRadius32]} >
+        <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderColorMercury, Styles.paddingHorizontal16, (type == 1) ? [Styles.borderRadius8] : [Styles.borderRadius32], focusId == id && [Styles.borderColorSilverSand]]} >
             {/* search input icon */}
             <Icon name={'search-normal'}
                 size={CONSTANTS.Width16}

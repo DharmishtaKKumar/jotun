@@ -8,10 +8,8 @@
 
 import React, { useEffect, useState } from "react";
 import { View, Text, Modal, TouchableOpacity, Image } from 'react-native'
-import moment from "moment";
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
-import CalendarPicker from '../../Plugins/CalendarPicker';
 import { PrimaryButton, SecondaryButton } from "../Button";
 
 export default function RedeemStatusModal(props) {

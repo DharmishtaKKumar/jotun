@@ -14,7 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
-import { PrimaryButton } from "../../Components/Button";
+import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
 import { PhoneInput } from "../../Components/FormElements";
 
 export default function SignUp() {
@@ -103,9 +103,8 @@ export default function SignUp() {
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
 
                         {/* phone input */}
-                        <PhoneInput
-                            id={'phone'}
-                            label={'Phone number'}
+                        <PhoneInput id={'phone'}
+                            label={'Phone number*'}
                             placeholder={'(250) 555-0199'}
                             value={phone}
                             focusId={focusId}
@@ -116,7 +115,7 @@ export default function SignUp() {
                             keyboardType={'number-pad'}
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => _handleSingUp()}
+                            onSubmitEditing={() => _onBlurAnimation()}
                             onChangeText={(value) => {
                                 setPhone(value);
                             }}
@@ -145,23 +144,18 @@ export default function SignUp() {
                             <View style={[Styles.width24, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft2]} />
                         </View>
 
-
                         {/* continue with gmail button */}
-                        <PrimaryButton type={1}
-                            label={'Continue with gmail'}
+                        <SocialLoginButton label={'Continue with gmail'}
                             loading={false}
-                            isDisabled={false}
+                            imageSource={require('../../../Assets/images/gmail.png')}
                             onPress={_handleGmailLogin} />
-
-
-                        {/* login with email Button */}
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => navigation.navigate('login')}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
-                                I have an account?
+                                I have an account?{' '}
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
-                                    {' '}Login
+                                    Login
                                 </Text>
                             </Text>
                         </TouchableOpacity>

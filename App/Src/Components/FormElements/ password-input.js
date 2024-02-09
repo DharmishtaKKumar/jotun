@@ -39,8 +39,7 @@ export default function PasswordInput(props) {
             }
 
             {/* phone text input */}
-            <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth2, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16]}>
-
+            <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorSilverSand]]}>
                 <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48]}
                     placeholder={placeholder}
                     autoCorrect={false}

@@ -97,9 +97,8 @@ export default function ForgotPassword() {
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
 
                         {/* phone input */}
-                        <PhoneInput
-                            id={'phone'}
-                            label={'Verify phone number'}
+                        <PhoneInput id={'phone'}
+                            label={'Verify phone number*'}
                             placeholder={'(250) 555-0199'}
                             value={phone}
                             focusId={focusId}
@@ -110,7 +109,7 @@ export default function ForgotPassword() {
                             keyboardType={'number-pad'}
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => _handleSendCode()}
+                            onSubmitEditing={() => _onBlurAnimation()}
                             onChangeText={(value) => {
                                 setPhone(value);
                             }} />

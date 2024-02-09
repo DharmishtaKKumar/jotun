@@ -86,6 +86,9 @@ export default StyleSheet.create({
 	row: {
 		flexDirection: 'row'
 	},
+	rowReverse: {
+		flexDirection: 'row-reverse'
+	},
 	column: {
 		flexDirection: 'column'
 	},
@@ -325,6 +328,12 @@ export default StyleSheet.create({
 	borderWidth2: {
 		borderWidth: StyleSheet.hairlineWidth * 2
 	},
+	borderWidth3: {
+		borderWidth: StyleSheet.hairlineWidth * 3
+	},
+	borderWidth4: {
+		borderWidth: StyleSheet.hairlineWidth * 4
+	},
 	borderWidth1: {
 		borderWidth: StyleSheet.hairlineWidth * 1
 	},
@@ -377,6 +386,9 @@ export default StyleSheet.create({
 	// border color
 	borderColorMercury: {
 		borderColor: COLOURS.MERCURY
+	},
+	borderColorSilverSand: {
+		borderColor: COLOURS.SILVER_SAND
 	},
 	borderColorPlatinum: {
 		borderColor: COLOURS.PLATINUM
@@ -632,6 +644,12 @@ export default StyleSheet.create({
 	},
 	backgroundColorWater: {
 		backgroundColor: COLOURS.WATER
+	},
+	backgroundColorHawkesBlue: {
+		backgroundColor: COLOURS.HAWKES_BLUE
+	},
+	backgroundColorDeepSaphire: {
+		backgroundColor: COLOURS.DEEP_SAPHIRE
 	},
 
 	//margin 
@@ -997,6 +1015,9 @@ export default StyleSheet.create({
 	},
 
 	// marginRight
+	marginRight3: {
+		marginRight: CONSTANTS.Width3
+	},
 	marginRight4: {
 		marginRight: CONSTANTS.Width4
 	},
@@ -1375,6 +1396,9 @@ export default StyleSheet.create({
 	width6: {
 		width: CONSTANTS.Width6
 	},
+	width12: {
+		width: CONSTANTS.Width12
+	},
 	Width16: {
 		width: CONSTANTS.Width16
 	},
@@ -1723,6 +1747,9 @@ export default StyleSheet.create({
 	height15: {
 		height: CONSTANTS.Width15
 	},
+	height16: {
+		height: CONSTANTS.Width16
+	},
 	height17: {
 		height: CONSTANTS.Width17
 	},
@@ -1855,6 +1882,9 @@ export default StyleSheet.create({
 	},
 	height137: {
 		height: CONSTANTS.Width137
+	},
+	height138: {
+		height: CONSTANTS.Width138
 	},
 	height164: {
 		height: CONSTANTS.Width164
@@ -2125,6 +2155,9 @@ export default StyleSheet.create({
 	},
 	paddingVertical18: {
 		paddingVertical: CONSTANTS.Width18
+	},
+	paddingVertical21: {
+		paddingVertical: CONSTANTS.Width21
 	},
 	paddingVertical24: {
 		paddingVertical: CONSTANTS.Width24

@@ -1,4 +1,3 @@
-
 /**
  * File : index.js
  * Description: index file for auth banner
@@ -8,6 +7,7 @@
  */
 
 import AuthBanner from "./auth-banner";
+import MarketingBanner from "./marketing";
 
-export { AuthBanner }
+export { AuthBanner, MarketingBanner }
 

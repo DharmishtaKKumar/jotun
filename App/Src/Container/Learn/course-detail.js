@@ -2,7 +2,7 @@
  * File :course-detail.js
  * Description: Course details screen
  * Author URI : https://evoqins.com
- * Integrations: react-native-collapsible, react-native-orientation-locker, react-native-circular-progress
+ * Integrations: react-native-collapsible, react-native-orientation-locker, react-native-circular-progress, rn-fetch-blob, react-native-circular-progress
  * Version:1.1
  */
 
@@ -15,10 +15,12 @@ index == 2 => announcements section
 */
 
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share } from "react-native";
+import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
+import { check, PERMISSIONS, request } from 'react-native-permissions';
+import RNFetchBlob from 'rn-fetch-blob';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -48,56 +50,66 @@ const COURSE_INFO_SUB_TYPES = ['Resources', 'Downloads', 'More'];
 const RESOURCE_VIDEOS = [
     {
         watched: true,
+        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
         title: 'Introduction to Jotun products',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 1,
         time: '2 min',
-        can_download: true
+        has_docs: true,
+        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
     },
     {
         watched: false,
+        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
         title: 'Products information',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 1,
         time: '2 min',
-        can_download: false
+        has_docs: false,
     },
     {
         watched: false,
+        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
         title: 'Lorem sit amet',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 2,
         time: '2 min',
-        can_download: false
+        has_docs: false,
     },
     {
         watched: false,
+        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
         title: 'Lorem sit amet',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 2,
         time: '2 min',
-        can_download: true
+        has_docs: true,
+        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
     },
     {
         watched: false,
+        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
         title: 'Lorem sit amet',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 2,
         time: '2 min',
-        can_download: true
+        has_docs: true,
+        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
     },
     {
         watched: false,
+        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
         title: 'Lorem sit amet',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 2,
         time: '2 min',
-        can_download: false
+        has_docs: false,
     },
 ];
 const DOWNLOAD_VIDEOS = [
     {
         watched: true,
+        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
         title: 'Introduction to Jotun products',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 1,
@@ -105,6 +117,7 @@ const DOWNLOAD_VIDEOS = [
     },
     {
         watched: false,
+        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
         title: 'Products information',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 1,
@@ -118,22 +131,20 @@ export default function CourseDetails() {
     const videoPlayerRef = useRef();
     const isAndroid = useRef(Platform.OS == 'android');
     const circularProgressBarAnimationRef = useRef();
+    const scrollRef = useRef();
 
     // useState variables
     const [isFavorite, setIsFavorite] = useState(false);
     const [fullScreenEnabled, setFullScreenEnabled] = useState(false);
     const [isPaused, setIsPaused] = useState(true);
     const [activeSection, setActiveSection] = useState([0]);
-    const [videoUrl, setVideoUrl] = useState('https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4');
+    const [videoUrl, setVideoUrl] = useState(RESOURCE_VIDEOS[0].video);
+    const [downloadingIndex, setDownloadingIndex] = useState(null);
+    const [downloading, setDownloading] = useState(false);
 
     // course info variables
     const [courseInfoSubTypeIndex, setCourseInfoSubTypeIndex] = useState(0);
     const [videoIndex, setVideoIndex] = useState(0);
-
-    // Function - handling favorite
-    const _handleFavourite = () => {
-        setIsFavorite(!isFavorite);
-    }
 
     useEffect(() => {
         if (isAndroid.current) {
@@ -153,6 +164,11 @@ export default function CourseDetails() {
         });
         return () => backHandler.remove();
     }, [fullScreenEnabled]);
+
+    // Function - handling favorite
+    const _handleFavourite = () => {
+        setIsFavorite(!isFavorite);
+    }
 
     // Function - handling course share
     const _shareCourse = async () => {
@@ -175,9 +191,87 @@ export default function CourseDetails() {
         setActiveSection(section);
     }
 
+    // Function - scrolling to video player
+    const _scrollToVideoPlayer = () => {
+        scrollRef.current.scrollTo({ x: 0, y: 190, animated: true });
+    }
+
     // Function - handling video
     const _handleVideo = (index) => {
         setVideoIndex(index);
+        setVideoUrl(RESOURCE_VIDEOS[index].video);
+        videoPlayerRef.current.seekTo(0);
+        _scrollToVideoPlayer();
+        setIsPaused(false);
+    }
+
+    // Function - permission check
+    const _checkPermission = async () => {
+        let permission_check = await check(PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE);
+        if (permission_check == 'granted' || permission_check == 'unavailable') {
+            return true;
+        } else if (permission_check == 'denied' || permission_check == 'blocked' || permission_check == 'limited') {
+            return _requestPermission();
+        }
+    }
+
+    // Function - request permission
+    const _requestPermission = async () => {
+        let permission_request = await request(PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE);
+        if (permission_request == 'granted' || permission_request == 'unavailable') {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    // Function - downloading docs
+    const _downloadDocs = async (index) => {
+        const { config, fs } = RNFetchBlob;
+        if (Platform.OS == 'android') {
+            let is_permission_enabled = await _checkPermission();
+            if (is_permission_enabled == false) {
+                return;
+            }
+        }
+
+        setDownloadingIndex(index);
+        setDownloading(true);
+        let file_url = RESOURCE_VIDEOS[index].doc_url;
+        let fileName = file_url.substring(file_url.lastIndexOf('/') + 1, file_url.length).split('?')[0].trim();     //get file name from link
+        let RootDir = fs.dirs.DownloadDir;  //assigns rootdir to downloads folder
+        let options = {
+            fileCache: true,
+            addAndroidDownloads: {
+                path: RootDir + '/' + fileName,     //sets file name into downloads folder
+                description: 'Downloading file',
+                notification: true,
+                useDownloadManager: true,
+            },
+            path: RNFetchBlob.fs.dirs.DocumentDir + '/' + fileName,
+        };
+        config(options)
+            .fetch('GET', file_url)
+            .then((res) => {
+                if (Platform.OS === 'ios') {
+                    RNFetchBlob.ios.openDocument(res.data);
+                    setTimeout(() => {
+                        setDownloading(false);
+                    }, 800);
+                } else {
+                    setTimeout(() => {
+                        setDownloading(false);
+                    }, 800);
+                }
+            })
+            .catch((err) => {
+                setTimeout(() => {
+                    setDownloading(false);
+                }, 800);
+            });
+        setTimeout(() => {
+            setDownloadingIndex(null);
+        }, 800);
     }
 
     // INLINE COMPONENT - accordion header
@@ -246,12 +340,13 @@ export default function CourseDetails() {
                                 key={'_'}
                                 keyExtractor={(item, index) => `key_${index}`}
                                 ListFooterComponent={() => (
-                                    <PrimaryButton
-                                        type={1}
+                                    <PrimaryButton type={1}
                                         label={'Resume course'}
                                         loading={false}
-                                        
-                                        onPress={() => setIsPaused(false)} />
+                                        onPress={() => {
+                                            setIsPaused(false);
+                                            _scrollToVideoPlayer();
+                                        }} />
                                 )}
                                 renderItem={({ item, index }) => {
                                     let is_watching = index == videoIndex;
@@ -289,13 +384,21 @@ export default function CourseDetails() {
 
                                                 {/* download button */}
                                                 {
-                                                    item.can_download == true ? (
-                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                            style={[Styles.marginLeft4]}>
-                                                            <Icon name={'download'}
-                                                                size={CONSTANTS.Width16}
-                                                                color={COLORS.BALTIC_SEA} />
-                                                        </TouchableOpacity>
+                                                    item.has_docs == true ? (
+                                                        (downloadingIndex == index && downloading == true) ? (
+                                                            <View style={[Styles.marginLeft4]}>
+                                                                <ActivityIndicator size={CONSTANTS.Width16}
+                                                                    color={COLORS.PRIMARY_COLOR} />
+                                                            </View>
+                                                        ) : (
+                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                style={[Styles.marginLeft4]}
+                                                                onPress={() => _downloadDocs(index)}>
+                                                                <Icon name={'download'}
+                                                                    size={CONSTANTS.Width16}
+                                                                    color={COLORS.BALTIC_SEA} />
+                                                            </TouchableOpacity>
+                                                        )
                                                     ) : (
                                                         <View style={[Styles.width20]} />
                                                     )
@@ -422,6 +525,7 @@ export default function CourseDetails() {
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
+                ref={scrollRef}
                 scrollEnabled={!fullScreenEnabled}
                 keyboardShouldPersistTaps={'always'}
                 style={[Styles.fullHeight]}

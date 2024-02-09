@@ -60,6 +60,9 @@ var COLOUR = {
 	'LIGHT_GREY':'#D9D9D9',
 	'OASIS':'#FDEECD',
 	'WATER':'#EFF3FF',
+	'HAWKES_BLUE':'#D8DFF2',
+	'DEEP_SAPHIRE':'#0E2D6D',
+	'SILVER_SAND':'#bdc2c2',
 
 	'BLUR': 'rgba(0,0,0,0.5)',
 }

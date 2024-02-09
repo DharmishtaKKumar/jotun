@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, SafeAreaView, ScrollView, ImageBackground, StatusBar, Image, TouchableOpacity, FlatList, Modal, TouchableWithoutFeedback } from "react-native";
+import { View, Text, SafeAreaView, ScrollView, ImageBackground, StatusBar, Image, TouchableOpacity, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
 
@@ -17,6 +17,37 @@ import Statusbar from "../../Components/StatusBar/status-bar";
 import { PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
 import { QuizModal } from "../../Components/Modal";
 import { ProgressBar } from "../../Components/Other";
+import { MarketingBanner } from "../../Components/Banners";
+import { Store } from "../../../Store";
+
+const MARKETING_BANNERS = [
+    {
+        id: 1,
+        bg_image: require('../../../Assets/images/banner-bg1.png'),
+        type: 1,
+        image: require('../../../Assets/images/banner-img.png'),
+        title: 'September Sales Mania',
+        description: 'Sell 200 drums of Jotashield this month and get amazing prizes.',
+        button_text: 'Enroll now',
+    },
+    {
+        id: 2,
+        bg_image: require('../../../Assets/images/banner-bg2.png'),
+        type: 2,
+        image: require('../../../Assets/images/banner-img.png'),
+        title: 'Book a site with us',
+        description: 'Lorem ipsum dolor sit elit ametconsectetur adipiscing.',
+        button_text: 'Enroll now',
+    },
+    {
+        id: 3,
+        bg_image: require('../../../Assets/images/banner-bg1.png'),
+        type: 3,
+        title: 'September Sales Mania',
+        description: 'Sell 200 drums of Jotashield this month and get amazing prizes.',
+        button_text: 'Enroll now',
+    },
+];
 
 export default function Home() {
 
@@ -25,13 +56,21 @@ export default function Home() {
 
     // useState variables
     const [quizModalVisible, setQuizModalVisible] = useState(false);
+    const [bannerIndex, setBannerIndex] = useState(0);
 
     useEffect(() => {
+        let user_data = Store.getState().Reducer.USER_DATA;
+        console.log('user_data |', user_data);
         Orientation.lockToPortrait();
     }, []);
 
     const _openDrawer = () => {
         navigation.openDrawer();
+    }
+    
+    // Function - handling banner press
+    const _handleBannerPress = (id) => {
+        //
     }
 
     // handling quiz modal visibility
@@ -188,7 +227,36 @@ export default function Home() {
                     <View style={[Styles.marginBottom32]} />
                 </ImageBackground>
 
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
+                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
+
+                    <FlatList data={MARKETING_BANNERS}
+                        bounces={false}
+                        horizontal={true}
+                        overScrollMode={'never'}
+                        showsHorizontalScrollIndicator={false}
+                        contentContainerStyle={[Styles.padding16, Styles.paddingBottom8]}
+                        pagingEnabled={true}
+                        keyExtractor={(item, index) => `key-${index}`}
+                        ItemSeparatorComponent={() => <View style={[Styles.Width32]} />}
+                        key={'-'}
+                        onViewableItemsChanged={({changed, viewableItems}) => {
+                            let viewable_index = viewableItems[viewableItems.length - 1].index;
+                            setBannerIndex(viewable_index);
+                        }}
+                        renderItem={({ item, index }) => {
+                            return (
+                                <View style={[Styles.width328]}>
+                                    <MarketingBanner data={item}
+                                        onPress={_handleBannerPress} />
+                                </View>
+                            )
+                        }} />
+
+                    <View style={[Styles.row, Styles.center, Styles.marginBottom8]}>
+                        {
+                            MARKETING_BANNERS.map((item, index) => <View key={index} style={[Styles.heightWidth4, Styles.borderRadius8, Styles.backgroundColorHawkesBlue, Styles.marginRight3, index == bannerIndex && [Styles.width12, Styles.backgroundColorDeepSaphire]]} />)
+                        }
+                    </View>
 
                     {/* sales performance */}
                     <View style={[Styles.padding16]}>
@@ -214,6 +282,7 @@ export default function Home() {
                         showsHorizontalScrollIndicator={false}
                         contentContainerStyle={[Styles.paddingHorizontal16]}
                         keyExtractor={(item, index) => `key_${index}`}
+                        key={'_'}
                         ItemSeparatorComponent={() => <View style={[Styles.Width16]} />}
                         renderItem={({ item, index }) => {
                             return (

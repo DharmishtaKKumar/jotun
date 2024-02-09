@@ -9,7 +9,7 @@
 import React, { useState } from 'react';
 import { View, TextInput, Text, Image, TouchableOpacity } from 'react-native';
 
-// manual import
+// manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { CountryModal } from '../Modal';
 
@@ -69,9 +69,7 @@ const COUNTRY_DATA = [
         flag_image: require('../../../Assets/images/uk.png'),
         country_code: '+9'
     },
-]
-
-
+];
 
 export default function PhoneInput(props) {
 
@@ -110,7 +108,7 @@ export default function PhoneInput(props) {
             }
 
             {/* phone text input */}
-            <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth2, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16]}>
+            <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorSilverSand]]}>
 
                 <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter]}
                     onPress={_handleShowModal}>
@@ -143,7 +141,6 @@ export default function PhoneInput(props) {
                     autoComplete='off'
                     autoCompleteType='off'
                     autoFocus={false}
-                    maxLength={10}
                     selectionColor={COLORS.PLATINUM}
                     placeholderTextColor={COLORS.BOULDER}
                     cursorColor={COLORS.DARK_JUNGLE_GREEN}
@@ -157,17 +154,17 @@ export default function PhoneInput(props) {
             {/* error */}
             {props.hideError ?
                 null :
-                <View style={[Styles.height20, Styles.marginTop4,Styles.marginBottom16]}>
+                <View style={[Styles.height20, Styles.marginTop4, Styles.marginBottom16]}>
                     {
                         (error != undefined && error.length != 0) &&
                         <View style={[Styles.row, Styles.alignItemsCenter]}>
-                         {/* danger icon */}
+                            {/* danger icon */}
                             <Icon name={'danger'}
                                 size={CONSTANTS.Width16}
                                 color={COLORS.LOGO_RED} />
-                                
+
                             {/* error message */}
-                            <Text style={[Styles.flexOne,Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed,Styles.marginTop4,Styles.marginLeft4]}
+                            <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
                                 numberOfLines={1}>
                                 {error}
                             </Text>

@@ -94,70 +94,68 @@ export default function OTPInput(props) {
 
     return (
         <View style={[Styles.paddingHorizontal16]}>
-            <View >
-                <View style={[Styles.row,Styles.alignSelfCenter, Styles.position]}>
-                    {/* Input one */}
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.heightWidth48, Styles.borderRadius8, Styles.borderWidth2, Styles.center, (selected == 1 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorMercury : Styles.borderColorMercury]}
-                        onPress={() => _focusFields()}>
-                        {(!value.charAt(0)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
-                    </TouchableOpacity>
+            <View style={[Styles.row, Styles.alignSelfCenter, Styles.position]}>
+                {/* Input one */}
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    style={[Styles.heightWidth48, Styles.borderRadius8, Styles.borderWidth3, Styles.center, (selected == 1 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
+                    onPress={() => _focusFields()}>
+                    {(!value.charAt(0)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
+                </TouchableOpacity>
 
-                    {/* Input Two */}
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.heightWidth48, Styles.borderRadius8, Styles.center, Styles.marginLeft16, Styles.borderWidth2, (selected == 2 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorMercury : Styles.borderColorMercury]}
-                        onPress={() => _focusFields()}>
-                        {(!value.charAt(1)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]} >*</Text>}
-                    </TouchableOpacity>
+                {/* Input Two */}
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    style={[Styles.heightWidth48, Styles.borderRadius8, Styles.center, Styles.marginLeft16, Styles.borderWidth3, (selected == 2 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
+                    onPress={() => _focusFields()}>
+                    {(!value.charAt(1)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]} >*</Text>}
+                </TouchableOpacity>
 
-                    {/* Input Three */}
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.heightWidth48, Styles.borderRadius8, Styles.center, Styles.marginLeft16, Styles.borderWidth2, (selected == 3 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorMercury : Styles.borderColorMercury]}
-                        onPress={() => _focusFields()}>
-                        {(!value.charAt(2)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
-                    </TouchableOpacity>
+                {/* Input Three */}
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    style={[Styles.heightWidth48, Styles.borderRadius8, Styles.center, Styles.marginLeft16, Styles.borderWidth3, (selected == 3 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
+                    onPress={() => _focusFields()}>
+                    {(!value.charAt(2)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
+                </TouchableOpacity>
 
-                    {/* Input Four */}
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.heightWidth48, Styles.borderRadius8, Styles.center, Styles.marginLeft16, Styles.borderWidth2, (selected == 4 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorMercury : Styles.borderColorMercury]}
-                        onPress={() => _focusFields()}>
-                        {(!value.charAt(3)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
-                    </TouchableOpacity>
-                </View>
-
-                {/* Text input */}
-                <TextInput value={value}
-                    ref={inputRef}
-                    caretHidden={true}
-                    autoFocus={props.onFocus == undefined}
-                    keyboardType={'number-pad'}
-                    secureTextEntry={true}
-                    returnKeyType={'done'}
-                    allowFontScaling={false}
-                    maxLength={props.maxLength}
-                    style={[Styles.Width32, { color: 'transparent'}]}
-                    onSubmitEditing={() => setSelected(null)}selectionColor={COLORS.PLATINUM}
-                    placeholderTextColor={COLORS.BOULDER}
-                    cursorColor={COLORS.DARK_JUNGLE_GREEN}
-                    onChangeText={(text) => {
-                        setValue(text);
-                    }} />
+                {/* Input Four */}
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    style={[Styles.heightWidth48, Styles.borderRadius8, Styles.center, Styles.marginLeft16, Styles.borderWidth3, (selected == 4 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
+                    onPress={() => _focusFields()}>
+                    {(!value.charAt(3)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
+                </TouchableOpacity>
             </View>
+
+            {/* Text input */}
+            <TextInput value={value}
+                ref={inputRef}
+                caretHidden={true}
+                autoFocus={props.onFocus == undefined}
+                keyboardType={'number-pad'}
+                secureTextEntry={true}
+                returnKeyType={'done'}
+                allowFontScaling={false}
+                maxLength={props.maxLength}
+                style={[Styles.Width32, { color: 'transparent' }]}
+                onSubmitEditing={() => setSelected(null)} selectionColor={COLORS.PLATINUM}
+                placeholderTextColor={COLORS.BOULDER}
+                cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                onChangeText={(text) => {
+                    setValue(text);
+                }} />
 
             {/* error */}
             {props.hideError ?
                 null :
-                <View style={[Styles.height20, Styles.marginTop4,Styles.marginBottom16]}>
+                <View style={[Styles.height16, Styles.marginTop4, Styles.marginBottom12]}>
                     {
                         (props.error != undefined && props.error.length != 0) &&
-                        <View style={[Styles.row, Styles.alignItemsCenter,Styles.marginLeft24]}>
-                         {/* danger icon */}
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginLeft27]}>
+                            {/* danger icon */}
                             <Icon name={'danger'}
                                 size={CONSTANTS.Width16}
                                 color={COLORS.LOGO_RED} />
-                                
+
                             {/* error message */}
-                            <Text style={[Styles.flexOne,Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed,Styles.marginTop4,Styles.marginLeft4]}
+                            <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
                                 numberOfLines={1}>
                                 {props.error}
                             </Text>

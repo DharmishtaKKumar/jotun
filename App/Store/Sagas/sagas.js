@@ -15,7 +15,7 @@ function* _profile(data) {
         // Dispatch Action To Redux Store
         yield put({
             type: 'PROFILE',
-            data: data.data
+            payload: data.payload
         });
     }
     catch (error) {
