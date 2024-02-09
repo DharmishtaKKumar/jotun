@@ -737,6 +737,9 @@ export default StyleSheet.create({
 	marginTop12: {
 		marginTop: CONSTANTS.Width12
 	},
+	marginTop13: {
+		marginTop: CONSTANTS.Width13
+	},
 	marginTop14: {
 		marginTop: CONSTANTS.Width14
 	},
@@ -895,6 +898,9 @@ export default StyleSheet.create({
 	},
 	marginBottom18: {
 		marginBottom: CONSTANTS.Width18
+	},
+	marginBottom19: {
+		marginBottom: CONSTANTS.Width19
 	},
 	marginBottom20: {
 		marginBottom: CONSTANTS.Width20
@@ -1103,6 +1109,9 @@ export default StyleSheet.create({
 	paddingBottom8: {
 		paddingBottom: CONSTANTS.Width8
 	},
+	paddingBottom9: {
+		paddingBottom: CONSTANTS.Width9
+	},
 	paddingBottom14: {
 		paddingBottom: CONSTANTS.Width14
 	},
@@ -1274,6 +1283,10 @@ export default StyleSheet.create({
 	},
 
 	// width
+	heightWidth2: {
+		width: CONSTANTS.Width2,
+		height: CONSTANTS.Width2,
+	},
 	heightWidth4: {
 		width: CONSTANTS.Width4,
 		height: CONSTANTS.Width4,
@@ -1422,6 +1435,9 @@ export default StyleSheet.create({
 	},
 	width24: {
 		width: CONSTANTS.Width24
+	},
+	width25: {
+		width: CONSTANTS.Width25
 	},
 	width55: {
 		width: CONSTANTS.Width55

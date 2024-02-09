@@ -2,12 +2,12 @@
  * File :login.js
  * Description:login screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations:@react-navigation/native,react-native-encrypted-storage
  * Version:1.1
  */
 
 import React, { useState, useRef, useEffect, useContext } from "react";
-import { View, Text, Image, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
+import { View, Text,TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
 
@@ -41,9 +41,9 @@ export default function Login() {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
 
-    // initial set screen
+    // initial set screen position
     useEffect(() => {
-        Store.dispatch({type: 'PROFILE', payload: {name: 'sam'}});
+        Store.dispatch({ type: 'PROFILE', payload: { name: 'sam' } });
         const unsubscribe = navigation.addListener('focus', () => {
             scrollRef.current.scrollTo({
                 x: 0,
@@ -74,20 +74,21 @@ export default function Login() {
     const _onFocusAnimation = (data) => {
         setFocusId(data);
     };
-    // handle login
+
+    // Function - handle login
     async function _handleLogin() {
         setFocusId('');
         let valid = _validate();
         if (valid == true) {
-            Keyboard.dismiss();
             setApiLoading(true);
+            Keyboard.dismiss();
             await EncryptedStorage.setItem('@REFRESH_TOKEN', 'refresh_token');
             signIn();
             setApiLoading(false);
         };
     };
 
-    // validate 
+    //  Function - validate input field
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
@@ -109,17 +110,17 @@ export default function Login() {
         return true;
     };
 
-    // function handle forgot password
+    // Function - handle forgot password
     function _handleForgotPassword() {
         navigation.navigate('forgotPassword');
     }
 
-    // function handle register user
+    // Function - handle register user
     function _handleRegister() {
         navigation.navigate('signUp');
     }
 
-    // function handle gmail login
+    // Function - handle gmail login
     function _handleGmailLogin() {
         console.log('this is gamil login button');
     }
@@ -149,12 +150,12 @@ export default function Login() {
                     <AuthBanner bannerTitle={`Welcome back! ${"\n"}You’ve been missed.`}
                         canGoBack={false} />
 
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* phone input */}
                         <PhoneInput id={'phone'}
                             label={'Phone number*'}
-                            placeholder={'(250) 555-0199'}
+                            placeholder={'983-456-7890'}
                             value={phone}
                             focusId={focusId}
                             editable={true}
@@ -205,12 +206,12 @@ export default function Login() {
                         </View>
 
                         {/* or text */}
-                        <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginVertical16]}>
-                            <View style={[Styles.width24, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4]} />
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDavyGrey]}>
+                        <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter,Styles.paddingVertical16]}>
+                            <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4]} />
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize14,Styles.lineHeight14, Styles.colorDavyGrey]}>
                                 Or
                             </Text>
-                            <View style={[Styles.width24, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft4]} />
+                            <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft4]} />
                         </View>
 
 
@@ -220,11 +221,12 @@ export default function Login() {
                             imageSource={require('../../../Assets/images/gmail.png')}
                             onPress={_handleGmailLogin} />
 
+                        {/* register button */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleRegister} >
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
                                 Don’t have an account?{' '}
-                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
                                     Register
                                 </Text>
                             </Text>

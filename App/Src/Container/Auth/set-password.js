@@ -2,7 +2,7 @@
  * File :set-password.js
  * Description: set password  screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: @react-navigation/native
  * Version:1.1
  */
 
@@ -13,7 +13,6 @@ import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
-// import { SafeAreaView } from "react-native-safe-area-context";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
@@ -47,7 +46,6 @@ export default function SetPassword(props) {
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             // The screen is focused
-            // Call any action
             setFlowType(props.route.params.flow_type);
             console.log('type ::=>', props.route.params.flow_type);
         });
@@ -84,13 +82,13 @@ export default function SetPassword(props) {
         let valid = _validate();
         if (valid == true) {
             Keyboard.dismiss();
-            setApiLoading(true);
+            // setApiLoading(true);
             navigation.popToTop();
             navigation.navigate('login');
         };
     };
 
-    // function for validation
+    // Function - for validation input field
     function _validate() {
         var uppercase_regx = /^(?=.*[A-Z]).*$/;
         var lowercase_regx = /^(?=.*[a-z]).*$/;
@@ -147,7 +145,8 @@ export default function SetPassword(props) {
             confirmPasswordRef.current.focus();
             setConfirmPasswordError('The confirm password must be at least 8 characters long');
             return false;
-        } else if (password != confirmPassword) {
+        } 
+        else if (password != confirmPassword) {
             setConfirmPasswordError('The confirm password must be match with password');
             return false;
         }
@@ -172,13 +171,14 @@ export default function SetPassword(props) {
                     style={[Styles.flexGrowOne]}
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
+
                     {/* auth banner */}
                     <AuthBanner bannerTitle={(flowType == 'signup') ? `You’ll need to set a ${"\n"}password` : `Create new password ${"\n"}here.`} />
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* password input */}
                         <PasswordInput id={'password'}
-                            label={(flowType == 'signup') ? 'password*' : 'Enter new password*'}
+                            label={(flowType == 'signup') ? 'Password*' : 'Enter new password*'}
                             placeholder={'Enter your password'}
                             value={password}
                             focusId={focusId}
@@ -233,8 +233,8 @@ export default function SetPassword(props) {
                             keyExtractor={(item, i) => `key-${i}`}
                             renderItem={({ item, index }) => {
                                 return (
-                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                                        <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4]} />
+                                    <View style={[Styles.row,Styles.marginTop8]}>
+                                        <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4,Styles.marginTop4]} />
 
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey, Styles.marginLeft10]}>
                                             {item}

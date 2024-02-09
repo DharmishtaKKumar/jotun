@@ -16,6 +16,12 @@ import { CountryModal } from '../Modal';
 // country data
 const COUNTRY_DATA = [
     {
+        id: 0,
+        country_name: 'Egypt',
+        flag_image: require('../../../Assets/images/egypt.png'),
+        country_code: '+20'
+    },
+    {
         id: 1,
         country_name: 'Canada',
         flag_image: require('../../../Assets/images/canada.png'),
@@ -75,7 +81,7 @@ export default function PhoneInput(props) {
 
     // useState variables
     const [showModal, setShowModal] = useState(false);
-    const [selectedCountry, setSelectedCountry] = useState(1);
+    const [selectedCountry, setSelectedCountry] = useState(0);
 
     // common props for text input
     let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef } = { ...props };
@@ -93,6 +99,7 @@ export default function PhoneInput(props) {
 
     // handle on selection
     function _handleOnSelection(id, status, name) {
+        console.log('id ::=>', COUNTRY_DATA[0].country_name,id);
         setSelectedCountry(id);
     }
 
@@ -111,12 +118,13 @@ export default function PhoneInput(props) {
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorSilverSand]]}>
 
                 <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter]}
+                    disabled={true}
                     onPress={_handleShowModal}>
                     {/* country flag */}
-                    <View style={[Styles.width20, Styles.height15, Styles.paddingRight4]}>
+                    <View style={[Styles.width20, Styles.height15,Styles.marginRight4]}>
                         <Image source={COUNTRY_DATA[selectedCountry].flag_image}
                             resizeMode={'contain'}
-                            style={[Styles.fullHeight, Styles.fullWidth, Styles.borderColorBlue]} />
+                            style={[Styles.fullHeight, Styles.fullWidth, Styles.borderColorBlue,Styles.borderRadius4]} />
                     </View>
                     {/* country code */}
                     <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkBlack, Styles.paddingRight4]}>
@@ -133,6 +141,7 @@ export default function PhoneInput(props) {
                     autoCorrect={false}
                     spellCheck={false}
                     value={value}
+                    maxLength={10}
                     allowFontScaling={false}
                     editable={editable != undefined ? editable : true}
                     ref={inputRef}
@@ -154,7 +163,7 @@ export default function PhoneInput(props) {
             {/* error */}
             {props.hideError ?
                 null :
-                <View style={[Styles.height20, Styles.marginTop4, Styles.marginBottom16]}>
+                <View style={[Styles.height16, Styles.marginTop4, Styles.marginBottom16]}>
                     {
                         (error != undefined && error.length != 0) &&
                         <View style={[Styles.row, Styles.alignItemsCenter]}>

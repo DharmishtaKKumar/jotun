@@ -2,7 +2,7 @@
  * File : forgot-password.js
  * Description: forgot password screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations:@react-navigation/native
  * Version:1.1
  */
 
@@ -25,7 +25,6 @@ export default function ForgotPassword() {
 
     // useRef and navigation  variables
     const phoneRef = useRef();
-    const passwordRef = useRef();
 
     // useState variable
     const [phone, setPhone] = useState('');
@@ -47,18 +46,18 @@ export default function ForgotPassword() {
     const _onFocusAnimation = (data) => {
         setFocusId(data);
     };
-    // handle send code
+    // Function - handle send code
     const _handleSendCode = () => {
         setFocusId('');
         let valid = _validate();
         if (valid == true) {
             Keyboard.dismiss();
-            setApiLoading(true);
+            // setApiLoading(true);
             navigation.navigate('verifyOtp', { flow_type: 'forgot_password' });
         };
     };
 
-    // validate 
+    // Function - validate input field
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
@@ -92,14 +91,15 @@ export default function ForgotPassword() {
                     style={[Styles.flexGrowOne]}
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
+
                     {/* auth banner */}
                     <AuthBanner bannerTitle={`Forgot password? ${"\n"}Verify your number. `} />
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.marginTopMinus24]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* phone input */}
                         <PhoneInput id={'phone'}
                             label={'Verify phone number*'}
-                            placeholder={'(250) 555-0199'}
+                            placeholder={'983-456-7890'}
                             value={phone}
                             focusId={focusId}
                             editable={true}
@@ -125,8 +125,6 @@ export default function ForgotPassword() {
                         onPress={_handleSendCode} />
                 </View>
             </KeyboardAvoidingView>
-
-
         </SafeAreaView >
     )
 }
