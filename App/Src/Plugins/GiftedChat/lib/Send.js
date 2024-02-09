@@ -7,8 +7,10 @@ import { StylePropType } from './utils';
 import { TEST_ID } from './Constant';
 const styles = StyleSheet.create({
     container: {
-        height: 44,
-        justifyContent: 'flex-end',
+        height: 16,
+        borderWidth: 0 ,
+        borderColor:'red',
+        marginRight:16
     },
     text: {
         color: Color.defaultBlue,
@@ -30,10 +32,12 @@ export const Send = ({ text = '', containerStyle, children, textStyle, label = '
     if (!showSend) {
         return null;
     }
-    return (<TouchableOpacity testID={TEST_ID.SEND_TOUCHABLE} accessible accessibilityLabel='send' style={[styles.container, containerStyle]} onPress={handleOnPress} accessibilityRole='button' disabled={disabled} {...sendButtonProps}>
-      <View>
-        {children || <Text style={[styles.text, textStyle]}>{label}</Text>}
-      </View>
+    return (<TouchableOpacity testID={TEST_ID.SEND_TOUCHABLE} accessible accessibilityLabel='send' onPress={handleOnPress} accessibilityRole='button' disabled={disabled} {...sendButtonProps} hitSlop={{top: 20, bottom: 20, left: 50, right: 50}}>
+        <View>
+            {children || <Icon name={'send'} // custom button
+                size={16}
+                color={'#212121'} />}
+        </View>
     </TouchableOpacity>);
 };
 Send.propTypes = {

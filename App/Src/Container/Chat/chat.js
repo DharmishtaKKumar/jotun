@@ -22,6 +22,7 @@ export default function Chat() {
 
     // useState variable
     const [messages, setMessages] = useState('');
+    const [loading, setLoading] = useState(false);
     const [textMessage, setTextMessage] = useState('');
 
     // initial set chat data
@@ -46,17 +47,17 @@ export default function Chat() {
 
 
     // INLINE COMPONENT - Custom input toolbar of chat
-    const CustomInputToolbar = props => {
+    const CustomInputToolbar = (props) => {
         return (
             <InputToolbar
                 {...props}
-                containerStyle={[Styles.backgroundColorWhite, Styles.borderWidth1, Styles.borderColorPlatinum, Styles.borderRadius32, Styles.marginHorizontal16, Styles.marginBottom16]}
+                containerStyle={[Styles.backgroundColorWhite, Styles.borderWidth1, Styles.borderColorPlatinum, Styles.borderRadius32, Styles.marginHorizontal16]}
             />
         );
     };
+
     // INLINE COMPONENT - Custom send button of chat
-    const CustomSendButton = (props) => {
-        // console.log('value of props ::=>', props);
+    const CustomSendButton = useCallback((props) => {
         return (
             <Send {...props}
                 containerStyle={{ borderWidth: 0 }}>
@@ -67,7 +68,7 @@ export default function Chat() {
                     onPress={() => {
                         if (textMessage.length != 0) {
                             setTextMessage('');
-                            _handleMessage(props);
+                            _handleMessage(props.messages);
                         }
                     }} >
                     <Icon name={'send'}
@@ -77,7 +78,31 @@ export default function Chat() {
 
             </Send>
         );
-    };
+
+    },)
+    // const CustomSendButton = (props) => {
+    //     console.log('value of props ::=>', props.messages);
+    //     return (
+    //         <Send {...props}
+    //             containerStyle={{ borderWidth: 0 }}>
+    //             {/* remove default button border */}
+
+    //             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+    //                 style={[Styles.fullHeight, Styles.Width40, Styles.center]}
+    //                 onPress={() => {
+    //                     if (textMessage.length != 0) {
+    //                         setTextMessage('');
+    //                         _handleMessage(props.messages);
+    //                     }
+    //                 }} >
+    //                 <Icon name={'send'}
+    //                     size={CONSTANTS.Width16}
+    //                     color={COLORS.DARK_JUNGLE_GREEN} />
+    //             </TouchableOpacity>
+
+    //         </Send>
+    //     );
+    // };
 
     // INLINE COMPONENT - Custom text input text 
     const CustomText = (props) => {
@@ -92,7 +117,7 @@ export default function Chat() {
         return (
             <Bubble
                 {...props}
-                containerStyle={{ marginBottom: 8 }}
+                containerStyle={{ marginBottom: 8, }}
                 textStyle={{
                     right: { fontFamily: 'NotoSans-Medium', fontSize: 12, lineHeight: 16, color: '#FFFFFF', paddingHorizontal: 16, paddingVertical: 6 },
                     left: { fontFamily: 'NotoSans-Regular', fontSize: 12, lineHeight: 16, color: '#212121', paddingHorizontal: 16, paddingVertical: 6 }
@@ -105,71 +130,111 @@ export default function Chat() {
         )
     }
 
+
+    const onSend = useCallback((messages = []) => {
+        console.log('message ::=>', messages);
+        setMessages(previousMessages =>
+            GiftedChat.append(previousMessages, messages),
+        )
+    }, [])
+
     return (
-        <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-            {/* header tab */}
+
             <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* header tab */}
             <CustomNavigation title={'Chat'} />
 
-            <ScrollView showsVerticalScrollIndicator={false}
-                bounces={false}
-                keyboardShouldPersistTaps={'always'}
-                style={[Styles.fullHeight]}
-
-                contentContainerStyle={[Styles.flexGrowOne]}
-                overScrollMode={'never'}>
-
-                <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
+            <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
 
 
-                {/* chat container */}
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginBottom86, { marginTop: -32 }]}>
+            {/* chat container */}
+            <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
+                <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.padding16,]}>
+                    Chat with admin
+                </Text>
 
-                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.padding16,]}>
-                        Chat with admin
-                    </Text>
+                <GiftedChat
+                    text={textMessage}
+                    messages={messages}
+                    placeholder='Write a message'
+                    user={{
+                        _id: 1,
+                        name: 'Yeshu',
+                        avatar: require('../../../Assets/images/user-profile.png'),
+                    }}
+                    // alwaysShowSend
+                    renderAvatarOnTop={false}
+                    autoCorrect={true}
+                    showAvatarForEveryMessage={false}
+                    onSend={messages => onSend(messages)}
+                    showUserAvatar={true}
+                    renderInputToolbar={(props) => CustomInputToolbar(props)} // custom text input 
+                    // renderSend={(props) => CustomSendButton(props)} // custom send message button
+                    renderComposer={(props) => CustomText(props)} // custom text input text style
+                    renderBubble={(props) => CustomMessageBox(props)} // custom message box
+                    onInputTextChanged={(value) => {
+                        setTextMessage(value);
+                    }}                          // handle on change text input value
+                    messagesContainerStyle={{ paddingHorizontal: 8, paddingBottom: 32 }}
+                    textInputProps={{
+                        selectionColor: '#E6E6E6',
+                        placeholderTextColor: '#797979',
+                        cursorColor: '#212121',
+                        multiline: true,
+                        maxHeight: 100  // max height for text input
+                    }} // text input style
+                    // isTyping={textMessage.length > 0}
+                    loadEarlier={loading}
+                    listViewProps={
+                        {
+                            onEndReached: (() => {
+                                console.log('reach on end the list');
+                            }),
+                            onEndReachedThreshold: 2,
+                        }
+                    }
+                />
+            </View>
+        </SafeAreaView >
+        // <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        //     forceInset={CONSTANTS.forceInset}>
 
-                    <GiftedChat
+        //     {/* status bar */}
+        //     <Statusbar barStyle={'light-content'}
+        //         backgroundColor={'transparent'} />
 
-                        textInputStyle={{ color: 'red' }}
-                        text={textMessage}
-                        messages={messages}
-                        placeholder='Write a message'
-                        user={{
-                            _id: 1,
-                            name: 'Yeshu',
-                            avatar: require('../../../Assets/images/user-profile.png'),
-                        }}
-                        alwaysShowSend
-                        renderAvatarOnTop={false}
-                        autoCorrect={true}
-                        showAvatarForEveryMessage={false}
-                        showUserAvatar={true}
-                        renderInputToolbar={(props) => CustomInputToolbar(props)} // custom text input 
-                        renderSend={(props) => CustomSendButton(props)} // custom send message button
-                        renderComposer={(props) => CustomText(props)} // custom text input text style
-                        renderBubble={(props) => CustomMessageBox(props)} // custom message box
-                        onInputTextChanged={(value) => {
-                            setTextMessage(value);
-                        }}                          // handle on change text input value
-                        messagesContainerStyle={{ paddingHorizontal: 8 }}
-                        textInputProps={{
-                            selectionColor: '#E6E6E6',
-                            placeholderTextColor: '#797979',
-                            cursorColor: '#212121',
-                            maxLength:100,
-                        }} // text input style
-                    />
+        //     {/* header tab */}
+        //     <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+        //     <CustomNavigation title={'Chat'} />
+
+        //     <ScrollView showsVerticalScrollIndicator={false}
+        //         bounces={false}
+        //         keyboardShouldPersistTaps={'always'}
+        //         style={[Styles.fullHeight]}
+
+        //         contentContainerStyle={[Styles.flexGrowOne]}
+        //         overScrollMode={'never'}>
+
+        //         <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
 
 
-                </View>
-            </ScrollView>
-        </SafeAreaView>
+        //         {/* chat container */}
+        //         <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginBottom86, { marginTop: -32 }]}>
+
+        //             <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.padding16,]}>
+        //                 Chat with admin
+        //             </Text>
+
+        //         </View>
+        //     </ScrollView>
+        // </SafeAreaView>
+
     )
 }
