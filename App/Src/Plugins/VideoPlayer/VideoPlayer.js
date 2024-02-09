@@ -961,7 +961,7 @@ export default class VideoPlayer extends Component {
             {backControl}
             <View style={styles.controls.pullRight}>
               {volumeControl}
-              {fullscreenControl}
+              {/* {fullscreenControl} */}
             </View>
           </SafeAreaView>
         </ImageBackground>
@@ -1016,7 +1016,7 @@ export default class VideoPlayer extends Component {
         ? require('./assets/img/shrink.png')
         : require('./assets/img/expand.png');
     return this.renderControl(
-      <Image source={source} />,
+      <Image source={source} style={{tintColor: '#E02126'}} />,
       this.methods.toggleFullscreen,
       styles.controls.fullscreen,
     );
@@ -1052,9 +1052,9 @@ export default class VideoPlayer extends Component {
           {seekbarControl}
           <SafeAreaView
             style={[styles.controls.row, styles.controls.bottomControlGroup]}>
-            {playPauseControl}
-            {this.renderTitle()}
-            {timerControl}
+            {/* {playPauseControl} */}
+            {/* {this.renderTitle()} */}
+            {/* {timerControl} */}
           </SafeAreaView>
         </ImageBackground>
       </Animated.View>
@@ -1066,6 +1066,10 @@ export default class VideoPlayer extends Component {
    */
   renderSeekbar() {
     return (
+      <View style={styles.seekbar.preContainer}>
+        {this.renderPlayPause()}
+        <Text style={{ color: '#fff' }}>{this.calculateTime()}</Text>
+        {/* <Text style={{ color: '#fff' }}>{this.formatTime(this.state.currentTime)} / {this.formatTime(this.state.duration)}</Text> */}
       <View
         style={styles.seekbar.container}
         collapsable={false}
@@ -1081,7 +1085,7 @@ export default class VideoPlayer extends Component {
               styles.seekbar.fill,
               {
                 width: this.state.seekerFillWidth,
-                backgroundColor: this.props.seekColor || '#FFF',
+                backgroundColor: this.props.seekColor || '#E02126',
               },
             ]}
             pointerEvents={'none'}
@@ -1093,11 +1097,13 @@ export default class VideoPlayer extends Component {
           <View
             style={[
               styles.seekbar.circle,
-              {backgroundColor: this.props.seekColor || '#FFF'},
+              {backgroundColor: this.props.seekColor || '#E02126'},
             ]}
             pointerEvents={'none'}
           />
         </View>
+      </View>
+      {this.renderFullscreen()}
       </View>
     );
   }
@@ -1111,7 +1117,7 @@ export default class VideoPlayer extends Component {
         ? require('./assets/img/play.png')
         : require('./assets/img/pause.png');
     return this.renderControl(
-      <Image source={source} />,
+      <Image source={source} style={{tintColor: '#E02126', alignSelf: 'center'}} />,
       this.methods.togglePlayPause,
       styles.controls.playPause,
     );
@@ -1350,7 +1356,7 @@ const styles = {
     },
     playPause: {
       position: 'relative',
-      width: 80,
+      width: 17,
       zIndex: 0,
     },
     title: {
@@ -1402,35 +1408,42 @@ const styles = {
     },
   }),
   seekbar: StyleSheet.create({
-    container: {
+    preContainer: {
       alignSelf: 'stretch',
-      height: 28,
-      marginLeft: 20,
-      marginRight: 20,
+      backgroundColor: '#1515157A',
+      marginHorizontal: 8,
+      borderRadius: 8,
+      flexDirection: 'row',
+      alignItems: 'center',
+      height: 33,
+      marginBottom: 20
+    },
+    container: {
+      flex: 1,
+      height: 33,
+      marginLeft: 9,
     },
     track: {
       backgroundColor: '#333',
-      height: 1,
-      position: 'relative',
-      top: 14,
+      height: 3,
+      // position: 'relative',
+      top: 16.5,
       width: '100%',
     },
     fill: {
       backgroundColor: '#FFF',
-      height: 1,
+      height: 3,
       width: '100%',
     },
     handle: {
-      position: 'absolute',
-      marginLeft: -7,
-      height: 28,
-      width: 28,
+      // position: 'absolute',
+      height: 33,
     },
     circle: {
       borderRadius: 12,
-      position: 'relative',
-      top: 8,
-      left: 8,
+      // position: 'relative',
+      top: 9,
+      left: -6,
       height: 12,
       width: 12,
     },

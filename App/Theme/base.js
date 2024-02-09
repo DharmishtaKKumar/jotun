@@ -540,6 +540,9 @@ export default StyleSheet.create({
 	colorBlack:{
 		color:COLOURS.BLACK
 	},
+	colorOnyx:{
+		color:COLOURS.ONYX
+	},
 	
 
 	// background Color
@@ -650,6 +653,15 @@ export default StyleSheet.create({
 	},
 	backgroundColorDeepSaphire: {
 		backgroundColor: COLOURS.DEEP_SAPHIRE
+	},
+	backgroundColorAliceBlue: {
+		backgroundColor: COLOURS.ALICE_BLUE
+	},
+	backgroundColorDawnPink: {
+		backgroundColor: COLOURS.DAWN_PINK
+	},
+	backgroundColorCatskillWhite: {
+		backgroundColor: COLOURS.CATSKILL_WHITE
 	},
 
 	//margin 

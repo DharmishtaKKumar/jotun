@@ -18,7 +18,7 @@ export default function SearchInput(props) {
 
 
     // common props for text input
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, active, editable, returnKeyType, keyboardType, type, onFocus = () => { }, onBlur = () => { }, focusId, inputRef } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, active, editable, returnKeyType, keyboardType, type, onFocus = () => { }, onBlur = () => { }, focusId, inputRef, autoFocus } = { ...props };
 
     return (
 
@@ -40,7 +40,7 @@ export default function SearchInput(props) {
                 keyboardType={'default'}
                 autoComplete='off'
                 autoCompleteType='off'
-                autoFocus={false}
+                autoFocus={autoFocus}
                 selectionColor={COLORS.PLATINUM}
                 placeholderTextColor={(type == 1) ? COLORS.BOULDER : COLORS.GREY_GOOSE}
                 cursorColor={(type == 1) ? COLORS.DARK_JUNGLE_GREEN : COLORS.GREY_GOOSE}
