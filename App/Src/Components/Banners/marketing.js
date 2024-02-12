@@ -6,13 +6,14 @@
  *   Version : v1.1
  */
 
-import React, { useEffect, useState } from "react";
-import { View, Text, ImageBackground, TouchableOpacity, Image } from 'react-native'
+import React, { useEffect, useState, memo } from "react";
+import { TouchableOpacity, Image } from 'react-native'
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 
-export default function MarketingBanner(props) {
+export default memo(MarketingBanner);
+function MarketingBanner(props) {
 
     // useState variables
     const [data, setData] = useState(props.data);

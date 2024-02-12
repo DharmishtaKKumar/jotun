@@ -414,6 +414,9 @@ export default StyleSheet.create({
 	borderColorDarkPastelBlue: {
 		borderColor: COLOURS.DARK_PASTEL_BLUE
 	},
+	borderColorPalePeach: {
+		borderColor: COLOURS.PALE_PEACH
+	},
 	borderColorWhite: {
 		borderColor: COLOURS.MILK_WHITE
 	},
@@ -425,6 +428,9 @@ export default StyleSheet.create({
 	},
 	borderColorLogoYellow: {
 		borderColor: COLOURS.LOGO_YELLOW,
+	},
+	borderColorLogoRed: {
+		borderColor: COLOURS.LOGO_RED,
 	},
 	borderLeftColorGreen: {
 		borderLeftColor: COLOURS.TOAST_GREEN,
@@ -1721,6 +1727,9 @@ export default StyleSheet.create({
 	},
 	width277: {
 		width: CONSTANTS.Width277
+	},
+	width280: {
+		width: CONSTANTS.Width280
 	},
 	width281: {
 		width: CONSTANTS.Width281

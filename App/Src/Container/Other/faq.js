@@ -13,7 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { Chip, CustomNavigation } from "../../Components/Other";
+import { CustomNavigation, Tab } from "../../Components/Other";
 import { SearchInput } from "../../Components/FormElements";
 
 const FAQS = [
@@ -175,10 +175,9 @@ export default function FAQ(props) {
                             keyExtractor={(item, index) => `key_${index}`}
                             renderItem={({ item, index }) => {
                                 return (
-                                    <Chip type={2}
+                                    <Tab type={1}
                                         item={item.title}
                                         isActive={item.id == selectedType}
-                                        isDisabled={false}
                                         onPress={() => _handleFAQTypeChange(item.id)} />
                                 )
                             }} />

@@ -442,11 +442,17 @@ export default StyleSheet.create({
 	borderColorDarkPastelBlue: {
 		...BASE.borderColorDarkPastelBlue
 	},
+	borderColorPalePeach: {
+		...BASE.borderColorPalePeach
+	},
 	borderColorTealishBlue: {
 		...BASE.borderColorTealishBlue
 	},
 	borderColorLogoYellow: {
 		...BASE.borderColorLogoYellow
+	},
+	borderColorLogoRed: {
+		...BASE.borderColorLogoRed
 	},
 
 	// letter spacing
@@ -1680,6 +1686,9 @@ export default StyleSheet.create({
 	},
 	width277: {
 		...BASE.width277
+	},
+	width280: {
+		...BASE.width280
 	},
 	width281: {
 		...BASE.width281

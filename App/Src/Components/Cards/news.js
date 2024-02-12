@@ -11,6 +11,7 @@ import { View, Text, TouchableOpacity, Image } from 'react-native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
+import { Chip } from '../Other';
 
 export default function NewsCard(props) {
 
@@ -29,10 +30,10 @@ export default function NewsCard(props) {
                 resizeMode={'contain'}
                 style={[Styles.fullWidth, Styles.height90, Styles.borderRadius4]} />
 
-            <View style={[Styles.padding4, Styles.borderRadius42, Styles.backgroundColorLogoRed, Styles.alignSelfFlexStart, Styles.marginTop6, Styles.marginBottom4]}>
-                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight10, Styles.colorWhite]}>
-                    {data.type}
-                </Text>
+            <View style={[Styles.alignSelfFlexStart, Styles.marginTop6, Styles.marginBottom4]}>
+                <Chip type={4}
+                    item={data.type}
+                    isDisabled={true} />
             </View>
 
             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}

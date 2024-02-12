@@ -6,15 +6,13 @@
  * Version:1.1
  */
 
-
 import React, { Fragment, useState, useMemo } from "react";
 import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, StatusBar, Image, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-
 // manual import 
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
-import { CustomNavigation, Chip } from "../../Components/Other";
+import { CustomNavigation, Tab } from "../../Components/Other";
 import { Statusbar } from "../../Components/StatusBar";
 import { PrimaryButton } from "../../Components/Button";
 
@@ -274,12 +272,11 @@ export default function Profile() {
                         {
                             TAB_DATA.map((item, index) => {
                                 return (
-                                    <Chip key={index}
-                                        type={2}
+                                    <Tab key={index}
+                                        type={1}
                                         item={item}
                                         isActive={index == selectedTab}
-                                        isDisabled={false}
-                                        onPress={() => { _handleSelectedTab(index) }} />
+                                        onPress={() => _handleSelectedTab(index)} />
                                 )
                             })
                         }

@@ -14,9 +14,10 @@ import { useNavigation } from "@react-navigation/native";
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { QuizCard, ResourcesCard, VideoCard } from "../../Components/Cards";
-import { CustomNavigation } from "../../Components/Other";
+import { CustomNavigation, Tab } from "../../Components/Other";
 import { Dropdown } from "../../Components/DropDown";
 import { LearnFilterModal } from "../../Components/Modal";
+import { SearchInput } from "../../Components/FormElements";
 
 const UP_SKILL_TYPES = [
     'Resources',
@@ -51,7 +52,7 @@ export default function Learn() {
         }
         _handleDropdown(false);
     }
-    
+
     // Function - handling filter modal visibility
     const _handleFilterModal = (status) => {
         setFilterModalVisble(status);
@@ -98,19 +99,14 @@ export default function Learn() {
                 style={[Styles.fullHeight]}
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
-                <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorPrimary]}>
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _handleSearch()}
-                        style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.height40, Styles.paddingHorizontal12, Styles.borderRadius32, Styles.borderWidth3, Styles.borderColorPlatinum]}>
-                        <Icon name={'search-normal'}
-                            size={CONSTANTS.Width16}
-                            color={COLORS.WHITE}
-                            style={[Styles.marginRight8]} />
-
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGreyGoose]}>
-                            Search for resources, mcq quiz
-                        </Text>
-                    </TouchableOpacity>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorPrimary, Styles.paddingTop2]}>
+                    <View style={[Styles.width280]}>
+                        <SearchInput type={2}
+                            placeholder={'Search for resources, mcq quiz'}
+                            value={''}
+                            editable={false}
+                            onPress={_handleSearch} />
+                    </View>
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _handleFilterModal(true)}
@@ -150,14 +146,11 @@ export default function Learn() {
                                 {
                                     RESOURCES_SUB_TYPES.map((item, index) => {
                                         return (
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                key={index}
-                                                onPress={() => _handleResourceSubType(index)}
-                                                style={[Styles.paddingHorizontal8, Styles.height26, Styles.center, Styles.borderRadius32, Styles.marginRight8, index == selectedResourceSubTypeIndex && Styles.backgroundColorPalePeach]}>
-                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                                    {item}
-                                                </Text>
-                                            </TouchableOpacity>
+                                            <Tab type={3}
+                                                item={item}
+                                                isActive={index == selectedResourceSubTypeIndex}
+                                                chipStyle={index == selectedResourceSubTypeIndex == false && [{ paddingHorizontal: 0 }]}
+                                                onPress={() => _handleResourceSubType(index)} />
                                         )
                                     })
                                 }
@@ -216,10 +209,10 @@ export default function Learn() {
                                 }} />
                         )
                     }
-                    
+
                 </View>
             </ScrollView>
-            
+
             {
                 filterModalVisble == true && (
                     <LearnFilterModal show={filterModalVisble}

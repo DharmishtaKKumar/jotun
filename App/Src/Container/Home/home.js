@@ -16,7 +16,7 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
 import { PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
 import { QuizModal } from "../../Components/Modal";
-import { ProgressBar } from "../../Components/Other";
+import { ProgressBar, SectionTitle } from "../../Components/Other";
 import { MarketingBanner } from "../../Components/Banners";
 import { Store } from "../../../Store";
 
@@ -49,17 +49,22 @@ export default function Home() {
 
     useEffect(() => {
         let user_data = Store.getState().Reducer.USER_DATA;
-        console.log('user_data |', user_data);
+        // console.log('user_data |', user_data);
         Orientation.lockToPortrait();
     }, []);
 
     const _openDrawer = () => {
         navigation.openDrawer();
     }
-    
+
     // Function - handling banner press
     const _handleBannerPress = (id) => {
         //
+    }
+
+    // Function - handling see all of up skill
+    const _handleSeeAllUpSkill = (id) => {
+        navigation.navigate('learn');
     }
 
     // handling quiz modal visibility
@@ -95,7 +100,7 @@ export default function Home() {
                     <View style={{ height: StatusBar.currentHeight }} />
 
                     {/* menu, logo and notifications */}
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginHorizontal28, Styles.marginVertical16]}>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.marginVertical16]}>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _openDrawer()}>
                             <Icon name={'menu'}
@@ -116,7 +121,7 @@ export default function Home() {
                     </View>
 
                     {/* user info */}
-                    <View style={[Styles.center, Styles.marginBottom8]}>
+                    <View style={[Styles.center, Styles.marginVertical8]}>
 
                         {/* user image */}
                         <View style={[Styles.heightWidth56, Styles.borderRadius16, Styles.backgroundColorBlueChalk, Styles.overFlow, Styles.marginBottom8]}>
@@ -126,7 +131,7 @@ export default function Home() {
                         </View>
 
                         {/* user name */}
-                        <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite]}>
+                        <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite, { letterSpacing: 0.2 }]}>
                             John Felix Anthony
                         </Text>
                     </View>
@@ -155,11 +160,11 @@ export default function Home() {
                                     color={COLORS.LOGO_YELLOW} />
 
                                 <View style={[Styles.marginLeft4]}>
-                                    <View style={[Styles.row, Styles.alignItemsFlexEnd]}>
-                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorLogoYellow]}>
+                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorLogoYellow]}>
                                             30
                                         </Text>
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorWhite]}>
                                             {' '}Quiz
                                         </Text>
                                     </View>
@@ -176,11 +181,11 @@ export default function Home() {
                                     color={COLORS.LOGO_YELLOW} />
 
                                 <View style={[Styles.marginLeft4]}>
-                                    <View style={[Styles.row, Styles.alignItemsFlexEnd]}>
-                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorLogoYellow]}>
+                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorLogoYellow]}>
                                             10
                                         </Text>
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorWhite]}>
                                             {' '}Courses
                                         </Text>
                                     </View>
@@ -197,11 +202,11 @@ export default function Home() {
                                     color={COLORS.LOGO_YELLOW} />
 
                                 <View style={[Styles.marginLeft4]}>
-                                    <View style={[Styles.row, Styles.alignItemsFlexEnd]}>
-                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorLogoYellow]}>
+                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorLogoYellow]}>
                                             05
                                         </Text>
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorWhite]}>
                                             {' '}Videos
                                         </Text>
                                     </View>
@@ -228,7 +233,7 @@ export default function Home() {
                         keyExtractor={(item, index) => `key-${index}`}
                         ItemSeparatorComponent={() => <View style={[Styles.Width32]} />}
                         key={'-'}
-                        onViewableItemsChanged={({changed, viewableItems}) => {
+                        onViewableItemsChanged={({ changed, viewableItems }) => {
                             let viewable_index = viewableItems[viewableItems.length - 1].index;
                             setBannerIndex(viewable_index);
                         }}
@@ -249,21 +254,15 @@ export default function Home() {
                     </View>
 
                     {/* sales performance */}
-                    <View style={[Styles.padding16]}>
+                    <View style={[Styles.padding16, Styles.marginBottom8]}>
                         <SalesPerformanceCard label={'My sales performance'}
                             type={1} />
                     </View>
 
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginBottom16, Styles.marginTop8, Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                            Upskill yourself
-                        </Text>
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed]}>
-                                See all
-                            </Text>
-                        </TouchableOpacity>
-                    </View>
+                    <SectionTitle leftLabel={'Upskill yourself'}
+                        rightLabel={'See all'}
+                        sectionStyle={[Styles.paddingHorizontal16]}
+                        onPressRightLabel={_handleSeeAllUpSkill} />
 
                     <FlatList data={[1, 2, 3, 4, 5]}
                         bounces={false}

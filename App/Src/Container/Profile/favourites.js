@@ -14,7 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
-import { CustomNavigation, Chip } from "../../Components/Other";
+import { CustomNavigation, Tab } from "../../Components/Other";
 import { ResourcesCard, VideoCard } from "../../Components/Cards";
 
 
@@ -118,13 +118,11 @@ export default function Favorites() {
                         {
                             TAB_DATA.map((item, index) => {
                                 return (
-                                    <Chip key={index}
-                                        type={3}
-                                        item={item.name}
+                                    <Tab type={2}
                                         icon={item.icon}
+                                        item={item.name}
                                         isActive={index == selectedTab}
-                                        isDisabled={false}
-                                        onPress={() => { _handleSelectedTab(index) }} />
+                                        onPress={() => _handleSelectedTab(index)} />
                                 )
                             })
                         }
