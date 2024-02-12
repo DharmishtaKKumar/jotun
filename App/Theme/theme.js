@@ -659,8 +659,14 @@ export default StyleSheet.create({
 	backgroundColorCatskillWhite: {
 		...BASE.backgroundColorCatskillWhite
 	},
+	backgroundColorLilyWhite:{
+		...BASE.backgroundColorLilyWhite
+	},
 
 	//margin
+	margin2:{
+		...BASE.margin2
+	},
 	margin16: {
 		...BASE.margin16
 	},
@@ -683,6 +689,9 @@ export default StyleSheet.create({
 
 	marginHorizontal0: {
 		...BASE.marginHorizontal0
+	},
+	marginHorizontal2: {
+		...BASE.marginHorizontal2
 	},
 	marginHorizontal4: {
 		...BASE.marginHorizontal4

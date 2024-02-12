@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useRef, useEffect, useContext } from "react";
-import { View, Text,TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
 
@@ -206,12 +206,12 @@ export default function Login() {
                         </View>
 
                         {/* or text */}
-                        <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter,Styles.paddingVertical16]}>
-                            <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4]} />
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize14,Styles.lineHeight14, Styles.colorDavyGrey]}>
+                        <View style={[Styles.row, Styles.justifyCenter, Styles.paddingVertical16]}>
+                            <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4, Styles.marginTop4]} />
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey]}>
                                 Or
                             </Text>
-                            <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft4]} />
+                            <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft4, Styles.marginTop4]} />
                         </View>
 
 

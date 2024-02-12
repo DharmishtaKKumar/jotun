@@ -67,6 +67,7 @@ var COLOUR = {
 	'DAWN_PINK':'#E6E8EC',
 	'ONYX':'#181614',
 	'CATSKILL_WHITE':'#F1F4FB',
+	'LILY_WHITE':'#EDF7FF',
 
 	'BLUR': 'rgba(0,0,0,0.5)',
 }
