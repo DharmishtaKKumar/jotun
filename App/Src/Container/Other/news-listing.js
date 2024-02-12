@@ -13,7 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { Chip, CustomNavigation } from "../../Components/Other";
+import { CustomNavigation, Tab } from "../../Components/Other";
 import { SearchInput } from "../../Components/FormElements";
 import { NewsCard } from "../../Components/Cards";
 
@@ -177,11 +177,10 @@ export default function NewsListing() {
                             keyExtractor={(item, index) => `key_${index}`}
                             renderItem={({ item, index }) => {
                                 return (
-                                    <Chip type={3}
+                                    <Tab type={2}
                                         icon={item.icon}
                                         item={item.title}
                                         isActive={item.id == selectedType}
-                                        isDisabled={false}
                                         onPress={() => _handleNewsTypeChange(item.id)} />
                                 )
                             }} />

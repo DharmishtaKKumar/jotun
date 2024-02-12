@@ -13,7 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { Chip, CustomNavigation } from "../../Components/Other";
+import { CustomNavigation, Tab } from "../../Components/Other";
 import { CouponCard, RedemptionHistoryCard } from "../../Components/Cards";
 import { RedeemStatusModal } from "../../Components/Modal";
 
@@ -58,7 +58,7 @@ const REDEMPTION_HISTORY = [
 ];
 
 export default function CouponsRedemptionsListing() {
-    
+
     // navigation variable
     const navigation = useNavigation();
 
@@ -108,12 +108,13 @@ export default function CouponsRedemptionsListing() {
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
 
                     <View style={[Styles.rowCenter, Styles.marginBottom24]}>
-                        <Chip type={3}
+                        <Tab type={2}
                             icon={'redeem-ticket'}
                             item={'Redeem'}
                             isActive={selectedTab == 1}
                             onPress={() => _handleTab(1)} />
-                        <Chip type={3}
+
+                        <Tab type={2}
                             icon={'clock'}
                             item={'History'}
                             isActive={selectedTab == 2}
@@ -176,7 +177,7 @@ export default function CouponsRedemptionsListing() {
                     }
                 </View>
             </ScrollView>
-            
+
             {
                 redeemStatusModalVisible == true && (
                     <RedeemStatusModal show={redeemStatusModalVisible}

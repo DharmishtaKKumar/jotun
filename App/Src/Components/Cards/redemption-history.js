@@ -6,14 +6,15 @@
  * Version:1.1
 */
 
-import React, { useState, Fragment, useEffect } from 'react';
+import React, { useState, Fragment, useEffect, memo } from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 
-export default function RedemptionHistoryCard(props) {
+export default memo(RedemptionHistoryCard);
+function RedemptionHistoryCard(props) {
 
     // useState variables
     const [data, setData] = useState(props.data);

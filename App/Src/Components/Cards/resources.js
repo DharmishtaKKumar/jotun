@@ -6,13 +6,15 @@
  * Version:1.1
 */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, memo } from 'react';
 import { View, Text, TouchableOpacity, ImageBackground } from 'react-native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
+import { Chip } from '../Other';
 
-export default function ResourcesCard(props) {
+export default memo(ResourcesCard);
+function ResourcesCard(props) {
 
     // useState variables
     const [isFavorite, setIsFavorite] = useState(false);
@@ -31,11 +33,10 @@ export default function ResourcesCard(props) {
                 imageStyle={[Styles.borderRadius4]}>
 
                 {/* new tag */}
-                <View style={[Styles.paddingVertical4, Styles.paddingHorizontal16, Styles.borderRadius16, Styles.backgroundColorLogoYellow, Styles.alignSelfFlexStart, Styles.top10, Styles.left10]}>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorWhite]}>
-                        New
-                    </Text>
-                </View>
+                <Chip type={3}
+                    item={'New'}
+                    chipStyle={[Styles.alignSelfFlexStart, Styles.top10, Styles.left10]}
+                    isDisabled={true} />
 
                 <View style={[Styles.backgroundColorBlur, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -47,8 +48,9 @@ export default function ResourcesCard(props) {
                 </TouchableOpacity>
             </ImageBackground>
 
-            <View style={[Styles.marginTop16, Styles.marginBottom8]}>
-                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+            <View style={[Styles.marginTop16, Styles.marginBottom8, Styles.height32]}>
+                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}
+                    numberOfLines={2}>
                     Sales training: Practical sales techniques.
                 </Text>
             </View>

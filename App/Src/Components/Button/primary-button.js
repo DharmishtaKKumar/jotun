@@ -17,7 +17,9 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 export default function PrimaryButton(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            style={[Styles.height48, Styles.borderRadius48, Styles.backgroundColorLogoBlue, Styles.center, props.buttonStyle && props.buttonStyle]}
+            style={[Styles.height48, Styles.borderRadius48, Styles.backgroundColorLogoBlue, Styles.center,
+            props.type == 2 && [Styles.height36, Styles.alignSelfFlexStart, Styles.borderRadius16, Styles.paddingHorizontal16],
+            props.buttonStyle && props.buttonStyle]}
             onPress={() => props.onPress()}
             disabled={props.isDisabled || props.loading}>
             {(props.loading) ?
@@ -25,7 +27,9 @@ export default function PrimaryButton(props) {
                     <ActivityIndicator color={COLORS.WHITE} size={'small'} />
                 </View>
                 :
-                <Text style={[Styles.notoSansMedium, Styles.colorWhite, (props.type == 1) ? [Styles.fontSize16, Styles.lineHeight22] : [Styles.fontSize12, Styles.lineHeight16]]}>
+                <Text style={[Styles.notoSansMedium, Styles.colorWhite,(props.type == 1) ? [Styles.fontSize16, Styles.lineHeight22]
+                     : [Styles.fontSize12, Styles.lineHeight16]
+                     , props.buttonTextStyle && props.buttonTextStyle]}>
                     {props.label}
                 </Text>
             }

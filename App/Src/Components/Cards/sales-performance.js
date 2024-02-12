@@ -6,41 +6,30 @@
  * Version:1.1
 */
 
-import React, { useState, Fragment } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import React, { memo, Fragment } from 'react';
+import { View, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
+import { SectionTitle } from '../Other';
 
-export default function SalesPerformanceCard(props) {
-    
+export default memo(SalesPerformanceCard);
+function SalesPerformanceCard(props) {
+
     // navigation variable
     const navigation = useNavigation();
-    
+
     // Function - handling navigation
-    const _hanldeSeeAll = () => {
+    const _handleSeeAll = () => {
         navigation.navigate('sales-performance');
     }
-    
+
     return (
         <Fragment>
-            <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginBottom16]}>
-                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                    {props.label}
-                </Text>
-
-                {
-                    props.type == 1 && (
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _hanldeSeeAll()}>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed]}>
-                                See all
-                            </Text>
-                        </TouchableOpacity>
-                    )
-                }
-            </View>
+            <SectionTitle leftLabel={props.label}
+                rightLabel={ props.type == 1 ? 'See all' : null}
+                onPressRightLabel={_handleSeeAll} />
 
             <View style={[Styles.backgroundColorSoftPeach, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                 <View style={[Styles.center]}>

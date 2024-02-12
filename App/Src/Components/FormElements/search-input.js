@@ -23,7 +23,10 @@ export default function SearchInput(props) {
     return (
 
         // search text input 
-        <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderColorMercury, Styles.paddingHorizontal16, (type == 1) ? [Styles.borderRadius8] : [Styles.borderRadius32], focusId == id && [Styles.borderColorSilverSand]]} >
+        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+            disabled={editable}
+            onPress={() => props.onPress()}
+            style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderColorMercury, Styles.paddingHorizontal16, (type == 1) ? [Styles.borderRadius8] : [Styles.borderRadius32], focusId == id && [Styles.borderColorSilverSand]]} >
             {/* search input icon */}
             <Icon name={'search-normal'}
                 size={CONSTANTS.Width16}
@@ -35,7 +38,8 @@ export default function SearchInput(props) {
                 spellCheck={false}
                 value={value}
                 allowFontScaling={false}
-                editable={true}
+                editable={editable}
+                pointerEvents={!editable && 'none'}
                 returnKeyType={'done'}
                 keyboardType={'default'}
                 autoComplete='off'
@@ -60,12 +64,11 @@ export default function SearchInput(props) {
                         style={[Styles.transForm180]} />
                 </TouchableOpacity>
             }
-        </View >
+        </TouchableOpacity >
 
     )
 }
 
-
-
-
-
+SearchInput.defaultProps = {
+    editable: true
+}
