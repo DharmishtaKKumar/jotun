@@ -14,6 +14,7 @@ import {
   Text,
 } from 'react-native';
 import padStart from 'lodash/padStart';
+import { CONSTANTS } from '../../../Theme';
 
 export default class VideoPlayer extends Component {
   static defaultProps = {
@@ -1016,7 +1017,7 @@ export default class VideoPlayer extends Component {
         ? require('./assets/img/shrink.png')
         : require('./assets/img/expand.png');
     return this.renderControl(
-      <Image source={source} style={{tintColor: '#E02126'}} />,
+      <Image source={source} style={[{tintColor: '#E02126', width: CONSTANTS.Width17, height: CONSTANTS.Width17}]} />,
       this.methods.toggleFullscreen,
       styles.controls.fullscreen,
     );

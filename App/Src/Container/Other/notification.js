@@ -17,7 +17,7 @@ import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { NotificationCard } from "../../Components/Cards";
 import { SearchInput } from "../../Components/FormElements";
-import { CustomNavigation,Chip } from "../../Components/Other";
+import { CustomNavigation, Tab } from "../../Components/Other";
 
 // profile tab data
 const NOTIFICATION_TAB_DATA = ['All ', 'Jotun news', 'Product promotions', 'Competition'];
@@ -58,7 +58,7 @@ export default function Notification() {
     // useState variables
     const [searchValue, setSearchValue] = useState('');
     const [focusId, setFocusId] = useState('');
-     const [selectedTab, setSelectedTab] = useState(0);
+    const [selectedTab, setSelectedTab] = useState(0);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -82,8 +82,8 @@ export default function Notification() {
 
     }
 
-     // Function - handle selected tab
-     function _handleSelectedTab(id) {
+    // Function - handle selected tab
+    function _handleSelectedTab(id) {
         console.log('selectd id ::=>', id);
         setSelectedTab(id);
     }
@@ -131,16 +131,15 @@ export default function Notification() {
 
                 {/* notification data */}
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop16, { marginTop: -32 }]}>
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.marginBottom12,Styles.paddingLeft16]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.marginBottom12, Styles.paddingLeft16]}>
                         {
                             NOTIFICATION_TAB_DATA.map((item, index) => {
                                 return (
-                                    <Chip key={index}
-                                        type={2}
+                                    <Tab key={index}
+                                        type={1}
                                         item={item}
                                         isActive={index == selectedTab}
-                                        isDisabled={false}
-                                        onPress={() => { _handleSelectedTab(index) }} />
+                                        onPress={() => _handleSelectedTab(index)} />
                                 )
                             })
                         }

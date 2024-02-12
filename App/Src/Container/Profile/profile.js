@@ -6,15 +6,13 @@
  * Version:1.1
  */
 
-
 import React, { Fragment, useState } from "react";
 import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, StatusBar, Image, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-
 // manual import 
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
-import { CustomNavigation, Chip } from "../../Components/Other";
+import { CustomNavigation, Tab } from "../../Components/Other";
 import { Statusbar } from "../../Components/StatusBar";
 import { PrimaryButton } from "../../Components/Button";
 
@@ -255,12 +253,11 @@ export default function Profile() {
                         {
                             TAB_DATA.map((item, index) => {
                                 return (
-                                    <Chip key={index}
-                                        type={2}
+                                    <Tab key={index}
+                                        type={1}
                                         item={item}
                                         isActive={index == selectedTab}
-                                        isDisabled={false}
-                                        onPress={() => { _handleSelectedTab(index) }} />
+                                        onPress={() => _handleSelectedTab(index)} />
                                 )
                             })
                         }
@@ -336,7 +333,7 @@ export default function Profile() {
                                         {
                                             POINT_EARN.map((item, index) => {
                                                 return (
-                                                    <View style={[Styles.fullHeight, Styles.borderRadius4,{ backgroundColor: item.color, width: item.percentage + '%', marginLeft:-4}]} />
+                                                    <View style={[Styles.fullHeight, Styles.borderRadius4, { backgroundColor: item.color, width: item.percentage + '%', marginLeft: -4 }]} />
                                                 )
                                             })
                                         }
@@ -354,7 +351,7 @@ export default function Profile() {
                                                 return (
                                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12]}>
                                                         {/* color */}
-                                                        <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color}]} />
+                                                        <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color }]} />
                                                         {/* name */}
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorDavyGrey, Styles.paddingLeft4]}>
                                                             {item.name}

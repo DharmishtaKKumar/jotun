@@ -1,19 +1,20 @@
 /**
- * File :quiz.js
- * Description: Quiz card component
+ * File : pending-course.js
+ * Description: pending course card component
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: NA
  * Version:1.1
 */
 
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, ImageBackground, Image } from 'react-native';
+import React, { memo } from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { ProgressBar } from '../Other';
 
-export default function PendingCourseCard(props) {
+export default memo(PendingCourseCard);
+function PendingCourseCard(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={() => props.onPress()}
@@ -27,21 +28,24 @@ export default function PendingCourseCard(props) {
                 </View>
 
                 <View style={[Styles.row, Styles.alignItemsCenter]}>
-                    <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey]}>
+                    <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorGrey]}>
                         14 sections
                     </Text>
 
                     <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorDavyGrey, Styles.borderRadius4]} />
 
-                    <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey]}>
+                    <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorGrey]}>
                         4 hours
                     </Text>
                 </View>
             </View>
 
-            <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                Strategic customer relationship management & sales technique
-            </Text>
+            <View style={[Styles.height36]}>
+                <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}
+                    numberOfLines={2}>
+                    Strategic customer relationship management & sales technique
+                </Text>
+            </View>
 
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop4, Styles.marginBottom6]}>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorGrey]}>

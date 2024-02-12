@@ -9,5 +9,7 @@
 import CustomNavigation from "./navigation";
 import Chip from "./chip";
 import ProgressBar from "./progress-bar";
+import SectionTitle from "./section-title";
+import Tab from "./tab";
 
-export { CustomNavigation, Chip, ProgressBar };
+export { CustomNavigation, Chip, ProgressBar, SectionTitle, Tab };

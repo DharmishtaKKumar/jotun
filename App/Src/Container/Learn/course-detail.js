@@ -25,7 +25,7 @@ import RNFetchBlob from 'rn-fetch-blob';
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { CustomNavigation } from "../../Components/Other";
+import { CustomNavigation, Tab } from "../../Components/Other";
 import { ProgressBar } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
@@ -326,14 +326,10 @@ export default function CourseDetails() {
                     {
                         COURSE_INFO_SUB_TYPES.map((item, index) => {
                             return (
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    key={index}
-                                    onPress={() => setCourseInfoSubTypeIndex(index)}
-                                    style={[Styles.paddingHorizontal8, Styles.height26, Styles.center, Styles.borderRadius32, Styles.marginRight8, index == courseInfoSubTypeIndex && Styles.backgroundColorPalePeach]}>
-                                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                        {item}
-                                    </Text>
-                                </TouchableOpacity>
+                                <Tab type={3}
+                                    item={item}
+                                    isActive={index == courseInfoSubTypeIndex}
+                                    onPress={() => setCourseInfoSubTypeIndex(index)} />
                             )
                         })
                     }

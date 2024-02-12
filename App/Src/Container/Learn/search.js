@@ -150,9 +150,9 @@ export default function Search() {
                                     {
                                         POPULAR_SEARCH_DATA.map((item, index) => {
                                             return (
-                                                <View style={[Styles.marginBottom8]}>
-                                                    <Chip key={index}
-                                                        type={1}
+                                                <View style={[Styles.marginBottom8]}
+                                                    key={index}>
+                                                    <Chip type={2}
                                                         item={item}
                                                         icon={'search-normal'}
                                                         onPress={() => _handlePopularSearch(item)} />
