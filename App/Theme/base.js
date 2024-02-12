@@ -669,8 +669,14 @@ export default StyleSheet.create({
 	backgroundColorCatskillWhite: {
 		backgroundColor: COLOURS.CATSKILL_WHITE
 	},
+	backgroundColorLilyWhite: {
+		backgroundColor: COLOURS.LILY_WHITE
+	},
 
 	//margin 
+	margin2: {
+		margin: CONSTANTS.Width2
+	},
 	margin16: {
 		margin: CONSTANTS.Width16
 	},
@@ -692,6 +698,9 @@ export default StyleSheet.create({
 	// margin horizontal
 	marginHorizontal0: {
 		marginHorizontal: CONSTANTS.Width0
+	},
+	marginHorizontal2: {
+		marginHorizontal: CONSTANTS.Width2
 	},
 	marginHorizontal16: {
 		marginHorizontal: CONSTANTS.Width16
