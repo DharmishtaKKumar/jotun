@@ -7,7 +7,7 @@
  */
 
 
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useState, useMemo } from "react";
 import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, StatusBar, Image, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
@@ -70,21 +70,35 @@ const POINT_EARN = [
     {
         id: 1,
         name: 'Quiz',
-        percentage: 20,
+        percentage: 15,
         color: '#718AD1'
     },
     {
         id: 2,
         name: 'Resources',
-        percentage: 40,
+        percentage: 25,
         color: '#4A6AC5'
     },
     {
         id: 3,
-        name: 'Videos',
-        percentage: 40,
-        color: '#324D99'
+        name: 'Resources',
+        percentage: 30,
+        color: '#718AD1'
     },
+    {
+        id: 4,
+        name: 'Resources',
+        percentage: 30,
+        color: '#4A6AC5'
+    },
+    // {
+    //     id: 5,
+    //     name: 'Resources',
+    //     percentage: 15,
+    //     color: '#324D99'
+    // },
+
+
 ];
 
 // achievements data
@@ -121,19 +135,24 @@ export default function Profile() {
 
     // Function - handle redeem
     function _handleRedeem() {
+        navigation.navigate('coupons-redemptions');
 
     }
 
     // Function - handle navigation
-    function _handleNavigation(navigation_screen) {
-        console.log('navigation screen name ::::=>', navigation_screen);
-        navigation.navigate(navigation_screen);
-
-
+    function _handleNavigation(data) {
+        console.log('navigation data ::=>', data);
+        navigation.navigate('learning_status', { type: data.id });
     }
 
+    // Function - training tracking use memo 
+    const TrainingTracking = (props) = useMemo(() => {
+        return MemoizedTrainingTracking;
+    }, []);
+
+
     // INLINE COMPONENT - TRAINING TRACKING
-    function TrainingTracking(props) {
+    function MemoizedTrainingTracking(props) {
         return (
             <FlatList data={props.data}
                 bounces={false}
@@ -199,7 +218,7 @@ export default function Profile() {
                     <View style={[Styles.heightWidth108]}>
                         <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
                             {/* user profile image */}
-                            <Image source={require('../../../Assets/images/user-profile.png')}
+                            <Image source={require('../../../Assets/images/user.png')}
                                 resizeMode="contain"
                                 style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhite]} />
                         </View>
@@ -222,19 +241,19 @@ export default function Profile() {
                     </Text>
 
                     {/* user email and phone number */}
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4, Styles.marginBottom8]}>
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite, Styles.marginRight4]}>
+                    <View style={[Styles.marginTop4, Styles.center, Styles.marginBottom8]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
                             johnmarcus@gmail.com
                         </Text>
-
-                        <View style={[Styles.width1, Styles.height15, Styles.backgroundColorWhite]} />
-
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite, Styles.marginLeft4, Styles.marginRight4]}>
-                            +01 234 567 89
-                        </Text>
-                        <Icon name={'edit'}
-                            size={CONSTANTS.Width16}
-                            color={COLORS.WHITE} />
+                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
+                                +01 234 567 89
+                            </Text>
+                            <Icon name={'edit'}
+                                size={CONSTANTS.Width16}
+                                color={COLORS.WHITE}
+                                style={[Styles.marginLeft4]} />
+                        </View>
                     </View>
 
                     {/* store name */}
@@ -283,7 +302,7 @@ export default function Profile() {
                                             <Image source={require('../../../Assets/images/lit.png')}
                                                 resizeMode="contain"
                                                 style={[Styles.heightWidth24]} />
-                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorCarminePink]}>
+                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.colorCarminePink]}>
                                                 560
                                             </Text>
                                         </View>
@@ -304,7 +323,7 @@ export default function Profile() {
                                                             <Image source={require('../../../Assets/images/lit.png')}
                                                                 resizeMode="contain"
                                                                 style={[Styles.heightWidth16]} />
-                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorCarminePink]}>
+                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
                                                                 {item.score}
                                                             </Text>
                                                         </View>
@@ -336,7 +355,7 @@ export default function Profile() {
                                         {
                                             POINT_EARN.map((item, index) => {
                                                 return (
-                                                    <View style={[Styles.fullHeight, Styles.borderRadius4,{ backgroundColor: item.color, width: item.percentage + '%', marginLeft:-4}]} />
+                                                    <View style={[Styles.fullHeight, Styles.borderRadius4, { backgroundColor: item.color, zIndex: -index, marginLeft: (index != 0) && -6, width: (index == 0) ? item.percentage + '%' : 2 + item.percentage + '%' }]} />
                                                 )
                                             })
                                         }
@@ -354,7 +373,7 @@ export default function Profile() {
                                                 return (
                                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12]}>
                                                         {/* color */}
-                                                        <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color}]} />
+                                                        <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color }]} />
                                                         {/* name */}
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorDavyGrey, Styles.paddingLeft4]}>
                                                             {item.name}
