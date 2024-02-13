@@ -38,13 +38,14 @@ export default function CustomVideoPlayer(props) {
         ]}>
             {
                 isAndroid.current ? (
-                    <VideoPlayer source={{ uri: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4'}}
+                    <VideoPlayer source={{ uri: convertToProxyURL(props.video)}}
                         ref={props.videoPlayerRef}
                         disableBack={true}
                         disableVolume={true}
                         fullscreenAutorotate={true}
                         fullscreenOrientation="landscape"
                         fullScreen={fullScreenEnabled}
+                        resizeMode={"contain"}
                         // endWithThumbnail={true}
                         paused={props.isPaused}
                         style={{ ...StyleSheet.absoluteFill, }}
@@ -53,7 +54,7 @@ export default function CustomVideoPlayer(props) {
                         onEnterFullscreen={() => props.onFullScreen(true)}
                         onExitFullscreen={() => props.onFullScreen(false)} />
                 ) : (
-                    <VideoPlayerIos video={{ uri: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4'}}
+                    <VideoPlayerIos video={{ uri: convertToProxyURL(props.video)}}
                         videoWidth={CONSTANTS.FullWidth}
                         videoHeight={CONSTANTS.FullHeight}
                         disableFullscreen={false}

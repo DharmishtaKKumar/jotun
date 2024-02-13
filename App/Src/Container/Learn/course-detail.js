@@ -47,10 +47,11 @@ const SECTION_DATA = [
 
 const COURSE_INFO_SUB_TYPES = ['Resources', 'Downloads', 'More'];
 
+// video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
 const RESOURCE_VIDEOS = [
     {
         watched: true,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
+        video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
         title: 'Introduction to Jotun products',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 1,
