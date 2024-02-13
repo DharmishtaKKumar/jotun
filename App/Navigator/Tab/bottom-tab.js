@@ -19,7 +19,7 @@ const LABELS = ['Home', 'Chat', 'Upskill', 'Profile'];
 export default function TabElement(props) {
 
     return (
-        <View style={[Styles.alignItemsCenter, Styles.Width56, Styles.marginTop12]}>
+        <View style={[Styles.alignItemsCenter, Styles.Width56]}>
             {/* Icon */}
             <Icon name={ICONS[props.index]}
                 size={CONSTANTS.Width20}
@@ -27,12 +27,12 @@ export default function TabElement(props) {
 
             {/* name */}
             <View style={[Styles.marginTop4]} >
-                <Text style={[Styles.fontSize12, Styles.lineHeight14, (props.isFocused) ? [Styles.colorLogoRed, Styles.notoSansBold] : [Styles.colorDarkGrey, Styles.notoSansRegular]]}>
+                <Text style={[Styles.fontSize12, Styles.lineHeight20, (props.isFocused) ? [Styles.colorLogoRed, Styles.notoSansBold] : [Styles.colorDarkGrey, Styles.notoSansRegular]]}>
                     {LABELS[props.index]}
                 </Text>
-                {/* active dot */}
-            </View>
 
+            </View>
+            {/* active border */}
             <View style={[Styles.height2, Styles.fullWidth, Styles.backgroundColorLogoRed, Styles.marginTop4, Styles.borderBottomRightRadius8, Styles.borderBottomLeftRadius8, (props.isFocused) ? Styles.opacity100 : Styles.opacity0]} />
         </View>
     )

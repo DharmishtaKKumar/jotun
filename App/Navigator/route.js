@@ -76,15 +76,20 @@ function Tabs() {
     return (
         <Tab.Navigator backBehavior={'initialRoute'}
             screenOptions={{
-                headerShadowVisible: true,
                 headerShown: false,
                 tabBarShowLabel: false,
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: true,
                 tabBarStyle: {
+                    paddingTop:12,
                     height: CONSTANTS.Width68,
                 }
             }}>
+
+            {/* <Tab.Screen name="home" component={Home} />
+            <Tab.Screen name="chat" component={Chat} /> */}
+
+
             <Tab.Screen name='home'
                 component={Home}
                 options={({ route }) => ({

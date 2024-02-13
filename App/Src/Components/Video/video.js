@@ -33,7 +33,7 @@ export default function CustomVideoPlayer(props) {
 
     return (
         <View style={[Styles.marginVertical16, isAndroid.current ?
-            fullScreenEnabled ? [Styles.center, { width: windowHeight, height: windowWidth + StatusBar.currentHeight }] : [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
+            fullScreenEnabled ? [Styles.center, { width: windowHeight, height: windowWidth + StatusBar.currentHeight}] : [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
             [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]
         ]}>
             {
