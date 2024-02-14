@@ -53,7 +53,7 @@ export default function RedeemStatusModal(props) {
                         <Image source={require('../../../Assets/images/lit.png')}
                             resizeMode="contain"
                             style={[Styles.heightWidth24]} />
-                        <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight33, Styles.colorCarminePink]}>
+                        <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.colorCarminePink]}>
                             100
                         </Text>
                     </View>

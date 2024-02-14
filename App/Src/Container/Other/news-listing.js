@@ -20,7 +20,7 @@ import { NewsCard } from "../../Components/Cards";
 const NEWS_TYPES = [
     {
         id: null,
-        icon: 'jotun-news',
+        icon: 'document',
         title: 'All'
     },
     {

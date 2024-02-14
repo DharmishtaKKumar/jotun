@@ -53,7 +53,7 @@ export default function Settings(props) {
                 overScrollMode={'never'}>
 
                 <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
-                    <View style={[Styles.height48, Styles.backgroundColorPrimary]} />
+                    <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
                 </View>
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
 
@@ -66,7 +66,7 @@ export default function Settings(props) {
                                         size={CONSTANTS.Width24}
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
                                     Notifications
                                 </Text>
                             </View>
@@ -81,14 +81,14 @@ export default function Settings(props) {
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             style={[Styles.rowCenter, Styles.spaceBetween]}
-                            onPress={() => _handleNavigation('reset-password')}>
+                            onPress={() => _handleNavigation()}>
                             <View style={[Styles.rowCenter]}>
                                 <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorFog, Styles.marginRight16]}>
                                     <Icon name={'security-safe'}
                                         size={CONSTANTS.Width24}
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
                                     Reset password
                                 </Text>
                             </View>

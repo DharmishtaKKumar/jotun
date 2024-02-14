@@ -145,7 +145,7 @@ export default function SetPassword(props) {
             confirmPasswordRef.current.focus();
             setConfirmPasswordError('The confirm password must be at least 8 characters long');
             return false;
-        } 
+        }
         else if (password != confirmPassword) {
             setConfirmPasswordError('The confirm password must be match with password');
             return false;
@@ -233,8 +233,8 @@ export default function SetPassword(props) {
                             keyExtractor={(item, i) => `key-${i}`}
                             renderItem={({ item, index }) => {
                                 return (
-                                    <View style={[Styles.row,Styles.marginTop8]}>
-                                        <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4,Styles.marginTop4]} />
+                                    <View style={[Styles.row, Styles.marginTop8]}>
+                                        <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4, Styles.marginTop4]} />
 
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey, Styles.marginLeft10]}>
                                             {item}
