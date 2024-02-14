@@ -79,13 +79,13 @@ const POINT_EARN = [
     },
     {
         id: 3,
-        name: 'Resources',
+        name: 'Videos',
         percentage: 30,
         color: '#718AD1'
     },
     {
         id: 4,
-        name: 'Resources',
+        name: 'Quiz',
         percentage: 30,
         color: '#4A6AC5'
     },
@@ -243,7 +243,7 @@ export default function Profile() {
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
                             johnmarcus@gmail.com
                         </Text>
-                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter,Styles.marginTop2]}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
                                 +01 234 567 89
                             </Text>
@@ -372,12 +372,12 @@ export default function Profile() {
                                                         {/* color */}
                                                         <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color }]} />
                                                         {/* name */}
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorDavyGrey, Styles.paddingLeft4]}>
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14,Styles.colorDavyGrey, Styles.paddingLeft4]}>
                                                             {item.name}
                                                         </Text>
                                                         {/* percentage */}
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
-                                                            {item.percentage}
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
+                                                            {item.percentage}% 
                                                         </Text>
                                                     </View>
                                                 );
