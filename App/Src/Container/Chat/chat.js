@@ -6,7 +6,6 @@
  * Version:1.1
  */
 
-
 import React, { useState, useEffect, useCallback } from "react";
 import { View, Text, TouchableOpacity, SafeAreaView, StatusBar, ScrollView } from "react-native";
 import { GiftedChat, InputToolbar, Send, Composer, Bubble } from '../../Plugins/GiftedChat';
@@ -51,7 +50,7 @@ export default function Chat() {
         return (
             <InputToolbar
                 {...props}
-                containerStyle={[Styles.backgroundColorWhite, Styles.borderWidth1, Styles.borderColorPlatinum, Styles.borderRadius32, Styles.marginHorizontal16]}
+                containerStyle={[Styles.backgroundColorWhite, Styles.borderWidth2, Styles.borderColorPlatinum, Styles.borderRadius32, Styles.marginHorizontal16]}
             />
         );
     };
@@ -80,29 +79,6 @@ export default function Chat() {
         );
 
     },)
-    // const CustomSendButton = (props) => {
-    //     console.log('value of props ::=>', props.messages);
-    //     return (
-    //         <Send {...props}
-    //             containerStyle={{ borderWidth: 0 }}>
-    //             {/* remove default button border */}
-
-    //             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-    //                 style={[Styles.fullHeight, Styles.Width40, Styles.center]}
-    //                 onPress={() => {
-    //                     if (textMessage.length != 0) {
-    //                         setTextMessage('');
-    //                         _handleMessage(props.messages);
-    //                     }
-    //                 }} >
-    //                 <Icon name={'send'}
-    //                     size={CONSTANTS.Width16}
-    //                     color={COLORS.DARK_JUNGLE_GREEN} />
-    //             </TouchableOpacity>
-
-    //         </Send>
-    //     );
-    // };
 
     // INLINE COMPONENT - Custom text input text 
     const CustomText = (props) => {
@@ -131,6 +107,7 @@ export default function Chat() {
     }
 
 
+    // Function - on send button
     const onSend = useCallback((messages = []) => {
         console.log('message ::=>', messages);
         setMessages(previousMessages =>
@@ -169,14 +146,13 @@ export default function Chat() {
                         name: 'Yeshu',
                         avatar: require('../../../Assets/images/user-profile.png'),
                     }}
-                    // alwaysShowSend
+                    // alwaysShowSend  // this is allow the show send button always
                     renderAvatarOnTop={false}
                     autoCorrect={true}
                     showAvatarForEveryMessage={false}
                     onSend={messages => onSend(messages)}
                     showUserAvatar={true}
                     renderInputToolbar={(props) => CustomInputToolbar(props)} // custom text input 
-                    // renderSend={(props) => CustomSendButton(props)} // custom send message button
                     renderComposer={(props) => CustomText(props)} // custom text input text style
                     renderBubble={(props) => CustomMessageBox(props)} // custom message box
                     onInputTextChanged={(value) => {
@@ -203,38 +179,5 @@ export default function Chat() {
                 />
             </View>
         </SafeAreaView >
-        // <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
-        //     forceInset={CONSTANTS.forceInset}>
-
-        //     {/* status bar */}
-        //     <Statusbar barStyle={'light-content'}
-        //         backgroundColor={'transparent'} />
-
-        //     {/* header tab */}
-        //     <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
-        //     <CustomNavigation title={'Chat'} />
-
-        //     <ScrollView showsVerticalScrollIndicator={false}
-        //         bounces={false}
-        //         keyboardShouldPersistTaps={'always'}
-        //         style={[Styles.fullHeight]}
-
-        //         contentContainerStyle={[Styles.flexGrowOne]}
-        //         overScrollMode={'never'}>
-
-        //         <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
-
-
-        //         {/* chat container */}
-        //         <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginBottom86, { marginTop: -32 }]}>
-
-        //             <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.padding16,]}>
-        //                 Chat with admin
-        //             </Text>
-
-        //         </View>
-        //     </ScrollView>
-        // </SafeAreaView>
-
     )
 }

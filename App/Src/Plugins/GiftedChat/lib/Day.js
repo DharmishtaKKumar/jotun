@@ -15,9 +15,9 @@ const styles = StyleSheet.create({
     },
     text: {
         backgroundColor: Color.backgroundTransparent,
-        color: Color.defaultColor,
-        fontSize: 12,
-        fontWeight: '600',
+        color: '#212121',
+        fontFamily:'NotoSans-Medium',
+        fontSize: 10,
     },
 });
 export function Day({ dateFormat = DATE_FORMAT, currentMessage, previousMessage, containerStyle, wrapperStyle, textStyle, }) {

@@ -32,7 +32,7 @@ function PendingCourseCard(props) {
                         14 sections
                     </Text>
 
-                    <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorDavyGrey, Styles.borderRadius4]} />
+                    <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorGrey, Styles.borderRadius4]} />
 
                     <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorGrey]}>
                         4 hours

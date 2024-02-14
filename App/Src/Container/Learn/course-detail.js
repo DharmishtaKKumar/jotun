@@ -15,7 +15,7 @@ index == 2 => announcements section
 */
 
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator } from "react-native";
+import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -29,6 +29,10 @@ import { CustomNavigation, Tab } from "../../Components/Other";
 import { ProgressBar } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
+
+// window dimensions
+const windowWidth = Dimensions.get('window').width;
+const windowHeight = Dimensions.get('window').height;
 
 const SECTION_DATA = [
     {
@@ -47,10 +51,11 @@ const SECTION_DATA = [
 
 const COURSE_INFO_SUB_TYPES = ['Resources', 'Downloads', 'More'];
 
+// video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
 const RESOURCE_VIDEOS = [
     {
         watched: true,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
+        video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
         title: 'Introduction to Jotun products',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 1,
@@ -611,7 +616,7 @@ export default function CourseDetails() {
 
                 {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
 
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, !fullScreenEnabled && Styles.padding16]}>
+                <View style={[fullScreenEnabled ? Styles.flexOne : [Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
                     {
                         !fullScreenEnabled && (
                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
@@ -633,12 +638,16 @@ export default function CourseDetails() {
                             setIsPaused(!status);
                         }} />
 
-                    <Accordion activeSections={activeSection}
-                        sections={SECTION_DATA}
-                        touchableComponent={View}
-                        renderHeader={RenderHeader}
-                        renderContent={(section, index, is_active) => index == 0 ? <CourseSection /> : index == 1 ? <NotesSection /> : <AnnouncementsSection />}
-                        onChange={_updateAccordion} />
+                    {
+                        !fullScreenEnabled && (
+                            <Accordion activeSections={activeSection}
+                                sections={SECTION_DATA}
+                                touchableComponent={View}
+                                renderHeader={RenderHeader}
+                                renderContent={(section, index, is_active) => index == 0 ? <CourseSection /> : index == 1 ? <NotesSection /> : <AnnouncementsSection />}
+                                onChange={_updateAccordion} />
+                        )
+                    }
                 </View>
             </ScrollView>
         </SafeAreaView>

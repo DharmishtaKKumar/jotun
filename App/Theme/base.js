@@ -582,6 +582,9 @@ export default StyleSheet.create({
 	backgroundColorDavyGrey: {
 		backgroundColor: COLOURS.DAVY_GREY
 	},
+	backgroundColorGrey: {
+		backgroundColor: COLOURS.GREY
+	},
 	backgroundColorPeriwinkleGrey: {
 		backgroundColor: COLOURS.PERIWINKLE_GREY
 	},

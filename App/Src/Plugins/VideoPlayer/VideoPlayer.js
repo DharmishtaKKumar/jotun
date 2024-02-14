@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, { Component } from 'react';
 import Video from 'react-native-video';
 import {
   TouchableWithoutFeedback,
@@ -12,6 +12,8 @@ import {
   Image,
   View,
   Text,
+  Dimensions,
+  TouchableOpacity
 } from 'react-native';
 import padStart from 'lodash/padStart';
 import { CONSTANTS } from '../../../Theme';
@@ -160,7 +162,7 @@ export default class VideoPlayer extends Component {
   }
 
   componentDidUpdate = prevProps => {
-    const {isFullscreen} = this.props;
+    const { isFullscreen } = this.props;
 
     if (prevProps.isFullscreen !== isFullscreen) {
       this.setState({
@@ -258,7 +260,6 @@ export default class VideoPlayer extends Component {
         this.setControlTimeout();
         state.paused = state.originallyPaused;
       }
-
       this.setState(state);
     }
   }
@@ -269,7 +270,7 @@ export default class VideoPlayer extends Component {
    * Either close the video or go to a
    * new page.
    */
-  _onEnd() {}
+  _onEnd() { }
 
   /**
    * Set the error state to true which then
@@ -484,7 +485,7 @@ export default class VideoPlayer extends Component {
     state.isFullscreen = !state.isFullscreen;
 
     if (this.props.toggleResizeModeOnFullscreen) {
-      state.resizeMode = state.isFullscreen === true ? 'cover' : 'contain';
+      state.resizeMode = state.isFullscreen === true ? 'contain' : 'contain';
     }
 
     if (state.isFullscreen) {
@@ -991,13 +992,13 @@ export default class VideoPlayer extends Component {
     return (
       <View style={styles.volume.container}>
         <View
-          style={[styles.volume.fill, {width: this.state.volumeFillWidth}]}
+          style={[styles.volume.fill, { width: this.state.volumeFillWidth }]}
         />
         <View
-          style={[styles.volume.track, {width: this.state.volumeTrackWidth}]}
+          style={[styles.volume.track, { width: this.state.volumeTrackWidth }]}
         />
         <View
-          style={[styles.volume.handle, {left: this.state.volumePosition}]}
+          style={[styles.volume.handle, { left: this.state.volumePosition }]}
           {...this.player.volumePanResponder.panHandlers}>
           <Image
             style={styles.volume.icon}
@@ -1017,7 +1018,7 @@ export default class VideoPlayer extends Component {
         ? require('./assets/img/shrink.png')
         : require('./assets/img/expand.png');
     return this.renderControl(
-      <Image source={source} style={[{tintColor: '#E02126', width: CONSTANTS.Width17, height: CONSTANTS.Width17}]} />,
+      <Image source={source} style={[{ tintColor: '#E02126', width: CONSTANTS.Width17, height: CONSTANTS.Width17 }]} />,
       this.methods.toggleFullscreen,
       styles.controls.fullscreen,
     );
@@ -1069,42 +1070,42 @@ export default class VideoPlayer extends Component {
     return (
       <View style={styles.seekbar.preContainer}>
         {this.renderPlayPause()}
-        <Text style={{ color: '#fff' }}>{this.calculateTime()}</Text>
+        <Text style={{ fontSize: 10, fontFamily: 'NotoSans-Regular', color: '#FFFFFF' }}>{this.calculateTime()}</Text>
         {/* <Text style={{ color: '#fff' }}>{this.formatTime(this.state.currentTime)} / {this.formatTime(this.state.duration)}</Text> */}
-      <View
-        style={styles.seekbar.container}
-        collapsable={false}
-        {...this.player.seekPanResponder.panHandlers}>
         <View
-          style={styles.seekbar.track}
-          onLayout={event =>
-            (this.player.seekerWidth = event.nativeEvent.layout.width)
-          }
-          pointerEvents={'none'}>
+          style={styles.seekbar.container}
+          collapsable={false}
+          {...this.player.seekPanResponder.panHandlers}>
           <View
-            style={[
-              styles.seekbar.fill,
-              {
-                width: this.state.seekerFillWidth,
-                backgroundColor: this.props.seekColor || '#E02126',
-              },
-            ]}
-            pointerEvents={'none'}
-          />
-        </View>
-        <View
-          style={[styles.seekbar.handle, {left: this.state.seekerPosition}]}
-          pointerEvents={'none'}>
+            style={styles.seekbar.track}
+            onLayout={event =>
+              (this.player.seekerWidth = event.nativeEvent.layout.width)
+            }
+            pointerEvents={'none'}>
+            <View
+              style={[
+                styles.seekbar.fill,
+                {
+                  width: this.state.seekerFillWidth,
+                  backgroundColor: this.props.seekColor || '#E02126',
+                },
+              ]}
+              pointerEvents={'none'}
+            />
+          </View>
           <View
-            style={[
-              styles.seekbar.circle,
-              {backgroundColor: this.props.seekColor || '#E02126'},
-            ]}
-            pointerEvents={'none'}
-          />
+            style={[styles.seekbar.handle, { left: this.state.seekerPosition }]}
+            pointerEvents={'none'}>
+            <View
+              style={[
+                styles.seekbar.circle,
+                { backgroundColor: this.props.seekColor || '#E02126' },
+              ]}
+              pointerEvents={'none'}
+            />
+          </View>
         </View>
-      </View>
-      {this.renderFullscreen()}
+        {this.renderFullscreen()}
       </View>
     );
   }
@@ -1118,10 +1119,42 @@ export default class VideoPlayer extends Component {
         ? require('./assets/img/play.png')
         : require('./assets/img/pause.png');
     return this.renderControl(
-      <Image source={source} style={{tintColor: '#E02126', alignSelf: 'center'}} />,
+      <Image source={source} style={{ tintColor: '#E02126', alignSelf: 'center', }} />,
       this.methods.togglePlayPause,
       styles.controls.playPause,
     );
+  }
+
+  /**
+ * Render the play/pause button and show the respective icon
+ */
+  renderCenterPlayPause() {
+
+    let source =
+      this.state.paused === true
+        ? require('./assets/img/play.png')
+        : require('./assets/img/pause.png');
+    if (!this.state.loading) {
+      return (
+
+        <Animated.View
+          style={[
+            styles.controls.bottom,
+            {
+              opacity: this.animations.bottomControl.opacity,
+              marginBottom: this.animations.bottomControl.marginBottom,
+            },
+          ]}>
+          <View style={{ alignItems: 'center' }}>
+            <TouchableOpacity activeOpacity={0.8}
+              style={[{ width: 32, height: 32, backgroundColor: 'white', borderRadius: 64, justifyContent: 'center', alignItems: 'center' }]}
+              onPress={() => { this.methods.togglePlayPause(); }}>
+              <Image source={source} style={{ tintColor: '#E02126', }} />
+            </TouchableOpacity>
+          </View>
+        </Animated.View>
+      );
+    }
   }
 
   /**
@@ -1206,7 +1239,7 @@ export default class VideoPlayer extends Component {
       <TouchableWithoutFeedback
         onPress={this.events.onScreenTouch}
         style={[styles.player.container, this.styles.containerStyle]}>
-        <View style={[styles.player.container, this.styles.containerStyle, ]}>
+        <View style={[styles.player.container, this.styles.containerStyle]}>
           <Video
             {...this.props}
             ref={videoPlayer => (this.player.ref = videoPlayer)}
@@ -1221,16 +1254,28 @@ export default class VideoPlayer extends Component {
             onLoad={this.events.onLoad}
             onEnd={this.events.onEnd}
             onSeek={this.events.onSeek}
-            style={[styles.player.video, this.styles.videoStyle, { 
-              
-              marginHorizontal: this.props.fullScreen == true? 50 : 0,
-             position: 'absolute', alignItems:'center', justifyContent: 'center' } ]}
+            style={[styles.player.video1, this.styles.videoStyle, {
+              width: this.props.fullScreen == true ? CONSTANTS.Height : '100%',
+              height: this.props.fullScreen == true ? CONSTANTS.Width : '100%',
+              // marginHorizontal: this.props.fullScreen == true ? 50 : 0,
+              position: 'absolute', alignItems: 'center', justifyContent: 'center'
+            }]}
             source={this.props.source}
           />
-          {this.renderError()}
+          {/* {this.renderError()} */}
+
+
           {this.renderLoader()}
-          {this.renderTopControls()}
+
+          {/* {this.renderTopControls()} */}
+
+          {this.renderCenterPlayPause()}
+
+
           {this.renderBottomControls()}
+
+
+
         </View>
       </TouchableWithoutFeedback>
     );

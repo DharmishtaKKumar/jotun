@@ -7,7 +7,7 @@
  */
 
 import React, { useRef, useState, useEffect } from "react";
-import { View, Dimensions, Platform, StyleSheet, StatusBar } from "react-native";
+import { View, Dimensions, Platform, StyleSheet } from "react-native";
 import convertToProxyURL from 'react-native-video-cache';
 import VideoPlayerIos from 'react-native-video-player';
 
@@ -32,28 +32,30 @@ export default function CustomVideoPlayer(props) {
     }, [props.fullScreenEnabled]);
 
     return (
-        <View style={[Styles.marginVertical16, isAndroid.current ?
-            fullScreenEnabled ? [Styles.center, { width: windowHeight, height: windowWidth + StatusBar.currentHeight }] : [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
+        <View style={[Styles.borderWidth4,Styles.borderColorLogoYellow,isAndroid.current ?
+            fullScreenEnabled ? [{ width: windowHeight, height: windowWidth }] : [Styles.marginVertical16,Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
             [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]
         ]}>
             {
                 isAndroid.current ? (
-                    <VideoPlayer source={{ uri: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4'}}
+                    <VideoPlayer source={{ uri: convertToProxyURL(props.video)}}
                         ref={props.videoPlayerRef}
                         disableBack={true}
                         disableVolume={true}
                         fullscreenAutorotate={true}
                         fullscreenOrientation="landscape"
                         fullScreen={fullScreenEnabled}
+                        resizeMode={"contain"}
                         // endWithThumbnail={true}
                         paused={props.isPaused}
                         style={{ ...StyleSheet.absoluteFill, }}
                         videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
                         onEnd={() => props.onEnd()}
                         onEnterFullscreen={() => props.onFullScreen(true)}
-                        onExitFullscreen={() => props.onFullScreen(false)} />
+                        onExitFullscreen={() => props.onFullScreen(false)} 
+                        tapAnywhereToPause={false}/>
                 ) : (
-                    <VideoPlayerIos video={{ uri: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4'}}
+                    <VideoPlayerIos video={{ uri: convertToProxyURL(props.video)}}
                         videoWidth={CONSTANTS.FullWidth}
                         videoHeight={CONSTANTS.FullHeight}
                         disableFullscreen={false}
