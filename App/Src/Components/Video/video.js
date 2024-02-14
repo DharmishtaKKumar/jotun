@@ -7,7 +7,7 @@
  */
 
 import React, { useRef, useState, useEffect } from "react";
-import { View, Dimensions, Platform, StyleSheet, StatusBar } from "react-native";
+import { View, Dimensions, Platform, StyleSheet } from "react-native";
 import convertToProxyURL from 'react-native-video-cache';
 import VideoPlayerIos from 'react-native-video-player';
 
@@ -32,8 +32,8 @@ export default function CustomVideoPlayer(props) {
     }, [props.fullScreenEnabled]);
 
     return (
-        <View style={[Styles.marginVertical16, isAndroid.current ?
-            fullScreenEnabled ? [Styles.center, { width: windowHeight, height: windowWidth + StatusBar.currentHeight}] : [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
+        <View style={[Styles.borderWidth4,Styles.borderColorLogoYellow,isAndroid.current ?
+            fullScreenEnabled ? [{ width: windowHeight, height: windowWidth }] : [Styles.marginVertical16,Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
             [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]
         ]}>
             {
@@ -52,7 +52,8 @@ export default function CustomVideoPlayer(props) {
                         videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
                         onEnd={() => props.onEnd()}
                         onEnterFullscreen={() => props.onFullScreen(true)}
-                        onExitFullscreen={() => props.onFullScreen(false)} />
+                        onExitFullscreen={() => props.onFullScreen(false)} 
+                        tapAnywhereToPause={false}/>
                 ) : (
                     <VideoPlayerIos video={{ uri: convertToProxyURL(props.video)}}
                         videoWidth={CONSTANTS.FullWidth}

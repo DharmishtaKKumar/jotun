@@ -12,7 +12,8 @@ import {
   Image,
   View,
   Text,
-  Dimensions
+  Dimensions,
+  TouchableOpacity
 } from 'react-native';
 import padStart from 'lodash/padStart';
 import { CONSTANTS } from '../../../Theme';
@@ -259,7 +260,6 @@ export default class VideoPlayer extends Component {
         this.setControlTimeout();
         state.paused = state.originallyPaused;
       }
-
       this.setState(state);
     }
   }
@@ -485,7 +485,7 @@ export default class VideoPlayer extends Component {
     state.isFullscreen = !state.isFullscreen;
 
     if (this.props.toggleResizeModeOnFullscreen) {
-      state.resizeMode = state.isFullscreen === true ? 'cover' : 'contain';
+      state.resizeMode = state.isFullscreen === true ? 'contain' : 'contain';
     }
 
     if (state.isFullscreen) {
@@ -1126,6 +1126,38 @@ export default class VideoPlayer extends Component {
   }
 
   /**
+ * Render the play/pause button and show the respective icon
+ */
+  renderCenterPlayPause() {
+
+    let source =
+      this.state.paused === true
+        ? require('./assets/img/play.png')
+        : require('./assets/img/pause.png');
+    if (!this.state.loading) {
+      return (
+
+        <Animated.View
+          style={[
+            styles.controls.bottom,
+            {
+              opacity: this.animations.bottomControl.opacity,
+              marginBottom: this.animations.bottomControl.marginBottom,
+            },
+          ]}>
+          <View style={{ alignItems: 'center' }}>
+            <TouchableOpacity activeOpacity={0.8}
+              style={[{ width: 32, height: 32, backgroundColor: 'white', borderRadius: 64, justifyContent: 'center', alignItems: 'center' }]}
+              onPress={() => { this.methods.togglePlayPause(); }}>
+              <Image source={source} style={{ tintColor: '#E02126', }} />
+            </TouchableOpacity>
+          </View>
+        </Animated.View>
+      );
+    }
+  }
+
+  /**
    * Render our title...if supplied.
    */
   renderTitle() {
@@ -1223,7 +1255,7 @@ export default class VideoPlayer extends Component {
             onEnd={this.events.onEnd}
             onSeek={this.events.onSeek}
             style={[styles.player.video1, this.styles.videoStyle, {
-              width: this.props.fullScreen == true ? CONSTANTS.Height  : '100%',
+              width: this.props.fullScreen == true ? CONSTANTS.Height : '100%',
               height: this.props.fullScreen == true ? CONSTANTS.Width : '100%',
               // marginHorizontal: this.props.fullScreen == true ? 50 : 0,
               position: 'absolute', alignItems: 'center', justifyContent: 'center'
@@ -1231,9 +1263,19 @@ export default class VideoPlayer extends Component {
             source={this.props.source}
           />
           {/* {this.renderError()} */}
+
+
           {this.renderLoader()}
+
           {/* {this.renderTopControls()} */}
+
+          {this.renderCenterPlayPause()}
+
+
           {this.renderBottomControls()}
+
+
+
         </View>
       </TouchableWithoutFeedback>
     );
@@ -1414,7 +1456,7 @@ const styles = {
   seekbar: StyleSheet.create({
     preContainer: {
       alignSelf: 'stretch',
-      backgroundColor: 'red',
+      backgroundColor: '#1515157A',
       marginHorizontal: 8,
       borderRadius: 8,
       flexDirection: 'row',

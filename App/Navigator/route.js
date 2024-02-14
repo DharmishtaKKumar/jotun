@@ -26,6 +26,7 @@ import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, Learn, Quiz, Search } from "../Src/Container/Learn";
 import { Notification, NotificationDetail } from "../Src/Container/Other";
 import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword } from "../Src/Container/Profile";
+import VideoExample from "../Src/Container/Video/example";
 
 
 // import icomoon
@@ -81,7 +82,7 @@ function Tabs() {
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: true,
                 tabBarStyle: {
-                    paddingTop:12,
+                    paddingTop: 12,
                     height: CONSTANTS.Width68,
                 }
             }}>
@@ -122,6 +123,17 @@ function Tabs() {
                         <TabElement index={3} isFocused={focused} />
                     )
                 })} />
+
+            <Tab.Screen name='video_example'
+                component={VideoExample}
+                options={({ route }) => ({
+                    tabBarIcon: ({ tintColor, focused }) => (
+                        <TabElement index={3} isFocused={focused} />
+                    )
+                })} />
+
+
+
         </Tab.Navigator>
     );
 }
