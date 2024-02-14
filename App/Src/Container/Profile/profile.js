@@ -7,7 +7,7 @@
  */
 
 import React, { Fragment, useState, useMemo } from "react";
-import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, StatusBar, Image, FlatList } from "react-native";
+import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, StatusBar, Image, FlatList, ImageBackground } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import 
@@ -243,7 +243,7 @@ export default function Profile() {
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
                             johnmarcus@gmail.com
                         </Text>
-                        <View style={[Styles.row, Styles.alignItemsCenter,Styles.marginTop2]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop2]}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
                                 +01 234 567 89
                             </Text>
@@ -289,10 +289,14 @@ export default function Profile() {
                                 < TrainingTracking data={TRAINING_DATA} />
                             </Fragment>
                             :
-                            <View style={[]}>
-                                <View style={[Styles.paddingHorizontal24, Styles.paddingVertical16, Styles.borderRadius16, { backgroundColor: '#B1BFE6' }]} >
-                                    <View style={[Styles.center, Styles.marginTop11]}>
-                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                            <View >
+                                <ImageBackground source={require('../../../Assets/images/profile-bg.png')}
+                                    // resizeMode="contain"
+                                    style={[Styles.width328, Styles.height254, Styles.paddingHorizontal24, Styles.paddingVertical16]}
+                                    imageStyle={[Styles.borderRadius16]} >
+
+                                    <View style={[Styles.center, Styles.marginTop19]}>
+                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                                             Total earned points
                                         </Text>
                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
@@ -339,7 +343,9 @@ export default function Profile() {
                                         label={'Redeem points'}
                                         loading={false}
                                         onPress={_handleRedeem} />
-                                </View>
+                                </ImageBackground>
+
+
 
                                 {/* point break down */}
                                 <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.padding16, Styles.marginTop16]}>
@@ -372,12 +378,12 @@ export default function Profile() {
                                                         {/* color */}
                                                         <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color }]} />
                                                         {/* name */}
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14,Styles.colorDavyGrey, Styles.paddingLeft4]}>
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDavyGrey, Styles.paddingLeft4]}>
                                                             {item.name}
                                                         </Text>
                                                         {/* percentage */}
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
-                                                            {item.percentage}% 
+                                                            {item.percentage}%
                                                         </Text>
                                                     </View>
                                                 );

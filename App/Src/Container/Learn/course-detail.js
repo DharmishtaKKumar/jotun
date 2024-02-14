@@ -160,6 +160,7 @@ export default function CourseDetails() {
             if (fullScreenEnabled == true) {
                 Orientation.lockToLandscape();
             } else {
+                videoPlayerRef.current.state.isFullscreen = false;
                 Orientation.lockToPortrait();
             }
         }
