@@ -102,7 +102,7 @@ export default function SalesPerformance(props) {
                         )}
                         renderItem={({ item, index }) => {
                             return (
-                                <View style={[Styles.borderWidth1, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>
+                                <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>
                                     
                                     {/* date */}
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
@@ -117,7 +117,7 @@ export default function SalesPerformance(props) {
                                                 Painters visited
                                             </Text>
                                             <View style={[Styles.marginTop4]}>
-                                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight2, Styles.colorDarkJungleGreen]}>
+                                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
                                                     {item.painters_visited}
                                                 </Text>
                                             </View>
@@ -129,7 +129,7 @@ export default function SalesPerformance(props) {
                                                 Sales done
                                             </Text>
                                             <View style={[Styles.marginTop4]}>
-                                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight2, Styles.colorDarkJungleGreen]}>
+                                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
                                                     {item.sales_done}
                                                 </Text>
                                             </View>
@@ -141,7 +141,7 @@ export default function SalesPerformance(props) {
                                                 Premium sales
                                             </Text>
                                             <View style={[Styles.marginTop4]}>
-                                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight2, Styles.colorDarkJungleGreen]}>
+                                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
                                                     {item.premium_sales}
                                                 </Text>
                                             </View>

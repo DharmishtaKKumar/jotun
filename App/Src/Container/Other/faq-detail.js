@@ -64,12 +64,12 @@ export default function FAQDetail(props) {
                                     size={CONSTANTS.Width16}
                                     color={COLORS.BALTIC_SEA}
                                     style={[Styles.marginRight4]} />
-                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
                                     Need more help?
                                 </Text>
                             </View>
 
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
                                 Can't find an answer to your question? Our support team is ready to assist you.
                             </Text>
 
@@ -79,7 +79,7 @@ export default function FAQDetail(props) {
                                         size={CONSTANTS.Width18}
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
-                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
                                     support@jotun.com
                                 </Text>
                             </View>
@@ -90,7 +90,7 @@ export default function FAQDetail(props) {
                                         size={CONSTANTS.Width18}
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
-                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
                                     1800-123-456
                                 </Text>
                             </View>

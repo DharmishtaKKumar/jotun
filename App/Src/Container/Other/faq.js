@@ -162,7 +162,7 @@ export default function FAQ(props) {
                         onSubmitEditing={_handleSearch}
                         onChangeText={value => setSearchValue(value)} />
 
-                    <View style={[Styles.height64]} />
+                    <View style={[Styles.height56]} />
                 </View>
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
 
@@ -195,7 +195,7 @@ export default function FAQ(props) {
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={() => _handleFaqDetail(index)}
                                     style={[Styles.borderRadius8, Styles.borderWidth1, Styles.borderColorLightGrey, Styles.padding10, Styles.rowCenter, Styles.spaceBetween]}>
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
                                         {item.question}
                                     </Text>
 

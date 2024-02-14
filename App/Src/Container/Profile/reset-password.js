@@ -239,7 +239,7 @@ export default function ResetPassword(props) {
                                         style={[Styles.marginRight4]} />
 
                                     {/* hint title */}
-                                    <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+                                    <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
                                         Password hints
                                     </Text>
                                 </View>

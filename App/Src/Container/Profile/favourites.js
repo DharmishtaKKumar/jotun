@@ -65,26 +65,26 @@ const RESOURCES_DATA = [
 ]
 
 export default function Favorites() {
+
     // navigation declaration
     const navigation = useNavigation();
 
     // useState variables
     const [selectedTab, setSelectedTab] = useState(0);
 
-    // function handle selected tab
+    // Function - handle selected tab
     function _handleSelectedTab(id) {
-        console.log('selectd id ::=>', id);
         setSelectedTab(id);
     }
 
     // Function - handle resource card
     function _handleResourceCard() {
-
+        navigation.navigate('course-details');
     }
 
     // Function - handle video card
     function _handleVideoCard() {
-
+        navigation.navigate('course-details');
     }
 
     return (
@@ -103,18 +103,16 @@ export default function Favorites() {
                 bounces={false}
                 keyboardShouldPersistTaps={'always'}
                 style={[Styles.fullHeight]}
-
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
-
+                <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
 
                 {/* favorite data */}
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, { marginTop: -32 }]}>
 
                     {/* favorite  tab  */}
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.marginBottom12]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.marginBottom16]}>
                         {
                             TAB_DATA.map((item, index) => {
                                 return (
@@ -131,7 +129,7 @@ export default function Favorites() {
                     {
                         (selectedTab == 0) ?
                             // resources card
-                            < FlatList data={RESOURCES_DATA}
+                            <FlatList data={RESOURCES_DATA}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 keyboardShouldPersistTaps={'always'}
@@ -142,8 +140,7 @@ export default function Favorites() {
                                 renderItem={({ item, index }) => {
                                     return (
                                         <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
-                                            <ResourcesCard
-                                                onPress={_handleResourceCard} />
+                                            <ResourcesCard onPress={_handleResourceCard} />
                                         </View>
                                     )
                                 }} />
@@ -156,7 +153,7 @@ export default function Favorites() {
                                 numColumns={1}
                                 showsVerticalScrollIndicator={false}
                                 contentContainerStyle={Styles.paddingBottom80}
-                                key={'_-'}
+                                key={'-'}
                                 keyExtractor={(item, index) => `key_-${index}`}
                                 renderItem={({ item, index }) => {
                                     return (
@@ -166,9 +163,6 @@ export default function Favorites() {
                                     )
                                 }} />
                     }
-
-                    <View>
-                    </View>
                 </View>
             </ScrollView>
         </SafeAreaView>

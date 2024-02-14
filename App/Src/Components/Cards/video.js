@@ -6,14 +6,15 @@
  * Version:1.1
 */
 
-import React, { useState } from 'react';
+import React, { useState, memo } from 'react';
 import { View, Text, TouchableOpacity, ImageBackground, Image } from 'react-native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { Chip } from '../Other';
 
-export default function VideoCard(props) {
+export default memo(VideoCard);
+function VideoCard(props) {
 
     // useState variables
     const [isFavorite, setIsFavorite] = useState(false);
@@ -67,15 +68,15 @@ export default function VideoCard(props) {
 
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                     <View style={[Styles.row, Styles.alignItemsCenter]}>
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDavyGrey]}>
                             Watch points
                         </Text>
 
                         <Image source={require('../../../Assets/images/lit.png')}
                             style={[Styles.heightWidth16, Styles.marginLeft4]}
                             resizeMode={'contain'} />
-                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                            50 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}>points</Text>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
+                            50 <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>points</Text>
                         </Text>
                     </View>
 
@@ -85,7 +86,7 @@ export default function VideoCard(props) {
                             color={COLORS.BALTIC_SEA_DARK}
                             style={[Styles.marginRight4]} />
 
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDavyGrey]}>
                             2 min
                         </Text>
                     </View>
