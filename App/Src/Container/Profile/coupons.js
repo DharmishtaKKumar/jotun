@@ -132,7 +132,7 @@ export default function CouponsRedemptionsListing() {
                                         <Image source={require('../../../Assets/images/lit.png')}
                                             resizeMode="contain"
                                             style={[Styles.heightWidth24, Styles.marginRight4]} />
-                                        <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorCarminePink]}>
+                                        <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.colorCarminePink]}>
                                             560
                                         </Text>
                                     </View>

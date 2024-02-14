@@ -25,7 +25,7 @@ export default function NewsCard(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={() => props.onPress(data.id)}
-            style={[Styles.flexOne, Styles.borderWidth1, Styles.borderColorMercury, Styles.borderRadius8, Styles.padding4, Styles.paddingBottom8]}>
+            style={[Styles.flexOne, Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius8, Styles.padding4, Styles.paddingBottom8]}>
             <Image source={data.image}
                 resizeMode={'contain'}
                 style={[Styles.fullWidth, Styles.height90, Styles.borderRadius4]} />
