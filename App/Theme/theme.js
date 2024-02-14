@@ -764,6 +764,9 @@ export default StyleSheet.create({
 	marginTop18: {
 		...BASE.marginTop18
 	},
+	marginTop19: {
+		...BASE.marginTop19
+	},
 	marginTop20: {
 		...BASE.marginTop20
 	},
@@ -787,6 +790,9 @@ export default StyleSheet.create({
 	},
 	marginTop32: {
 		...BASE.marginTop32
+	},
+	marginTop35: {
+		...BASE.marginTop35
 	},
 	marginTop39: {
 		...BASE.marginTop39
@@ -1959,6 +1965,9 @@ export default StyleSheet.create({
 	},
 	height231: {
 		...BASE.height231
+	},
+	height254:{
+		...BASE.height254
 	},
 	height258: {
 		...BASE.height258
