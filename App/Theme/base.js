@@ -537,19 +537,19 @@ export default StyleSheet.create({
 	colorIridium: {
 		color: COLOURS.IRIDIUM
 	},
-	colorPurplyBlue:{
-		color:COLOURS.PURPLY_BLUE
+	colorPurplyBlue: {
+		color: COLOURS.PURPLY_BLUE
 	},
-	colorCarminePink:{
-		color:COLOURS.CARMINE_PINK
+	colorCarminePink: {
+		color: COLOURS.CARMINE_PINK
 	},
-	colorBlack:{
-		color:COLOURS.BLACK
+	colorBlack: {
+		color: COLOURS.BLACK
 	},
-	colorOnyx:{
-		color:COLOURS.ONYX
+	colorOnyx: {
+		color: COLOURS.ONYX
 	},
-	
+
 
 	// background Color
 	backgroundColorWhite: {
@@ -767,6 +767,9 @@ export default StyleSheet.create({
 	marginTop18: {
 		marginTop: CONSTANTS.Width18
 	},
+	marginTop19: {
+		marginTop: CONSTANTS.Width19
+	},
 	marginTop20: {
 		marginTop: CONSTANTS.Width20
 	},
@@ -790,6 +793,9 @@ export default StyleSheet.create({
 	},
 	marginTop32: {
 		marginTop: CONSTANTS.Width32
+	},
+	marginTop35: {
+		marginTop35: CONSTANTS.Width35
 	},
 	marginTop39: {
 		marginTop: CONSTANTS.Width39
@@ -2004,6 +2010,9 @@ export default StyleSheet.create({
 	height248: {
 		height: CONSTANTS.Width248
 	},
+	height254: {
+		height: CONSTANTS.Width254
+	},
 	height258: {
 		height: CONSTANTS.Width258
 	},
@@ -2545,7 +2554,7 @@ export default StyleSheet.create({
 	minWidth102: {
 		minWidth: CONSTANTS.Width102
 	},
-	
+
 	// minimum heights
 	minHeight178: {
 		minHeight: CONSTANTS.Width178

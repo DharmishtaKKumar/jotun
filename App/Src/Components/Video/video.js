@@ -23,22 +23,22 @@ export default function CustomVideoPlayer(props) {
 
     // reference variables
     const isAndroid = useRef(Platform.OS == 'android');
-    
+
     // useState variables
     const [fullScreenEnabled, setFullScreenEnabled] = useState(props.fullScreenEnabled);
-    
+
     useEffect(() => {
         setFullScreenEnabled(props.fullScreenEnabled);
     }, [props.fullScreenEnabled]);
 
     return (
-        <View style={[Styles.borderWidth4,Styles.borderColorLogoYellow,isAndroid.current ?
-            fullScreenEnabled ? [{ width: windowHeight, height: windowWidth }] : [Styles.marginVertical16,Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
+        <View style={[isAndroid.current ?
+            fullScreenEnabled ? [{ width: windowHeight, height: windowWidth }] : [Styles.marginVertical16, Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
             [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]
         ]}>
             {
                 isAndroid.current ? (
-                    <VideoPlayer source={{ uri: convertToProxyURL(props.video)}}
+                    <VideoPlayer source={{ uri: convertToProxyURL(props.video) }}
                         ref={props.videoPlayerRef}
                         disableBack={true}
                         disableVolume={true}
@@ -52,10 +52,10 @@ export default function CustomVideoPlayer(props) {
                         videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
                         onEnd={() => props.onEnd()}
                         onEnterFullscreen={() => props.onFullScreen(true)}
-                        onExitFullscreen={() => props.onFullScreen(false)} 
-                        tapAnywhereToPause={false}/>
+                        onExitFullscreen={() => props.onFullScreen(false)}
+                        tapAnywhereToPause={false} />
                 ) : (
-                    <VideoPlayerIos video={{ uri: convertToProxyURL(props.video)}}
+                    <VideoPlayerIos video={{ uri: convertToProxyURL(props.video) }}
                         videoWidth={CONSTANTS.FullWidth}
                         videoHeight={CONSTANTS.FullHeight}
                         disableFullscreen={false}

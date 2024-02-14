@@ -1093,7 +1093,7 @@ export default class VideoPlayer extends Component {
               pointerEvents={'none'}
             />
           </View>
-          <View
+          {/* <View
             style={[styles.seekbar.handle, { left: this.state.seekerPosition }]}
             pointerEvents={'none'}>
             <View
@@ -1103,7 +1103,7 @@ export default class VideoPlayer extends Component {
               ]}
               pointerEvents={'none'}
             />
-          </View>
+          </View> */}
         </View>
         {this.renderFullscreen()}
       </View>
@@ -1470,7 +1470,7 @@ const styles = {
       marginLeft: 9,
     },
     track: {
-      backgroundColor: '#333',
+      backgroundColor: '#ffffff',
       height: 3,
       // position: 'relative',
       top: 16.5,
