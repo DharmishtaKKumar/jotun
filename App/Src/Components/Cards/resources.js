@@ -6,7 +6,7 @@
  * Version:1.1
 */
 
-import React, { useState, memo } from 'react';
+import React, { useState, memo, useEffect } from 'react';
 import { View, Text, TouchableOpacity, ImageBackground } from 'react-native';
 
 // manual imports
@@ -17,18 +17,22 @@ export default memo(ResourcesCard);
 function ResourcesCard(props) {
 
     // useState variables
-    const [isFavorite, setIsFavorite] = useState(false);
+    const [data, setData] = useState(props.data);
+    
+    useEffect(() => {
+        setData(props.data);
+    }, [props.data]);
 
     // Function - handling favorite
-    const _handleFavourite = () => {
-        setIsFavorite(!isFavorite);
+    const _handleFavorite = () => {
+        props.onPressFavorite();
     }
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={() => props.onPress()}
             style={[Styles.width156]}>
-            <ImageBackground source={require('../../../Assets/images/resource1.png')}
+            <ImageBackground source={data.image}
                 style={[Styles.width156, Styles.height140, Styles.spaceBetween]}
                 imageStyle={[Styles.borderRadius4]}>
 
@@ -40,30 +44,30 @@ function ResourcesCard(props) {
 
                 <View style={[Styles.backgroundColorBlur, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => _handleFavourite()}
+                    onPress={() => _handleFavorite()}
                     style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
-                    <Icon name={isFavorite == true ? 'favorites-fill' : 'favorites'}
+                    <Icon name={data.is_favorite == true ? 'favorites-fill' : 'favorites'}
                         size={CONSTANTS.Width16}
-                        color={isFavorite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
+                        color={data.is_favorite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                 </TouchableOpacity>
             </ImageBackground>
 
             <View style={[Styles.marginTop16, Styles.marginBottom8, Styles.height32]}>
                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}
                     numberOfLines={2}>
-                    Sales training: Practical sales techniques.
+                    {data.title}
                 </Text>
             </View>
 
             <View style={[Styles.row, Styles.alignItemsCenter]}>
                 <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey]}>
-                    14 sections
+                    {data.section} sections
                 </Text>
 
                 <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorDavyGrey, Styles.borderRadius4]} />
 
                 <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey]}>
-                    4 hours
+                    {data.hours} hours
                 </Text>
             </View>
         </TouchableOpacity>

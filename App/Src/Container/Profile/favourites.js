@@ -39,30 +39,55 @@ const RESOURCES_DATA = [
         title: 'Sales training: Practical sales techniques.',
         section: 14,
         hours: 4,
-        image: require('../../../Assets/images/resources-1.png')
+        image: require('../../../Assets/images/resources-1.png'),
+        is_favorite: true,
     },
     {
         id: 2,
         title: 'Successful negotiation : Essential strategies & skills',
         section: 10,
         hours: 2,
-        image: require('../../../Assets/images/resources-2.png')
+        image: require('../../../Assets/images/resources-2.png'),
+        is_favorite: true,
     },
     {
         id: 3,
         title: 'Sales training for high performing teams.',
         section: 14,
         hours: 4,
-        image: require('../../../Assets/images/resources-3.png')
+        image: require('../../../Assets/images/resources-3.png'),
+        is_favorite: true,
     },
     {
         id: 4,
         title: 'professional selling: 3 steps to high-performance.',
         section: 14,
         hours: 4,
-        image: require('../../../Assets/images/resources-1.png')
+        image: require('../../../Assets/images/resources-1.png'),
+        is_favorite: true,
     },
-]
+];
+
+const VIDEOS_DATA = [
+    {
+        is_favorite: true,
+    },
+    {
+        is_favorite: false,
+    },
+    {
+        is_favorite: false,
+    },
+    {
+        is_favorite: false,
+    },
+    {
+        is_favorite: true,
+    },
+    {
+        is_favorite: false,
+    },
+];
 
 export default function Favorites() {
 
@@ -71,6 +96,8 @@ export default function Favorites() {
 
     // useState variables
     const [selectedTab, setSelectedTab] = useState(0);
+    const [resourceData, setResourceData] = useState(RESOURCES_DATA);
+    const [videosData, setVideosData] = useState(VIDEOS_DATA);
 
     // Function - handle selected tab
     function _handleSelectedTab(id) {
@@ -80,6 +107,19 @@ export default function Favorites() {
     // Function - handle resource card
     function _handleResourceCard() {
         navigation.navigate('course-details');
+    }
+
+    // Function - handling un favorite resource
+    function _handleUnFavorite(type, index) {
+        if (type == 1) {            // TYPE-1 :- resource
+            let arr = [...resourceData];
+            arr = arr.filter((item, iIndex) => iIndex != index);
+            setResourceData(arr);
+        } else {                    // TYPE-2 :- videos
+            let arr = [...videosData];
+            arr = arr.filter((item, iIndex) => iIndex != index);
+            setVideosData(arr);
+        }
     }
 
     // Function - handle video card
@@ -129,7 +169,7 @@ export default function Favorites() {
                     {
                         (selectedTab == 0) ?
                             // resources card
-                            <FlatList data={RESOURCES_DATA}
+                            <FlatList data={resourceData}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 keyboardShouldPersistTaps={'always'}
@@ -140,13 +180,15 @@ export default function Favorites() {
                                 renderItem={({ item, index }) => {
                                     return (
                                         <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
-                                            <ResourcesCard onPress={_handleResourceCard} />
+                                            <ResourcesCard data={item}
+                                                onPressFavorite={() => _handleUnFavorite(1, index)}
+                                                onPress={_handleResourceCard} />
                                         </View>
                                     )
                                 }} />
                             :
                             // video card
-                            <FlatList data={[1, 2, 3, 4, 5]}
+                            <FlatList data={videosData}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 keyboardShouldPersistTaps={'always'}
@@ -158,7 +200,9 @@ export default function Favorites() {
                                 renderItem={({ item, index }) => {
                                     return (
                                         <View style={[Styles.marginBottom16]}>
-                                            <VideoCard onPress={_handleVideoCard} />
+                                            <VideoCard data={item}
+                                                onPressFavorite={() => _handleUnFavorite(2, index)}
+                                                onPress={_handleVideoCard} />
                                         </View>
                                     )
                                 }} />

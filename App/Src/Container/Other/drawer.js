@@ -46,11 +46,16 @@ export default function DrawerContent({ navigation }) {
 
     // handle navigation 
     function _handleNavigation(navigationId) {
-        console.log('navigationid ::=>', navigationId);
         if (navigationId == 'logout') {
             signOut();
         } else {
-            navigation.navigate(navigationId);
+            if (navigationId == 'profile') {
+                navigation.navigate('profile', { tab: 0 });
+            } else if (navigationId == 'myPoints') {
+                navigation.navigate('profile', { tab: 1 });
+            } else {
+                navigation.navigate(navigationId);
+            }
         }
         _closeDrawer();
     }
@@ -58,7 +63,6 @@ export default function DrawerContent({ navigation }) {
 
     // drawer item
     function DrawerItem(props) {
-
         return (
             <View style={[Styles.paddingHorizontal12, Styles.paddingVertical10, Styles.marginBottom8]}>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -150,7 +154,7 @@ export default function DrawerContent({ navigation }) {
 
                             {/* my points */}
                             <DrawerItem label={'My points'}
-                                navigationId={'mypoints'}
+                                navigationId={'myPoints'}
                                 icon={'cup'} />
 
                             {/* Favorites */}
