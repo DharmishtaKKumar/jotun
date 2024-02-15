@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect, useCallback } from "react";
-import { View, Text, TouchableOpacity, SafeAreaView, StatusBar, ScrollView } from "react-native";
+import { View, Text, TouchableOpacity, SafeAreaView, StatusBar } from "react-native";
 import { GiftedChat, InputToolbar, Send, Composer, Bubble } from '../../Plugins/GiftedChat';
 
 
@@ -20,7 +20,7 @@ import { CustomNavigation } from "../../Components/Other";
 export default function Chat() {
 
     // useState variable
-    const [messages, setMessages] = useState('');
+    const [messages, setMessages] = useState([]);
     const [loading, setLoading] = useState(false);
     const [textMessage, setTextMessage] = useState('');
 
@@ -28,21 +28,23 @@ export default function Chat() {
     useEffect(() => {
         setMessages([
             {
-                _id: 1,
+                _id: '12u33088090909',
                 text: 'How are you',
                 user: {
                     _id: 2,
-                    name: 'React Native',
+                    name: 'Admin',
                     avatar: require('../../../Assets/images/uk.png'),
                 },
             },
         ])
     }, []);
 
+
+
     // Function - handle message
     const _handleMessage = useCallback((messages = []) => {
-        setMessages((previousMessages) => GiftedChat.append(previousMessages, messages))
-    }, [])
+        setMessages((previousMessages) => GiftedChat.append(previousMessages, messages));
+    }, []);
 
 
     // INLINE COMPONENT - Custom input toolbar of chat
@@ -109,11 +111,29 @@ export default function Chat() {
 
     // Function - on send button
     const onSend = useCallback((messages = []) => {
-        console.log('message ::=>', messages);
+
         setMessages(previousMessages =>
-            GiftedChat.append(previousMessages, messages),
+            GiftedChat.append(previousMessages, messages)
         )
+        
+        setTimeout(() => {
+            for (let i = 0; i < 5; i++) {
+                var time = new Date();
+                setMessages((previousMessages) => GiftedChat.append(previousMessages, [{ "_id": getRandomInt(12345), "createdAt": time, "text": 'Okay' + i, "user": { "_id": 2, "avatar": 16, "name": "Admin" } }]));
+            }
+        }, 1500);
+
+        setTimeout(() => {
+            for (let i = 0; i < 5; i++) {
+                var time = new Date();
+                setMessages((previousMessages) => GiftedChat.append(previousMessages, [{ "_id": getRandomInt(12345), "createdAt": time, "text": 'Thank you' + i, "user": { "_id": 1, "avatar": 15, "name": "You" } }]));
+            }
+        }, 2500);
     }, [])
+
+    function getRandomInt(max) {
+        return Math.floor(Math.random() * max);
+      }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
@@ -143,7 +163,7 @@ export default function Chat() {
                     placeholder='Write a message'
                     user={{
                         _id: 1,
-                        name: 'Yeshu',
+                        name: 'You',
                         avatar: require('../../../Assets/images/user-profile.png'),
                     }}
                     // alwaysShowSend  // this is allow the show send button always

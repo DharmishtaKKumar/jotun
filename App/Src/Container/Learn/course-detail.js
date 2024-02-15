@@ -636,7 +636,7 @@ export default function CourseDetails() {
                         }}
                         onFullScreen={(status) => {
                             setFullScreenEnabled(status);
-                            setIsPaused(!status);
+                            setIsPaused(false);
                         }} />
 
                     {
