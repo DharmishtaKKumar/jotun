@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect } from "react";
-import { LogBox } from "react-native";
+import { LogBox, View } from "react-native";
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
@@ -21,7 +21,7 @@ import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings } from
 import { CONSTANTS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
-import { Home } from "../Src/Container/Home";
+import { Home, New } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search } from "../Src/Container/Learn";
 import { Notification, NotificationDetail } from "../Src/Container/Other";
@@ -78,16 +78,13 @@ function Tabs() {
                 headerShown: false,
                 tabBarShowLabel: false,
                 tabBarHideOnKeyboard: true,
-                swipeEnabled: true,
+                swipeEnabled: false,
                 tabBarStyle: {
-                    paddingTop: 12,
                     height: CONSTANTS.Width68,
+                    paddingTop: 16,
+                    paddingBottom: 4
                 }
             }}>
-
-            {/* <Tab.Screen name="home" component={Home} />
-            <Tab.Screen name="chat" component={Chat} /> */}
-
 
             <Tab.Screen name='home'
                 component={Home}
@@ -123,6 +120,7 @@ function Tabs() {
                 })} />
 
         </Tab.Navigator>
+
     );
 }
 
@@ -179,8 +177,8 @@ function LoginStack() {
 function SignIn() {
     return (
         <Stack.Navigator headerShown='none'
-            initialRouteName="DrawerScreen">
-            <Stack.Screen name="DrawerScreen" component={DrawerScreen}
+            initialRouteName="tabs">
+            <Stack.Screen name="tabs" component={Tabs}
                 options={{
                     headerShown: false,
                     gestureEnabled: true,

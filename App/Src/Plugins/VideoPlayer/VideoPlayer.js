@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { Component, createRef } from 'react';
 import Video from 'react-native-video';
 import {
   TouchableWithoutFeedback,
@@ -39,9 +39,14 @@ export default class VideoPlayer extends Component {
   constructor(props) {
     super(props);
 
+
+
+    this.progress = createRef();
+
     /**
      * All of our values that are updated by the
      * methods and listeners in this class
+     * 
      */
     this.state = {
       // Video
@@ -579,6 +584,7 @@ export default class VideoPlayer extends Component {
    */
   setSeekerPosition(position = 0) {
     let state = this.state;
+    console.log('seeker position ::=>', position);
     position = this.constrainToSeekerMinMax(position);
 
     state.seekerFillWidth = position;
@@ -600,6 +606,7 @@ export default class VideoPlayer extends Component {
    * @return {float} constrained position of seeker handle in px
    */
   constrainToSeekerMinMax(val = 0) {
+    console.log('print value ::=>', val);
     if (val <= 0) {
       return 0;
     } else if (val >= this.player.seekerWidth) {
@@ -616,6 +623,7 @@ export default class VideoPlayer extends Component {
    */
   calculateSeekerPosition() {
     const percent = this.state.currentTime / this.state.duration;
+    console.log('percent ::=>', percent);
     return this.player.seekerWidth * percent;
   }
 
@@ -1078,8 +1086,14 @@ export default class VideoPlayer extends Component {
           {...this.player.seekPanResponder.panHandlers}>
           <View
             style={styles.seekbar.track}
-            onLayout={event =>
-              (this.player.seekerWidth = event.nativeEvent.layout.width)
+            onLayout={event => {
+              return (
+                console.log('event ::=>', event),
+                // !this.props.fullScreen && (this.setSeekerPosition(event.nativeEvent.layout.width)),
+                (this.player.seekerWidth = event.nativeEvent.layout.width)
+              );
+
+            }
             }
             pointerEvents={'none'}>
             <View
@@ -1106,7 +1120,7 @@ export default class VideoPlayer extends Component {
           </View> */}
         </View>
         {this.renderFullscreen()}
-      </View>
+      </View >
     );
   }
 
@@ -1129,14 +1143,12 @@ export default class VideoPlayer extends Component {
  * Render the play/pause button and show the respective icon
  */
   renderCenterPlayPause() {
-
     let source =
       this.state.paused === true
         ? require('./assets/img/play.png')
         : require('./assets/img/pause.png');
     if (!this.state.loading) {
       return (
-
         <Animated.View
           style={[
             styles.controls.bottom,
@@ -1471,9 +1483,9 @@ const styles = {
       marginLeft: 9,
     },
     track: {
-      backgroundColor: '#ffffff',
+      backgroundColor: '#fff',
       height: 3,
-      // position: 'relative',
+      position: 'relative',
       top: 16.5,
       width: '100%',
     },
