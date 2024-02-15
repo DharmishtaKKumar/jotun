@@ -37,17 +37,17 @@ function CouponCard(props) {
                     <Image source={require('../../../Assets/images/lit.png')}
                         resizeMode="contain"
                         style={[Styles.heightWidth24]} />
-                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.colorWhite]}>
+                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, data.type == 1 ? [Styles.colorWhite] : [Styles.colorDarkJungleGreen]]}>
                         {data.points}
                     </Text>
                 </View>
 
-                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite]}>
+                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.lineHeight22, data.type == 1 ? [Styles.colorWhite] : [Styles.colorDarkJungleGreen]]}>
                     {data.title}
                 </Text>
 
                 <View style={[Styles.marginTop10, Styles.marginBottom14]}>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorWhite]}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, data.type == 1 ? [Styles.colorWhite] : [Styles.colorDarkJungleGreen]]}>
                         {data.commence_date} - {data.expiry_date}
                     </Text>
                 </View>

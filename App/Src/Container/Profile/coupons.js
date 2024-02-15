@@ -24,6 +24,7 @@ const COUPONS = [
         title: 'Trip to Dubai',
         commence_date: '05/08/2023 04:00',
         expiry_date: '05/08/2024 04:00',
+        type: 1,
     },
     {
         bg_image: require('../../../Assets/images/redeem-bg2.png'),
@@ -31,6 +32,7 @@ const COUPONS = [
         title: 'Lunch for two',
         commence_date: '05/08/2023 04:00',
         expiry_date: '05/08/2024 04:00',
+        type: 2,
     },
 ];
 

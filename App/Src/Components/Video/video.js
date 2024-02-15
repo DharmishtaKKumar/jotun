@@ -46,6 +46,7 @@ export default function CustomVideoPlayer(props) {
                         fullscreenOrientation="landscape"
                         fullScreen={fullScreenEnabled}
                         resizeMode={"contain"}
+                        showSeekBar={true}
                         // endWithThumbnail={true}
                         paused={props.isPaused}
                         style={{ ...StyleSheet.absoluteFill, }}

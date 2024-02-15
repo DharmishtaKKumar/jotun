@@ -1059,7 +1059,7 @@ export default class VideoPlayer extends Component {
           source={require('./assets/img/bottom-vignette.png')}
           style={[styles.controls.column]}
           imageStyle={[styles.controls.vignette]}>
-          {seekbarControl}
+          {this.props.showSeekBar == true && seekbarControl}
           <SafeAreaView
             style={[styles.controls.row, styles.controls.bottomControlGroup]}>
             {/* {playPauseControl} */}
@@ -1275,19 +1275,20 @@ export default class VideoPlayer extends Component {
             source={this.props.source}
           />
           {/* {this.renderError()} */}
-
-
           {this.renderLoader()}
-
           {/* {this.renderTopControls()} */}
-
           {this.renderCenterPlayPause()}
-
-
           {this.renderBottomControls()}
-
-
-
+          {
+            this.props.videoContent != undefined && (
+              <ImageBackground
+                source={require('./assets/img/bottom-vignette.png')}
+                style={{ position: 'absolute', bottom: 0, width: '100%' }}
+                imageStyle={[styles.controls.vignette]}>
+                {this.props.videoContent()}
+              </ImageBackground>
+            )
+          }
         </View>
       </TouchableWithoutFeedback>
     );
