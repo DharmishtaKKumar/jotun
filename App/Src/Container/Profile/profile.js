@@ -6,9 +6,9 @@
  * Version:1.1
  */
 
-import React, { Fragment, useState, useMemo } from "react";
+import React, { Fragment, useState, useMemo, useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, StatusBar, Image, FlatList, ImageBackground } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 // manual import 
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
@@ -117,24 +117,36 @@ const ACHIEVEMENTS_DATA = [
         score: '150'
     },
 ]
-export default function Profile() {
+export default function Profile(props) {
 
     // navigation declaration
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     // useState variables
     const [selectedTab, setSelectedTab] = useState(0);
 
+    useEffect(() => {
+        const unsubscribe = navigation.addListener('focus', () => {
+            let nav_params = props.route?.params;
+            if (nav_params != undefined) {
+                if (nav_params.tab != null) {
+                    setSelectedTab(nav_params.tab);
+                }
+                navigation.setParams({ tab: null });    // removing the params
+            }
+        });
+        return unsubscribe;
+    }, [isFocused]);
+
     // Function - handle selected tab
     function _handleSelectedTab(id) {
-        console.log('selectd id ::=>', id);
         setSelectedTab(id);
     }
 
     // Function - handle redeem
     function _handleRedeem() {
         navigation.navigate('coupons-redemptions');
-
     }
 
     // Function - handle navigation
@@ -144,15 +156,15 @@ export default function Profile() {
     }
 
     // Function - training tracking use memo 
-    const TrainingTracking = (props) = useMemo(() => {
+    const TrainingTracking = (tt_props) = useMemo(() => {
         return MemoizedTrainingTracking;
     }, []);
 
 
     // INLINE COMPONENT - TRAINING TRACKING
-    function MemoizedTrainingTracking(props) {
+    function MemoizedTrainingTracking(tt_props) {
         return (
-            <FlatList data={props.data}
+            <FlatList data={tt_props.data}
                 bounces={false}
                 horizontal={false}
                 overScrollMode={'never'}
@@ -200,7 +212,6 @@ export default function Profile() {
                 backgroundColor={'transparent'} />
 
             <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
-
             <CustomNavigation title={'Profile'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
@@ -286,7 +297,7 @@ export default function Profile() {
                         (selectedTab == 0) ?
                             // training tracking component 
                             <Fragment>
-                                < TrainingTracking data={TRAINING_DATA} />
+                                <TrainingTracking data={TRAINING_DATA} />
                             </Fragment>
                             :
                             <View >
@@ -317,9 +328,10 @@ export default function Profile() {
                                     {/* achievements  */}
                                     <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween, Styles.marginTop13, Styles.marginBottom19, Styles.paddingHorizontal14]}>
                                         {
-                                            ACHIEVEMENTS_DATA.map((item) => {
+                                            ACHIEVEMENTS_DATA.map((item, index) => {
                                                 return (
-                                                    <View style={[Styles.center]}>
+                                                    <View style={[Styles.center]}
+                                                        key={index}>
                                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
                                                             <Image source={require('../../../Assets/images/lit.png')}
                                                                 resizeMode="contain"
@@ -358,7 +370,7 @@ export default function Profile() {
                                         {
                                             POINT_EARN.map((item, index) => {
                                                 return (
-                                                    <View style={[Styles.fullHeight, Styles.borderRadius4, { backgroundColor: item.color, zIndex: -index, marginLeft: (index != 0) && -6, width: (index == 0) ? item.percentage + '%' : 2 + item.percentage + '%' }]} />
+                                                    <View key={index} style={[Styles.fullHeight, Styles.borderRadius4, { backgroundColor: item.color, zIndex: -index, marginLeft: (index != 0) && -6, width: (index == 0) ? item.percentage + '%' : 2 + item.percentage + '%' }]} />
                                                 )
                                             })
                                         }

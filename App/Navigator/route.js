@@ -23,11 +23,9 @@ import { CONSTANTS } from "../Theme";
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
 import { Home, New } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
-import { CourseDetails, Learn, Quiz, Search } from "../Src/Container/Learn";
+import { CourseDetails, FlashVideo, Learn, Quiz, Search } from "../Src/Container/Learn";
 import { Notification, NotificationDetail } from "../Src/Container/Other";
 import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword } from "../Src/Container/Profile";
-
-
 
 // import icomoon
 import icoMoonConfig from '../Assets/icomoon/selection.json';
@@ -203,6 +201,13 @@ function SignIn() {
 
             <Stack.Screen name='course-details'
                 component={CourseDetails}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='flash-video'
+                component={FlashVideo}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS

@@ -11,6 +11,7 @@ import Learn from "./learn";
 import CourseDetails from "./course-detail";
 import Quiz from "./quiz";
 import Search from "./search";
+import FlashVideo from "./flash-video";
 
-export { Learn, CourseDetails, Quiz, Search };
+export { Learn, CourseDetails, Quiz, Search, FlashVideo };
 
