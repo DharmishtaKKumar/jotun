@@ -71,9 +71,9 @@ export default function Settings(props) {
                                 </Text>
                             </View>
 
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}       // TODO: needs to update the switch-off image
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _handleNotifications()}>
-                                <Image source={notificationsEnabled == true ? require('../../../Assets/images/switch-on.png') : require('../../../Assets/images/switch-on.png')}
+                                <Image source={notificationsEnabled == true ? require('../../../Assets/images/switch-on.png') : require('../../../Assets/images/switch-off.png')}
                                     style={[Styles.height24, Styles.Width36]}
                                     resizeMode={'contain'} />
                             </TouchableOpacity>

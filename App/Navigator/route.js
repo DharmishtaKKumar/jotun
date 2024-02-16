@@ -82,9 +82,9 @@ function Tabs() {
                 swipeEnabled: false,
                 tabBarVisible: false,
                 tabBarStyle: {
-                    height: CONSTANTS.Width68,
-                    // paddingTop: 16,
-                    paddingBottom: 0
+                    height: CONSTANTS.Height62,
+                    paddingTop: 16,
+                    paddingBottom: 4
                 }
             }}>
 
