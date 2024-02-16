@@ -584,7 +584,6 @@ export default class VideoPlayer extends Component {
    */
   setSeekerPosition(position = 0) {
     let state = this.state;
-    console.log('seeker position ::=>', position);
     position = this.constrainToSeekerMinMax(position);
 
     state.seekerFillWidth = position;
@@ -606,7 +605,6 @@ export default class VideoPlayer extends Component {
    * @return {float} constrained position of seeker handle in px
    */
   constrainToSeekerMinMax(val = 0) {
-    console.log('print value ::=>', val);
     if (val <= 0) {
       return 0;
     } else if (val >= this.player.seekerWidth) {
@@ -623,7 +621,6 @@ export default class VideoPlayer extends Component {
    */
   calculateSeekerPosition() {
     const percent = this.state.currentTime / this.state.duration;
-    console.log('percent ::=>', percent);
     return this.player.seekerWidth * percent;
   }
 
@@ -1088,7 +1085,6 @@ export default class VideoPlayer extends Component {
             style={styles.seekbar.track}
             onLayout={event => {
               return (
-                console.log('event ::=>', event),
                 // !this.props.fullScreen && (this.setSeekerPosition(event.nativeEvent.layout.width)),
                 (this.player.seekerWidth = event.nativeEvent.layout.width)
               );

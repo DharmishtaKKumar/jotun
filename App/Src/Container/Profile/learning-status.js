@@ -159,46 +159,41 @@ export default function LearningStatus(props) {
     // Function - set initial data 
     function _setInitialData(type) {
         switch (type) {
-            case 1: {
+            case 1:
                 setType(1);
                 setTabTitle('No of course completed');
                 setCardTitle('3 course completed');
                 setPointTitle('earned points');
                 setData(COURSE_COMPLETED);
-                return;
-            }
-            case 2: {
+                break;
+            case 2: 
                 setType(2);
                 setTabTitle('On going courses');
                 setCardTitle('1 course');
                 setPointTitle('points will credit after completing course');
                 setData(ON_GOING_COURSE);
-                return;
-            }
-            case 3: {
+                break
+            case 3: 
                 setType(3);
                 setTabTitle('Quiz completed');
                 setCardTitle('3 quizzes completed');
                 setPointTitle('points earned');
                 setData(QUIZ_COMPLETED);
-                return;
-            }
-            case 4: {
+                break;
+            case 4: 
                 setType(4);
                 setTabTitle('Videos watched');
                 setCardTitle('2 videos watched');
                 setPointTitle('earned points');
                 setData(VIDEO_WATCH_DATA);
-                return;
-            }
-            default: {
+                break;
+            default: 
                 setType(5);
                 setTabTitle('Flash quiz');
                 setCardTitle('3 quizzes completed');
                 setPointTitle('points earned');
                 setData(FLASH_QUIZ_DATA);
-                return;
-            }
+                break;
         }
 
     }
