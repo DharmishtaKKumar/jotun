@@ -8,6 +8,7 @@
 
 import AuthBanner from "./auth-banner";
 import MarketingBanner from "./marketing";
+import HomeBanner from './home-banner';
 
-export { AuthBanner, MarketingBanner }
+export { AuthBanner, MarketingBanner, HomeBanner }
 

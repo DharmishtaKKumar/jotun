@@ -64,8 +64,9 @@ export default function PasswordInput(props) {
                     onChangeText={onChangeText}
                     onSubmitEditing={onSubmitEditing}
                 />
-                <TouchableOpacity onPress={_handleSecureInput}>
-                    <Icon name={'eye-slash'}
+                <TouchableOpacity onPress={_handleSecureInput}
+                    hitSlop={CONSTANTS.normalHitSlop}>
+                    <Icon name={secureInput ? 'eye-slash' : 'eye'}
                         size={CONSTANTS.Width16}
                         color={COLORS.DARK_JUNGLE_GREEN} />
                 </TouchableOpacity>

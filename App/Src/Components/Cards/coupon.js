@@ -46,7 +46,8 @@ function CouponCard(props) {
                     {data.title}
                 </Text>
 
-                <View style={[Styles.marginTop10, Styles.marginBottom14]}>
+                <View style={[Styles.marginTop10, Styles.marginBottom14, Styles.rowCenter]}>
+                    <View style={[Styles.heightWidth2, Styles.borderRadius4, Styles.marginRight6, data.type == 1 ? [Styles.backgroundColorWhite] : [Styles.backgroundColorBlack]]} />
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, data.type == 1 ? [Styles.colorWhite] : [Styles.colorDarkJungleGreen]]}>
                         {data.commence_date} - {data.expiry_date}
                     </Text>

@@ -24,11 +24,11 @@ function MarketingBanner(props) {
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            style={[Styles.fullWidth, Styles.height138]}
+            style={[Styles.width328, Styles.height138]}
             disabled={data.type == 2}>
             <Image source={data.image}
                 resizeMode={'contain'}
-                style={[Styles.fullWidth, Styles.fullHeight]} />
+                style={[Styles.width328, Styles.fullHeight]} />
         </TouchableOpacity>
     )
 }
