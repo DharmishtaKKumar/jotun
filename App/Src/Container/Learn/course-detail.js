@@ -15,7 +15,7 @@ index == 2 => announcements section
 */
 
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions } from "react-native";
+import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -71,7 +71,9 @@ const RESOURCE_VIDEOS = [
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 1,
         time: '2 min',
-        has_docs: false,
+        has_docs: true,
+        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
+        is_downloading: false,
     },
     {
         watched: false,
@@ -80,7 +82,9 @@ const RESOURCE_VIDEOS = [
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 2,
         time: '2 min',
-        has_docs: false,
+        has_docs: true,
+        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
+        is_downloading: false,
     },
     {
         watched: false,
@@ -111,7 +115,9 @@ const RESOURCE_VIDEOS = [
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 2,
         time: '2 min',
-        has_docs: false,
+        has_docs: true,
+        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
+        is_downloading: false,
     },
 ];
 const DOWNLOADS = [
@@ -140,6 +146,7 @@ export default function CourseDetails() {
     const isAndroid = useRef(Platform.OS == 'android');
     const circularProgressBarAnimationRef = useRef();
     const scrollRef = useRef();
+    const notesRef = useRef();
 
     // useState variables
     const [isFavorite, setIsFavorite] = useState(false);
@@ -154,6 +161,10 @@ export default function CourseDetails() {
     const [resourceVideos, setResourceVideos] = useState(RESOURCE_VIDEOS);
     const [downloads, setDownloads] = useState(DOWNLOADS);
     const [update, setUpdate] = useState(new Date());
+
+    // notes section useState variables
+    const [notesValue, setNotesValue] = useState('');
+    const [isNotesFocused, setIsNotesFocused] = useState(false);
 
     useEffect(() => {
         if (isAndroid.current) {
@@ -251,9 +262,17 @@ export default function CourseDetails() {
         }
         setUpdate(new Date());
     }
+    
+    // Function - saving the notes
+    const _handleSaveNote = () => {
+        setNotesValue('');
+        notesRef.current.blur();
+    }
 
     // Function - downloading docs
     const _downloadDocs = async (index, type) => {
+        // type = 1 :- for downloads of resource tab
+        // type = 2 :- for downloads of downloads tab
         const { config, fs } = RNFetchBlob;
         if (Platform.OS == 'android') {
             let is_permission_enabled = await _checkPermission();
@@ -332,7 +351,8 @@ export default function CourseDetails() {
                     {
                         COURSE_INFO_SUB_TYPES.map((item, index) => {
                             return (
-                                <Tab type={3}
+                                <Tab key={index}
+                                    type={3}
                                     item={item}
                                     isActive={index == courseInfoSubTypeIndex}
                                     onPress={() => setCourseInfoSubTypeIndex(index)} />
@@ -512,10 +532,35 @@ export default function CourseDetails() {
     }
 
     // INLINE COMPONENT - Notes section in accordion
-    function NotesSection() {
+    const NotesSection = (n_props) = React.useMemo(() => {
+        return memoIzedNotesSection;
+    }, []);
+    function memoIzedNotesSection(n_props) {
         return (
             <View style={[Styles.paddingVertical16]}>
-                <Text>notes</Text>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16, isNotesFocused && [Styles.borderColorSilverSand]]}>
+                    <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48]}
+                        placeholder={'Description of what is done here'}
+                        value={notesValue}
+                        ref={notesRef}
+                        returnKeyType={'done'}
+                        multiline={true}
+                        numberOfLines={4}
+                        selectionColor={COLORS.PLATINUM}
+                        placeholderTextColor={COLORS.BOULDER}
+                        cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                        onFocus={() => setIsNotesFocused(true)}
+                        onBlur={() => setIsNotesFocused(false)}
+                        onSubmitEditing={() => notesRef.current.blur()}
+                        onChangeText={(val) => setNotesValue(val)} />
+
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={() => _handleSaveNote()}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLogoBlue]}>
+                            Save
+                        </Text>
+                    </TouchableOpacity>
+                </View>
             </View>
         )
     }

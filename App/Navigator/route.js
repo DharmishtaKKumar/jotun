@@ -80,7 +80,7 @@ function Tabs() {
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: false,
                 tabBarStyle: {
-                    height: CONSTANTS.Width68,
+                    height: CONSTANTS.Height62,
                     paddingTop: 16,
                     paddingBottom: 4
                 }
@@ -177,8 +177,8 @@ function LoginStack() {
 function SignIn() {
     return (
         <Stack.Navigator headerShown='none'
-            initialRouteName="tabs">
-            <Stack.Screen name="tabs" component={Tabs}
+            initialRouteName="drawer-screen">
+            <Stack.Screen name="drawer-screen" component={DrawerScreen}
                 options={{
                     headerShown: false,
                     gestureEnabled: true,

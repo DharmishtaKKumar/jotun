@@ -61,26 +61,32 @@ export default function QuizQuestionary(props) {
     const [questionIndex, setQuestionIndex] = useState(0);
     const [answers, setAnswers] = useState([]);
     const [timer, setTimer] = useState(30);
+    const [clearTimer, setClearTimer] = useState(false);
 
     // type-2 variables
     const [answeredIndex, setAnsweredIndex] = useState(null);
 
     useEffect(() => {
         // countdown for picking answer
-        const tick = setTimeout(() => {
+        var tick = setTimeout(() => {
+            // console.log('tick');
             if (quizStatus == 2 && timer > 0) {
                 setTimer(timer - 1);
             }
         }, 1000);
-
+        
         // handling next step
-        // if (quizStatus == 2 && timer == 0){
-        //     _handleAnswer(null);
-        // }
+        if (props.type == 1 && quizStatus == 2 && timer == 0) {
+            _handleAnswer(null);
+        }
+
+        if (clearTimer == true) {
+            clearTimeout(tick);
+        }
 
         // clearing countdown
         return () => clearTimeout(tick);
-    }, [timer, quizStatus]);
+    }, [timer, quizStatus, clearTimer]);
 
     useEffect(() => {
         if (quizStatus == 2) {
@@ -106,6 +112,7 @@ export default function QuizQuestionary(props) {
         setQuestionIndex(0);
         setAnswers([]);
         setQuizStatus(props.type == 1 ? 1 : 2);
+        setClearTimer(false);
     }
 
     // Function - handling answer
@@ -121,6 +128,7 @@ export default function QuizQuestionary(props) {
             }
         } else {
             setAnsweredIndex(index);
+            setClearTimer(true);
         }
     }
 
@@ -132,7 +140,9 @@ export default function QuizQuestionary(props) {
         if (is_last == true) {
             setQuizStatus(3);
         } else {
+            setClearTimer(false);
             setQuestionIndex(questionIndex + 1);
+            setTimer(30);
         }
         setAnsweredIndex(null);
     }
@@ -190,7 +200,8 @@ export default function QuizQuestionary(props) {
                 </View>
 
                 <View style={[Styles.marginHorizontal8, Styles.marginBottom8]}>
-                    <PrimaryButton label={'Play now'}
+                    <PrimaryButton type={1}
+                        label={'Play now'}
                         loading={false}
                         onPress={_handlePlayNow} />
                 </View>
@@ -226,23 +237,32 @@ export default function QuizQuestionary(props) {
                     style={[Styles.width182, Styles.height137, Styles.alignSelfCenter]}
                     resizeMode={'contain'} />
 
-                <View style={[Styles.row, Styles.center, Styles.marginTop24, Styles.marginBottom12]}>
-                    <Text style={[Styles.playfairDisplayRegular, Styles.fontSize20, Styles.colorDarkJungleGreen]}>
+                <View style={[Styles.row, Styles.center, props.type == 1 ? [Styles.marginTop24, Styles.marginBottom8] : [Styles.marginTop40, Styles.marginBottom12]]}>
+                    <Text style={[Styles.colorDarkJungleGreen, props.type == 1 ? [Styles.playfairDisplayRegular, Styles.fontSize20] : [Styles.playfairDisplayMedium, Styles.fontSize24]]}>
                         Congratulations 🎉
                     </Text>
                 </View>
 
-                <Text style={[Styles.notoSansSemiBold, Styles.fontSize40, Styles.lineHeight56, Styles.colorLogoYellow, Styles.textAlignCenter]}>
-                    35
-                </Text>
+                <View style={[Styles.row, Styles.center]}>
+                    {
+                        props.type == 2 && (
+                            <Image source={require('../../../Assets/images/lit.png')}
+                                style={[Styles.heightWidth40]}
+                                resizeMode={'contain'} />
+                        )
+                    }
+                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize40, Styles.lineHeight56, Styles.textAlignCenter, props.type == 1 ? [Styles.colorLogoYellow] : [Styles.colorCarminePink]]}>
+                        35
+                    </Text>
+                </View>
 
-                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                     Points earned
                 </Text>
 
-                <View style={[Styles.marginTop16, Styles.marginBottom24]}>
+                <View style={[Styles.marginTop16, Styles.paddingHorizontal24, props.type == 1 ? [Styles.marginBottom24] : [Styles.marginBottom70]]}>
                     <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                        That's so great. You have answered correctly <Text style={[Styles.notoSansSemiBold, Styles.colorLogoYellow]}>2/3</Text> questions.
+                        That's so great. You have answered correctly {props.type == 1 ? <Text style={[Styles.notoSansSemiBold, Styles.colorLogoYellow]}>2/3</Text> : '3 out of 5'} questions.
                     </Text>
                 </View>
 
@@ -331,21 +351,41 @@ export default function QuizQuestionary(props) {
 
                             {
                                 QUESTIONARY[questionIndex].answers.map((item, index) => {
-                                    let is_answered = false;
-                                    if (props.type == 2) {
-                                        is_answered = index == answeredIndex;
+                                    let is_right_answer = false;
+                                    let is_wrong_answer = false;
+                                    if (answeredIndex != null) {
+                                        if (index == QUESTIONARY[questionIndex].correct_answer_index) {
+                                            is_right_answer = true;
+                                        }
+
+                                        if (answeredIndex == index) {
+                                            is_wrong_answer = answeredIndex != QUESTIONARY[questionIndex].correct_answer_index;
+                                        }
                                     }
                                     return (
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             key={index}
-                                            disabled={timer == 0}
+                                            disabled={timer == 0 || answeredIndex != null}
                                             onPress={() => _handleAnswer(index)}
-                                            style={[Styles.height40, Styles.center, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth3, is_answered ? [Styles.borderColorLogoYellow, Styles.backgroundColorEggSour] : [Styles.borderColorMercury], index != 4 && Styles.marginBottom8]}>
+                                            style={[Styles.height40, Styles.center, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth3, index != 4 && Styles.marginBottom8, Styles.borderColorMercury,
+                                            is_wrong_answer && [Styles.borderColorLogoRed, { backgroundColor: '#F9D4D5' }],
+                                            is_right_answer && [Styles.borderColorLogoYellow, Styles.backgroundColorEggSour]
+                                            ]}>
                                             {
-                                                is_answered == true && (<Icon name={'tick'} size={CONSTANTS.Width24} color={COLORS.LOGO_YELLOW} style={[Styles.position, Styles.left16]} />)
+                                                (is_wrong_answer || is_right_answer) && (
+                                                    <Icon name={is_wrong_answer ? 'close' : 'tick'}
+                                                        size={CONSTANTS.Width24}
+                                                        color={is_wrong_answer ? COLORS.LOGO_RED : COLORS.LOGO_YELLOW}
+                                                        style={[Styles.position, Styles.left16]} />
+                                                )
                                             }
 
-                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter, (answeredIndex != null && is_answered == false) && [Styles.colorDavyGrey]]}>
+                                            <Text numberOfLines={1}
+                                                ellipsizeMode={'tail'}
+                                                style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter,
+                                                answeredIndex != null && (
+                                                    (!is_wrong_answer && !is_right_answer) && [Styles.colorDavyGrey]
+                                                )]}>
                                                 {item}
                                             </Text>
                                         </TouchableOpacity>

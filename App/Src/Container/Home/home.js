@@ -17,7 +17,7 @@ import Statusbar from "../../Components/StatusBar/status-bar";
 import { PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
 import { QuizModal } from "../../Components/Modal";
 import { ProgressBar, SectionTitle } from "../../Components/Other";
-import { MarketingBanner } from "../../Components/Banners";
+import { HomeBanner, MarketingBanner } from "../../Components/Banners";
 import { Store } from "../../../Store";
 
 const MARKETING_BANNERS = [
@@ -64,7 +64,12 @@ export default function Home() {
 
     // Function - handling see all of up skill
     const _handleSeeAllUpSkill = (id) => {
-        navigation.navigate('learn');
+        navigation.navigate('learn', { tab: 0 });
+    }
+
+    // Function - handling course resume
+    const _navigateToCourseDetails = () => {
+        navigation.navigate('course-details');
     }
 
     // handling quiz modal visibility
@@ -223,38 +228,10 @@ export default function Home() {
 
                 <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
-                    <FlatList data={MARKETING_BANNERS}
-                        bounces={false}
-                        horizontal={true}
-                        overScrollMode={'never'}
-                        showsHorizontalScrollIndicator={false}
-                        contentContainerStyle={[Styles.padding16, Styles.paddingBottom8]}
-                        pagingEnabled={true}
-                        keyExtractor={(item, index) => `key-${index}`}
-                        ItemSeparatorComponent={() => <View style={[Styles.Width32]} />}
-                        key={'-'}
-                        onViewableItemsChanged={({ changed, viewableItems }) => {
-                            let viewable_index = viewableItems[viewableItems.length - 1].index;
-                            setBannerIndex(viewable_index);
-                        }}
-                        renderItem={({ item, index }) => {
-                            return (
-                                <View style={[Styles.width328]}>
-                                    <MarketingBanner data={item}
-                                        onPress={_handleBannerPress} />
-                                </View>
-                            )
-                        }} />
-
-                    {/* banners dot indicators */}
-                    <View style={[Styles.row, Styles.center, Styles.marginBottom8]}>
-                        {
-                            MARKETING_BANNERS.map((item, index) => <View key={index} style={[Styles.heightWidth4, Styles.borderRadius8, Styles.backgroundColorHawkesBlue, Styles.marginRight3, index == bannerIndex && [Styles.width12, Styles.backgroundColorDeepSaphire]]} />)
-                        }
-                    </View>
+                    <HomeBanner />
 
                     {/* sales performance */}
-                    <View style={[Styles.padding16, Styles.marginBottom8]}>
+                    <View style={[Styles.padding16, Styles.marginBottom8, Styles.marginTop8]}>
                         <SalesPerformanceCard label={'My sales performance'}
                             type={1} />
                     </View>
@@ -276,7 +253,7 @@ export default function Home() {
                         renderItem={({ item, index }) => {
                             return (
                                 <PendingCourseCard data={item}
-                                    onPress={() => (setQuizModalVisible(true))} />
+                                    onPress={() => _navigateToCourseDetails()} />
                             )
                         }} />
 
