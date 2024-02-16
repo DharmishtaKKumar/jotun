@@ -21,6 +21,7 @@ import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
 import { check, PERMISSIONS, request } from 'react-native-permissions';
 import RNFetchBlob from 'rn-fetch-blob';
+import SystemNavigationBar from 'react-native-system-navigation-bar';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -157,11 +158,14 @@ export default function CourseDetails() {
 
     useEffect(() => {
         if (isAndroid.current) {
+            SystemNavigationBar.navigationShow();
             if (fullScreenEnabled == true) {
                 Orientation.lockToLandscape();
+                SystemNavigationBar.navigationHide();
             } else {
                 videoPlayerRef.current.state.isFullscreen = false;
                 Orientation.lockToPortrait();
+                SystemNavigationBar.navigationShow();
             }
         }
     }, [fullScreenEnabled]);
@@ -617,7 +621,7 @@ export default function CourseDetails() {
 
                 {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
 
-                <View style={[fullScreenEnabled ? Styles.flexOne : [Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
+                <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
                     {
                         !fullScreenEnabled && (
                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>

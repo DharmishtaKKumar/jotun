@@ -231,6 +231,7 @@ export default function SetPassword(props) {
                             vertical={true}
                             showsVerticalScrollIndicator={false}
                             keyExtractor={(item, i) => `key-${i}`}
+                            contentContainerStyle={[Styles.paddingBottom16]}
                             renderItem={({ item, index }) => {
                                 return (
                                     <View style={[Styles.row, Styles.marginTop8]}>

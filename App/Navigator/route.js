@@ -27,6 +27,7 @@ import { CourseDetails, FlashVideo, Learn, Quiz, Search } from "../Src/Container
 import { Notification, NotificationDetail } from "../Src/Container/Other";
 import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword } from "../Src/Container/Profile";
 
+
 // import icomoon
 import icoMoonConfig from '../Assets/icomoon/selection.json';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
@@ -79,10 +80,11 @@ function Tabs() {
                 tabBarShowLabel: false,
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: false,
+                tabBarVisible: false,
                 tabBarStyle: {
                     height: CONSTANTS.Width68,
-                    paddingTop: 16,
-                    paddingBottom: 4
+                    // paddingTop: 16,
+                    paddingBottom: 0
                 }
             }}>
 
@@ -177,8 +179,8 @@ function LoginStack() {
 function SignIn() {
     return (
         <Stack.Navigator headerShown='none'
-            initialRouteName="tabs">
-            <Stack.Screen name="tabs" component={Tabs}
+            initialRouteName="drawer-screen">
+            <Stack.Screen name="drawer-screen" component={DrawerScreen}
                 options={{
                     headerShown: false,
                     gestureEnabled: true,
