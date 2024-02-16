@@ -27,6 +27,7 @@ import { CourseDetails, FlashVideo, Learn, Quiz, Search } from "../Src/Container
 import { Notification, NotificationDetail } from "../Src/Container/Other";
 import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword } from "../Src/Container/Profile";
 
+
 // import icomoon
 import icoMoonConfig from '../Assets/icomoon/selection.json';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
@@ -79,6 +80,7 @@ function Tabs() {
                 tabBarShowLabel: false,
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: false,
+                tabBarVisible: false,
                 tabBarStyle: {
                     height: CONSTANTS.Height62,
                     paddingTop: 16,

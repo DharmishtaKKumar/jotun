@@ -2,13 +2,14 @@
  * File :quiz-questionary.js
  * Description: Quiz questionary component for QuizModal and Quiz container
  * Author URI : https://evoqins.com
- * Integrations: react-native-circular-progress
+ * Integrations: react-native-circular-progress,react-native-encrypted-storage
  * Version:1.1
 */
 
 import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { View, Text, TouchableOpacity, Image, ScrollView } from 'react-native';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
@@ -103,7 +104,10 @@ export default function QuizQuestionary(props) {
     }
 
     // handling play now
-    const _handlePlayNow = () => {
+    const _handlePlayNow = async () => {
+        var today_data = new Date().toLocaleDateString();
+        await EncryptedStorage.setItem('@QUIZ_MODAL_STATUS', 'true');
+        await EncryptedStorage.setItem('@QUIZ_MODAL_DATE', today_data);
         setQuizStatus(2);
     }
 

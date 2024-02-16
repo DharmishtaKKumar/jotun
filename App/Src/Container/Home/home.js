@@ -10,6 +10,7 @@ import React, { useState, useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, ImageBackground, StatusBar, Image, TouchableOpacity, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -20,6 +21,8 @@ import { ProgressBar, SectionTitle } from "../../Components/Other";
 import { HomeBanner, MarketingBanner } from "../../Components/Banners";
 import { Store } from "../../../Store";
 
+
+// marketing banners data
 const MARKETING_BANNERS = [
     {
         id: 1,
@@ -46,6 +49,11 @@ export default function Home() {
     // useState variables
     const [quizModalVisible, setQuizModalVisible] = useState(false);
     const [bannerIndex, setBannerIndex] = useState(0);
+
+    // initial show quiz modal
+    useEffect(() => {
+        _getQuizModalStatus();
+    }, [])
 
     useEffect(() => {
         let user_data = Store.getState().Reducer.USER_DATA;
@@ -80,6 +88,18 @@ export default function Home() {
     // handle notification 
     function _handleNotification() {
         navigation.navigate('notification');
+    }
+
+    // Function - get quiz modal status
+    async function _getQuizModalStatus() {
+        var today_date = new Date().toLocaleDateString();
+        var modal_status = await EncryptedStorage.getItem('@QUIZ_MODAL_STATUS');
+        var modal_date = await EncryptedStorage.getItem('@QUIZ_MODAL_DATE');
+        if (modal_status == null || today_date != modal_date) {
+            setQuizModalVisible(true);
+        } else {
+            setQuizModalVisible(false);
+        }
     }
 
     return (
