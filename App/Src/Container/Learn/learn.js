@@ -171,7 +171,8 @@ export default function Learn(props) {
 
     // Function - handling play now
     const _handlePlay = () => {
-        navigation.navigate('quiz');
+        // navigation.navigate('quiz');
+        navigation.navigate('quiz-summary');
     }
 
     // Function - handle search

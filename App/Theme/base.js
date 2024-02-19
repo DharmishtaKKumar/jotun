@@ -549,6 +549,9 @@ export default StyleSheet.create({
 	colorOnyx: {
 		color: COLOURS.ONYX
 	},
+	colorThunder: {
+		color: COLOURS.THUNDER
+	},
 
 
 	// background Color
@@ -844,6 +847,9 @@ export default StyleSheet.create({
 	},
 	marginTop71: {
 		marginTop: CONSTANTS.Width71
+	},
+	marginTop80: {
+		marginTop: CONSTANTS.Width80
 	},
 	marginTop86: {
 		marginTop: CONSTANTS.Width86

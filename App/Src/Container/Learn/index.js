@@ -12,6 +12,7 @@ import CourseDetails from "./course-detail";
 import Quiz from "./quiz";
 import Search from "./search";
 import FlashVideo from "./flash-video";
+import QuizSummary from "./quiz-summary";
 
-export { Learn, CourseDetails, Quiz, Search, FlashVideo };
+export { Learn, CourseDetails, Quiz, Search, FlashVideo, QuizSummary };
 

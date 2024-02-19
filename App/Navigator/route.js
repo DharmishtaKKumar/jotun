@@ -23,7 +23,7 @@ import { CONSTANTS } from "../Theme";
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
 import { Home, New } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
-import { CourseDetails, FlashVideo, Learn, Quiz, Search } from "../Src/Container/Learn";
+import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary } from "../Src/Container/Learn";
 import { Notification, NotificationDetail } from "../Src/Container/Other";
 import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword } from "../Src/Container/Profile";
 
@@ -217,6 +217,14 @@ function SignIn() {
 
             <Stack.Screen name='quiz'
                 component={Quiz}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+
+            <Stack.Screen name='quiz-summary'
+                component={QuizSummary}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
