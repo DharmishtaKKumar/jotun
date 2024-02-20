@@ -9,6 +9,9 @@ import com.facebook.react.defaults.DefaultReactActivityDelegate
 import android.content.Intent
 import android.content.res.Configuration
 
+// react-native-splash-screen >= 0.3.1
+import org.devio.rn.splashscreen.SplashScreen; // here
+
 
 class MainActivity : ReactActivity() {
   
@@ -20,7 +23,9 @@ class MainActivity : ReactActivity() {
   }
 
  override fun onCreate(savedInstanceState: Bundle?) {
+    SplashScreen.show(this,true); // here
     super.onCreate(null)
+    
   }
  
   /**

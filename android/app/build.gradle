@@ -110,6 +110,7 @@ dependencies {
     implementation("com.facebook.react:flipper-integration")
     implementation('com.danikula:videocache:2.7.1')// for react-native-video cache package
     implementation("org.slf4j:slf4j-api:2.0.9") 
+    implementation project(':react-native-splash-screen')
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

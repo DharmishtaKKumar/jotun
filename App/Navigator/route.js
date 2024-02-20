@@ -23,9 +23,9 @@ import { CONSTANTS } from "../Theme";
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
 import { Home, New } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
-import { CourseDetails, FlashVideo, Learn, Quiz, Search } from "../Src/Container/Learn";
+import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail } from "../Src/Container/Other";
-import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword } from "../Src/Container/Profile";
+import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus } from "../Src/Container/Profile";
 
 
 // import icomoon
@@ -222,6 +222,14 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+
+            <Stack.Screen name='quiz-summary'
+                component={QuizSummary}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
             <Stack.Screen name='search'
                 component={Search}
                 options={{
@@ -229,8 +237,43 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='learning_status'
+            {/* <Stack.Screen name='learning_status'
                 component={LearningStatus}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} /> */}
+
+            <Stack.Screen name='course_status'
+                component={CourseStatus}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='flash_quiz_status'
+                component={FlashQuizStatus}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='quiz_status'
+                component={QuizStatus}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='video_watched_status'
+                component={VideoWatchedStatus}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='on_going_course_status'
+                component={OnGoingCourseStatus}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS

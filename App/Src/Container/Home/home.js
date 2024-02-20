@@ -2,7 +2,7 @@
  * File :Home.js
  * Description:home screen
  * Author URI : https://evoqins.com
- * Integrations: react-native-orientation-locker
+ * Integrations: @react-navigation/native,react-native-orientation-locker,react-native-encrypted-storage,react-native-splash-screen
  * Version:1.1
  */
 
@@ -11,6 +11,8 @@ import { View, Text, SafeAreaView, ScrollView, ImageBackground, StatusBar, Image
 import { useNavigation } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import SplashScreen from 'react-native-splash-screen';
+
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -53,6 +55,7 @@ export default function Home() {
     // initial show quiz modal
     useEffect(() => {
         _getQuizModalStatus();
+        SplashScreen.hide(); // hide splashscreen
     }, [])
 
     useEffect(() => {
