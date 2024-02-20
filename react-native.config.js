@@ -3,5 +3,5 @@ module.exports = {
     ios:{},
     android:{}
       },
-    assets:['./android/app/src/main/asstes'],
+    assets:['./android/app/src/main/assets'],
 }

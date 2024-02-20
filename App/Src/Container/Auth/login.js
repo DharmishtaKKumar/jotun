@@ -2,7 +2,7 @@
  * File :login.js
  * Description:login screen
  * Author URI : https://evoqins.com
- * Integrations:@react-navigation/native,react-native-encrypted-storage
+ * Integrations:@react-navigation/native,react-native-encrypted-storage,react-native-splash-screen
  * Version:1.1
  */
 
@@ -10,6 +10,8 @@ import React, { useState, useRef, useEffect, useContext } from "react";
 import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
+import SplashScreen from 'react-native-splash-screen';
+
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -19,6 +21,7 @@ import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
 import { PhoneInput, PasswordInput } from "../../Components/FormElements";
 import { AuthContext } from "../../../Navigator/route";
 import { Store } from "../../../Store";
+
 
 export default function Login() {
 
@@ -50,6 +53,7 @@ export default function Login() {
                 y: 0, // Required
                 animated: true
             });
+            SplashScreen.hide(); // hide splashscreen
         });
         return unsubscribe;
     }, [navigation]);

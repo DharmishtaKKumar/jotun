@@ -42,7 +42,7 @@ export default function NotificationDetail() {
 
 
                 {/* notification data */}
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop16, { marginTop: -32 }]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32,Styles.paddingTop8 ,{ marginTop: -32 }]}>
 
                     {/* notification card  */}
                     <View style={[Styles.flexOne,Styles.padding16]}>

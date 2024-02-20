@@ -112,10 +112,12 @@ export default function Chat() {
     // Function - on send button
     const onSend = useCallback((messages = []) => {
 
+        console.log('messages ::=>', messages);
+
         setMessages(previousMessages =>
             GiftedChat.append(previousMessages, messages)
         )
-        
+
         setTimeout(() => {
             for (let i = 0; i < 5; i++) {
                 var time = new Date();
@@ -126,14 +128,14 @@ export default function Chat() {
         setTimeout(() => {
             for (let i = 0; i < 5; i++) {
                 var time = new Date();
-                setMessages((previousMessages) => GiftedChat.append(previousMessages, [{ "_id": getRandomInt(12345), "createdAt": time, "text": 'Thank you' + i, "user": { "_id": 1, "avatar": 15, "name": "You" } }]));
+                setMessages((previousMessages) => GiftedChat.append(previousMessages, [{ "_id": getRandomInt(12345), "createdAt": time, "text": 'Thank you' + i, "user": { "_id": 1, "avatar": 17, "name": "You" } }]));
             }
         }, 2500);
     }, [])
 
     function getRandomInt(max) {
         return Math.floor(Math.random() * max);
-      }
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}

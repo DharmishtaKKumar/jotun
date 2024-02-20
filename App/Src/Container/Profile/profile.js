@@ -27,7 +27,7 @@ const TRAINING_DATA = [
         title: 'No of course complete',
         count: '3',
         status: 'courses completed',
-        navigation: 'book'
+        navigation: 'course_status'
     },
     {
         id: 2,
@@ -35,7 +35,7 @@ const TRAINING_DATA = [
         title: 'On going courses',
         count: '1',
         status: '1 course in progress ',
-        navigation: 'learning_status'
+        navigation: 'on_going_course_status'
     },
     {
         id: 3,
@@ -43,7 +43,7 @@ const TRAINING_DATA = [
         title: 'Quiz completed',
         count: '3',
         status: 'quizzes played',
-        navigation: 'quizzes_played'
+        navigation: 'quiz_status'
     },
     {
         id: 4,
@@ -51,7 +51,7 @@ const TRAINING_DATA = [
         title: 'Videos watched',
         count: '2',
         status: 'Videos watched',
-        navigation: 'videos_watched'
+        navigation: 'video_watched_status'
     },
     {
         id: 5,
@@ -59,7 +59,7 @@ const TRAINING_DATA = [
         title: 'Flash quiz taken',
         count: '3',
         status: 'flash quizzes played',
-        navigation: 'flash_quizzes_played'
+        navigation: 'flash_quiz_status'
     },
 ];
 
@@ -151,8 +151,7 @@ export default function Profile(props) {
 
     // Function - handle navigation
     function _handleNavigation(data) {
-        console.log('navigation data ::=>', data);
-        navigation.navigate('learning_status', { type: data.id });
+        navigation.navigate(data);
     }
 
     // Function - training tracking use memo 

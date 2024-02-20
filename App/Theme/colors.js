@@ -70,6 +70,7 @@ var COLOUR = {
 	'CATSKILL_WHITE':'#F1F4FB',
 	'LILY_WHITE':'#EDF7FF',
 	'SNOW_DRIFT':'#F9F9F9',
+	'THUNDER':'#2D2D2D',
 
 	'BLUR': 'rgba(0,0,0,0.5)',
 }
