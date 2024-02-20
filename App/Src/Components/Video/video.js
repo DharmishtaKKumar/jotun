@@ -57,13 +57,12 @@ export default function CustomVideoPlayer(props) {
                         tapAnywhereToPause={false} />
                 ) : (
                     <VideoPlayerIos video={{ uri: convertToProxyURL(props.video) }}
-                        videoWidth={CONSTANTS.FullWidth}
-                        videoHeight={CONSTANTS.FullHeight}
+                        videoWidth={CONSTANTS.Width}
+                        videoHeight={CONSTANTS.Height}
                         disableFullscreen={false}
                         hideControlsOnStart={true}
                         resizeMode={'cover'}
-                        style={[Styles.borderRadius16, Styles.fullHeight, Styles.fullWidth]}
-                    />
+                        style={[Styles.borderRadius16, Styles.fullHeight, Styles.fullWidth]} />
                 )
             }
         </View>

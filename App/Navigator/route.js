@@ -21,7 +21,7 @@ import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings } from
 import { CONSTANTS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
-import { Home, New } from "../Src/Container/Home";
+import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail } from "../Src/Container/Other";

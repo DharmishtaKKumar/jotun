@@ -154,7 +154,7 @@ export default function CourseDetails() {
     const [fullScreenEnabled, setFullScreenEnabled] = useState(false);
     const [isPaused, setIsPaused] = useState(true);
     const [activeSection, setActiveSection] = useState([0]);
-    const [videoUrl, setVideoUrl] = useState(RESOURCE_VIDEOS[0].video);
+    const [videoUrl, setVideoUrl] = useState(RESOURCE_VIDEOS[1].video);
 
     // course info variables
     const [courseInfoSubTypeIndex, setCourseInfoSubTypeIndex] = useState(0);
@@ -225,7 +225,7 @@ export default function CourseDetails() {
     const _handleVideo = (index) => {
         setVideoIndex(index);
         setVideoUrl(resourceVideos[index].video);
-        videoPlayerRef.current.seekTo(0);
+        // videoPlayerRef.current.seekTo(0);
         _scrollToVideoPlayer();
         setIsPaused(false);
     }
