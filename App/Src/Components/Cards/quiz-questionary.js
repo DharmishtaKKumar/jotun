@@ -10,6 +10,7 @@ import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { View, Text, TouchableOpacity, Image, ScrollView } from 'react-native';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import { useNavigation } from '@react-navigation/native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
@@ -56,6 +57,9 @@ export default function QuizQuestionary(props) {
 
     // reference variables
     const circularProgressBarAnimationRef = useRef();
+    
+    // navigation variable
+    const navigation = useNavigation();
 
     // useState variables
     const [quizStatus, setQuizStatus] = useState(props.type == 1 ? 1 : 2);
@@ -115,8 +119,14 @@ export default function QuizQuestionary(props) {
     const _handleTakeNewQuiz = () => {
         setQuestionIndex(0);
         setAnswers([]);
-        setQuizStatus(props.type == 1 ? 1 : 2);
         setClearTimer(false);
+        // setQuizStatus(props.type == 1 ? 1 : 2);
+        if (props.type == 1) {
+            setQuizStatus(1);
+        } else {
+            navigation.pop();
+            navigation.navigate('quiz-summary');
+        }
     }
 
     // Function - handling answer

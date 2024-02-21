@@ -130,20 +130,25 @@ export default function Notification() {
 
 
                 {/* notification data */}
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop16, { marginTop: -32 }]}>
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.marginBottom12, Styles.paddingLeft16]}>
-                        {
-                            NOTIFICATION_TAB_DATA.map((item, index) => {
-                                return (
-                                    <Tab key={index}
-                                        type={1}
-                                        item={item}
-                                        isActive={index == selectedTab}
-                                        onPress={() => _handleSelectedTab(index)} />
-                                )
-                            })
-                        }
-                    </View>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop16, Styles.marginTopMinus32]}>
+                    <ScrollView horizontal={true}
+                        bounces={false}
+                        overScrollMode={'never'}
+                        showsHorizontalScrollIndicator={false}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12, Styles.paddingLeft16]}>
+                            {
+                                NOTIFICATION_TAB_DATA.map((item, index) => {
+                                    return (
+                                        <Tab key={index}
+                                            type={1}
+                                            item={item}
+                                            isActive={index == selectedTab}
+                                            onPress={() => _handleSelectedTab(index)} />
+                                    )
+                                })
+                            }
+                        </View>
+                    </ScrollView>
 
                     {/* notification card */}
                     <NotificationCard
