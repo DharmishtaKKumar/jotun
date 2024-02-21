@@ -68,6 +68,9 @@ export default StyleSheet.create({
 	textAlignLeft: {
 		textAlign: 'left'
 	},
+	textAlignVerticalCenter: {
+		textAlignVertical: 'center'
+	},
 	alignItemsFlexEnd: {
 		alignItems: 'flex-end'
 	},
