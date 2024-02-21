@@ -30,7 +30,7 @@ export default function VerifyOtp(props) {
     const [flowType, setFlowType] = useState(props.route.params?.flow_type);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
-    const [apiLoading, cp] = useState(false);
+  
 
     // initial set flow type
     useEffect(() => {

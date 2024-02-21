@@ -82,6 +82,7 @@ export default function CouponsRedemptionsListing() {
     const _backToHome = () => {
         _handleRedeemStatusModal(false);
         navigation.popToTop();
+        navigation.navigate('home');
     }
 
     return (

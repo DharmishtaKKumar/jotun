@@ -7,10 +7,11 @@
  */
 
 import React, { useState, useRef, useEffect, useContext } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard,Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 
 // manual imports
