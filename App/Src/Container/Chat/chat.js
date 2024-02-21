@@ -138,7 +138,7 @@ export default function Chat() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorLogoBlue]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}

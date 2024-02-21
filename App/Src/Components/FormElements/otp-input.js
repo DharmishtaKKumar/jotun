@@ -94,7 +94,7 @@ export default function OTPInput(props) {
 
     return (
         <View style={[Styles.paddingHorizontal16]}>
-            <View style={[Styles.row, Styles.alignSelfCenter, Styles.position]}>
+            <View style={[Styles.row, Styles.alignSelfCenter]}>
                 {/* Input one */}
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     style={[Styles.heightWidth48, Styles.borderRadius8, Styles.borderWidth3, Styles.center, (selected == 1 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
