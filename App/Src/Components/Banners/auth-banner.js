@@ -4,7 +4,7 @@
  * File : auth-banner.js
  * Description: auth banner component for login flow
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: react-native-gesture-handler,@react-navigation/native,react-native-safe-area-context
  * Version:1.1
  */
 
@@ -16,8 +16,12 @@ import { View, Text, Image, ImageBackground, StatusBar } from 'react-native';
 import { CONSTANTS, Styles, COLORS } from '../../../Theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useNavigation } from "@react-navigation/native";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function AuthBanner(props) {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // navigation declaration
     const navigation = useNavigation();
@@ -32,9 +36,9 @@ export default function AuthBanner(props) {
             source={require('../../../Assets/images/home-bg.png')}
             style={[Styles.fullWidth]} >
 
-            <View style={{ height: StatusBar.currentHeight }} />
+            <View style={{ height: insets.top }} />
 
-            <View style={[Styles.padding16,Styles.marginBottom40]}>
+            <View style={[Styles.padding16, Styles.marginBottom40]}>
                 <View style={[Styles.alignItemsCenter]}>
 
                     {/* logo */}

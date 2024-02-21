@@ -2,13 +2,14 @@
  * File : complete-profile.js
  * Description: complete profile screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version:1.1
  */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, KeyboardAvoidingView, ScrollView, SafeAreaView, Keyboard, Platform } from "react-native";
+import { View, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView,useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -44,6 +45,9 @@ const STORE_DATA = [
 ]
 
 export default function CompleteProfile() {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // navigation declaration
     const navigation = useNavigation();
@@ -154,7 +158,7 @@ export default function CompleteProfile() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -175,7 +179,7 @@ export default function CompleteProfile() {
 
                     {/* auth banner */}
                     <AuthBanner bannerTitle={`Add additional information ${"\n"}about yourself`} />
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40,Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* name input */}
                         <CustomTextInput id={'name'}

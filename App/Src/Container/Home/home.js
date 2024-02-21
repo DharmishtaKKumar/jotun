@@ -2,17 +2,17 @@
  * File :Home.js
  * Description:home screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native,react-native-orientation-locker,react-native-encrypted-storage,react-native-splash-screen
+ * Integrations: @react-navigation/native,react-native-orientation-locker,react-native-encrypted-storage,react-native-splash-screen,react-native-safe-area-context
  * Version:1.1
  */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, ScrollView, ImageBackground, StatusBar, Image, TouchableOpacity, FlatList } from "react-native";
+import { View, Text, ScrollView, ImageBackground, StatusBar, Image, TouchableOpacity, FlatList, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 
 // manual import
@@ -45,6 +45,9 @@ const MARKETING_BANNERS = [
 ];
 
 export default function Home() {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // navigation variable
     const navigation = useNavigation();
@@ -107,8 +110,7 @@ export default function Home() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne]}
-            forceInset={CONSTANTS.forceInset}>
+        <SafeAreaView style={[Styles.flexOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'}
@@ -126,7 +128,7 @@ export default function Home() {
                     style={[Styles.fullWidth]}
                     imageStyle={[Styles.borderBottomRadius32, Styles.padding16]}>
 
-                    <View style={{ height: StatusBar.currentHeight }} />
+                    <View style={{ height: insets.top }} />
 
                     {/* menu, logo and notifications */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.marginVertical16]}>

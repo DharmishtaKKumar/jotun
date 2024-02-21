@@ -2,12 +2,14 @@
  * File : on-going-course-status.js
  * Description: on going course status screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: react-native-safe-area-context
  * Version:1.1
  */
 
 import React, { Fragment } from "react";
-import { View, SafeAreaView, StatusBar, ScrollView, Image, Text, FlatList } from "react-native";
+import { View, StatusBar, ScrollView, Image, Text, FlatList } from "react-native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
@@ -42,6 +44,9 @@ const ON_GOING_COURSE = [
 
 
 export default function OnGoingCourseStatus(props) {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // Function - handle continue learning
     function _handleContinueLearning() {
@@ -95,7 +100,7 @@ export default function OnGoingCourseStatus(props) {
 
 
     return (
-        <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -103,7 +108,7 @@ export default function OnGoingCourseStatus(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'On going courses'} />
 
             <ScrollView showsVerticalScrollIndicator={false}

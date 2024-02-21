@@ -2,13 +2,14 @@
  * File : news-listing.js
  * Description: news listing screen
  * Author URI : https://evoqins.com
- * Integrations: NA
+ * Integrations: react-native-safe-area-context
  * Version: 1.1
  */
 
 import React, { useState } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList } from "react-native";
+import { View, Text, StatusBar, ScrollView, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -87,6 +88,9 @@ const NEWS = [
 
 export default function NewsListing() {
 
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
     // navigation variable
     const navigation = useNavigation();
 
@@ -128,7 +132,7 @@ export default function NewsListing() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -136,7 +140,7 @@ export default function NewsListing() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'Jotun news'} />
 
             <ScrollView showsVerticalScrollIndicator={false}

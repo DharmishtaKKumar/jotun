@@ -2,14 +2,15 @@
  * File :favorites.js
  * Description: favorites screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version:1.1
  */
 
 
 import React, { useState } from "react";
-import { View, SafeAreaView, StatusBar, ScrollView, FlatList } from "react-native";
+import { View, ScrollView, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
@@ -91,6 +92,9 @@ const VIDEOS_DATA = [
 
 export default function Favorites() {
 
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
     // navigation declaration
     const navigation = useNavigation();
 
@@ -128,7 +132,7 @@ export default function Favorites() {
     }
 
     return (
-        <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -136,7 +140,7 @@ export default function Favorites() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'Favorite courses'} />
 
             <ScrollView showsVerticalScrollIndicator={false}

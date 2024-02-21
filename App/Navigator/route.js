@@ -14,6 +14,7 @@ import { createStackNavigator, TransitionPresets } from '@react-navigation/stack
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 // manual import
 import { TabElement } from "./Tab";
@@ -346,6 +347,9 @@ function SignIn() {
 }
 
 export default function App() {
+
+    // const insets = useSafeAreaInsets();
+
     const authContext = React.useMemo(() => ({
         login: async (data) => {
             dispatch({ type: 'LOGIN', token: null });
@@ -421,17 +425,19 @@ export default function App() {
     return (
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>
-                <NavigationContainer>
-                    {
-                        (state.isLoading == false) &&
-                        (
-                            (state.userToken == null) ?
-                                <LoginStack />
-                                :
-                                <SignIn />
-                        )
-                    }
-                </NavigationContainer>
+                <SafeAreaProvider>
+                    <NavigationContainer>
+                        {
+                            (state.isLoading == false) &&
+                            (
+                                (state.userToken == null) ?
+                                    <LoginStack />
+                                    :
+                                    <SignIn />
+                            )
+                        }
+                    </NavigationContainer>
+                </SafeAreaProvider>
             </AuthContext.Provider>
         </ReduxProvider>
     );

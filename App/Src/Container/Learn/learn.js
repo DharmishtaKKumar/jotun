@@ -2,13 +2,14 @@
  * File :learn.js
  * Description: learn screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version:1.1
  */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, TouchableOpacity } from "react-native";
+import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -96,6 +97,9 @@ const VIDEOS_DATA = [
 
 export default function Learn(props) {
 
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
     // navigation variables
     const navigation = useNavigation();
     const isFocused = useIsFocused();
@@ -107,13 +111,13 @@ export default function Learn(props) {
     const [resourceData, setResourceData] = useState(RESOURCES_DATA);
     const [videosData, setVideosData] = useState(VIDEOS_DATA);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
-    
+
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             let nav_params = props.route?.params;
             console.log('nav_params |', nav_params);
             if (nav_params != undefined) {
-                if (nav_params.tab != null){
+                if (nav_params.tab != null) {
                     setSelectedTypeIndex(nav_params.tab);
                 }
                 navigation.setParams({ tab: null });    // removing the params
@@ -181,13 +185,14 @@ export default function Learn(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
+
             <CustomNavigation title={'Upskill yourself'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
@@ -216,7 +221,7 @@ export default function Learn(props) {
 
                 <View style={[Styles.height64, Styles.backgroundColorPrimary]} />
 
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, Styles.marginTopMinus32]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, Styles.marginTopMinus32]}>
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _handleDropdown(true)}

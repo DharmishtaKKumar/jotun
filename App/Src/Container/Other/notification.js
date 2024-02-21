@@ -3,14 +3,14 @@
  * File : notification.js
  * Description: notification screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version:1.1
  */
 
 import React, { useState } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView } from "react-native";
+import { View, StatusBar, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
@@ -52,6 +52,9 @@ const NOTIFICATION_DATA = [
 
 export default function Notification() {
 
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
     // navigation declaration
     const navigation = useNavigation();
 
@@ -89,7 +92,7 @@ export default function Notification() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -97,7 +100,7 @@ export default function Notification() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'Notifications'} />
 
             <ScrollView showsVerticalScrollIndicator={false}

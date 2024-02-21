@@ -2,14 +2,15 @@
  * File :set-password.js
  * Description: set password  screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version:1.1
  */
 
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, KeyboardAvoidingView, ScrollView, Keyboard, FlatList, SafeAreaView, Platform } from "react-native";
+import { View, Text, KeyboardAvoidingView, ScrollView, Keyboard, FlatList, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView,useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual import
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -25,6 +26,9 @@ const PASSWORD_HINT_DATA = [
 ]
 
 export default function SetPassword(props) {
+    
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // navigation declaration
     const navigation = useNavigation();
@@ -154,7 +158,7 @@ export default function SetPassword(props) {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}

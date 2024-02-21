@@ -7,8 +7,8 @@
  */
 
 import React, { useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, Image, TouchableOpacity, ScrollView, StatusBar, SafeAreaView } from 'react-native';
-// import { SafeAreaView } from 'react-native-safe-area-context';
+import { View, Text, Image, TouchableOpacity, ScrollView, StatusBar, } from 'react-native';
+import { SafeAreaView,useSafeAreaInsets} from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 
 // manual import 
@@ -17,6 +17,9 @@ import { Statusbar } from '../../../Src/Components/StatusBar';
 import { AuthContext } from "../../../Navigator/route";
 
 export default function DrawerContent({ navigation }) {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // useContext variable
     const { signOut } = useContext(AuthContext);
@@ -86,8 +89,8 @@ export default function DrawerContent({ navigation }) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.center, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+        <SafeAreaView style={[Styles.flexOne, Styles.center,{ paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
+            forceInset={CONSTANTS.forceInset} >
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
@@ -100,7 +103,7 @@ export default function DrawerContent({ navigation }) {
                 ref={scrollRef}>
                 <View style={[Styles.flexOne, Styles.width310]}>
 
-                    <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+                    <View style={[{ height: insets.top }, Styles.backgroundColorPrimary]} />
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorPrimary, Styles.padding24, Styles.marginBottom16]}>
 

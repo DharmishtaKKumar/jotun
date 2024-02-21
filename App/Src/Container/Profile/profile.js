@@ -2,13 +2,14 @@
  * File :profile.js
  * Description: profile screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version:1.1
  */
 
 import React, { Fragment, useState, useMemo, useEffect } from "react";
-import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, StatusBar, Image, FlatList, ImageBackground } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, StatusBar, Image, FlatList, ImageBackground } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual import 
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
@@ -119,6 +120,9 @@ const ACHIEVEMENTS_DATA = [
 ]
 export default function Profile(props) {
 
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
     // navigation declaration
     const navigation = useNavigation();
     const isFocused = useIsFocused();
@@ -204,13 +208,14 @@ export default function Profile(props) {
     }
 
     return (
-        <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue,{paddingBottom:-insets.bottom}]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
+
             <CustomNavigation title={'Profile'} />
 
             <ScrollView showsVerticalScrollIndicator={false}

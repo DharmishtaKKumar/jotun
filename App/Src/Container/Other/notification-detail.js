@@ -3,12 +3,13 @@
  * File : notification-detail.js
  * Description: notification-detail screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: react-native-safe-area-context
  * Version:1.1
  */
 
-import React, { useState } from "react";
-import { View, SafeAreaView, StatusBar, ScrollView, Image, Text } from "react-native";
+import React from "react";
+import { View, StatusBar, ScrollView, Image, Text } from "react-native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -17,9 +18,11 @@ import { CustomNavigation } from "../../Components/Other";
 
 export default function NotificationDetail() {
 
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     return (
-        <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -27,7 +30,7 @@ export default function NotificationDetail() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'Notification detail'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
@@ -42,16 +45,16 @@ export default function NotificationDetail() {
 
 
                 {/* notification data */}
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32,Styles.paddingTop8 ,{ marginTop: -32 }]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8, { marginTop: -32 }]}>
 
                     {/* notification card  */}
-                    <View style={[Styles.flexOne,Styles.padding16]}>
+                    <View style={[Styles.flexOne, Styles.padding16]}>
                         <Image source={require('../../../Assets/images/notification-detail.png')}
-                            style={[Styles.width328, Styles.height151,Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32]}
+                            style={[Styles.width328, Styles.height151, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32]}
                             resizeMode={'cover'} />
-                        
 
-                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen,Styles.paddingTop16]}>
+
+                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingTop16]}>
                             Exclusive Limited-Time Offers!
                         </Text>
                         <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingTop16, Styles.width263]}>
