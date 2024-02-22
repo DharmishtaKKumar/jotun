@@ -2,13 +2,14 @@
  * File : settings.js
  * Description: settings screen
  * Author URI : https://evoqins.com
- * Integrations: NA
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version: 1.1
  */
 
 import React, { useState } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, TouchableOpacity, Image } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -16,25 +17,28 @@ import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
 
 export default function Settings(props) {
-    
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
     // navigation variable
     const navigation = useNavigation();
-    
+
     // useState variables
     const [notificationsEnabled, setNotificationsEnabled] = useState(true);
-    
+
     // Function - handling notifications switch
     const _handleNotifications = () => {
         setNotificationsEnabled(!notificationsEnabled);
     }
-    
+
     // Function - handling navigation
     const _handleNavigation = () => {
         navigation.navigate('reset-password');
     }
-    
+
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -42,7 +46,7 @@ export default function Settings(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'Settings'} />
 
             <ScrollView showsVerticalScrollIndicator={false}

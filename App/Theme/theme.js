@@ -1,6 +1,7 @@
 
 import { StyleSheet } from 'react-native';
 
+
 import CONSTANTS from './constants';
 import BASE from './base';
 
@@ -2604,5 +2605,6 @@ export default StyleSheet.create({
 	minHeight178: {
 		...BASE.minHeight178
 	},
+
 
 })

@@ -2,6 +2,7 @@
 import { StyleSheet } from 'react-native';
 
 
+
 import COLOURS from './colors';
 import CONSTANTS from './constants';
 import COLOUR from './colors';
@@ -2598,5 +2599,6 @@ export default StyleSheet.create({
 	minHeight178: {
 		minHeight: CONSTANTS.Width178
 	},
+
 
 })

@@ -2,14 +2,15 @@
  * File : verify-otp.js
  * Description: verify otp screen
  * Author URI : https://evoqins.com
- * Integrations:@react-navigation/native
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version:1.1
  */
 
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -19,6 +20,9 @@ import { PrimaryButton } from "../../Components/Button";
 import { OTPInput } from "../../Components/FormElements";
 
 export default function VerifyOtp(props) {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // navigation declaration
     const navigation = useNavigation();
@@ -30,7 +34,7 @@ export default function VerifyOtp(props) {
     const [flowType, setFlowType] = useState(props.route.params?.flow_type);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
-  
+
 
     // initial set flow type
     useEffect(() => {
@@ -82,7 +86,7 @@ export default function VerifyOtp(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}

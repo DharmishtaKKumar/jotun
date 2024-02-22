@@ -8,6 +8,6 @@
 
 // manual import
 import Home from "./home";
-import New from "./new";
-export { Home, New };
+
+export { Home };
 

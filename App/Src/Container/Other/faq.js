@@ -2,13 +2,14 @@
  * File : faq.js
  * Description: faq's screen
  * Author URI : https://evoqins.com
- * Integrations: NA
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version: 1.1
  */
 
 import React, { useState } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, TouchableOpacity, FlatList } from "react-native";
+import { View, Text, StatusBar, ScrollView, TouchableOpacity, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -84,6 +85,9 @@ const FAQ_TYPES = [
 
 export default function FAQ(props) {
 
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
     // navigation variable
     const navigation = useNavigation();
 
@@ -130,7 +134,7 @@ export default function FAQ(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -138,7 +142,7 @@ export default function FAQ(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'FAQ'} />
 
             <ScrollView showsVerticalScrollIndicator={false}

@@ -2,13 +2,14 @@
  * File :signup.js
  * Description: signup screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version:1.1
  */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView,useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -18,6 +19,9 @@ import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
 import { PhoneInput } from "../../Components/FormElements";
 
 export default function SignUp() {
+    
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // navigation declaration
     const navigation = useNavigation();
@@ -78,7 +82,7 @@ export default function SignUp() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}

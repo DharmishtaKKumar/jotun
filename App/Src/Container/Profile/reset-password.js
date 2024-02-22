@@ -2,13 +2,14 @@
  * File : reset-password.js
  * Description: reset password screen
  * Author URI : https://evoqins.com
- * Integrations: NA
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version: 1.1
  */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, KeyboardAvoidingView, Platform, Keyboard } from "react-native";
+import { View, Text, StatusBar, ScrollView, FlatList, KeyboardAvoidingView, Platform, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -27,6 +28,9 @@ const PASSWORD_HINT_DATA = [
 ];
 
 export default function ResetPassword(props) {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // reference variables
     const oldPasswordRef = useRef();
@@ -143,7 +147,7 @@ export default function ResetPassword(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -151,15 +155,15 @@ export default function ResetPassword(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'Reset password'} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                style={[Styles.flexOne]}>
+                style={[Styles.flexOne, Styles.backgroundColorWhite]}>
                 <ScrollView showsVerticalScrollIndicator={false}
                     bounces={false}
                     keyboardShouldPersistTaps={'always'}
-                    style={[Styles.fullHeight]}
+                    style={[Styles.flexGrowOne]}
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
 
@@ -167,7 +171,7 @@ export default function ResetPassword(props) {
                         <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
                     </View>
 
-                    <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingTop46]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingTop46]}>
 
                         {/* password input */}
                         <PasswordInput id={'oldPassword'}
@@ -255,15 +259,14 @@ export default function ResetPassword(props) {
 
                                 )
                             }} />
-
-                        <View style={[Styles.marginTop46, Styles.marginBottom16]}>
-                            <PrimaryButton type={1}
-                                label={'Continue'}
-                                loading={false}
-                                onPress={_handleContinue} />
-                        </View>
                     </View>
                 </ScrollView>
+                <View style={[Styles.padding16]}>
+                    <PrimaryButton type={1}
+                        label={'Continue'}
+                        loading={false}
+                        onPress={_handleContinue} />
+                </View>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

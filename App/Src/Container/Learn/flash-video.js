@@ -2,15 +2,16 @@
  * File : flash-video.js
  * Description: flash video screen
  * Author URI : https://evoqins.com
- * Integrations: react-native-orientation-locker, react-native-video-cache
+ * Integrations: @react-navigation/native,react-native-orientation-locker, react-native-video-cache,react-native-safe-area-context,
  * Version:1.1
  */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, TouchableOpacity, StyleSheet, Image, FlatList, ImageBackground } from "react-native";
+import { View, Text, StatusBar, ScrollView, TouchableOpacity, StyleSheet, Image, FlatList, ImageBackground, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import convertToProxyURL from 'react-native-video-cache';
 import Orientation from 'react-native-orientation-locker';
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -48,6 +49,9 @@ const SNIPPET_VIDEOS = [
 
 export default function FlashVideo() {
 
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
     // navigation variables
     const navigation = useNavigation();
 
@@ -60,6 +64,7 @@ export default function FlashVideo() {
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => Orientation.lockToPortrait());
+        console.log('paltform type :;=>', Platform.OS);
         return unsubscribe;
     }, [navigation]);
 
@@ -105,13 +110,13 @@ export default function FlashVideo() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne,{ paddingTop: -insets.top }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={isVideoCompleted ? 'dark-content' : 'light-content'}
                 backgroundColor={'transparent'} />
 
-            <TouchableOpacity style={[Styles.position, Styles.top16, Styles.left16, Styles.activeZIndex, Styles.marginTop16]}
+            <TouchableOpacity style={[Styles.position, Styles.top16, Styles.left16, Styles.activeZIndex, (Platform.OS == 'ios') ? Styles.marginTop32 : Styles.marginTop16]}
                 activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _handleBack()}>
                 <Icon name={'arrow-left'}
@@ -239,6 +244,6 @@ export default function FlashVideo() {
                     </ScrollView>
                 )
             }
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

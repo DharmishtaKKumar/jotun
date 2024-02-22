@@ -3,14 +3,15 @@
  * File : search.js
  * Description: search screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native,react-native-encrypted-storage
+ * Integrations: @react-navigation/native,react-native-encrypted-storage,react-native-safe-area-context
  * Version:1.1
  */
 
 import React, { Fragment, useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, StatusBar, ScrollView, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -25,6 +26,9 @@ const POPULAR_SEARCH_DATA = ['Sales', 'Skill development', 'Marketing', 'Sales a
 const RECENT_SEARCH_DATA = ['Sales and marketing', 'Market research', 'Marketing analytics', 'Marketing analytics foundation'];
 
 export default function Search() {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // navigation declaration
     const navigation = useNavigation();
@@ -49,7 +53,6 @@ export default function Search() {
     async function _getRecentSearchData() {
         var recent_search_data = await EncryptedStorage.getItem('@RECENT_SEARCH');
         if (recent_search_data != null) {
-            console.log('data is null', recent_search_data);
             setRecentSearchData(JSON.parse(recent_search_data));
         }
     }
@@ -70,8 +73,6 @@ export default function Search() {
         var new_data = recentSearchData;
         if (searchActive) {
             new_data.push(searchValue);
-            console.log('new user data ::=>', new_data);
-            console.log('active data ::=>');
             await EncryptedStorage.setItem('@RECENT_SEARCH', JSON.stringify(new_data));
         }
     }
@@ -79,14 +80,12 @@ export default function Search() {
     // Function - handle popular search
     function _handlePopularSearch(data) {
         setSearchValue(data);
-        console.log('search data ::=>', data);
     }
 
     // Function - handle clear all recent search 
     async function _handleClearAll() {
         setRecentSearchData([]);
         var new_data = await EncryptedStorage.removeItem('@RECENT_SEARCH');
-        console.log('remove all button is working', new_data);
         _getRecentSearchData();
     }
 
@@ -96,7 +95,7 @@ export default function Search() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue,{ paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -104,7 +103,7 @@ export default function Search() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'Search'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
