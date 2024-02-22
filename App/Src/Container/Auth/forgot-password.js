@@ -2,14 +2,15 @@
  * File : forgot-password.js
  * Description: forgot password screen
  * Author URI : https://evoqins.com
- * Integrations:@react-navigation/native
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version:1.1
  */
 
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, KeyboardAvoidingView, ScrollView, Keyboard, SafeAreaView, Platform } from "react-native";
+import { View, KeyboardAvoidingView, ScrollView, Keyboard,Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView,useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -19,6 +20,9 @@ import { PrimaryButton } from "../../Components/Button";
 import { PhoneInput } from "../../Components/FormElements";
 
 export default function ForgotPassword() {
+    
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // navigation declaration
     const navigation = useNavigation();
@@ -73,7 +77,7 @@ export default function ForgotPassword() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne]}
+        <SafeAreaView style={[Styles.flexGrowOne,{ paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}

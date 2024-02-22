@@ -2,12 +2,13 @@
  * File : sales-performance.js
  * Description: sales performance screen
  * Author URI : https://evoqins.com
- * Integrations: NA
+ * Integrations: react-native-safe-area-context
  * Version: 1.1
  */
 
-import React, { useState } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, TouchableOpacity, FlatList } from "react-native";
+import React from "react";
+import { View, Text, StatusBar, ScrollView, FlatList } from "react-native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -55,8 +56,12 @@ const SALES_ACTIVITIES = [
 ];
 
 export default function SalesPerformance(props) {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+    
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -64,7 +69,7 @@ export default function SalesPerformance(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'My sales performance'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
@@ -103,14 +108,14 @@ export default function SalesPerformance(props) {
                         renderItem={({ item, index }) => {
                             return (
                                 <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>
-                                    
+
                                     {/* date */}
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                         {item.date}
                                     </Text>
 
                                     <View style={[Styles.rowCenter, Styles.marginTop4]}>
-                                        
+
                                         {/* Painters visited */}
                                         <View style={[Styles.flexOne]}>
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
@@ -122,7 +127,7 @@ export default function SalesPerformance(props) {
                                                 </Text>
                                             </View>
                                         </View>
-                                        
+
                                         {/* Sales done */}
                                         <View style={[Styles.flexOne]}>
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
@@ -134,7 +139,7 @@ export default function SalesPerformance(props) {
                                                 </Text>
                                             </View>
                                         </View>
-                                        
+
                                         {/* Premium sales */}
                                         <View style={[Styles.flexOne]}>
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>

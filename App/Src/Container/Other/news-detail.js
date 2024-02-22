@@ -2,14 +2,15 @@
  * File : news-detail.js
  * Description: news details screen
  * Author URI : https://evoqins.com
- * Integrations: react-native-render-html
+ * Integrations: @react-navigation/native,react-native-render-html,react-native-safe-area-context
  * Version: 1.1
  */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, Image, FlatList, TouchableOpacity, Linking } from "react-native";
+import { View, Text, StatusBar, ScrollView, Image, FlatList, TouchableOpacity, Linking } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import RenderHtml, { defaultSystemFonts } from 'react-native-render-html';
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -85,7 +86,7 @@ const renderersProps = {
     a: {
         onPress(event, url, htmlAttribs, target) {
             console.log('url |', url);
-         }
+        }
     }
 }
 
@@ -118,6 +119,9 @@ const RELATED_NEWS = [
 
 export default function NewsDetail(props) {
 
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
     // navigation variable
     const navigation = useNavigation();
 
@@ -130,7 +134,7 @@ export default function NewsDetail(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -138,7 +142,7 @@ export default function NewsDetail(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'News details'} />
 
             <ScrollView showsVerticalScrollIndicator={false}

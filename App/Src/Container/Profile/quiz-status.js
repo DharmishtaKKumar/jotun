@@ -2,12 +2,14 @@
  * File : quiz-status.js
  * Description: quiz status screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: react-native-safe-area-context
  * Version:1.1
  */
 
 import React, { Fragment } from "react";
-import { View, SafeAreaView, StatusBar, ScrollView, Image, Text, FlatList } from "react-native";
+import { View, ScrollView, Image, Text, FlatList } from "react-native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
@@ -43,6 +45,9 @@ const QUIZ_COMPLETED = [
 
 
 export default function QuizStatus() {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // INLINE - COMPONENT learning status card
     function LearningStatusCard(props) {
@@ -80,7 +85,7 @@ export default function QuizStatus() {
 
 
     return (
-        <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -88,7 +93,7 @@ export default function QuizStatus() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'Quiz completed'} />
 
             <ScrollView showsVerticalScrollIndicator={false}

@@ -7,8 +7,9 @@
  */
 
 import React, { useState, useEffect, useCallback } from "react";
-import { View, Text, TouchableOpacity, SafeAreaView, StatusBar } from "react-native";
+import { View, Text, TouchableOpacity, StatusBar } from "react-native";
 import { GiftedChat, InputToolbar, Send, Composer, Bubble } from '../../Plugins/GiftedChat';
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 
 // manual imports
@@ -18,6 +19,9 @@ import { CustomNavigation } from "../../Components/Other";
 
 
 export default function Chat() {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // useState variable
     const [messages, setMessages] = useState([]);
@@ -138,7 +142,7 @@ export default function Chat() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorLogoBlue]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -146,7 +150,7 @@ export default function Chat() {
                 backgroundColor={'transparent'} />
 
 
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             {/* header tab */}
             <CustomNavigation title={'Chat'} />
 

@@ -2,12 +2,13 @@
  * File : video-watched-status.js
  * Description: video watched status screen
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: react-native-safe-area-context
  * Version:1.1
  */
 
 import React, { useState, useEffect, Fragment } from "react";
-import { View, SafeAreaView, StatusBar, ScrollView, Image, Text, FlatList } from "react-native";
+import { View, StatusBar, ScrollView, Image, Text, FlatList } from "react-native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
@@ -43,12 +44,16 @@ const VIDEO_WATCH_DATA = [
 
 export default function VideoWatchedStatus(props) {
 
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
+
     // INLINE - COMPONENT learning status card
     function LearningStatusCard(props) {
         return (
             <Fragment>
                 {/* course status card */}
-                < View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8,Styles.backgroundColorEarlyDawn]} >
+                < View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorEarlyDawn]} >
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <View style={[Styles.Width164]}>
                             {/* course title */}
@@ -85,7 +90,7 @@ export default function VideoWatchedStatus(props) {
 
 
     return (
-        <SafeAreaView Style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -93,7 +98,7 @@ export default function VideoWatchedStatus(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'Videos watched'} />
 
             <ScrollView showsVerticalScrollIndicator={false}

@@ -15,13 +15,14 @@ index == 2 => announcements section
 */
 
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, SafeAreaView, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView } from "react-native";
+import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
 import { check, PERMISSIONS, request } from 'react-native-permissions';
 import RNFetchBlob from 'rn-fetch-blob';
 import SystemNavigationBar from 'react-native-system-navigation-bar';
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -31,9 +32,7 @@ import { ProgressBar } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
 
-// window dimensions
-const windowWidth = Dimensions.get('window').width;
-const windowHeight = Dimensions.get('window').height;
+
 
 const SECTION_DATA = [
     {
@@ -142,6 +141,9 @@ const DOWNLOADS = [
 ];
 
 export default function CourseDetails() {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // reference declarations
     const videoPlayerRef = useRef();
@@ -579,7 +581,7 @@ export default function CourseDetails() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -589,12 +591,12 @@ export default function CourseDetails() {
             {   // hide the ui above the video player when full screen is enabled
                 isAndroid.current ? !fullScreenEnabled &&
                     <>
-                        <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+                        {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
                         <CustomNavigation title={'Course details'} />
                     </>
                     :
                     <>
-                        <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} />
+                        {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
                         <CustomNavigation title={'Course details'} />
                     </>
             }

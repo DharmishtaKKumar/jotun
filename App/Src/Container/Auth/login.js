@@ -2,16 +2,16 @@
  * File :login.js
  * Description:login screen
  * Author URI : https://evoqins.com
- * Integrations:@react-navigation/native,react-native-encrypted-storage,react-native-splash-screen
+ * Integrations:@react-navigation/native,react-native-encrypted-storage,react-native-splash-screen,react-native-safe-area-context
  * Version:1.1
  */
 
 import React, { useState, useRef, useEffect, useContext } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard,Platform } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 
 // manual imports
@@ -25,6 +25,9 @@ import { Store } from "../../../Store";
 
 
 export default function Login() {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
 
     // useContext variable
     const { signIn } = useContext(AuthContext);
@@ -131,7 +134,7 @@ export default function Login() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne,{ paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
