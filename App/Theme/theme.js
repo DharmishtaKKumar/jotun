@@ -122,6 +122,9 @@ export default StyleSheet.create({
 	textAlignLeft: {
 		...BASE.textAlignLeft
 	},
+	textAlignVerticalCenter: {
+		...BASE.textAlignVerticalCenter
+	},
 	alignSelfCenter: {
 		...BASE.alignSelfCenter
 	},

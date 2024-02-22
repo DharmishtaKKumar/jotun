@@ -15,7 +15,7 @@ index == 2 => announcements section
 */
 
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput } from "react-native";
+import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -120,6 +120,7 @@ const RESOURCE_VIDEOS = [
         is_downloading: false,
     },
 ];
+
 const DOWNLOADS = [
     {
         is_downloaded: true,
@@ -156,7 +157,7 @@ export default function CourseDetails() {
     const [fullScreenEnabled, setFullScreenEnabled] = useState(false);
     const [isPaused, setIsPaused] = useState(true);
     const [activeSection, setActiveSection] = useState([0]);
-    const [videoUrl, setVideoUrl] = useState(RESOURCE_VIDEOS[1].video);
+    const [videoUrl, setVideoUrl] = useState(RESOURCE_VIDEOS[0].video);
 
     // course info variables
     const [courseInfoSubTypeIndex, setCourseInfoSubTypeIndex] = useState(0);
@@ -538,25 +539,22 @@ export default function CourseDetails() {
     }
 
     // INLINE COMPONENT - Notes section in accordion
-    const NotesSection = (n_props) = React.useMemo(() => {
-        return memoIzedNotesSection;
-    }, []);
-    function memoIzedNotesSection(n_props) {
+    function NotesSection() {
         return (
             <View style={[Styles.paddingVertical16]}>
-                <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16, isNotesFocused && [Styles.borderColorSilverSand]]}>
-                    <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48]}
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
+                    <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.textAlignVerticalCenter]}
                         placeholder={'Description of what is done here'}
                         value={notesValue}
                         ref={notesRef}
                         returnKeyType={'done'}
-                        multiline={true}
-                        numberOfLines={4}
+                        // multiline={true}
+                        // numberOfLines={4}
                         selectionColor={COLORS.PLATINUM}
                         placeholderTextColor={COLORS.BOULDER}
                         cursorColor={COLORS.DARK_JUNGLE_GREEN}
-                        onFocus={() => setIsNotesFocused(true)}
-                        onBlur={() => setIsNotesFocused(false)}
+                        // onFocus={() => setIsNotesFocused(true)}
+                        // onBlur={() => setIsNotesFocused(false)}
                         onSubmitEditing={() => notesRef.current.blur()}
                         onChangeText={(val) => setNotesValue(val)} />
 
@@ -602,106 +600,138 @@ export default function CourseDetails() {
                         <CustomNavigation title={'Course details'} />
                     </>
             }
+            <KeyboardAvoidingView behavior={Platform.OS == 'ios' ? 'padding' : null}
+                style={[Styles.flexOne]}>
+                <ScrollView showsVerticalScrollIndicator={false}
+                    bounces={false}
+                    ref={scrollRef}
+                    scrollEnabled={!fullScreenEnabled}
+                    keyboardShouldPersistTaps={'always'}
+                    style={[Styles.fullHeight]}
+                    contentContainerStyle={[Styles.flexGrowOne]}
+                    overScrollMode={'never'}>
 
-            <ScrollView showsVerticalScrollIndicator={false}
-                bounces={false}
-                ref={scrollRef}
-                scrollEnabled={!fullScreenEnabled}
-                keyboardShouldPersistTaps={'always'}
-                style={[Styles.fullHeight]}
-                contentContainerStyle={[Styles.flexGrowOne]}
-                overScrollMode={'never'}>
-
-                {
-                    !fullScreenEnabled && (
-                        <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
-                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop14, Styles.marginBottom4]}>
-                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
-                                    Learn about Jotun interior paints
-                                </Text>
-
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => _handleFavourite()}>
-                                    <Icon name={isFavorite == true ? 'favorites-fill' : 'favorites'}
-                                        size={CONSTANTS.Width16}
-                                        color={isFavorite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
-                                </TouchableOpacity>
-                            </View>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
-                            </Text>
-
-                            <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16]}>
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                    Course progress
-                                </Text>
-
-                                <View style={[Styles.marginTop20, Styles.marginBottom5]}>
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                        10% <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}>completed</Text>
+                    {
+                        !fullScreenEnabled && (
+                            <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
+                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop14, Styles.marginBottom4]}>
+                                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
+                                        Learn about Jotun interior paints
                                     </Text>
+
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _handleFavourite()}>
+                                        <Icon name={isFavorite == true ? 'favorites-fill' : 'favorites'}
+                                            size={CONSTANTS.Width16}
+                                            color={isFavorite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
+                                    </TouchableOpacity>
                                 </View>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
+                                </Text>
 
-                                {/* progress bar */}
-                                <ProgressBar progress={10}
-                                    selectedColor={COLORS.LOGO_RED}
-                                    unSelectedColor={COLORS.PASTEL_PINK} />
-
-                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                                    <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
-                                        rotation={0}
-                                        size={12}
-                                        width={3}
-                                        fill={70}
-                                        tintColor={COLORS.WHITE}
-                                        duration={1000}
-                                        backgroundColor={COLORS.RHINO}
-                                        style={Styles.marginRight8} />
+                                <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16]}>
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                        5 resources remining
+                                        Course progress
                                     </Text>
+
+                                    <View style={[Styles.marginTop20, Styles.marginBottom5]}>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
+                                            10% <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}>completed</Text>
+                                        </Text>
+                                    </View>
+
+                                    {/* progress bar */}
+                                    <ProgressBar progress={10}
+                                        selectedColor={COLORS.LOGO_RED}
+                                        unSelectedColor={COLORS.PASTEL_PINK} />
+
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                                        <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
+                                            rotation={0}
+                                            size={12}
+                                            width={3}
+                                            fill={70}
+                                            tintColor={COLORS.WHITE}
+                                            duration={1000}
+                                            backgroundColor={COLORS.RHINO}
+                                            style={Styles.marginRight8} />
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
+                                            5 resources remining
+                                        </Text>
+                                    </View>
                                 </View>
                             </View>
-                        </View>
-                    )
-                }
-
-                {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
-
-                <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
-                    {
-                        !fullScreenEnabled && (
-                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                                Introduction to Jotun products
-                            </Text>
                         )
                     }
 
-                    <CustomVideoPlayer video={videoUrl}
-                        videoPlayerRef={videoPlayerRef}
-                        isPaused={isPaused}
-                        fullScreenEnabled={fullScreenEnabled}
-                        onEnd={() => {
-                            videoPlayerRef.current.seekTo(0);
-                            setIsPaused(true);
-                        }}
-                        onFullScreen={(status) => {
-                            setFullScreenEnabled(status);
-                            setIsPaused(false);
-                        }} />
+                    {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
 
-                    {
-                        !fullScreenEnabled && (
-                            <Accordion activeSections={activeSection}
-                                sections={SECTION_DATA}
-                                touchableComponent={View}
-                                renderHeader={RenderHeader}
-                                renderContent={(section, index, is_active) => index == 0 ? <CourseSection /> : index == 1 ? <NotesSection /> : <AnnouncementsSection />}
-                                onChange={_updateAccordion} />
-                        )
-                    }
-                </View>
-            </ScrollView>
+                    <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
+                        {
+                            !fullScreenEnabled && (
+                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                                    Introduction to Jotun products
+                                </Text>
+                            )
+                        }
+
+                        <CustomVideoPlayer video={videoUrl}
+                            videoPlayerRef={videoPlayerRef}
+                            isPaused={isPaused}
+                            fullScreenEnabled={fullScreenEnabled}
+                            onEnd={() => {
+                                videoPlayerRef.current.seekTo(0);
+                                setIsPaused(true);
+                            }}
+                            onFullScreen={(status) => {
+                                setFullScreenEnabled(status);
+                                setIsPaused(false);
+                            }} />
+
+                        {
+                            !fullScreenEnabled && (
+                                <Accordion activeSections={activeSection}
+                                    sections={SECTION_DATA}
+                                    touchableComponent={View}
+                                    renderHeader={RenderHeader}
+                                    onChange={_updateAccordion}
+                                    renderContent={(section, index, is_active) => index == 0 ? (
+                                        <CourseSection />
+                                    ) : index == 1 ? (
+                                        <View style={[Styles.paddingVertical16]}>
+                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
+                                                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48, Styles.textAlignVerticalCenter]}
+                                                    placeholder={'Description of what is done here'}
+                                                    value={notesValue}
+                                                    ref={notesRef}
+                                                    returnKeyType={'done'}
+                                                    // multiline={true}
+                                                    // numberOfLines={4}
+                                                    selectionColor={COLORS.PLATINUM}
+                                                    placeholderTextColor={COLORS.BOULDER}
+                                                    cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                                                    // onFocus={() => setIsNotesFocused(true)}
+                                                    // onBlur={() => setIsNotesFocused(false)}
+                                                    onSubmitEditing={() => notesRef.current.blur()}
+                                                    onChangeText={(val) => setNotesValue(val)} />
+
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={() => _handleSaveNote()}>
+                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLogoBlue]}>
+                                                        Save
+                                                    </Text>
+                                                </TouchableOpacity>
+                                            </View>
+                                        </View>
+                                    ) : (
+                                        <AnnouncementsSection />
+                                    )} />
+                            )
+                        }
+                    </View>
+                </ScrollView>
+            </KeyboardAvoidingView>
         </SafeAreaView>
     )
 }

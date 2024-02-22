@@ -201,7 +201,7 @@ export default function Learn(props) {
                 style={[Styles.fullHeight]}
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
-                <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorPrimary, Styles.paddingTop2]}>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorPrimary, Styles.paddingTop2, Styles.paddingBottom2]}>
                     <View style={[Styles.width280]}>
                         <SearchInput type={2}
                             placeholder={'Search for resources, mcq quiz'}
@@ -219,7 +219,7 @@ export default function Learn(props) {
                     </TouchableOpacity>
                 </View>
 
-                <View style={[Styles.height64, Styles.backgroundColorPrimary]} />
+                <View style={[Styles.height62, Styles.backgroundColorPrimary]} />
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, Styles.marginTopMinus32]}>
 
