@@ -17,7 +17,6 @@ const ICONS = ['home', 'chat', 'up-skill', 'profile'];
 const LABELS = ['Home', 'Chat', 'Upskill', 'Profile'];
 
 export default function TabElement(props) {
-
     return (
         <View style={[Styles.alignItemsCenter, Styles.Width56]}>
             {/* Icon */}

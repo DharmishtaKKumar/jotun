@@ -51,18 +51,18 @@ const Tab = createBottomTabNavigator();
 // Drawer navigation 
 function DrawerScreen() {
     return (
-        <Drawer.Navigator drawerContent={(props, navigation) => <DrawerContent {...props} />}
+        <Drawer.Navigator drawerContent={(props) => <DrawerContent {...props} />}
             screenOptions={{
                 drawerStyle: {
                     width: CONSTANTS.Width310,
                     overflow: 'hidden',
                     backgroundColor: 'transparent',
                 },
-                drawerType: 'front',
-                swipeEnabled: true, // drawer swiped off
+                // drawerType: 'front',
+                // swipeEnabled: true, // drawer swiped off
             }}>
 
-            <Stack.Screen name='Tabs'
+            <Drawer.Screen name='Tabs'
                 component={Tabs}
                 options={{
                     headerShown: false,
@@ -134,42 +134,42 @@ function LoginStack() {
             <Stack.Screen name="login" component={Login}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
             <Stack.Screen name="verifyOtp" component={VerifyOtp}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
             <Stack.Screen name="signUp" component={SignUp}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
             <Stack.Screen name="completeProfile" component={CompleteProfile}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
             <Stack.Screen name="forgotPassword" component={ForgotPassword}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
             <Stack.Screen name="setPassword" component={SetPassword}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
         </Stack.Navigator>
@@ -184,14 +184,14 @@ function SignIn() {
             <Stack.Screen name="drawer-screen" component={DrawerScreen}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
             <Stack.Screen name="notification" component={Notification}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -199,6 +199,7 @@ function SignIn() {
                 component={NotificationDetail}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -206,6 +207,7 @@ function SignIn() {
                 component={CourseDetails}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -213,6 +215,7 @@ function SignIn() {
                 component={FlashVideo}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -220,6 +223,7 @@ function SignIn() {
                 component={Quiz}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -228,6 +232,7 @@ function SignIn() {
                 component={QuizSummary}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -235,6 +240,7 @@ function SignIn() {
                 component={Search}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -249,6 +255,7 @@ function SignIn() {
                 component={CourseStatus}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -256,6 +263,7 @@ function SignIn() {
                 component={FlashQuizStatus}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -263,6 +271,7 @@ function SignIn() {
                 component={QuizStatus}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -270,6 +279,7 @@ function SignIn() {
                 component={VideoWatchedStatus}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -277,6 +287,7 @@ function SignIn() {
                 component={OnGoingCourseStatus}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -284,6 +295,7 @@ function SignIn() {
                 component={Favorites}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -291,6 +303,7 @@ function SignIn() {
                 component={Settings}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -298,6 +311,7 @@ function SignIn() {
                 component={FAQ}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -305,6 +319,7 @@ function SignIn() {
                 component={FAQDetail}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -312,6 +327,7 @@ function SignIn() {
                 component={SalesPerformance}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -319,6 +335,7 @@ function SignIn() {
                 component={CouponsRedemptionsListing}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -326,6 +343,7 @@ function SignIn() {
                 component={ResetPassword}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -333,6 +351,7 @@ function SignIn() {
                 component={NewsListing}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -340,6 +359,7 @@ function SignIn() {
                 component={NewsDetail}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
         </Stack.Navigator>

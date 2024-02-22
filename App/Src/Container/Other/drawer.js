@@ -99,7 +99,7 @@ export default function DrawerContent({ navigation }) {
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}
-                contentContainerStyle={[Styles.flexGrowOne]}
+                contentContainerStyle={[Styles.flexOne]}
                 ref={scrollRef}>
                 <View style={[Styles.flexOne, Styles.width310]}>
 
@@ -191,7 +191,6 @@ export default function DrawerContent({ navigation }) {
                                 icon={'support'} />
 
                         </View>
-
 
                         <View style={[Styles.marginTop32]}>
                             {/* About us */}

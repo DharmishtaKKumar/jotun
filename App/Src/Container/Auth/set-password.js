@@ -167,7 +167,7 @@ export default function SetPassword(props) {
                 translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                style={[Styles.flexOne]}>
+                style={[Styles.flexOne,Styles.backgroundColorWhite]}>
 
                 <ScrollView keyboardShouldPersistTaps={'always'}
                     bounces={false}

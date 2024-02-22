@@ -95,7 +95,7 @@ export default function VerifyOtp(props) {
                 translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                style={[Styles.flexOne]}>
+                style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
                 <ScrollView
                     keyboardShouldPersistTaps={'always'}
@@ -127,16 +127,16 @@ export default function VerifyOtp(props) {
                         </TouchableOpacity>
                     </View>
                 </ScrollView>
-            </KeyboardAvoidingView>
 
-            {/* verify code  Button */}
-            <View style={[Styles.marginHorizontal16, Styles.marginBottom16]}>
-                <PrimaryButton type={1}
-                    label={'Verify code'}
-                    loading={false}
-                    isDisabled={false}
-                    onPress={_handleVerifyCode} />
-            </View>
+                {/* verify code  Button */}
+                <View style={[Styles.margin16]}>
+                    <PrimaryButton type={1}
+                        label={'Verify code'}
+                        loading={false}
+                        isDisabled={false}
+                        onPress={_handleVerifyCode} />
+                </View>
+            </KeyboardAvoidingView>
         </SafeAreaView >
     )
 }

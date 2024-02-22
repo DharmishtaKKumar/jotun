@@ -115,25 +115,28 @@ export default function QuizSummary(props) {
                     </View>
 
                     {/* hint list */}
-                    <FlatList data={QUIZ_HINT_DATA}
-                        vertical={true}
-                        showsVerticalScrollIndicator={false}
-                        keyExtractor={(item, i) => `key-${i}`}
-                        contentContainerStyle={[Styles.paddingBottom16]}
-                        renderItem={({ item, index }) => {
-                            return (
-                                <View style={[Styles.row, Styles.marginTop8]}>
-                                    <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4, Styles.marginTop4]} />
+                    <View>
+                        <FlatList data={QUIZ_HINT_DATA}
+                            vertical={true}
+                            showsVerticalScrollIndicator={false}
+                            keyExtractor={(item, i) => `key-${i}`}
+                            contentContainerStyle={[Styles.paddingBottom16]}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <View style={[Styles.row, Styles.marginTop8]}>
+                                        <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4, Styles.marginTop4]} />
 
-                                    <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorThunder, Styles.marginLeft10]}>
-                                        {item}
-                                    </Text>
-                                </View>
-                            )
-                        }} />
+                                        <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorThunder, Styles.marginLeft10]}>
+                                            {item}
+                                        </Text>
+                                    </View>
+                                )
+                            }} />
+                    </View>
+
 
                     {/* continue button */}
-                    <View style={[]}>
+                    <View style={[Styles.marginTop80]}>
                         <PrimaryButton type={1}
                             label={'Continue'}
                             loading={false}

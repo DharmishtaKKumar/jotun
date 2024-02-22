@@ -9,7 +9,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { View, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { SafeAreaView,useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -167,7 +167,7 @@ export default function CompleteProfile() {
                 translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                style={[Styles.flexOne]}>
+                style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
                 <ScrollView
                     keyboardShouldPersistTaps={'always'}
@@ -217,16 +217,16 @@ export default function CompleteProfile() {
                             error={selectedStoreError}
                             onSelection={_handleModal} />
                     </View>
-
-                    {/* continue button */}
-                    <View style={[Styles.padding16]}>
-                        <PrimaryButton type={1}
-                            label={'Continue'}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={_handleContinue} />
-                    </View>
                 </ScrollView>
+                
+                {/* continue button */}
+                <View style={[Styles.padding16]}>
+                    <PrimaryButton type={1}
+                        label={'Continue'}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={_handleContinue} />
+                </View>
             </KeyboardAvoidingView>
 
             {/* store modal */}

@@ -12,12 +12,10 @@ import convertToProxyURL from 'react-native-video-cache';
 import VideoPlayerIos from 'react-native-video-player';
 
 // manual imports
-import { COLORS, Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import VideoPlayer from '../../Plugins/VideoPlayer';
 
-// window dimensions
-const windowWidth = Dimensions.get('window').width;
-const windowHeight = Dimensions.get('window').height;
+
 
 export default function CustomVideoPlayer(props) {
 
@@ -33,8 +31,8 @@ export default function CustomVideoPlayer(props) {
 
     return (
         <View style={[isAndroid.current ?
-            fullScreenEnabled ? [{ width: '100%', height: '100%'}] : [Styles.marginVertical16, Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
-            [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]
+            fullScreenEnabled ? [{ width: '100%', height: '100%' }] : [Styles.marginVertical16, Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
+            [Styles.marginVertical16, Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]
         ]}>
             {
                 isAndroid.current ? (

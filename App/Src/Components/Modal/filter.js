@@ -16,7 +16,7 @@ const ALL_RESOURCES = [
     {
         id: 1,
         icon: 'bookmark',
-        label: 'currently pursuing'
+        label: 'Currently pursuing'
     },
     {
         id: 2,
@@ -28,11 +28,11 @@ const ALL_RESOURCES = [
 const PRODUCT_CATEGORIES = [
     {
         id: 1,
-        label: 'Building exterior'
+        label: 'Building - exterior'
     },
     {
         id: 2,
-        label: 'Building interior'
+        label: 'Building - interior'
     },
     {
         id: 3,
