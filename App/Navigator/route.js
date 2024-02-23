@@ -2,19 +2,21 @@
  * File :route.js
  * Description: router file initial file of project
  * Author URI : https://evoqins.com
- * Integrations: react-native-encrypted-storage
+ * Integrations: react-native-vector-icons,@react-navigation/native,@react-navigation/stack,'@react-navigation/drawer,@react-navigation/bottom-tabs,react-native-encrypted-storage,react-native-safe-area-context,react-native-onesignal,react-native-config
  * Version:1 .1
  */
 
 import React, { useEffect } from "react";
-import { LogBox, View } from "react-native";
+import { LogBox, Platform } from "react-native";
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import EncryptedStorage from 'react-native-encrypted-storage';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider} from 'react-native-safe-area-context';
+import { LogLevel, OneSignal } from 'react-native-onesignal';
+import Config from "react-native-config";
 
 // manual import
 import { TabElement } from "./Tab";
@@ -83,9 +85,9 @@ function Tabs() {
                 swipeEnabled: false,
                 tabBarVisible: false,
                 tabBarStyle: {
-                    height: CONSTANTS.Height62,
-                    paddingTop: 16,
-                    paddingBottom: 4
+                    height:CONSTANTS.Width62,
+                    paddingTop: CONSTANTS.Width16,
+                    paddingBottom: CONSTANTS.Width8,
                 }
             }}>
 
@@ -368,6 +370,16 @@ function SignIn() {
 
 export default function App() {
 
+
+    // initializing onesignal
+    const _initializeOneSignal = async () => {
+        // Remove this method to stop OneSignal Debugging
+        OneSignal.Debug.setLogLevel(LogLevel.Verbose);
+
+        // OneSignal Initialization
+        OneSignal.initialize(Config.ONESIGNAL_APPID);
+    }
+
     // const insets = useSafeAreaInsets();
 
     const authContext = React.useMemo(() => ({
@@ -440,6 +452,11 @@ export default function App() {
             }
         };
         bootstrapAsync();
+
+
+        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
+            _initializeOneSignal();
+        }
     }, []);
 
     return (
