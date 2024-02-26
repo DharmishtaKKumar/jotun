@@ -10,7 +10,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { View, Text, KeyboardAvoidingView, ScrollView, Keyboard, FlatList, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { SafeAreaView,useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual import
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -18,6 +18,7 @@ import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { PasswordInput } from "../../Components/FormElements";
+import { Service } from "../../../Service";
 
 // password hint data
 const PASSWORD_HINT_DATA = [
@@ -86,7 +87,8 @@ export default function SetPassword(props) {
         let valid = _validate();
         if (valid == true) {
             Keyboard.dismiss();
-            // setApiLoading(true);
+            setApiLoading(true);
+            // _setPassword();
             navigation.popToTop();
             navigation.navigate('login');
         };
@@ -156,6 +158,31 @@ export default function SetPassword(props) {
         }
         return true;
     };
+
+
+    // API Function - set password
+    async function _setPassword() {
+        let get = false;
+        let api = "auth/set-password";
+        let token = null;
+        let params = {
+            temp_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxMTAsImV4cGlyZSI6IjIwMjQtMDItMjAgMDk6MDg6NDMifQ._8PwFYNfcjN9Um-KpI4pcKU2jBubpVSpqQlXbkI7vrQ",
+            password: password
+        };
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                console.log('testing api response ::=>', response);
+            } else {
+                console.log('this is error');
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
@@ -254,7 +281,7 @@ export default function SetPassword(props) {
                 <View style={[Styles.padding16]}>
                     <PrimaryButton type={1}
                         label={'Continue'}
-                        loading={false}
+                        loading={apiLoading}
                         isDisabled={false}
                         onPress={_handleContinue} />
                 </View>

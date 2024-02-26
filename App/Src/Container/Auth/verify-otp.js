@@ -18,6 +18,7 @@ import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { OTPInput } from "../../Components/FormElements";
+import { Service } from "../../../Service";
 
 export default function VerifyOtp(props) {
 
@@ -32,8 +33,11 @@ export default function VerifyOtp(props) {
 
     // useState variable
     const [flowType, setFlowType] = useState(props.route.params?.flow_type);
+    const [phoneNumber, setPhoneNumber] = useState(props.route.params.phone_number);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
+    const [apiLoading, setApiLoading] = useState(false);
+
 
 
     // initial set flow type
@@ -65,24 +69,99 @@ export default function VerifyOtp(props) {
         let valid = _validateFields();
         if (valid == true) {
             setOtp([]);
+            setApiLoading(true);
             Keyboard.dismiss();
             if (flowType == 'login') {
                 navigation.replace('signUp');
             } else if (flowType == 'signup') {
+                // _verifySignUpOtp();
                 navigation.replace('completeProfile', { flow_type: 'signup' });
             } else {
+                // _verifyForgetPasswordOtp();
                 navigation.replace('setPassword', { flow_type: 'forgot_password' });
             }
         }
     }
 
-    // otp validation function
+    // Function - otp validation function
     function _validateFields() {
         if (otp.length != 4) {
             setOtpError('Invalid OTP')
             return false;
         }
         return true;
+    }
+
+    //  API Function - verify sign up otp 
+    async function _verifySignUpOtp() {
+        let get = false;
+        let api = '/auth/verify-reg-otp';
+        let token = null;
+        let params = {
+            country_code: '+91',
+            mobile: phoneNumber,
+            otp: otp
+        };
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                console.log('testing api response ::=>', response);
+            } else {
+                console.log('this is error');
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
+    // API Function - verify forget-password otp 
+    async function _verifyForgetPasswordOtp() {
+        let get = false;
+        let api = 'auth/forget-password/verify-otp';
+        let token = null;
+        let params = {
+            country_code: '+91',
+            mobile: phoneNumber,
+            otp: otp
+        };
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                console.log('testing api response ::=>', response);
+            } else {
+                console.log('this is error');
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
+    // API Function - resend otp 
+    async function _handleResendOtp() {
+        let get = false;
+        let api = 'auth/get-reg-otp';
+        let token = null;
+        let params = {
+            country_code: '+91',
+            mobile: phoneNumber,
+            type: "RESEND"
+        };
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                console.log('testing api response ::=>', response);
+            } else {
+                console.log('this is error');
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
     }
 
     return (
@@ -117,7 +196,7 @@ export default function VerifyOtp(props) {
                         </View>
 
                         {/* resend otp button */}
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} >
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} onPress={_handleResendOtp} >
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                                 Don’t receive the OTP?{' '}
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine]}>
@@ -132,7 +211,7 @@ export default function VerifyOtp(props) {
                 <View style={[Styles.margin16]}>
                     <PrimaryButton type={1}
                         label={'Verify code'}
-                        loading={false}
+                        loading={apiLoading}
                         isDisabled={false}
                         onPress={_handleVerifyCode} />
                 </View>

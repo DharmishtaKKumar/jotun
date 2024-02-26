@@ -78,6 +78,7 @@ function DrawerScreen() {
 function Tabs() {
     return (
         <Tab.Navigator backBehavior={'initialRoute'}
+            safeAreaInsets={{ bottom: 0, top: 0 }}
             screenOptions={{
                 headerShown: false,
                 tabBarShowLabel: false,
@@ -85,7 +86,13 @@ function Tabs() {
                 swipeEnabled: false,
                 tabBarVisible: false,
                 tabBarStyle: {
-                    height:CONSTANTS.Width62,
+                    // safeAreaInsets: {
+                    //     top: 0,
+                    //     bottom: 0,
+                    //     left: 0,
+                    //     right: 0,
+                    // },
+                    height: CONSTANTS.Width62,
                     paddingTop: CONSTANTS.Width16,
                     paddingBottom: CONSTANTS.Width8,
                 }

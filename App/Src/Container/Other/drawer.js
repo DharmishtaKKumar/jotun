@@ -7,8 +7,8 @@
  */
 
 import React, { useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, Image, TouchableOpacity, ScrollView, StatusBar, } from 'react-native';
-import { SafeAreaView,useSafeAreaInsets} from 'react-native-safe-area-context';
+import { View, Text, Image, TouchableOpacity, ScrollView, StatusBar } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 
 // manual import 

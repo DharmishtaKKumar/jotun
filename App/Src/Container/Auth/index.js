@@ -1,6 +1,6 @@
 /**
  * File :index.js
- * Description:auth flow index file
+ * Description: auth flow index file
  * Author URI : https://evoqins.com
  * Integrations:NA
  * Version:1.1

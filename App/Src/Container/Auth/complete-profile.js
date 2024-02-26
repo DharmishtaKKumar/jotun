@@ -70,6 +70,7 @@ export default function CompleteProfile() {
 
     // initial set max date
     useEffect(() => {
+        _getStoreData();
         _maxDate(18);
     }, []);
 
@@ -94,7 +95,8 @@ export default function CompleteProfile() {
         let valid = _validate();
         if (valid == true) {
             Keyboard.dismiss();
-            // setApiLoading(true);
+            setApiLoading(true);
+            // _saveUserInfo();
             navigation.navigate('setPassword', { flow_type: 'signup' });
         };
         // setShowStoreModal(true);
@@ -157,6 +159,52 @@ export default function CompleteProfile() {
     };
 
 
+
+    // API Function - get store data
+    async function _getStoreData() {
+        let get = false;
+        let api = 'auth/get-store-data';
+        let token = null;
+        let params = null;
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                console.log('api response ::=>', response);
+            } else {
+                console.log('this is error');
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
+    // API Function - save user data
+    async function _saveUserInfo() {
+        let get = false;
+        let api = 'auth/register';
+        let token = null;
+        let params = {
+            name: name,
+            store_id: "1",
+            date_of_birth: dateOfBirth,
+            temp_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxMDksImV4cGlyZSI6IjIwMjQtMDItMTkgMTM6MzQ6MjMifQ.hDYgrlSd1E3pKftA8SawSg9LMgN0c6NWOqRTaKG5h94"
+        };
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                console.log('api response ::=>', response);
+            } else {
+                console.log('this is error');
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
@@ -218,7 +266,7 @@ export default function CompleteProfile() {
                             onSelection={_handleModal} />
                     </View>
                 </ScrollView>
-                
+
                 {/* continue button */}
                 <View style={[Styles.padding16]}>
                     <PrimaryButton type={1}
