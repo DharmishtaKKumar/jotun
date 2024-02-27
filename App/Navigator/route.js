@@ -14,7 +14,7 @@ import { createStackNavigator, TransitionPresets } from '@react-navigation/stack
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import EncryptedStorage from 'react-native-encrypted-storage';
-import { SafeAreaProvider} from 'react-native-safe-area-context';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LogLevel, OneSignal } from 'react-native-onesignal';
 import Config from "react-native-config";
 
@@ -467,9 +467,9 @@ export default function App() {
     }, []);
 
     return (
-        <ReduxProvider store={Store}>
-            <AuthContext.Provider value={authContext}>
-                <SafeAreaProvider>
+        <SafeAreaProvider>
+            <ReduxProvider store={Store}>
+                <AuthContext.Provider value={authContext}>
                     <NavigationContainer>
                         {
                             (state.isLoading == false) &&
@@ -481,8 +481,8 @@ export default function App() {
                             )
                         }
                     </NavigationContainer>
-                </SafeAreaProvider>
-            </AuthContext.Provider>
-        </ReduxProvider>
+                </AuthContext.Provider>
+            </ReduxProvider>
+        </SafeAreaProvider>
     );
 }

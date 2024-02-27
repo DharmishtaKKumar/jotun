@@ -18,7 +18,6 @@ export default function Statusbar(props) {
     return (
         <StatusBar barStyle={props.barStyle}
             backgroundColor={props.backgroundColor}
-            translucent={true}
             hidden={props.hidden && props.hidden} />
     )
 }
