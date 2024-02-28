@@ -55,6 +55,7 @@ function DrawerScreen() {
     return (
         <Drawer.Navigator drawerContent={(props) => <DrawerContent {...props} />}
             screenOptions={{
+                headerBackground:'red',
                 drawerStyle: {
                     width: CONSTANTS.Width310,
                     overflow: 'hidden',

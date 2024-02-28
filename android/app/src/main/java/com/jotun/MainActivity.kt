@@ -12,6 +12,8 @@ import android.content.res.Configuration
 // react-native-splash-screen >= 0.3.1
 import org.devio.rn.splashscreen.SplashScreen; // here
 
+import androidx.core.view.WindowCompat;
+
 
 class MainActivity : ReactActivity() {
   
@@ -25,7 +27,7 @@ class MainActivity : ReactActivity() {
  override fun onCreate(savedInstanceState: Bundle?) {
     SplashScreen.show(this,true); // here
     super.onCreate(null)
-    
+    WindowCompat.SetFlags(WindowManagerFlags.LayoutNoLimits, WindowManagerFlags.LayoutNoLimits);
   }
  
   /**

@@ -89,8 +89,7 @@ export default function DrawerContent({ navigation }) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.center,{ paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
-            forceInset={CONSTANTS.forceInset} >
+        <SafeAreaView style={[Styles.flexOne,{ paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
@@ -103,7 +102,7 @@ export default function DrawerContent({ navigation }) {
                 ref={scrollRef}>
                 <View style={[Styles.flexOne, Styles.width310]}>
 
-                    <View style={[{ height: insets.top }, Styles.backgroundColorPrimary]} />
+                    <View style={[{ height: insets.top }]} />
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorPrimary, Styles.padding24, Styles.marginBottom16]}>
 
