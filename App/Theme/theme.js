@@ -678,6 +678,9 @@ export default StyleSheet.create({
 	backgroundColorSnowDrift: {
 		...BASE.backgroundColorSnowDrift
 	},
+	backgroundColorVistaWhite: {
+		...BASE.backgroundColorVistaWhite
+	},
 
 	//margin
 	margin2: {
@@ -1544,6 +1547,9 @@ export default StyleSheet.create({
 	Width59: {
 		...BASE.Width59
 	},
+	Width64:{
+		...BASE.Width64
+	},
 	Width65: {
 		...BASE.Width65
 	},
@@ -1552,6 +1558,9 @@ export default StyleSheet.create({
 	},
 	Width78: {
 		...BASE.Width78
+	},
+	width80: {
+		...BASE.Width80
 	},
 	width84: {
 		...BASE.Width84
@@ -1903,6 +1912,9 @@ export default StyleSheet.create({
 	},
 	height84: {
 		...BASE.height84
+	},
+	height88: {
+		...BASE.height88
 	},
 	height90: {
 		...BASE.height90

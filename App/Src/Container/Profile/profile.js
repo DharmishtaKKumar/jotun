@@ -74,7 +74,7 @@ const POINT_EARN = [
     },
     {
         id: 2,
-        name: 'Resources',
+        name: 'Courses',
         percentage: 25,
         color: '#4A6AC5'
     },
@@ -90,14 +90,6 @@ const POINT_EARN = [
         percentage: 30,
         color: '#4A6AC5'
     },
-    // {
-    //     id: 5,
-    //     name: 'Resources',
-    //     percentage: 15,
-    //     color: '#324D99'
-    // },
-
-
 ];
 
 // achievements data

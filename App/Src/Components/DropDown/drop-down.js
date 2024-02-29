@@ -224,18 +224,42 @@ export default class ModalDropdown extends Component {
     _renderDropdown() {
         const { scrollEnabled, renderSeparator, showsVerticalScrollIndicator, keyboardShouldPersistTaps, options } = this.props;
         return (
-            <FlatList data={options}
-                bounces={false}
-                scrollEnabled={scrollEnabled}
-                style={styles.list}
-                contentContainerStyle={{ paddingVertical: 8, paddingHorizontal: 4 }}
-                keyExtractor={(item, i) => `key-${i}`}
-                renderItem={this._renderItem}
-                // ItemSeparatorComponent={renderSeparator || this._renderSeparator}
-                automaticallyAdjustContentInsets={false}
-                showsVerticalScrollIndicator={showsVerticalScrollIndicator}
-                keyboardShouldPersistTaps={keyboardShouldPersistTaps} />
+            <View>
+                <FlatList data={options}
+                    bounces={false}
+                    scrollEnabled={scrollEnabled}
+                    style={styles.list}
+                    contentContainerStyle={{ paddingVertical: 8, paddingHorizontal: 4 }}
+                    keyExtractor={(item, i) => `key-${i}`}
+                    renderItem={this._renderItem}
+                    // ItemSeparatorComponent={renderSeparator || this._renderSeparator}
+                    automaticallyAdjustContentInsets={false}
+                    showsVerticalScrollIndicator={showsVerticalScrollIndicator}
+                    keyboardShouldPersistTaps={keyboardShouldPersistTaps} />
+
+                <TouchableOpacity onPress={this._handleApply}
+                    style={{ alignSelf: 'flex-end' }}>
+                    <Text style={{ color: 'red', padding: 16, }}>
+                        Apply
+                    </Text>
+                </TouchableOpacity>
+            </View>
         );
+    }
+
+    _handleApply = () => {
+        const { selectedIndex, onDropdownWillHide } = this.state;
+        if (!onDropdownWillHide || onDropdownWillHide() !== false) {
+            this.setState({
+                showDropdown: false
+            });
+        }
+        this.setState({
+            showDropdown: false
+        }, () => {
+            // console.log('send data to container')
+            this.props.onSelect(selectedIndex, null, false);
+        });
     }
 
     _renderItem = ({ item, index, separators }) => {
@@ -264,29 +288,29 @@ export default class ModalDropdown extends Component {
 
     _onRowPress(rowData, rowID, highlightRow) {
         const { onSelect, renderButtonText, onDropdownWillHide } = this.props;
-        
+
         // if (!onSelect || onSelect(rowID, rowData) !== false) {
-            highlightRow.highlight(rowID);
-            const value = (renderButtonText && renderButtonText(rowData)) || rowData.toString();
-            this._nextValue = value;
-            this._nextIndex = rowID;
-            this.setState({
-                buttonText: value,
-                selectedIndex: rowID
-            });
-        // }
-        
-        if (!onDropdownWillHide || onDropdownWillHide() !== false) {
-            this.setState({
-                showDropdown: false
-            });
-        }
+        highlightRow.highlight(rowID);
+        const value = (renderButtonText && renderButtonText(rowData)) || rowData.toString();
+        this._nextValue = value;
+        this._nextIndex = rowID;
         this.setState({
-            showDropdown: false
-        }, () => {
-            // console.log('send data to container')
-            this.props.onSelect(rowData, rowID, false);
+            buttonText: value,
+            selectedIndex: rowID
         });
+        // }
+
+        // if (!onDropdownWillHide || onDropdownWillHide() !== false) {
+        //     this.setState({
+        //         showDropdown: false
+        //     });
+        // }
+        // this.setState({
+        //     showDropdown: false
+        // }, () => {
+        //     // console.log('send data to container')
+        //     this.props.onSelect(rowData, rowID, false);
+        // });
     }
 
     _renderSeparator = ({ leadingItem = "" }) => {

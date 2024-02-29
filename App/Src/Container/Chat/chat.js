@@ -142,13 +142,15 @@ export default function Chat() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne,{ paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
+            forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
 
+            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             {/* header tab */}
             <CustomNavigation title={'Chat'} />
 

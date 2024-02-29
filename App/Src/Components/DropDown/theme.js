@@ -16,6 +16,7 @@ let THEME = '#eaeaea';
 let WHITE = '#fff';
 let BORDER = '#d9d9d9';
 let BLACK = '#000';
+let DUNE ='#323232';
 
 // Static Padding
 DROPDOWN_WIDTH = (320 / 360) * width;
@@ -53,7 +54,7 @@ export default StyleSheet.create({
 		paddingHorizontal: width * 0.05,
 		paddingVertical: PADDING_VERTICAL,
 		fontSize: FONT12,
-		color: BLACK,
+		color: DUNE,
 		fontFamily: 'Aller-Light'
 	},
 	highlightedRowText: {
@@ -66,9 +67,6 @@ export default StyleSheet.create({
 		backgroundColor: BORDER
 	},
 	selectedRow: {
-		borderWidth: CONSTANTS.Width1,
-		borderColor: COLORS.LOGO_RED,
-		borderRadius: CONSTANTS.Width8,
-		backgroundColor: COLORS.VERY_LIGHT_PINK
+		color:COLORS.BOULDER
 	}
 })

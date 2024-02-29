@@ -54,8 +54,6 @@ export default function DrawerContent({ navigation }) {
         } else {
             if (navigationId == 'profile') {
                 navigation.navigate('profile', { tab: 0 });
-            } else if (navigationId == 'myPoints') {
-                navigation.navigate('profile', { tab: 1 });
             } else {
                 navigation.navigate(navigationId);
             }
@@ -89,7 +87,7 @@ export default function DrawerContent({ navigation }) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne,{ paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary]}>
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
@@ -102,7 +100,7 @@ export default function DrawerContent({ navigation }) {
                 ref={scrollRef}>
                 <View style={[Styles.flexOne, Styles.width310]}>
 
-                    <View style={[{ height: insets.top }]} />
+                    {/* <View style={[{ height: insets.top }]} /> */}
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorPrimary, Styles.padding24, Styles.marginBottom16]}>
 
@@ -156,7 +154,7 @@ export default function DrawerContent({ navigation }) {
 
                             {/* my points */}
                             <DrawerItem label={'My points'}
-                                navigationId={'myPoints'}
+                                navigationId={'my-points'}
                                 icon={'cup'} />
 
                             {/* Favorites */}
@@ -174,8 +172,8 @@ export default function DrawerContent({ navigation }) {
                                 navigationId={'news-listing'}
                                 icon={'jotun-news'} />
 
-                            {/* Redemption  */}
-                            <DrawerItem label={'Redemption'}
+                            {/* Rewards  */}
+                            <DrawerItem label={'Rewards'}
                                 navigationId={'coupons-redemptions'}
                                 icon={'redemption'} />
 

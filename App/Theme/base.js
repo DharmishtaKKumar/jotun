@@ -688,7 +688,9 @@ export default StyleSheet.create({
 	backgroundColorSnowDrift: {
 		backgroundColor: COLOURS.SNOW_DRIFT
 	},
-
+	backgroundColorVistaWhite: {
+		backgroundColor: COLOURS.VISTA_WHITE
+	},
 	//margin 
 	margin2: {
 		margin: CONSTANTS.Width2
@@ -1593,6 +1595,9 @@ export default StyleSheet.create({
 	Width59: {
 		width: CONSTANTS.Width59
 	},
+	Width64: {
+		width: CONSTANTS.Width64
+	},
 	Width65: {
 		width: CONSTANTS.Width65
 	},
@@ -1601,6 +1606,9 @@ export default StyleSheet.create({
 	},
 	Width78: {
 		width: CONSTANTS.Width78
+	},
+	Width80: {
+		width: CONSTANTS.Width80
 	},
 	Width84: {
 		width: CONSTANTS.Width84
@@ -1938,6 +1946,9 @@ export default StyleSheet.create({
 	},
 	height84: {
 		height: CONSTANTS.Width84
+	},
+	height88:{
+		height: CONSTANTS.Width88
 	},
 	height90: {
 		height: CONSTANTS.Width90

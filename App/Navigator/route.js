@@ -20,7 +20,7 @@ import Config from "react-native-config";
 
 // manual import
 import { TabElement } from "./Tab";
-import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings } from "../Src/Container/Other";
+import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints } from "../Src/Container/Other";
 import { CONSTANTS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
@@ -55,7 +55,7 @@ function DrawerScreen() {
     return (
         <Drawer.Navigator drawerContent={(props) => <DrawerContent {...props} />}
             screenOptions={{
-                headerBackground:'red',
+                headerBackground: 'red',
                 drawerStyle: {
                     width: CONSTANTS.Width310,
                     overflow: 'hidden',
@@ -311,6 +311,15 @@ function SignIn() {
 
             <Stack.Screen name='settings'
                 component={Settings}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+
+            <Stack.Screen name='my-points'
+                component={MyPoints}
                 options={{
                     headerShown: false,
                     gestureEnabled: false,

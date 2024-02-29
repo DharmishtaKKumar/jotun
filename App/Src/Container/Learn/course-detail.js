@@ -15,7 +15,7 @@ index == 2 => announcements section
 */
 
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView } from "react-native";
+import { View, Text, Image, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -31,7 +31,7 @@ import { CustomNavigation, Tab } from "../../Components/Other";
 import { ProgressBar } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
-
+import { ProductCard } from "../../Components/Cards";
 
 
 const SECTION_DATA = [
@@ -49,7 +49,7 @@ const SECTION_DATA = [
     }
 ];
 
-const COURSE_INFO_SUB_TYPES = ['Resources', 'Downloads', 'More'];
+const COURSE_INFO_SUB_TYPES = ['Resources', 'Products', 'Downloads', 'More'];
 
 // video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
 const RESOURCE_VIDEOS = [
@@ -139,6 +139,22 @@ const DOWNLOADS = [
         is_downloading: false,
     },
 ];
+
+// product data
+const PRODUCT_DATA = [
+    {
+        id: 0,
+        title: 'Jotashield',
+        description: 'Jotashield ColourXtreme Matt is a premium quality exterior paint that has a superior binder technology offering maximum color performance.',
+        image: require('../../../Assets/images/point-box1.png')
+    },
+    {
+        id: 1,
+        title: 'Fenomastic wonderwall life',
+        description: 'Discover luxurious silky walls with absolutely no smell or harmful emissions.',
+        image: require('../../../Assets/images/point-box2.png')
+    }
+]
 
 export default function CourseDetails() {
 
@@ -369,7 +385,7 @@ export default function CourseDetails() {
                 </View>
 
                 {
-                    courseInfoSubTypeIndex == 0 ? (
+                    (courseInfoSubTypeIndex == 0) ? (
                         <Fragment>
                             <View style={[Styles.marginBottom16]}>
                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>
@@ -454,7 +470,24 @@ export default function CourseDetails() {
                                     )
                                 }} />
                         </Fragment>
-                    ) : courseInfoSubTypeIndex == 1 ? (
+                    ) : (courseInfoSubTypeIndex == 1) ? (
+                        <Fragment>
+                            <FlatList data={PRODUCT_DATA}
+                                bounces={false}
+                                overScrollMode={'never'}
+                                keyboardShouldPersistTaps={'always'}
+                                numColumns={1}
+                                showsVerticalScrollIndicator={false}
+                                key={'-'}
+                                keyExtractor={(item, index) => `key_${index}`}
+                                renderItem={({ item, index }) => {
+                                    return (
+                                        <ProductCard data={item} />
+                                    )
+                                }} />
+
+                        </Fragment>
+                    ) : (courseInfoSubTypeIndex == 2) ? (
                         <Fragment>
                             <FlatList data={downloads}
                                 bounces={false}
@@ -667,7 +700,7 @@ export default function CourseDetails() {
 
                     {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
 
-                    <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
+                    <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
                         {
                             !fullScreenEnabled && (
                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>

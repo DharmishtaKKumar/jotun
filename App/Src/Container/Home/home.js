@@ -261,7 +261,7 @@ export default function Home() {
                             type={1} />
                     </View>
 
-                    <SectionTitle leftLabel={'Upskill yourself'}
+                    <SectionTitle leftLabel={'Training yourself'}
                         rightLabel={'See all'}
                         sectionStyle={[Styles.paddingHorizontal16]}
                         onPressRightLabel={_handleSeeAllUpSkill} />

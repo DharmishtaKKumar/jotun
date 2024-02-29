@@ -17,6 +17,8 @@ import { COLORS } from "../../../Theme";
 export default function Statusbar(props) {
     return (
         <StatusBar barStyle={props.barStyle}
+            translucent={true}
+            backgroundColor={props.backgroundColor}
             hidden={props.hidden && props.hidden} />
     )
 }
