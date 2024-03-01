@@ -151,7 +151,7 @@ export default function LearnFilterModal(props) {
                                     style={[Styles.marginRight8]} />
 
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
-                                    All resources
+                                    All courses
                                 </Text>
                             </View>
                         )}
