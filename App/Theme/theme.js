@@ -222,6 +222,9 @@ export default StyleSheet.create({
 
 
 	// font size
+	fontSize8: {
+		...BASE.fontSize8
+	},
 	fontSize9: {
 		...BASE.fontSize9
 	},
@@ -547,6 +550,9 @@ export default StyleSheet.create({
 	colorThunder: {
 		...BASE.colorThunder
 	},
+	colorDune: {
+		...BASE.colorDune
+	},
 
 	// background Color
 	backgroundColorPrimary: {
@@ -633,8 +639,8 @@ export default StyleSheet.create({
 	backgroundTransparent: {
 		...BASE.backgroundTransparent
 	},
-	backgroundRoseWhite: {
-		...BASE.backgroundRoseWhite
+	backgroundColorRoseWhite: {
+		...BASE.backgroundColorRoseWhite
 	},
 	backgroundColorSilver: {
 		...BASE.backgroundColorSilver
@@ -680,6 +686,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorVistaWhite: {
 		...BASE.backgroundColorVistaWhite
+	},
+	backgroundColorWhiteRock: {
+		...BASE.backgroundColorWhiteRock
 	},
 
 	//margin
@@ -1547,7 +1556,7 @@ export default StyleSheet.create({
 	Width59: {
 		...BASE.Width59
 	},
-	Width64:{
+	Width64: {
 		...BASE.Width64
 	},
 	Width65: {

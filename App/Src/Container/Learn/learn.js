@@ -179,7 +179,7 @@ export default function Learn(props) {
 
     // Function - handling dropdown
     const _selectUpSkillType = (type) => {
-        if(type != null){
+        if (type != null) {
             setSelectedTypeIndex(type);
         }
         _handleDropdown(false);
@@ -307,7 +307,7 @@ export default function Learn(props) {
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorPrimary, Styles.paddingTop2, Styles.paddingBottom2]}>
                     <View style={[Styles.width280]}>
                         <SearchInput type={2}
-                            placeholder={'Search for resources, mcq quiz'}
+                            placeholder={'Search for courses, mcq quiz'}
                             value={''}
                             editable={false}
                             onPress={_handleSearch} />
@@ -341,8 +341,8 @@ export default function Learn(props) {
                     <Dropdown visible={resourceTypeVisible}
                         options={UP_SKILL_TYPES}
                         defaultIndex={selectedTypeIndex}
-                        dropdownTextStyle={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackCow]}
-                        dropdownTextHighlightStyle={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorMidNight]}
+                        dropdownTextStyle={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}
+                        dropdownTextHighlightStyle={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorBoulder]}
                         onSelect={_selectUpSkillType} />
 
                     {

@@ -281,7 +281,7 @@ export default function SetPassword(props) {
                 <View style={[Styles.padding16]}>
                     <PrimaryButton type={1}
                         label={'Continue'}
-                        loading={apiLoading}
+                        loading={false}
                         isDisabled={false}
                         onPress={_handleContinue} />
                 </View>

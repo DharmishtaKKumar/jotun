@@ -188,7 +188,7 @@ export default class ModalDropdown extends Component {
         const less_bottom_space = bottomSpace <= windowHeight * 0.35;
         const positionStyle = {
             height: dropdownHeight,
-            top: less_bottom_space ? this._buttonFrame.y - windowHeight * 0.35 - windowHeight * (60 / 640) : this._buttonFrame.y - windowWidth * (32 / 320)
+            top: less_bottom_space ? this._buttonFrame.y - windowHeight * 0.35 - windowHeight * (60 / 640) : this._buttonFrame.y - windowWidth * (40 / 320)
         };
 
         if (showInLeft) {
@@ -229,7 +229,7 @@ export default class ModalDropdown extends Component {
                     bounces={false}
                     scrollEnabled={scrollEnabled}
                     style={styles.list}
-                    contentContainerStyle={{ paddingVertical: 8, paddingHorizontal: 4 }}
+                    // contentContainerStyle={{ paddingVertical: 8, paddingHorizontal: 4 }}
                     keyExtractor={(item, i) => `key-${i}`}
                     renderItem={this._renderItem}
                     // ItemSeparatorComponent={renderSeparator || this._renderSeparator}
@@ -239,7 +239,7 @@ export default class ModalDropdown extends Component {
 
                 <TouchableOpacity onPress={this._handleApply}
                     style={{ alignSelf: 'flex-end' }}>
-                    <Text style={{ color: 'red', padding: 16, }}>
+                    <Text style={{ color: 'red', padding: 16 }}>
                         Apply
                     </Text>
                 </TouchableOpacity>

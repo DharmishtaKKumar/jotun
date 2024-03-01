@@ -148,9 +148,9 @@ export default function DrawerContent({ navigation }) {
                                 icon={'profile'} />
 
                             {/* learn with us */}
-                            <DrawerItem label={'Learn with us'}    //? commented for production
+                            <DrawerItem label={'Training'}    //? commented for production
                                 navigationId={'learn'}
-                                icon={'learn-with-us'} />
+                                icon={'up-skill'} />
 
                             {/* my points */}
                             <DrawerItem label={'My points'}

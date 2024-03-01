@@ -207,7 +207,7 @@ export default function Login() {
                         <View style={[Styles.marginTop57]}>
                             <PrimaryButton type={1}
                                 label={'Login'}
-                                loading={apiLoading}
+                                loading={false}
                                 isDisabled={false}
                                 onPress={_handleLogin} />
                         </View>

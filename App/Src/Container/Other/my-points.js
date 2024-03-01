@@ -110,7 +110,7 @@ export default function MyPoints() {
 
                     <ImageBackground source={require('../../../Assets/images/profile-bg.png')}
                         // resizeMode="contain"
-                        style={[Styles.width328, Styles.height254, Styles.paddingHorizontal24, Styles.paddingVertical16]}
+                        style={[Styles.width328,Styles.paddingHorizontal24, Styles.paddingVertical16]}
                         imageStyle={[Styles.borderRadius16]} >
 
                         <View style={[Styles.center, Styles.marginTop19]}>
@@ -161,6 +161,8 @@ export default function MyPoints() {
                             type={1}
                             label={'Redeem points'}
                             loading={false}
+                            buttonStyle={[Styles.height40]}
+                            buttonTextStyle={[Styles.fontSize16,Styles.lineHeight16]}
                             onPress={_handleRedeem} />
                     </ImageBackground>
 

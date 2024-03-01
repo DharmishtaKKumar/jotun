@@ -36,16 +36,12 @@ const PRODUCT_CATEGORIES = [
     },
     {
         id: 3,
-        label: 'Floor coating'
+        label: 'Sales skills'
     },
     {
         id: 4,
-        label: 'Tank linings'
+        label: 'Shop tools'
     },
-    {
-        id: 5,
-        label: 'Mechanically resistant coatings'
-    }
 ];
 
 export default function LearnFilterModal(props) {
@@ -180,7 +176,7 @@ export default function LearnFilterModal(props) {
                                     style={[Styles.marginRight8]} />
 
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
-                                    Products Category
+                                   Category
                                 </Text>
                             </View>
                         )}

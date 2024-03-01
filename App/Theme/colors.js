@@ -72,6 +72,7 @@ var COLOUR = {
 	'SNOW_DRIFT':'#F9F9F9',
 	'THUNDER':'#2D2D2D',
 	'VISTA_WHITE':'#FFF6F6',
+	'WHITE_ROCK':'#E5E5E5',
 
 	'BLUR': 'rgba(0,0,0,0.5)',
 }

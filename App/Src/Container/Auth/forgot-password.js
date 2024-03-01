@@ -71,7 +71,7 @@ export default function ForgotPassword() {
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can only be ten digits');
+            setPhoneError('Phone number can be only ten digits');
             return false;
         }
         return true;

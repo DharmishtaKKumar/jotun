@@ -160,7 +160,7 @@ export default function SignUp() {
                         <View style={[Styles.marginTop135]}>
                             <PrimaryButton type={1}
                                 label={'Sign up with phone'}
-                                loading={apiLoading}
+                                loading={false}
                                 isDisabled={false}
                                 onPress={_handleSingUp} />
                         </View>
