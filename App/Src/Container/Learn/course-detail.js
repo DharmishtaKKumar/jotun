@@ -15,7 +15,7 @@ index == 2 => announcements section
 */
 
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView } from "react-native";
+import { View, Text, Image, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -31,14 +31,12 @@ import { CustomNavigation, Tab } from "../../Components/Other";
 import { ProgressBar } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
+import { ProductCard } from "../../Components/Cards";
 
 
 
+// section data
 const SECTION_DATA = [
-    {
-        icon: null,
-        title: "Course information's"
-    },
     {
         icon: 'jotun-news',
         title: 'Notes'
@@ -49,14 +47,15 @@ const SECTION_DATA = [
     }
 ];
 
-const COURSE_INFO_SUB_TYPES = ['Resources', 'Downloads', 'More'];
+// course info sub type data
+const COURSE_INFO_SUB_TYPES = ['Modules', 'Products', 'Downloads', 'More'];
 
 // video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
 const RESOURCE_VIDEOS = [
     {
         watched: true,
         video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
-        title: 'Introduction to Jotun products',
+        title: 'Introduction to Products',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         type: 1,
         time: '2 min',
@@ -124,7 +123,7 @@ const RESOURCE_VIDEOS = [
 const DOWNLOADS = [
     {
         is_downloaded: true,
-        title: 'Introduction to Jotun products',
+        title: 'Introduction to Products',
         description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
         time: '2 min',
         doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
@@ -140,6 +139,22 @@ const DOWNLOADS = [
     },
 ];
 
+// product data
+const PRODUCT_DATA = [
+    {
+        id: 0,
+        title: 'Jotashield',
+        description: 'Jotashield ColourXtreme Matt is a premium quality exterior paint that has a superior binder technology offering maximum color performance.',
+        image: require('../../../Assets/images/point-box1.png')
+    },
+    {
+        id: 1,
+        title: 'Fenomastic wonderwall life',
+        description: 'Discover luxurious silky walls with absolutely no smell or harmful emissions.',
+        image: require('../../../Assets/images/point-box2.png')
+    }
+]
+
 export default function CourseDetails() {
 
     // useSafeAreaInsets variable
@@ -152,11 +167,13 @@ export default function CourseDetails() {
     const scrollRef = useRef();
     const notesRef = useRef();
 
+
     // useState variables
     const [isFavorite, setIsFavorite] = useState(false);
     const [fullScreenEnabled, setFullScreenEnabled] = useState(false);
     const [isPaused, setIsPaused] = useState(true);
-    const [activeSection, setActiveSection] = useState([0]);
+    const [activeSection, setActiveSection] = useState([]);
+    const [showCourseInfo, setShowCourseInfo] = useState([]);
     const [videoUrl, setVideoUrl] = useState(RESOURCE_VIDEOS[0].video);
 
     // course info variables
@@ -206,17 +223,30 @@ export default function CourseDetails() {
     }
 
     // handling accordion header
-    const _handleAccordionHeader = (index, is_active) => {
-        if (is_active == true) {
-            setActiveSection([]);
+    const _handleAccordionHeader = (index, is_active, type) => {
+        if (type == 1) {
+            if (is_active == true) {
+                setShowCourseInfo([]);
+            } else {
+                setShowCourseInfo([index]);
+            }
         } else {
-            setActiveSection([index]);
+            if (is_active == true) {
+                setActiveSection([]);
+            } else {
+                setActiveSection([index]);
+            }
         }
     }
 
     // handling accordion
     const _updateAccordion = (section) => {
         setActiveSection(section);
+    }
+
+    // handle course info
+    const _handleCourseInfo = (section) => {
+        setShowCourseInfo(section)
     }
 
     // Function - scrolling to video player
@@ -276,6 +306,12 @@ export default function CourseDetails() {
         notesRef.current.blur();
     }
 
+    // Function -
+    const _handleTabSelection = (id) => {
+        scrollRef.current.scrollTo({ x: 0, y: 550, animated: true });
+        setCourseInfoSubTypeIndex(id);
+    }
+
     // Function - downloading docs
     const _downloadDocs = async (index, type) => {
         // type = 1 :- for downloads of resource tab
@@ -287,7 +323,6 @@ export default function CourseDetails() {
                 return;
             }
         }
-
         _updateLoader(type, index, true);
         let file_url = type == 1 ? resourceVideos[index].doc_url : downloads[index].doc_url;
         let fileName = file_url.substring(file_url.lastIndexOf('/') + 1, file_url.length).split('?')[0].trim();     //get file name from link
@@ -324,26 +359,26 @@ export default function CourseDetails() {
     }
 
     // INLINE COMPONENT - accordion header
-    const RenderHeader = (section, index, is_active) => {
+    const RenderHeader = (section, index, is_active, type) => {
         return (
-            <TouchableOpacity style={[Styles.row, Styles.alignItemCenter, Styles.spaceBetween, is_active ? [Styles.padding16, Styles.backgroundRoseWhite, Styles.borderRadius8] : [Styles.paddingVertical8]]}
+            <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, (type == 1) ? [Styles.padding16, Styles.backgroundColorRoseWhite, (is_active) ? [Styles.borderTopRightRadius8, Styles.borderTopLeftRadius8] : Styles.borderRadius8] : (type == 1 && is_active == false) ? [Styles.borderRadius8] : [Styles.paddingVertical8]]}
                 activeOpacity={CONSTANTS.activeOpacity}
-                onPress={() => _handleAccordionHeader(index, is_active)}>
-                <View style={[Styles.row, Styles.alignItemCenter]}>
+                onPress={() => _handleAccordionHeader(index, is_active, type)}>
+                <View style={[Styles.row, Styles.alignItemsCenter]}>
                     {
-                        section.icon != null && (
+                        (type != 1) && (
                             <Icon name={section.icon}
                                 size={CONSTANTS.Width16}
                                 color={COLORS.BALTIC_SEA_DARK}
                                 style={[Styles.marginRight8]} />
                         )
                     }
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                        {section.title}
+                    <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, (type == 1) ? [Styles.fontSize12] : Styles.fontSize14]}>
+                        {(type == 1) ? section : section.title}
                     </Text>
                 </View>
                 <Icon name={'arrow'}
-                    size={CONSTANTS.Width16}
+                    size={(type == 1) ? CONSTANTS.Width24 : CONSTANTS.Width16}
                     color={COLORS.BALTIC_SEA_DARK}
                     style={[is_active ? Styles.transForm90 : Styles.transForm270]} />
             </TouchableOpacity>
@@ -362,18 +397,18 @@ export default function CourseDetails() {
                                     type={3}
                                     item={item}
                                     isActive={index == courseInfoSubTypeIndex}
-                                    onPress={() => setCourseInfoSubTypeIndex(index)} />
+                                    onPress={() => _handleTabSelection(index)} />
                             )
                         })
                     }
                 </View>
 
                 {
-                    courseInfoSubTypeIndex == 0 ? (
+                    (courseInfoSubTypeIndex == 0) ? (
                         <Fragment>
                             <View style={[Styles.marginBottom16]}>
                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>
-                                    Your resource
+                                    Your module
                                 </Text>
                             </View>
 
@@ -454,7 +489,24 @@ export default function CourseDetails() {
                                     )
                                 }} />
                         </Fragment>
-                    ) : courseInfoSubTypeIndex == 1 ? (
+                    ) : (courseInfoSubTypeIndex == 1) ? (
+                        <Fragment>
+                            <FlatList data={PRODUCT_DATA}
+                                bounces={false}
+                                overScrollMode={'never'}
+                                keyboardShouldPersistTaps={'always'}
+                                numColumns={1}
+                                showsVerticalScrollIndicator={false}
+                                key={'-'}
+                                keyExtractor={(item, index) => `key_${index}`}
+                                renderItem={({ item, index }) => {
+                                    return (
+                                        <ProductCard data={item} />
+                                    )
+                                }} />
+
+                        </Fragment>
+                    ) : (courseInfoSubTypeIndex == 2) ? (
                         <Fragment>
                             <FlatList data={downloads}
                                 bounces={false}
@@ -521,7 +573,7 @@ export default function CourseDetails() {
                         <Fragment>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _shareCourse()}
-                                style={[Styles.row, Styles.alignItemsCenter]}>
+                                style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom8]}>
                                 <Icon name={'share'}
                                     size={CONSTANTS.Width16}
                                     color={COLORS.BALTIC_SEA_DARK}
@@ -531,6 +583,42 @@ export default function CourseDetails() {
                                     Share this course
                                 </Text>
                             </TouchableOpacity>
+                            <Accordion activeSections={activeSection}
+                                sections={SECTION_DATA}
+                                touchableComponent={View}
+                                renderHeader={(section, index, is_active) =>
+                                    RenderHeader(section, index, is_active, 2)
+                                }
+                                onChange={_updateAccordion}
+                                renderContent={(section, index, is_active) => index == 0 ? (
+                                    <View style={[Styles.paddingVertical16]}>
+                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
+                                            <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48, Styles.textAlignVerticalCenter]}
+                                                placeholder={'Description of what is done here'}
+                                                value={notesValue}
+                                                ref={notesRef}
+                                                returnKeyType={'done'}
+                                                // multiline={true}
+                                                // numberOfLines={4}
+                                                selectionColor={COLORS.PLATINUM}
+                                                placeholderTextColor={COLORS.BOULDER}
+                                                cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                                                // onFocus={() => setIsNotesFocused(true)}
+                                                // onBlur={() => setIsNotesFocused(false)}
+                                                onSubmitEditing={() => notesRef.current.blur()}
+                                                onChangeText={(val) => setNotesValue(val)} />
+
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => _handleSaveNote()}>
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLogoBlue]}>
+                                                    Save
+                                                </Text>
+                                            </TouchableOpacity>
+                                        </View>
+                                    </View>
+                                ) : (
+                                    <AnnouncementsSection />
+                                )} />
                         </Fragment>
                     )
                 }
@@ -657,7 +745,7 @@ export default function CourseDetails() {
                                             backgroundColor={COLORS.RHINO}
                                             style={Styles.marginRight8} />
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                            5 resources remining
+                                            5 modules remining
                                         </Text>
                                     </View>
                                 </View>
@@ -667,11 +755,11 @@ export default function CourseDetails() {
 
                     {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
 
-                    <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
+                    <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
                         {
                             !fullScreenEnabled && (
                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                                    Introduction to Jotun products
+                                    Introduction to Products
                                 </Text>
                             )
                         }
@@ -691,44 +779,53 @@ export default function CourseDetails() {
 
                         {
                             !fullScreenEnabled && (
-                                <Accordion activeSections={activeSection}
-                                    sections={SECTION_DATA}
+                                <Accordion
+                                    activeSections={showCourseInfo}
+                                    sections={[`Course information's`]}
                                     touchableComponent={View}
-                                    renderHeader={RenderHeader}
-                                    onChange={_updateAccordion}
-                                    renderContent={(section, index, is_active) => index == 0 ? (
-                                        <CourseSection />
-                                    ) : index == 1 ? (
-                                        <View style={[Styles.paddingVertical16]}>
-                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
-                                                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48, Styles.textAlignVerticalCenter]}
-                                                    placeholder={'Description of what is done here'}
-                                                    value={notesValue}
-                                                    ref={notesRef}
-                                                    returnKeyType={'done'}
-                                                    // multiline={true}
-                                                    // numberOfLines={4}
-                                                    selectionColor={COLORS.PLATINUM}
-                                                    placeholderTextColor={COLORS.BOULDER}
-                                                    cursorColor={COLORS.DARK_JUNGLE_GREEN}
-                                                    // onFocus={() => setIsNotesFocused(true)}
-                                                    // onBlur={() => setIsNotesFocused(false)}
-                                                    onSubmitEditing={() => notesRef.current.blur()}
-                                                    onChangeText={(val) => setNotesValue(val)} />
+                                    renderHeader={(section, index, is_active) =>
+                                        RenderHeader(section, index, is_active, 1)
+                                    }
+                                    onChange={_handleCourseInfo}
+                                    renderContent={(section, index, is_active) => (
+                                        <View style={[Styles.backgroundColorRoseWhite, Styles.borderBottomRightRadius8, Styles.borderBottomLeftRadius8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                                            <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorIridium]}>
+                                                Created by {''}
+                                                <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorLogoBlue]}>
+                                                    Jotun admin
+                                                </Text>
+                                            </Text>
 
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={() => _handleSaveNote()}>
-                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLogoBlue]}>
-                                                        Save
+                                            <View style={[Styles.marginTop12]}>
+
+                                                {/* updated date */}
+                                                <View style={[Styles.row]}>
+                                                    <Icon name={'clock-thin'}
+                                                        size={CONSTANTS.Width12}
+                                                        color={COLORS.BALTIC_SEA} />
+                                                    <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey, Styles.marginLeft8]}>
+                                                        Last updated on 29 Nov 2023
                                                     </Text>
-                                                </TouchableOpacity>
+                                                </View>
+
+                                                {/* language */}
+                                                <View style={[Styles.row, Styles.marginTop12]}>
+                                                    <Icon name={'globe'}
+                                                        size={CONSTANTS.Width12}
+                                                        color={COLORS.BALTIC_SEA} />
+                                                    <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey, Styles.marginLeft8]}>
+                                                        English
+                                                    </Text>
+                                                </View>
+
                                             </View>
+
                                         </View>
-                                    ) : (
-                                        <AnnouncementsSection />
                                     )} />
                             )
                         }
+                        {/* course section */}
+                        <CourseSection />
                     </View>
                 </ScrollView>
             </KeyboardAvoidingView>

@@ -13,7 +13,7 @@ import Orientation from 'react-native-orientation-locker';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-
+import { HeaderBackground } from "@react-navigation/elements";
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -113,8 +113,7 @@ export default function Home() {
         <SafeAreaView style={[Styles.flexOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>
 
             <Statusbar barStyle={'light-content'}
-                backgroundColor={'transparent'}
-                translucent={true} />
+                backgroundColor={'transparent'}/>
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -262,7 +261,7 @@ export default function Home() {
                             type={1} />
                     </View>
 
-                    <SectionTitle leftLabel={'Upskill yourself'}
+                    <SectionTitle leftLabel={'Training yourself'}
                         rightLabel={'See all'}
                         sectionStyle={[Styles.paddingHorizontal16]}
                         onPressRightLabel={_handleSeeAllUpSkill} />

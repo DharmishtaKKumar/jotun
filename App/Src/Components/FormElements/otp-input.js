@@ -134,7 +134,7 @@ export default function OTPInput(props) {
                 returnKeyType={'done'}
                 allowFontScaling={false}
                 maxLength={props.maxLength}
-                style={[Styles.Width32, { color: 'transparent' }]}
+                style={[Styles.Width32, Styles.position, { color: 'transparent' }]}
                 onSubmitEditing={() => setSelected(null)} selectionColor={COLORS.PLATINUM}
                 placeholderTextColor={COLORS.BOULDER}
                 cursorColor={COLORS.DARK_JUNGLE_GREEN}

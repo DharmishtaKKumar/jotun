@@ -214,6 +214,9 @@ export default StyleSheet.create({
 
 
 	// font size
+	fontSize8: {
+		fontSize: CONSTANTS.Width8
+	},
 	fontSize9: {
 		fontSize: CONSTANTS.Width9
 	},
@@ -556,6 +559,9 @@ export default StyleSheet.create({
 	colorThunder: {
 		color: COLOURS.THUNDER
 	},
+	colorDune:{
+		color:COLOURS.DUNE
+	},
 
 
 	// background Color
@@ -643,7 +649,7 @@ export default StyleSheet.create({
 	backgroundTransparent: {
 		backgroundColor: 'transparent'
 	},
-	backgroundRoseWhite: {
+	backgroundColorRoseWhite: {
 		backgroundColor: COLOURS.ROSE_WHITE
 	},
 	backgroundColorSilver: {
@@ -688,7 +694,12 @@ export default StyleSheet.create({
 	backgroundColorSnowDrift: {
 		backgroundColor: COLOURS.SNOW_DRIFT
 	},
-
+	backgroundColorVistaWhite: {
+		backgroundColor: COLOURS.VISTA_WHITE
+	},
+	backgroundColorWhiteRock:{
+		backgroundColor:COLOURS.WHITE_ROCK
+	},
 	//margin 
 	margin2: {
 		margin: CONSTANTS.Width2
@@ -1593,6 +1604,9 @@ export default StyleSheet.create({
 	Width59: {
 		width: CONSTANTS.Width59
 	},
+	Width64: {
+		width: CONSTANTS.Width64
+	},
 	Width65: {
 		width: CONSTANTS.Width65
 	},
@@ -1601,6 +1615,9 @@ export default StyleSheet.create({
 	},
 	Width78: {
 		width: CONSTANTS.Width78
+	},
+	Width80: {
+		width: CONSTANTS.Width80
 	},
 	Width84: {
 		width: CONSTANTS.Width84
@@ -1938,6 +1955,9 @@ export default StyleSheet.create({
 	},
 	height84: {
 		height: CONSTANTS.Width84
+	},
+	height88:{
+		height: CONSTANTS.Width88
 	},
 	height90: {
 		height: CONSTANTS.Width90

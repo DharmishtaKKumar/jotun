@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Fragment, useMemo } from "react";
 import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -14,21 +14,22 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { QuizCard, ResourcesCard, VideoCard } from "../../Components/Cards";
+import { CouponCard, QuizCard, ResourcesCard, VideoCard } from "../../Components/Cards";
 import { CustomNavigation, Tab } from "../../Components/Other";
 import { Dropdown } from "../../Components/DropDown";
 import { LearnFilterModal } from "../../Components/Modal";
 import { SearchInput } from "../../Components/FormElements";
 
 const UP_SKILL_TYPES = [
-    'Resources',
+    'Courses',
     'Quiz',
     'Videos'
 ];
 
 const RESOURCES_SUB_TYPES = [
-    'Jotun products',
-    'New skills',
+    'Products',
+    'Skills & Services',
+    'Tracking'
 ];
 
 const RESOURCES_DATA = [
@@ -95,6 +96,52 @@ const VIDEOS_DATA = [
     },
 ];
 
+
+// training data
+const TRAINING_DATA = [
+    {
+        id: 1,
+        icon: 'book',
+        title: 'No of course complete',
+        count: '3',
+        status: 'courses completed',
+        navigation: 'course_status'
+    },
+    {
+        id: 2,
+        icon: 'up-skill',
+        title: 'On going courses',
+        count: '1',
+        status: '1 course in progress ',
+        navigation: 'on_going_course_status'
+    },
+    {
+        id: 3,
+        icon: 'cup',
+        title: 'Quiz completed',
+        count: '3',
+        status: 'quizzes played',
+        navigation: 'quiz_status'
+    },
+    {
+        id: 4,
+        icon: 'video-watch',
+        title: 'Videos watched',
+        count: '2',
+        status: 'Videos watched',
+        navigation: 'video_watched_status'
+    },
+    {
+        id: 5,
+        icon: 'flash',
+        title: 'Flash quiz taken',
+        count: '3',
+        status: 'flash quizzes played',
+        navigation: 'flash_quiz_status'
+    },
+];
+
+
 export default function Learn(props) {
 
     // useSafeAreaInsets variable
@@ -107,7 +154,7 @@ export default function Learn(props) {
     // useState variables
     const [resourceTypeVisible, setResourceTypeVisible] = useState(false);
     const [selectedTypeIndex, setSelectedTypeIndex] = useState(0);
-    const [selectedResourceSubTypeIndex, setSelectedResourceSubTypeIndex] = useState(0);
+    const [selectedResourceSubType, setSelectedResourceSubType] = useState(0);
     const [resourceData, setResourceData] = useState(RESOURCES_DATA);
     const [videosData, setVideosData] = useState(VIDEOS_DATA);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
@@ -115,7 +162,6 @@ export default function Learn(props) {
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             let nav_params = props.route?.params;
-            console.log('nav_params |', nav_params);
             if (nav_params != undefined) {
                 if (nav_params.tab != null) {
                     setSelectedTypeIndex(nav_params.tab);
@@ -133,9 +179,8 @@ export default function Learn(props) {
 
     // Function - handling dropdown
     const _selectUpSkillType = (type) => {
-        let index = UP_SKILL_TYPES.findIndex(item => item == type);
-        if (index != -1) {
-            setSelectedTypeIndex(index);
+        if (type != null) {
+            setSelectedTypeIndex(type);
         }
         _handleDropdown(false);
     }
@@ -147,7 +192,7 @@ export default function Learn(props) {
 
     // handling resource sub type selection
     const _handleResourceSubType = (index) => {
-        setSelectedResourceSubTypeIndex(index);
+        setSelectedResourceSubType(index);
     }
 
     // Function - handling resource card
@@ -184,6 +229,64 @@ export default function Learn(props) {
         navigation.navigate('search');
     }
 
+    // Function - handle navigation
+    function _handleNavigation(data) {
+        navigation.navigate(data);
+    }
+
+    // Function - handle 
+    function _handleMyPoints() {
+        navigation.navigate('my-points')
+    }
+
+    // Function - training tracking use memo 
+    const TrainingTracking = (tt_props) = useMemo(() => {
+        return MemoizedTrainingTracking;
+    }, []);
+
+
+    // INLINE COMPONENT - TRAINING TRACKING
+    function MemoizedTrainingTracking(tt_props) {
+        return (
+            <FlatList data={tt_props.data}
+                bounces={false}
+                horizontal={false}
+                overScrollMode={'never'}
+                showsHorizontalScrollIndicator={false}
+                keyExtractor={(item, index) => `key_${index}`}
+                renderItem={({ item, index }) => {
+                    return (
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => { _handleNavigation(item.navigation) }}
+                            style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.paddingLeft8, Styles.paddingTop12, Styles.paddingBottom9, Styles.paddingRight16, Styles.marginBottom8]}>
+                            <Icon name={item.icon}
+                                size={CONSTANTS.Width24}
+                                color={COLORS.DARK_JUNGLE_GREEN} />
+
+                            <View style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginLeft16]}>
+                                <View >
+                                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorPurplyBlue]}>
+                                        {item.title}
+                                    </Text>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorLogoRed, Styles.paddingTop4]}>
+                                        {item.count}{' '}
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey]}>
+                                            {item.status}
+                                        </Text>
+                                    </Text>
+                                </View>
+                                <Icon name={'arrow'}
+                                    size={CONSTANTS.Width16}
+                                    color={COLORS.DARK_JUNGLE_GREEN}
+                                    style={[Styles.transForm180]} />
+                            </View>
+                        </TouchableOpacity>
+                    );
+                }
+                } />
+        )
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
@@ -193,7 +296,7 @@ export default function Learn(props) {
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
 
-            <CustomNavigation title={'Upskill yourself'} />
+            <CustomNavigation title={'Train yourself'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -204,7 +307,7 @@ export default function Learn(props) {
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorPrimary, Styles.paddingTop2, Styles.paddingBottom2]}>
                     <View style={[Styles.width280]}>
                         <SearchInput type={2}
-                            placeholder={'Search for resources, mcq quiz'}
+                            placeholder={'Search for courses, mcq quiz'}
                             value={''}
                             editable={false}
                             onPress={_handleSearch} />
@@ -238,83 +341,104 @@ export default function Learn(props) {
                     <Dropdown visible={resourceTypeVisible}
                         options={UP_SKILL_TYPES}
                         defaultIndex={selectedTypeIndex}
-                        dropdownTextStyle={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlackCow]}
-                        dropdownTextHighlightStyle={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorMidNight]}
+                        dropdownTextStyle={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}
+                        dropdownTextHighlightStyle={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorBoulder]}
                         onSelect={_selectUpSkillType} />
 
                     {
-                        selectedTypeIndex == 0 ? (
-                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom24, Styles.flexWrap]}>
-                                {
-                                    RESOURCES_SUB_TYPES.map((item, index) => {
-                                        return (
-                                            <Tab key={index}
-                                                type={3}
-                                                item={item}
-                                                isActive={index == selectedResourceSubTypeIndex}
-                                                chipStyle={index == selectedResourceSubTypeIndex == false && [{ paddingHorizontal: 0 }]}
-                                                onPress={() => _handleResourceSubType(index)} />
-                                        )
-                                    })
-                                }
+                        (selectedTypeIndex == 0) ? (
+                            <View style={[Styles.row, Styles.alignContentCenter, Styles.spaceBetween, Styles.marginBottom24,]}>
+                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.flexWrap]}>
+                                    {
+                                        RESOURCES_SUB_TYPES.map((item, index) => {
+                                            return (
+                                                <Tab key={index}
+                                                    type={3}
+                                                    item={item}
+                                                    isActive={index == selectedResourceSubType}
+                                                    // chipStyle={index == selectedResourceSubType == false && [{ paddingHorizontal: 0 }]}
+                                                    onPress={() => _handleResourceSubType(index)} />
+                                            )
+                                        })
+                                    }
+                                </View>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={_handleMyPoints}>
+                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.paddingTop8]}>
+                                        My points
+                                    </Text>
+                                </TouchableOpacity>
+
                             </View>
+
                         ) : <View style={[Styles.marginBottom8]} />
                     }
 
                     {
-                        selectedTypeIndex == 0 ? (
-                            <FlatList data={resourceData}
-                                bounces={false}
-                                overScrollMode={'never'}
-                                keyboardShouldPersistTaps={'always'}
-                                numColumns={2}
-                                showsVerticalScrollIndicator={false}
-                                key={'_'}
-                                keyExtractor={(item, index) => `key_${index}`}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
-                                            <ResourcesCard data={item}
-                                                onPressFavorite={() => _toggleFavorite(1, !item.is_favorite, index)}
-                                                onPress={_handleResourceCard} />
-                                        </View>
-                                    )
-                                }} />
-                        ) : selectedTypeIndex == 1 ? (
-                            <FlatList data={[1, 2, 3, 4, 5]}
-                                bounces={false}
-                                overScrollMode={'never'}
-                                keyboardShouldPersistTaps={'always'}
-                                numColumns={1}
-                                showsVerticalScrollIndicator={false}
-                                key={'-'}
-                                keyExtractor={(item, i) => `key-${i}`}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <View style={[Styles.marginBottom12]}>
-                                            <QuizCard onPlay={_handlePlay} />
-                                        </View>
-                                    )
-                                }} />
-                        ) : (
-                            <FlatList data={videosData}
-                                bounces={false}
-                                overScrollMode={'never'}
-                                keyboardShouldPersistTaps={'always'}
-                                numColumns={1}
-                                showsVerticalScrollIndicator={false}
-                                key={'_-'}
-                                keyExtractor={(item, index) => `key_-${index}`}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <View style={[Styles.marginBottom8]}>
-                                            <VideoCard data={item}
-                                                onPressFavorite={() => _toggleFavorite(2, !item.is_favorite, index)}
-                                                onPress={_handleVideoCard} />
-                                        </View>
-                                    )
-                                }} />
-                        )
+                        (selectedTypeIndex == 0) ?
+                            <Fragment>
+                                {
+                                    (selectedResourceSubType == 0 || selectedResourceSubType == 1) ?
+                                        <Fragment>
+                                            <FlatList data={resourceData}
+                                                bounces={false}
+                                                overScrollMode={'never'}
+                                                keyboardShouldPersistTaps={'always'}
+                                                numColumns={2}
+                                                showsVerticalScrollIndicator={false}
+                                                key={'_'}
+                                                keyExtractor={(item, index) => `key_${index}`}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
+                                                            <ResourcesCard data={item}
+                                                                onPressFavorite={() => _toggleFavorite(1, !item.is_favorite, index)}
+                                                                onPress={_handleResourceCard} />
+                                                        </View>
+                                                    )
+                                                }} />
+                                        </Fragment> :
+                                        // training tracking component 
+                                        <Fragment>
+                                            <TrainingTracking data={TRAINING_DATA} />
+                                        </Fragment>
+                                }
+                            </Fragment>
+                            : (selectedTypeIndex == 1) ? (
+                                <FlatList data={[1, 2, 3, 4, 5]}
+                                    bounces={false}
+                                    overScrollMode={'never'}
+                                    keyboardShouldPersistTaps={'always'}
+                                    numColumns={1}
+                                    showsVerticalScrollIndicator={false}
+                                    key={'-'}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <View style={[Styles.marginBottom12]}>
+                                                <QuizCard onPlay={_handlePlay} />
+                                            </View>
+                                        )
+                                    }} />
+                            ) : (
+                                <FlatList data={videosData}
+                                    bounces={false}
+                                    overScrollMode={'never'}
+                                    keyboardShouldPersistTaps={'always'}
+                                    numColumns={1}
+                                    showsVerticalScrollIndicator={false}
+                                    key={'_-'}
+                                    keyExtractor={(item, index) => `key_-${index}`}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <View style={[Styles.marginBottom8]}>
+                                                <VideoCard data={item}
+                                                    onPressFavorite={() => _toggleFavorite(2, !item.is_favorite, index)}
+                                                    onPress={_handleVideoCard} />
+                                            </View>
+                                        )
+                                    }} />
+                            )
                     }
 
                 </View>

@@ -8,9 +8,10 @@
 
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, KeyboardAvoidingView, ScrollView, Keyboard,Platform } from "react-native";
+import { View, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { SafeAreaView,useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { Service } from "../../../Service";
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -56,8 +57,9 @@ export default function ForgotPassword() {
         let valid = _validate();
         if (valid == true) {
             Keyboard.dismiss();
-            // setApiLoading(true);
-            navigation.navigate('verifyOtp', { flow_type: 'forgot_password' });
+            setApiLoading(true);
+            // _getOtp();
+            navigation.navigate('verifyOtp', { flow_type: 'forgot_password', phone_number: phone });
         };
     };
 
@@ -69,15 +71,38 @@ export default function ForgotPassword() {
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can only be ten digits');
+            setPhoneError('Phone number can be only ten digits');
             return false;
         }
         return true;
     };
 
+    // API Function - get otp
+    async function _getOtp() {
+        let get = false;
+        let api = "auth/forget-password/otp";
+        let token = null;
+        let params = {
+            country_code: "+91",
+            mobile: phone,
+        };
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                console.log('testing api response ::=>', response);
+            } else {
+                console.log('this is error');
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne,{ paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -124,7 +149,7 @@ export default function ForgotPassword() {
                 <View style={[Styles.margin16]}>
                     <PrimaryButton type={1}
                         label={'Send Code'}
-                        loading={false}
+                        loading={apiLoading}
                         isDisabled={false}
                         onPress={_handleSendCode} />
                 </View>

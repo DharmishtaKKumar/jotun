@@ -16,7 +16,7 @@ const ALL_RESOURCES = [
     {
         id: 1,
         icon: 'bookmark',
-        label: 'currently pursuing'
+        label: 'Currently pursuing'
     },
     {
         id: 2,
@@ -28,24 +28,20 @@ const ALL_RESOURCES = [
 const PRODUCT_CATEGORIES = [
     {
         id: 1,
-        label: 'Building exterior'
+        label: 'Building - exterior'
     },
     {
         id: 2,
-        label: 'Building interior'
+        label: 'Building - interior'
     },
     {
         id: 3,
-        label: 'Floor coating'
+        label: 'Sales skills'
     },
     {
         id: 4,
-        label: 'Tank linings'
+        label: 'Shop tools'
     },
-    {
-        id: 5,
-        label: 'Mechanically resistant coatings'
-    }
 ];
 
 export default function LearnFilterModal(props) {
@@ -180,7 +176,7 @@ export default function LearnFilterModal(props) {
                                     style={[Styles.marginRight8]} />
 
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
-                                    Products Category
+                                   Category
                                 </Text>
                             </View>
                         )}

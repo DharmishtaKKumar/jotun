@@ -70,7 +70,7 @@ export default function SalesPerformance(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'My sales performance'} />
+            <CustomNavigation title={'Master Painter Performance'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

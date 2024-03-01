@@ -99,7 +99,7 @@ export default function CouponsRedemptionsListing() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Redemption request'} />
+            <CustomNavigation title={'Rewards request'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

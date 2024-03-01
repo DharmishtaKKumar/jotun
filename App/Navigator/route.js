@@ -2,12 +2,12 @@
  * File :route.js
  * Description: router file initial file of project
  * Author URI : https://evoqins.com
- * Integrations: react-native-encrypted-storage
+ * Integrations: react-native-vector-icons,@react-navigation/native,@react-navigation/stack,'@react-navigation/drawer,@react-navigation/bottom-tabs,react-native-encrypted-storage,react-native-safe-area-context,react-native-onesignal,react-native-config
  * Version:1 .1
  */
 
 import React, { useEffect } from "react";
-import { LogBox, View } from "react-native";
+import { LogBox, Platform } from "react-native";
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
@@ -15,10 +15,12 @@ import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { LogLevel, OneSignal } from 'react-native-onesignal';
+import Config from "react-native-config";
 
 // manual import
 import { TabElement } from "./Tab";
-import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings } from "../Src/Container/Other";
+import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints } from "../Src/Container/Other";
 import { CONSTANTS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
@@ -51,18 +53,19 @@ const Tab = createBottomTabNavigator();
 // Drawer navigation 
 function DrawerScreen() {
     return (
-        <Drawer.Navigator drawerContent={(props, navigation) => <DrawerContent {...props} />}
+        <Drawer.Navigator drawerContent={(props) => <DrawerContent {...props} />}
             screenOptions={{
+                headerBackground: 'red',
                 drawerStyle: {
                     width: CONSTANTS.Width310,
                     overflow: 'hidden',
                     backgroundColor: 'transparent',
                 },
-                drawerType: 'front',
-                swipeEnabled: true, // drawer swiped off
+                // drawerType: 'front',
+                // swipeEnabled: true, // drawer swiped off
             }}>
 
-            <Stack.Screen name='Tabs'
+            <Drawer.Screen name='Tabs'
                 component={Tabs}
                 options={{
                     headerShown: false,
@@ -76,6 +79,7 @@ function DrawerScreen() {
 function Tabs() {
     return (
         <Tab.Navigator backBehavior={'initialRoute'}
+            safeAreaInsets={{ bottom: 0, top: 0 }}
             screenOptions={{
                 headerShown: false,
                 tabBarShowLabel: false,
@@ -83,9 +87,15 @@ function Tabs() {
                 swipeEnabled: false,
                 tabBarVisible: false,
                 tabBarStyle: {
-                    height: CONSTANTS.Height62,
-                    paddingTop: 16,
-                    paddingBottom: 4
+                    // safeAreaInsets: {
+                    //     top: 0,
+                    //     bottom: 0,
+                    //     left: 0,
+                    //     right: 0,
+                    // },
+                    height: CONSTANTS.Width62,
+                    paddingTop: CONSTANTS.Width16,
+                    paddingBottom: CONSTANTS.Width8,
                 }
             }}>
 
@@ -134,42 +144,42 @@ function LoginStack() {
             <Stack.Screen name="login" component={Login}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
             <Stack.Screen name="verifyOtp" component={VerifyOtp}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
             <Stack.Screen name="signUp" component={SignUp}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
             <Stack.Screen name="completeProfile" component={CompleteProfile}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
             <Stack.Screen name="forgotPassword" component={ForgotPassword}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
             <Stack.Screen name="setPassword" component={SetPassword}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
         </Stack.Navigator>
@@ -184,14 +194,14 @@ function SignIn() {
             <Stack.Screen name="drawer-screen" component={DrawerScreen}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
             <Stack.Screen name="notification" component={Notification}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -199,6 +209,7 @@ function SignIn() {
                 component={NotificationDetail}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -206,6 +217,7 @@ function SignIn() {
                 component={CourseDetails}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -213,6 +225,7 @@ function SignIn() {
                 component={FlashVideo}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -220,6 +233,7 @@ function SignIn() {
                 component={Quiz}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -228,6 +242,7 @@ function SignIn() {
                 component={QuizSummary}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -235,6 +250,7 @@ function SignIn() {
                 component={Search}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -249,6 +265,7 @@ function SignIn() {
                 component={CourseStatus}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -256,6 +273,7 @@ function SignIn() {
                 component={FlashQuizStatus}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -263,6 +281,7 @@ function SignIn() {
                 component={QuizStatus}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -270,6 +289,7 @@ function SignIn() {
                 component={VideoWatchedStatus}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -277,6 +297,7 @@ function SignIn() {
                 component={OnGoingCourseStatus}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -284,6 +305,7 @@ function SignIn() {
                 component={Favorites}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -291,6 +313,16 @@ function SignIn() {
                 component={Settings}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+
+            <Stack.Screen name='my-points'
+                component={MyPoints}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -298,6 +330,7 @@ function SignIn() {
                 component={FAQ}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -305,6 +338,7 @@ function SignIn() {
                 component={FAQDetail}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -312,6 +346,7 @@ function SignIn() {
                 component={SalesPerformance}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -319,6 +354,7 @@ function SignIn() {
                 component={CouponsRedemptionsListing}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -326,6 +362,7 @@ function SignIn() {
                 component={ResetPassword}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -333,6 +370,7 @@ function SignIn() {
                 component={NewsListing}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -340,6 +378,7 @@ function SignIn() {
                 component={NewsDetail}
                 options={{
                     headerShown: false,
+                    gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
         </Stack.Navigator>
@@ -347,6 +386,16 @@ function SignIn() {
 }
 
 export default function App() {
+
+
+    // initializing onesignal
+    const _initializeOneSignal = async () => {
+        // Remove this method to stop OneSignal Debugging
+        OneSignal.Debug.setLogLevel(LogLevel.Verbose);
+
+        // OneSignal Initialization
+        OneSignal.initialize(Config.ONESIGNAL_APPID);
+    }
 
     // const insets = useSafeAreaInsets();
 
@@ -420,12 +469,17 @@ export default function App() {
             }
         };
         bootstrapAsync();
+
+
+        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
+            _initializeOneSignal();
+        }
     }, []);
 
     return (
-        <ReduxProvider store={Store}>
-            <AuthContext.Provider value={authContext}>
-                <SafeAreaProvider>
+        <SafeAreaProvider>
+            <ReduxProvider store={Store}>
+                <AuthContext.Provider value={authContext}>
                     <NavigationContainer>
                         {
                             (state.isLoading == false) &&
@@ -437,8 +491,8 @@ export default function App() {
                             )
                         }
                     </NavigationContainer>
-                </SafeAreaProvider>
-            </AuthContext.Provider>
-        </ReduxProvider>
+                </AuthContext.Provider>
+            </ReduxProvider>
+        </SafeAreaProvider>
     );
 }
