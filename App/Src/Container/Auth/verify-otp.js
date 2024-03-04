@@ -11,6 +11,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -73,12 +74,8 @@ export default function VerifyOtp(props) {
             Keyboard.dismiss();
             if (flowType == 'login') {
                 navigation.replace('signUp');
-            } else if (flowType == 'signup') {
-                // _verifySignUpOtp();
-                navigation.replace('completeProfile', { flow_type: 'signup' });
             } else {
-                // _verifyForgetPasswordOtp();
-                navigation.replace('setPassword', { flow_type: 'forgot_password' });
+                _verifyOtp();
             }
         }
     }
@@ -93,45 +90,29 @@ export default function VerifyOtp(props) {
     }
 
     //  API Function - verify sign up otp 
-    async function _verifySignUpOtp() {
+    async function _verifyOtp() {
         let get = false;
-        let api = '/auth/verify-reg-otp';
+        let api = 'auth/verify-otp';
         let token = null;
         let params = {
             country_code: '+91',
             mobile: phoneNumber,
-            otp: otp
+            otp: otp,
+            type: (flowType == 'signup') ? "SIGNUP" : "FORGET_PASSWORD"
         };
+        // console.log('params ::=>', params);
         try {
             let response = await Service(get, api, params, token);
+            // console.log('response ::=>', response);
             if (response.status_code == 200) {
-                console.log('testing api response ::=>', response);
+                temp_token = response.data.temp_token;
+                if (flowType == 'signup') {
+                    navigation.replace('completeProfile', { flow_type: 'signup', temp_token: temp_token });
+                } else {
+                    navigation.replace('setPassword', { flow_type: 'forgot_password', temp_token: temp_token });
+                }
             } else {
-                console.log('this is error');
-            };
-            setApiLoading(false);
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-            setApiLoading(false);
-        }
-    }
-
-    // API Function - verify forget-password otp 
-    async function _verifyForgetPasswordOtp() {
-        let get = false;
-        let api = 'auth/forget-password/verify-otp';
-        let token = null;
-        let params = {
-            country_code: '+91',
-            mobile: phoneNumber,
-            otp: otp
-        };
-        try {
-            let response = await Service(get, api, params, token);
-            if (response.status_code == 200) {
-                console.log('testing api response ::=>', response);
-            } else {
-                console.log('this is error');
+                Toast.show({ type: 'failure', text1: response.message });
             };
             setApiLoading(false);
         } catch (err) {
@@ -152,10 +133,11 @@ export default function VerifyOtp(props) {
         };
         try {
             let response = await Service(get, api, params, token);
+            // console.log('resend otp response ::=>', response);
             if (response.status_code == 200) {
-                console.log('testing api response ::=>', response);
+                Toast.show({ type: 'success', text1: 'OTP send on your device successfully' });
             } else {
-                console.log('this is error');
+                Toast.show({ type: 'failure', text1: response.message });
             };
             setApiLoading(false);
         } catch (err) {
@@ -211,7 +193,7 @@ export default function VerifyOtp(props) {
                 <View style={[Styles.margin16]}>
                     <PrimaryButton type={1}
                         label={'Verify code'}
-                        loading={false}
+                        loading={apiLoading}
                         isDisabled={false}
                         onPress={_handleVerifyCode} />
                 </View>

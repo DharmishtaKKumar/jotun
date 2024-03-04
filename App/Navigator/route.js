@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect } from "react";
-import { LogBox, Platform } from "react-native";
+import { LogBox, Platform, View, } from "react-native";
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
@@ -17,11 +17,12 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LogLevel, OneSignal } from 'react-native-onesignal';
 import Config from "react-native-config";
+import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 
 // manual import
 import { TabElement } from "./Tab";
 import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints } from "../Src/Container/Other";
-import { CONSTANTS } from "../Theme";
+import { Styles, CONSTANTS, COLORS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
 import { Home } from "../Src/Container/Home";
@@ -44,6 +45,54 @@ export const AuthContext = React.createContext();
 
 // unwanted logs
 LogBox.ignoreAllLogs();
+
+export const toastConfig = {
+    /*
+      Overwrite 'success' type,
+      by modifying the existing `BaseToast` component
+    */
+    success: (props) => (
+        <View>
+            {
+                props.text1 != undefined && // block to avoid unwanted toast while initiating RP SDK. https://github.com/calintamas/react-native-toast-message/issues/428
+                <View style={[Styles.row, Styles.backgroundColorToastGreen, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16]}>
+                    <BaseToast {...props}
+                        style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
+                        contentContainerStyle={[Styles.paddingHorizontal16]}
+                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.notoSansMedium]}
+                        text1NumberOfLines={10}
+                        renderTrailingIcon={() =>
+                            <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
+                                <Icon name={'close'}
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.WHITE} />
+                            </View>
+                        } />
+                </View>
+            }
+        </View>
+    ),
+    failure: (props) => (
+        <View style={[Styles.row, Styles.margin8, Styles.marginHorizontal16, Styles.borderRadius8, { minHeight: CONSTANTS.Width48 }]}>
+            <BaseToast {...props}
+                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
+                contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
+                text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.notoSansMedium]}
+                text1NumberOfLines={10}
+                renderTrailingIcon={() =>
+                    <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
+                        <Icon name={'close'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.WHITE} />
+                    </View>
+                } />
+        </View>
+    ),
+
+    null: (props) => (
+        <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16, Styles.backgroundColorToastRed]} />
+    )
+};
 
 // navigation variables
 const Stack = createStackNavigator();
@@ -404,8 +453,9 @@ export default function App() {
             dispatch({ type: 'LOGIN', token: null });
         },
         signIn: async data => {
-            user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-            dispatch({ type: 'SIGN_IN', token: user_token });
+            let auth_token = await Store.getState().Reducer.USER_TOKEN;
+            console.log('auth_token ::=>', auth_token);
+            dispatch({ type: 'SIGN_IN', token: auth_token });
         },
         signOut: async () => {
             dispatch({ type: 'SIGN_OUT', token: null });
@@ -491,6 +541,11 @@ export default function App() {
                             )
                         }
                     </NavigationContainer>
+                    <Toast position='bottom'
+                        bottomOffset={20}
+                        config={toastConfig}
+                        autoHide={true}
+                        onPress={() => Toast.hide()} />
                 </AuthContext.Provider>
             </ReduxProvider>
         </SafeAreaProvider>

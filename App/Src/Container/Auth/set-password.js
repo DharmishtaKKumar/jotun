@@ -11,6 +11,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { View, Text, KeyboardAvoidingView, ScrollView, Keyboard, FlatList, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -19,6 +20,8 @@ import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { PasswordInput } from "../../Components/FormElements";
 import { Service } from "../../../Service";
+import { Store } from "../../../Store";
+
 
 // password hint data
 const PASSWORD_HINT_DATA = [
@@ -27,7 +30,7 @@ const PASSWORD_HINT_DATA = [
 ]
 
 export default function SetPassword(props) {
-    
+
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
@@ -40,19 +43,21 @@ export default function SetPassword(props) {
 
     // useState variable
     const [flowType, setFlowType] = useState(props.route.params?.flow);
+
     const [password, setPassword] = useState('');
     const [passwordError, setPasswordError] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const [confirmPasswordError, setConfirmPasswordError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
+    const [tempToken, setTempToken] = useState(props.route.params?.temp_token);
 
     // initial set flow type
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             // The screen is focused
             setFlowType(props.route.params.flow_type);
-            console.log('type ::=>', props.route.params.flow_type);
+            // console.log('type ::=>', props.route.params.flow_type);
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount
@@ -88,9 +93,8 @@ export default function SetPassword(props) {
         if (valid == true) {
             Keyboard.dismiss();
             setApiLoading(true);
-            // _setPassword();
-            navigation.popToTop();
-            navigation.navigate('login');
+            _setPassword();
+
         };
     };
 
@@ -163,18 +167,21 @@ export default function SetPassword(props) {
     // API Function - set password
     async function _setPassword() {
         let get = false;
-        let api = "auth/set-password";
+        let api = (flowType == 'signup') ? "auth/set-password":"auth/reset-password";
         let token = null;
         let params = {
-            temp_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxMTAsImV4cGlyZSI6IjIwMjQtMDItMjAgMDk6MDg6NDMifQ._8PwFYNfcjN9Um-KpI4pcKU2jBubpVSpqQlXbkI7vrQ",
+            temp_token: tempToken,
             password: password
         };
+        // console.log('params data ::=>', params);
         try {
             let response = await Service(get, api, params, token);
+            // console.log('response setpassword::=>',response);
             if (response.status_code == 200) {
-                console.log('testing api response ::=>', response);
+                navigation.popToTop();
+                navigation.navigate('login');
             } else {
-                console.log('this is error');
+                Toast.show({ type: 'failure', text1: response.message });
             };
             setApiLoading(false);
         } catch (err) {
@@ -194,7 +201,7 @@ export default function SetPassword(props) {
                 translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                style={[Styles.flexOne,Styles.backgroundColorWhite]}>
+                style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
                 <ScrollView keyboardShouldPersistTaps={'always'}
                     bounces={false}
@@ -281,7 +288,7 @@ export default function SetPassword(props) {
                 <View style={[Styles.padding16]}>
                     <PrimaryButton type={1}
                         label={'Continue'}
-                        loading={false}
+                        loading={apiLoading}
                         isDisabled={false}
                         onPress={_handleContinue} />
                 </View>

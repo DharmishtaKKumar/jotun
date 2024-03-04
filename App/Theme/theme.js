@@ -690,6 +690,12 @@ export default StyleSheet.create({
 	backgroundColorWhiteRock: {
 		...BASE.backgroundColorWhiteRock
 	},
+	backgroundColorToastGreen:{
+		...BASE.backgroundColorToastGreen
+	},
+	backgroundColorToastRed:{
+		...BASE.backgroundColorToastRed
+	},
 
 	//margin
 	margin2: {

@@ -559,8 +559,8 @@ export default StyleSheet.create({
 	colorThunder: {
 		color: COLOURS.THUNDER
 	},
-	colorDune:{
-		color:COLOURS.DUNE
+	colorDune: {
+		color: COLOURS.DUNE
 	},
 
 
@@ -697,8 +697,14 @@ export default StyleSheet.create({
 	backgroundColorVistaWhite: {
 		backgroundColor: COLOURS.VISTA_WHITE
 	},
-	backgroundColorWhiteRock:{
-		backgroundColor:COLOURS.WHITE_ROCK
+	backgroundColorWhiteRock: {
+		backgroundColor: COLOURS.WHITE_ROCK
+	},
+	backgroundColorToastGreen: {
+		backgroundColor: COLOURS.TOAST_GREEN
+	},
+	backgroundColorToastRed: {
+		backgroundColor: COLOURS.TOAST_RED
 	},
 	//margin 
 	margin2: {
@@ -1956,7 +1962,7 @@ export default StyleSheet.create({
 	height84: {
 		height: CONSTANTS.Width84
 	},
-	height88:{
+	height88: {
 		height: CONSTANTS.Width88
 	},
 	height90: {

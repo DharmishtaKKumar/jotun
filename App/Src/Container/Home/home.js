@@ -23,6 +23,7 @@ import { QuizModal } from "../../Components/Modal";
 import { ProgressBar, SectionTitle } from "../../Components/Other";
 import { HomeBanner, MarketingBanner } from "../../Components/Banners";
 import { Store } from "../../../Store";
+import { Service } from "../../../Service";
 
 
 // marketing banners data
@@ -60,6 +61,8 @@ export default function Home() {
     useEffect(() => {
         _getQuizModalStatus();
         SplashScreen.hide(); // hide splashscreen
+        _profile();
+        _trainingTracking();
     }, [])
 
     useEffect(() => {
@@ -109,11 +112,50 @@ export default function Home() {
         }
     }
 
+    // API Function - get profile data
+    async function _profile() {
+        let get = true;
+        let api = "profile/";
+        let token = null;
+        let params = null;
+        try {
+            let response = await Service(get, api, params, token);
+            // console.log('profile data ::=>', response);
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'PROFILE', payload: response.data });
+            } else {
+                console.log('this is error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+    
+    // API Function - get training tracking data
+    async function _trainingTracking() {
+        let get = true;
+        let api = "profile/training-tracking";
+        let token = null;
+        let params = null;
+        try {
+            let response = await Service(get, api, params, token);
+            console.log('training data ::>', response);
+            if (response.status_code == 200) {
+
+            } else {
+                console.log('this is error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>
 
             <Statusbar barStyle={'light-content'}
-                backgroundColor={'transparent'}/>
+                backgroundColor={'transparent'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

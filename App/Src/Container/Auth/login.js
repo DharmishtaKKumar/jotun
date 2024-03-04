@@ -12,6 +12,8 @@ import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { Service } from "../../../Service";
+import Toast from 'react-native-toast-message';
 
 
 // manual imports
@@ -90,9 +92,7 @@ export default function Login() {
         if (valid == true) {
             setApiLoading(true);
             Keyboard.dismiss();
-            await EncryptedStorage.setItem('@REFRESH_TOKEN', 'refresh_token');
-            signIn();
-            setApiLoading(false);
+            _login();
         };
     };
 
@@ -133,8 +133,36 @@ export default function Login() {
         console.log('this is gamil login button');
     }
 
+
+    // API Function - login
+    async function _login() {
+        let get = false;
+        let api = "auth/login";
+        let params = {
+            country_code: "+91",
+            mobile: phone,
+            password: password
+        };
+        try {
+            let response = await Service(get, api, params);
+            console.log('user login response :=>', response);
+            if (response.status_code == 200) {
+                let access_token = response.data.access_token;
+                Store.dispatch({ type: 'SIGN_IN', payload: access_token });
+                signIn();
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
+
     return (
-        <SafeAreaView style={[Styles.flexGrowOne,{ paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -162,7 +190,7 @@ export default function Login() {
                         {/* phone input */}
                         <PhoneInput id={'phone'}
                             label={'Phone number*'}
-                            placeholder={'983-456-7890'}
+                            placeholder={'9834567890'}
                             value={phone}
                             focusId={focusId}
                             editable={true}
@@ -207,7 +235,7 @@ export default function Login() {
                         <View style={[Styles.marginTop57]}>
                             <PrimaryButton type={1}
                                 label={'Login'}
-                                loading={false}
+                                loading={apiLoading}
                                 isDisabled={false}
                                 onPress={_handleLogin} />
                         </View>
