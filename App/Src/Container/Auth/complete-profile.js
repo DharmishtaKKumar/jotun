@@ -185,7 +185,7 @@ export default function CompleteProfile(props) {
 
     // API Function - save user data
     async function _saveUserInfo() {
-        // console.log('temp_token ::=>', tempToken);
+        console.log('temp_token ::=>', tempToken);
         date = dateOfBirth.split("-").reverse().join("-");
         let get = false;
         let api = 'auth/register';
@@ -202,7 +202,8 @@ export default function CompleteProfile(props) {
             let response = await Service(get, api, params, token);
             console.log('api response ::=>', response);
             if (response.status_code == 200) {
-                navigation.navigate('setPassword', { flow_type: 'signup', temp_token: tempToken });
+                let temp_token = response.data.temp_token;
+                navigation.navigate('setPassword', { flow_type: 'signup', temp_token: temp_token });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };

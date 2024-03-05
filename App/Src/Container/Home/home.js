@@ -19,7 +19,7 @@ import { HeaderBackground } from "@react-navigation/elements";
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
 import { PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
-import { QuizModal } from "../../Components/Modal";
+import { QuizModal, JotunAlert } from "../../Components/Modal";
 import { ProgressBar, SectionTitle } from "../../Components/Other";
 import { HomeBanner, MarketingBanner } from "../../Components/Banners";
 import { Store } from "../../../Store";
@@ -56,13 +56,15 @@ export default function Home() {
     // useState variables
     const [quizModalVisible, setQuizModalVisible] = useState(false);
     const [bannerIndex, setBannerIndex] = useState(0);
+    const [showAlert, setShowAlert] = useState(true);
 
     // initial show quiz modal
     useEffect(() => {
-        _getQuizModalStatus();
         SplashScreen.hide(); // hide splashscreen
+        _getQuizModalStatus();
         _profile();
         _trainingTracking();
+        _getCourseComplete();
     }, [])
 
     useEffect(() => {
@@ -112,6 +114,14 @@ export default function Home() {
         }
     }
 
+    // Function - handle alert modal
+    function _handleAlertModal(status) {
+        setShowAlert(false);
+        if (status == true) {
+            navigation.navigate('quiz');
+        }
+    }
+
     // API Function - get profile data
     async function _profile() {
         let get = true;
@@ -120,8 +130,8 @@ export default function Home() {
         let params = null;
         try {
             let response = await Service(get, api, params, token);
-            // console.log('profile data ::=>', response);
             if (response.status_code == 200) {
+                console.log('profile data ::=>', response);
                 Store.dispatch({ type: 'PROFILE', payload: response.data });
             } else {
                 console.log('this is error');
@@ -131,7 +141,7 @@ export default function Home() {
         }
     }
 
-    
+
     // API Function - get training tracking data
     async function _trainingTracking() {
         let get = true;
@@ -151,6 +161,24 @@ export default function Home() {
         }
     }
 
+    // API Function - get course complete data
+    async function _getCourseComplete() {
+        let get = true;
+        let api = "profile/training-tracking/course-complete";
+        let token = null;
+        let params = null;
+        try {
+            let response = await Service(get, api, params, token);
+            console.log('completed course ::>', response);
+            if (response.status_code == 200) {
+
+            } else {
+                console.log('this is error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
     return (
         <SafeAreaView style={[Styles.flexOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>
 
@@ -329,9 +357,18 @@ export default function Home() {
             </ScrollView>
 
             {
-                quizModalVisible == true && (
+                (false) && (
                     <QuizModal show={quizModalVisible}
                         onClose={_handleQuizModal} />
+                )
+            }
+
+            {/* jotun alert modal */}
+            {
+                (showAlert == true) && (
+                    <JotunAlert show={showAlert}
+                        type={1}
+                        onClose={_handleAlertModal} />
                 )
             }
         </SafeAreaView>

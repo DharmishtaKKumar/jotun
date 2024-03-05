@@ -359,7 +359,7 @@ export default function CourseDetails() {
     }
 
     // INLINE COMPONENT - accordion header
-    const RenderHeader = (section, index, is_active, type) => {
+    const RenderHeader = React.useCallback((section, index, is_active, type) => {
         return (
             <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, (type == 1) ? [Styles.padding16, Styles.backgroundColorRoseWhite, (is_active) ? [Styles.borderTopRightRadius8, Styles.borderTopLeftRadius8] : Styles.borderRadius8] : (type == 1 && is_active == false) ? [Styles.borderRadius8] : [Styles.paddingVertical8]]}
                 activeOpacity={CONSTANTS.activeOpacity}
@@ -383,7 +383,7 @@ export default function CourseDetails() {
                     style={[is_active ? Styles.transForm90 : Styles.transForm270]} />
             </TouchableOpacity>
         )
-    }
+    }, []);
 
     // INLINE COMPONENT - Course information section in accordion
     function CourseSection() {
@@ -570,7 +570,7 @@ export default function CourseDetails() {
                                 }} />
                         </Fragment>
                     ) : (
-                        <Fragment>
+                        <View>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _shareCourse()}
                                 style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom8]}>
@@ -587,39 +587,16 @@ export default function CourseDetails() {
                                 sections={SECTION_DATA}
                                 touchableComponent={View}
                                 renderHeader={(section, index, is_active) =>
+                                    // console.log('header render')
                                     RenderHeader(section, index, is_active, 2)
                                 }
                                 onChange={_updateAccordion}
                                 renderContent={(section, index, is_active) => index == 0 ? (
-                                    <View style={[Styles.paddingVertical16]}>
-                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
-                                            <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48, Styles.textAlignVerticalCenter]}
-                                                placeholder={'Description of what is done here'}
-                                                value={notesValue}
-                                                ref={notesRef}
-                                                returnKeyType={'done'}
-                                                // multiline={true}
-                                                // numberOfLines={4}
-                                                selectionColor={COLORS.PLATINUM}
-                                                placeholderTextColor={COLORS.BOULDER}
-                                                cursorColor={COLORS.DARK_JUNGLE_GREEN}
-                                                // onFocus={() => setIsNotesFocused(true)}
-                                                // onBlur={() => setIsNotesFocused(false)}
-                                                onSubmitEditing={() => notesRef.current.blur()}
-                                                onChangeText={(val) => setNotesValue(val)} />
-
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={() => _handleSaveNote()}>
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLogoBlue]}>
-                                                    Save
-                                                </Text>
-                                            </TouchableOpacity>
-                                        </View>
-                                    </View>
+                                   <NotesSection/>
                                 ) : (
                                     <AnnouncementsSection />
                                 )} />
-                        </Fragment>
+                        </View>
                     )
                 }
             </View>

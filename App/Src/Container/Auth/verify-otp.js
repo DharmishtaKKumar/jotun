@@ -37,7 +37,11 @@ export default function VerifyOtp(props) {
     const [phoneNumber, setPhoneNumber] = useState(props.route.params.phone_number);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
+    const [second, setSecond] = useState(0);
     const [apiLoading, setApiLoading] = useState(false);
+
+
+
 
 
 
@@ -52,6 +56,14 @@ export default function VerifyOtp(props) {
         return unsubscribe;
 
     }, [navigation]);
+
+
+    // Set timer
+    useEffect(() => {
+        if (second > 0) {
+            setTimeout(() => setSecond(second - 1), 1000);
+        }
+    }, [second]);
 
     // Function - handle update OTP
     const _handleUpdateOtp = (status, data) => {
@@ -105,7 +117,7 @@ export default function VerifyOtp(props) {
             let response = await Service(get, api, params, token);
             // console.log('response ::=>', response);
             if (response.status_code == 200) {
-                temp_token = response.data.temp_token;
+                let temp_token = response.data.temp_token;
                 if (flowType == 'signup') {
                     navigation.replace('completeProfile', { flow_type: 'signup', temp_token: temp_token });
                 } else {
@@ -123,6 +135,7 @@ export default function VerifyOtp(props) {
 
     // API Function - resend otp 
     async function _handleResendOtp() {
+        setSecond(30); // set time 
         let get = false;
         let api = 'auth/get-reg-otp';
         let token = null;
@@ -178,11 +191,13 @@ export default function VerifyOtp(props) {
                         </View>
 
                         {/* resend otp button */}
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} onPress={_handleResendOtp} >
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} onPress={_handleResendOtp}
+                            disabled={second > 0}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                                 Don’t receive the OTP?{' '}
-                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine]}>
-                                    Resend now
+
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, (second != 0) ? [Styles.colorDarkJungleGreen] : [Styles.colorLogoRed, Styles.underLine]]}>
+                                    {(second == 0) ? "Resend now" : (second > 1) ? second + ' seconds' : second + ' second'}
                                 </Text>
                             </Text>
                         </TouchableOpacity>

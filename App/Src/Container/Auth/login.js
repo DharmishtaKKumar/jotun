@@ -120,11 +120,15 @@ export default function Login() {
 
     // Function - handle forgot password
     function _handleForgotPassword() {
+        setPhone('');
+        setPassword('');
         navigation.navigate('forgotPassword');
     }
 
     // Function - handle register user
     function _handleRegister() {
+        setPhone('');
+        setPassword('');
         navigation.navigate('signUp');
     }
 
@@ -149,6 +153,7 @@ export default function Login() {
             if (response.status_code == 200) {
                 let access_token = response.data.access_token;
                 Store.dispatch({ type: 'SIGN_IN', payload: access_token });
+                await EncryptedStorage.setItem('@REFRESH_TOKEN',access_token);
                 signIn();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

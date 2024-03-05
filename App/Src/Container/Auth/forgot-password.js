@@ -90,6 +90,7 @@ export default function ForgotPassword() {
             let response = await Service(get, api, params, token);
             // console.log('get otp data ::=>', response);
             if (response.status_code == 200) {
+                setPhone('');
                 navigation.navigate('verifyOtp', { flow_type: 'forgot_password', phone_number: phone });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

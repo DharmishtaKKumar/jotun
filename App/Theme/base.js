@@ -1797,6 +1797,9 @@ export default StyleSheet.create({
 	width281: {
 		width: CONSTANTS.Width281
 	},
+	width286: {
+		width: CONSTANTS.Width286
+	},
 	width283: {
 		width: CONSTANTS.Width283
 	},
@@ -2031,6 +2034,9 @@ export default StyleSheet.create({
 	height158: {
 		height: CONSTANTS.Width158
 	},
+	height159: {
+		height: CONSTANTS.Width159
+	},
 	height171: {
 		height: CONSTANTS.Width171
 	},
@@ -2183,6 +2189,9 @@ export default StyleSheet.create({
 	},
 	paddingHorizontal20: {
 		paddingHorizontal: CONSTANTS.Width20
+	},
+	paddingHorizontal21: {
+		paddingHorizontal: CONSTANTS.Width21
 	},
 	paddingHorizontal24: {
 		paddingHorizontal: CONSTANTS.Width24

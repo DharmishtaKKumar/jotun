@@ -512,6 +512,7 @@ export default function App() {
                 if (user_token == null) {
                     dispatch({ type: 'LOGIN', token: null });
                 } else {
+                    Store.dispatch({ type: 'SIGN_IN', payload: user_token });
                     dispatch({ type: 'SIGN_IN', token: user_token });
                 }
             } catch (error) {
@@ -535,6 +536,7 @@ export default function App() {
                             (state.isLoading == false) &&
                             (
                                 (state.userToken == null) ?
+                                    // <SignIn />
                                     <LoginStack />
                                     :
                                     <SignIn />
