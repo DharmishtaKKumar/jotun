@@ -7,10 +7,11 @@
  */
 
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Text, View, ScrollView, FlatList, ImageBackground, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { Service } from "../../../Service";
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
@@ -79,7 +80,6 @@ export default function MyPoints() {
         navigation.navigate('coupons-redemptions');
     }
 
-
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
@@ -104,13 +104,13 @@ export default function MyPoints() {
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, { marginTop: -32 }]}>
 
                     {/* title */}
-                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen,Styles.marginBottom24,Styles.marginTop2]}>
+                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.marginBottom24, Styles.marginTop2]}>
                         Rewards
                     </Text>
 
                     <ImageBackground source={require('../../../Assets/images/profile-bg.png')}
                         // resizeMode="contain"
-                        style={[Styles.width328,Styles.paddingHorizontal24, Styles.paddingVertical16]}
+                        style={[Styles.width328, Styles.paddingHorizontal24, Styles.paddingVertical16]}
                         imageStyle={[Styles.borderRadius16]} >
 
                         <View style={[Styles.center, Styles.marginTop19]}>
@@ -133,7 +133,7 @@ export default function MyPoints() {
                         </View>
 
                         {/* achievements  */}
-                        <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween,Styles.paddingHorizontal14,Styles.paddingTop13,Styles.paddingBottom16]}>
+                        <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal14, Styles.paddingTop13, Styles.paddingBottom16]}>
                             {
                                 ACHIEVEMENTS_DATA.map((item, index) => {
                                     return (
@@ -162,7 +162,7 @@ export default function MyPoints() {
                             label={'Redeem points'}
                             loading={false}
                             buttonStyle={[Styles.height40]}
-                            buttonTextStyle={[Styles.fontSize16,Styles.lineHeight16]}
+                            buttonTextStyle={[Styles.fontSize16, Styles.lineHeight16]}
                             onPress={_handleRedeem} />
                     </ImageBackground>
 

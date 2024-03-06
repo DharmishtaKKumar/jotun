@@ -31,7 +31,7 @@ var Service = async function (isGet, api, params, auth_token) {
                     return (response.data)
                 })
                 .catch(function (error) {
-                    // console.log('api error ::=>', error);
+                    console.log('api error ::=>', error);
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {
@@ -65,18 +65,19 @@ var Service = async function (isGet, api, params, auth_token) {
                 });
         } else {  // post methods
             return await await axios.post(API_URL, params, {
+                
                 headers: {
                     'Authorization': "Bearer " + auth_token,
                     'Content-Type': 'application/json',
                 }
             })
                 .then(function (response) {
-                    // console.log('api response ::=>', response);
+                    console.log('api response ::=>', response);
                     return (response.data);
 
                 }).catch(function (error) {
-
-                    // console.log('auth_token >>', error);
+                    console.log('API_URL, params ::=>',API_URL, params,auth_token);
+                    console.log('auth_token >>', error);
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {

@@ -19,6 +19,7 @@ import { CustomNavigation, Tab } from "../../Components/Other";
 import { Dropdown } from "../../Components/DropDown";
 import { LearnFilterModal } from "../../Components/Modal";
 import { SearchInput } from "../../Components/FormElements";
+import { Service } from "../../../Service";
 
 const UP_SKILL_TYPES = [
     'Courses',
@@ -103,7 +104,7 @@ const TRAINING_DATA = [
         id: 1,
         icon: 'book',
         title: 'No of course complete',
-        count: '3',
+        count: 0,
         status: 'courses completed',
         navigation: 'course_status'
     },
@@ -111,15 +112,15 @@ const TRAINING_DATA = [
         id: 2,
         icon: 'up-skill',
         title: 'On going courses',
-        count: '1',
-        status: '1 course in progress ',
+        count: 0,
+        status: 'course in progress ',
         navigation: 'on_going_course_status'
     },
     {
         id: 3,
         icon: 'cup',
         title: 'Quiz completed',
-        count: '3',
+        count: 0,
         status: 'quizzes played',
         navigation: 'quiz_status'
     },
@@ -127,7 +128,7 @@ const TRAINING_DATA = [
         id: 4,
         icon: 'video-watch',
         title: 'Videos watched',
-        count: '2',
+        count: 0,
         status: 'Videos watched',
         navigation: 'video_watched_status'
     },
@@ -135,7 +136,7 @@ const TRAINING_DATA = [
         id: 5,
         icon: 'flash',
         title: 'Flash quiz taken',
-        count: '3',
+        count: 0,
         status: 'flash quizzes played',
         navigation: 'flash_quiz_status'
     },
@@ -158,9 +159,12 @@ export default function Learn(props) {
     const [resourceData, setResourceData] = useState(RESOURCES_DATA);
     const [videosData, setVideosData] = useState(VIDEOS_DATA);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
+    const [trainingData, setTrainingData] = useState([]);
+
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
+            _trainingTracking();
             let nav_params = props.route?.params;
             if (nav_params != undefined) {
                 if (nav_params.tab != null) {
@@ -237,6 +241,28 @@ export default function Learn(props) {
     // Function - handle 
     function _handleMyPoints() {
         navigation.navigate('my-points')
+    }
+
+
+    // API Function - get training tracking data
+    async function _trainingTracking() {
+        let get = true;
+        let api = "training/tracking";
+        let token = null;
+        let params = null;
+        try {
+            let response = await Service(get, api, params, token);
+            console.log('training data ::>', JSON.stringify(response));
+            if (response.status_code == 200) {
+                let training_data = response.data;
+                Object.entries(training_data).map((key, value) => TRAINING_DATA[value].count = key[1]);
+                setTrainingData(TRAINING_DATA);
+            } else {
+                setTrainingData(TRAINING_DATA);
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
     }
 
     // Function - training tracking use memo 
@@ -400,8 +426,17 @@ export default function Learn(props) {
                                         </Fragment> :
                                         // training tracking component 
                                         <Fragment>
-                                            <TrainingTracking data={TRAINING_DATA} />
+                                            <TrainingTracking data={trainingData} />
+                                            {/* <TrainingTracking
+                                                icon={'book'}
+                                                title={'No of course complete'}
+                                                count={0}
+                                                status={'courses completed'}
+                                                navigation={}  /> */}
                                         </Fragment>
+
+
+
                                 }
                             </Fragment>
                             : (selectedTypeIndex == 1) ? (

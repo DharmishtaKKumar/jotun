@@ -2,7 +2,8 @@
  * File :Home.js
  * Description:home screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native,react-native-orientation-locker,react-native-encrypted-storage,react-native-splash-screen,react-native-safe-area-context
+ * Integrations: @react-navigation/native,react-native-orientation-locker,react-native-encrypted-storage,
+ *               react-native-splash-screen,react-native-safe-area-context,@react-native-community/netinfo
  * Version:1.1
  */
 
@@ -13,7 +14,7 @@ import Orientation from 'react-native-orientation-locker';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import { HeaderBackground } from "@react-navigation/elements";
+import NetInfo from '@react-native-community/netinfo';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -57,22 +58,28 @@ export default function Home() {
     const [quizModalVisible, setQuizModalVisible] = useState(false);
     const [bannerIndex, setBannerIndex] = useState(0);
     const [showAlert, setShowAlert] = useState(true);
+    const [trainingData, setTrainingData] = useState([]);
 
     // initial show quiz modal
     useEffect(() => {
         SplashScreen.hide(); // hide splashscreen
         _getQuizModalStatus();
-        _profile();
         _trainingTracking();
-        _getCourseComplete();
-    }, [])
-
-    useEffect(() => {
-        let user_data = Store.getState().Reducer.USER_DATA;
-        // console.log('user_data |', user_data);
-        Orientation.lockToPortrait();
     }, []);
 
+    // Callback  - check_network_status
+    useEffect(() => {
+        Orientation.lockToPortrait();   // lock App orientation to portrait mode 
+        const unsubscribe = NetInfo.addEventListener(state => {
+            if (!state.isInternetReachable) {
+                navigation.navigate('connectivity-error');
+            }
+        });
+        return unsubscribe;
+    }, []);
+
+
+    // Function - handle open drawer
     const _openDrawer = () => {
         navigation.openDrawer();
     }
@@ -122,37 +129,17 @@ export default function Home() {
         }
     }
 
-    // API Function - get profile data
-    async function _profile() {
-        let get = true;
-        let api = "profile/";
-        let token = null;
-        let params = null;
-        try {
-            let response = await Service(get, api, params, token);
-            if (response.status_code == 200) {
-                console.log('profile data ::=>', response);
-                Store.dispatch({ type: 'PROFILE', payload: response.data });
-            } else {
-                console.log('this is error');
-            };
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-        }
-    }
-
-
     // API Function - get training tracking data
     async function _trainingTracking() {
         let get = true;
-        let api = "profile/training-tracking";
+        let api = "training/tracking";
         let token = null;
         let params = null;
         try {
             let response = await Service(get, api, params, token);
-            console.log('training data ::>', response);
+            console.log('training data ::>', JSON.stringify(response));
             if (response.status_code == 200) {
-
+                setTrainingData(response.data);
             } else {
                 console.log('this is error');
             };
@@ -161,24 +148,6 @@ export default function Home() {
         }
     }
 
-    // API Function - get course complete data
-    async function _getCourseComplete() {
-        let get = true;
-        let api = "profile/training-tracking/course-complete";
-        let token = null;
-        let params = null;
-        try {
-            let response = await Service(get, api, params, token);
-            console.log('completed course ::>', response);
-            if (response.status_code == 200) {
-
-            } else {
-                console.log('this is error');
-            };
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-        }
-    }
     return (
         <SafeAreaView style={[Styles.flexOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>
 
@@ -262,7 +231,7 @@ export default function Home() {
                                 <View style={[Styles.marginLeft4]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter]}>
                                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorLogoYellow]}>
-                                            30
+                                            {trainingData.completed_quiz}
                                         </Text>
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorWhite]}>
                                             {' '}Quiz
@@ -283,7 +252,7 @@ export default function Home() {
                                 <View style={[Styles.marginLeft4]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter]}>
                                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorLogoYellow]}>
-                                            10
+                                            {trainingData.video_watched}
                                         </Text>
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorWhite]}>
                                             {' '}Courses
@@ -304,7 +273,7 @@ export default function Home() {
                                 <View style={[Styles.marginLeft4]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter]}>
                                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorLogoYellow]}>
-                                            05
+                                            {trainingData.completed_quiz}
                                         </Text>
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorWhite]}>
                                             {' '}Videos

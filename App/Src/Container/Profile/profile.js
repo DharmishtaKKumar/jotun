@@ -10,6 +10,7 @@ import React, { Fragment, useState, useMemo, useEffect } from "react";
 import { View, Text, ScrollView, TouchableOpacity, StatusBar, Image, FlatList, ImageBackground } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { Store } from '../../../Store';
 
 // manual import 
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
@@ -121,6 +122,7 @@ export default function Profile(props) {
 
     // useState variables
     const [selectedTab, setSelectedTab] = useState(0);
+    const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
@@ -218,12 +220,12 @@ export default function Profile(props) {
                 overScrollMode={'never'}>
 
                 {/* profile detail */}
-                <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.marginHorizontal16, Styles.center,Styles.paddingVertical24,Styles.marginTop8]}>
+                <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.marginHorizontal16, Styles.center, Styles.paddingVertical24, Styles.marginTop8]}>
                     {/* profile image container */}
                     <View style={[Styles.heightWidth108]}>
                         <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
                             {/* user profile image */}
-                            <Image source={require('../../../Assets/images/user.png')}
+                            <Image source={{ uri: profileData.profile_pic }}
                                 resizeMode="contain"
                                 style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhiteRock]} />
                         </View>
@@ -242,17 +244,18 @@ export default function Profile(props) {
 
                     {/* user name */}
                     <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize22, Styles.lineHeight30, Styles.colorDarkJungleGreen, Styles.marginTop8]}>
-                        John Marcus
+                        {profileData.name}
                     </Text>
 
                     {/* user email and phone number */}
                     <View style={[Styles.marginTop4, Styles.center, Styles.marginBottom8]}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                            johnmarcus@gmail.com
+                            johnmarcus@gmail.com  
+                            {/* TODO need to confirm user email id*/}
                         </Text>
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop2]}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                +01 234 567 89
+                                {profileData.mobile}
                             </Text>
                             <Icon name={'edit'}
                                 size={CONSTANTS.Width16}
@@ -266,8 +269,8 @@ export default function Profile(props) {
                         <Icon name={'company'}
                             size={CONSTANTS.Width16}
                             color={COLORS.DARK_JUNGLE_GREEN} />
-                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17,Styles.colorDarkJungleGreen, Styles.marginLeft4]}>
-                            Multicolor Marha Trading
+                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen, Styles.marginLeft4]}>
+                            {profileData.store}
                         </Text>
                     </View>
                 </View>

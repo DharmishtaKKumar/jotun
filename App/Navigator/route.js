@@ -28,7 +28,7 @@ import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword 
 import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
-import { Notification, NotificationDetail } from "../Src/Container/Other";
+import { Notification, NotificationDetail, ConnectivityError } from "../Src/Container/Other";
 import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus } from "../Src/Container/Profile";
 
 
@@ -231,6 +231,14 @@ function LoginStack() {
                     gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+                
+            <Stack.Screen name="connectivity-error" component={ConnectivityError}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
         </Stack.Navigator>
     )
 }
@@ -248,6 +256,13 @@ function SignIn() {
                 }} />
 
             <Stack.Screen name="notification" component={Notification}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name="connectivity-error" component={ConnectivityError}
                 options={{
                     headerShown: false,
                     gestureEnabled: false,

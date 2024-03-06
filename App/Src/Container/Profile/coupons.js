@@ -6,10 +6,11 @@
  * Version: 1.1
  */
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, StatusBar, ScrollView, TouchableOpacity, FlatList, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from 'react-native-toast-message';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -17,6 +18,7 @@ import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation, Tab } from "../../Components/Other";
 import { CouponCard, RedemptionHistoryCard } from "../../Components/Cards";
 import { RedeemStatusModal } from "../../Components/Modal";
+import { Service } from "../../../Service";
 
 const COUPONS = [
     {
@@ -71,22 +73,97 @@ export default function CouponsRedemptionsListing() {
     // useState variables
     const [selectedTab, setSelectedTab] = useState(1);
     const [redeemStatusModalVisible, setRedeemStatusModalVisible] = useState(false);
+    const [rewardData, setRewardData] = useState([]);
+    const [historyData, setHistoryData] = useState([]);
+
+
+    // initial get data
+    useEffect(() => {
+        _getReward();
+        _getHistory();
+    }, []);
 
     // Function - handling tab
     const _handleTab = (id) => {
         setSelectedTab(id);
     }
 
-    // Function - handling status modal visibility
-    const _handleRedeemStatusModal = (status) => {
-        setRedeemStatusModalVisible(status);
+
+    // Function - close redeem modal
+    function _closeRedeemModal() {
+        setRedeemStatusModalVisible(true);
     }
 
     // Function - navigating to home
     const _backToHome = () => {
-        _handleRedeemStatusModal(false);
+        _closeRedeemModal();
         navigation.popToTop();
         navigation.navigate('home');
+    }
+
+    // API Function - get reward data
+    async function _getReward() {
+        let get = true;
+        let api = "reward/get";
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            console.log('reward data  ::>', JSON.stringify(response));
+            if (response.status_code == 200) {
+                console.log('reward data ::=>', response.data);
+                setRewardData(response.data);
+            } else {
+                console.log('this is error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+    // API Function -get rewards history
+    async function _getHistory() {
+        let get = false;
+        let api = "reward/history";
+        let params = {
+            "page_num": 1,
+            "page_size": 10
+        };
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                console.log('get reward history data ::>', response.data);
+                setHistoryData(response.data);
+            } else {
+                console.log('this is error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+
+
+    // API Function - handle redeem 
+    async function _handleRedeem(data) {
+        let offer_points = data.offer_points.replace (/,/g, "");
+        console.log('offer_points ::=>',offer_points);
+        let get = false;
+        let api = "reward/redeem";
+        let params = {
+            id: 1,
+            points: offer_points
+        };
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                setRedeemStatusModalVisible(true);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+
     }
 
     return (
@@ -140,7 +217,7 @@ export default function CouponsRedemptionsListing() {
                                             resizeMode="contain"
                                             style={[Styles.heightWidth24, Styles.marginRight4]} />
                                         <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.colorCarminePink]}>
-                                            560
+                                            {rewardData.points}
                                         </Text>
                                     </View>
                                 </View>
@@ -153,8 +230,8 @@ export default function CouponsRedemptionsListing() {
                     }
 
                     {
-                        selectedTab == 1 ? (
-                            <FlatList data={COUPONS}
+                        (selectedTab == 1) ? (
+                            <FlatList data={rewardData.offers}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 keyboardShouldPersistTaps={'always'}
@@ -164,7 +241,7 @@ export default function CouponsRedemptionsListing() {
                                 renderItem={({ item, index }) => {
                                     return (
                                         <CouponCard data={item}
-                                            onPress={() => _handleRedeemStatusModal(true)} />
+                                            onPress={() => _handleRedeem(item)} />
                                     )
                                 }} />
                         ) : (
@@ -188,7 +265,7 @@ export default function CouponsRedemptionsListing() {
             {
                 redeemStatusModalVisible == true && (
                     <RedeemStatusModal show={redeemStatusModalVisible}
-                        onClose={_handleRedeemStatusModal}
+                        onClose={_closeRedeemModal}
                         onHome={_backToHome} />
                 )
             }

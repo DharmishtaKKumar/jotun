@@ -2,7 +2,8 @@
  * File :login.js
  * Description:login screen
  * Author URI : https://evoqins.com
- * Integrations:@react-navigation/native,react-native-encrypted-storage,react-native-splash-screen,react-native-safe-area-context
+ * Integrations:@react-navigation/native,react-native-encrypted-storage,react-native-splash-screen,
+ *              react-native-safe-area-context,react-native-toast-message,@react-native-community/netinfo
  * Version:1.1
  */
 
@@ -12,8 +13,8 @@ import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import { Service } from "../../../Service";
 import Toast from 'react-native-toast-message';
+import NetInfo from '@react-native-community/netinfo';
 
 
 // manual imports
@@ -24,6 +25,7 @@ import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
 import { PhoneInput, PasswordInput } from "../../Components/FormElements";
 import { AuthContext } from "../../../Navigator/route";
 import { Store } from "../../../Store";
+import { Service } from "../../../Service";
 
 
 export default function Login() {
@@ -63,6 +65,17 @@ export default function Login() {
         });
         return unsubscribe;
     }, [navigation]);
+
+     // Callback  - check_network_status
+     useEffect(() => {
+        const unsubscribe = NetInfo.addEventListener(state => {
+            console.log('state of internet :::=>',state.isInternetReachable);
+            if (!state.isInternetReachable) {
+                navigation.navigate('connectivity-error');
+            }
+        });
+        return unsubscribe;
+    }, []);
 
     // clear phone input error 
     useEffect(() => {
