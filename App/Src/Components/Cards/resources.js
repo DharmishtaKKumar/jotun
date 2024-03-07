@@ -18,7 +18,8 @@ function ResourcesCard(props) {
 
     // useState variables
     const [data, setData] = useState(props.data);
-    
+
+    // initial set data
     useEffect(() => {
         setData(props.data);
     }, [props.data]);
@@ -32,13 +33,13 @@ function ResourcesCard(props) {
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={() => props.onPress()}
             style={[Styles.width156]}>
-            <ImageBackground source={data.image}
+            <ImageBackground source={{ uri: data.thumbnail_url }}
                 style={[Styles.width156, Styles.height140, Styles.spaceBetween]}
                 imageStyle={[Styles.borderRadius4]}>
 
                 {/* new tag */}
                 <Chip type={3}
-                    item={'New'}
+                    item={data.status_text}
                     chipStyle={[Styles.alignSelfFlexStart, Styles.top10, Styles.left10]}
                     isDisabled={true} />
 
@@ -55,19 +56,19 @@ function ResourcesCard(props) {
             <View style={[Styles.marginTop16, Styles.marginBottom8, Styles.height32]}>
                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}
                     numberOfLines={2}>
-                    {data.title}
+                    {data.name}
                 </Text>
             </View>
 
             <View style={[Styles.row, Styles.alignItemsCenter]}>
                 <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey]}>
-                    {data.section} sections
+                    {data.section_text}
                 </Text>
 
                 <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorDavyGrey, Styles.borderRadius4]} />
 
                 <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey]}>
-                    {data.hours} hours
+                    {data.duration_in_text}
                 </Text>
             </View>
         </TouchableOpacity>

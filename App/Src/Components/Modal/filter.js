@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, FlatList } from 'react-native'
+import { View, Text, Modal, Image, TouchableOpacity, TouchableWithoutFeedback, FlatList } from 'react-native'
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -47,8 +47,14 @@ const PRODUCT_CATEGORIES = [
 export default function LearnFilterModal(props) {
 
     // useState variables
-    const [allResourcesSelections, setAllResourcesSelections] = useState([]);
+    const [data, setData] = useState(props.data);
+    const [allResourcesSelections, setAllResourcesSelections] = useState([1]);
     const [productCategoriesSelections, setProductCategoriesSelections] = useState([]);
+
+    // initial get filter data
+    useEffect(() => {
+        setData(props.data);
+    }, [props.data]);
 
     // Function - handling on close
     const _onClose = () => {
@@ -59,6 +65,7 @@ export default function LearnFilterModal(props) {
     const _handleSelections = (type, id, is_selected) => {
         if (type == 1) {
             let arr = allResourcesSelections;
+            console.log('filter data ::=>', arr, is_selected);
             if (is_selected) {
                 arr = arr.filter(item => item != id);
                 setAllResourcesSelections(arr);
@@ -91,16 +98,15 @@ export default function LearnFilterModal(props) {
                 style={[Styles.rowCenter]}
                 onPress={() => _handleSelections(type, item_data.id, is_selected)}>
                 {
-                    item_data.icon != undefined && (
-                        <Icon name={item_data.icon}
-                            size={CONSTANTS.Width16}
-                            color={is_selected ? COLORS.LOGO_RED : COLORS.DARK_JUNGLE_GREEN}
-                            style={[Styles.marginRight8]} />
+                    item_data.active_icon != undefined && (
+                        <Image
+                            tintColor={is_selected ? COLORS.LOGO_RED : COLORS.DARK_GREY}
+                            source={{ uri: item_data.active_icon }}
+                            style={[Styles.heightWidth16, Styles.marginRight4]} />
                     )
                 }
-
-                <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight24, Styles.colorDavyGrey, is_selected && [Styles.notoSansMedium, Styles.colorLogoRed]]}>
-                    {item_data.label}
+                <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight24, (is_selected) ? Styles.colorLogoRed : Styles.colorDavyGrey]}>
+                    {item_data.name}
                 </Text>
             </TouchableOpacity>
         )
@@ -136,32 +142,20 @@ export default function LearnFilterModal(props) {
                     </View>
 
                     {/* all resources */}
-                    <FlatList data={ALL_RESOURCES}
+                    <FlatList data={data.filter_by}
                         bounces={false}
                         overScrollMode={'never'}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, index) => `key-${index}`}
                         key={'-'}
                         ItemSeparatorComponent={() => <View style={[Styles.height8]} />}
-                        ListHeaderComponent={() => (
-                            <View style={[Styles.rowCenter, Styles.marginBottom16]}>
-                                <Icon name={'notes-pair'}
-                                    size={CONSTANTS.Width16}
-                                    color={COLORS.DARK_JUNGLE_GREEN}
-                                    style={[Styles.marginRight8]} />
-
-                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
-                                    All courses
-                                </Text>
-                            </View>
-                        )}
                         renderItem={({ item, index }) => <FilterItem type={1} item_data={item} />} />
 
                     {/* line separator */}
                     <View style={[Styles.marginVertical16, Styles.fullWidth, Styles.height1, { backgroundColor: '#C7C9D9' }]} />
 
                     {/* product categories */}
-                    <FlatList data={PRODUCT_CATEGORIES}
+                    <FlatList data={data.product_category}
                         bounces={false}
                         overScrollMode={'never'}
                         showsVerticalScrollIndicator={false}
@@ -176,7 +170,7 @@ export default function LearnFilterModal(props) {
                                     style={[Styles.marginRight8]} />
 
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
-                                   Category
+                                    Category
                                 </Text>
                             </View>
                         )}

@@ -72,7 +72,6 @@ var Service = async function (isGet, api, params, auth_token) {
                 }
             })
                 .then(function (response) {
-                    console.log('api response ::=>', response);
                     return (response.data);
 
                 }).catch(function (error) {

@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect, Fragment, useMemo } from "react";
-import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity } from "react-native";
+import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -153,6 +153,7 @@ export default function Learn(props) {
     const isFocused = useIsFocused();
 
     // useState variables
+    const [apiLoading, setApiLoading] = useState(false);
     const [resourceTypeVisible, setResourceTypeVisible] = useState(false);
     const [selectedTypeIndex, setSelectedTypeIndex] = useState(0);
     const [selectedResourceSubType, setSelectedResourceSubType] = useState(0);
@@ -160,11 +161,17 @@ export default function Learn(props) {
     const [videosData, setVideosData] = useState(VIDEOS_DATA);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
     const [trainingData, setTrainingData] = useState([]);
+    const [filterData, setFilterData] = useState([]);
+    const [courseData, setCourseData] = useState([]);
+    const [courseType, setCourseType] = useState(1);
 
 
+    // initial get data
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             _trainingTracking();
+            _getCourseData(1);
+            _getFilterData();
             let nav_params = props.route?.params;
             if (nav_params != undefined) {
                 if (nav_params.tab != null) {
@@ -196,7 +203,12 @@ export default function Learn(props) {
 
     // handling resource sub type selection
     const _handleResourceSubType = (index) => {
+        console.log('type ::=>', index);
         setSelectedResourceSubType(index);
+        if (index == 0 || index == 1) {
+            setApiLoading(true)
+            _getCourseData(index+1);
+        }
     }
 
     // Function - handling resource card
@@ -252,18 +264,57 @@ export default function Learn(props) {
         let params = null;
         try {
             let response = await Service(get, api, params, token);
-            console.log('training data ::>', JSON.stringify(response));
             if (response.status_code == 200) {
-                let training_data = response.data;
-                Object.entries(training_data).map((key, value) => TRAINING_DATA[value].count = key[1]);
-                setTrainingData(TRAINING_DATA);
+                setTrainingData(response.data);
             } else {
-                setTrainingData(TRAINING_DATA);
+                console.log('api error');
             };
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
         }
     }
+
+    // API Function - get filter data
+    async function _getFilterData() {
+        let get = true;
+        let api = "training/filter-data";
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            console.log('filter data ::>', JSON.stringify(response));
+            if (response.status_code == 200) {
+                setFilterData(response.data);
+            } else {
+                console.log('api error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+    // API Function - get course data
+    async function _getCourseData(course_type) {
+        let get = false;
+        let api = "training/course";
+        let params = {
+            type: course_type
+        };
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                setCourseData(response.data);
+            } else {
+                console.log('api error');
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
+
+
 
     // Function - training tracking use memo 
     const TrainingTracking = (tt_props) = useMemo(() => {
@@ -273,44 +324,34 @@ export default function Learn(props) {
 
     // INLINE COMPONENT - TRAINING TRACKING
     function MemoizedTrainingTracking(tt_props) {
+        console.log('tt_props ::=>', tt_props);
         return (
-            <FlatList data={tt_props.data}
-                bounces={false}
-                horizontal={false}
-                overScrollMode={'never'}
-                showsHorizontalScrollIndicator={false}
-                keyExtractor={(item, index) => `key_${index}`}
-                renderItem={({ item, index }) => {
-                    return (
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => { _handleNavigation(item.navigation) }}
-                            style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.paddingLeft8, Styles.paddingTop12, Styles.paddingBottom9, Styles.paddingRight16, Styles.marginBottom8]}>
-                            <Icon name={item.icon}
-                                size={CONSTANTS.Width24}
-                                color={COLORS.DARK_JUNGLE_GREEN} />
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                onPress={() => { _handleNavigation(tt_props.navigation) }}
+                style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.paddingLeft8, Styles.paddingTop12, Styles.paddingBottom9, Styles.paddingRight16, Styles.marginBottom8]}>
+                <Icon name={tt_props.icon}
+                    size={CONSTANTS.Width24}
+                    color={COLORS.DARK_JUNGLE_GREEN} />
 
-                            <View style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginLeft16]}>
-                                <View >
-                                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorPurplyBlue]}>
-                                        {item.title}
-                                    </Text>
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorLogoRed, Styles.paddingTop4]}>
-                                        {item.count}{' '}
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey]}>
-                                            {item.status}
-                                        </Text>
-                                    </Text>
-                                </View>
-                                <Icon name={'arrow'}
-                                    size={CONSTANTS.Width16}
-                                    color={COLORS.DARK_JUNGLE_GREEN}
-                                    style={[Styles.transForm180]} />
-                            </View>
-                        </TouchableOpacity>
-                    );
-                }
-                } />
-        )
+                <View style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginLeft16]}>
+                    <View >
+                        <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorPurplyBlue]}>
+                            {tt_props.title}
+                        </Text>
+                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorLogoRed, Styles.paddingTop4]}>
+                            {tt_props.count}{' '}
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey]}>
+                                {tt_props.status}
+                            </Text>
+                        </Text>
+                    </View>
+                    <Icon name={'arrow'}
+                        size={CONSTANTS.Width16}
+                        color={COLORS.DARK_JUNGLE_GREEN}
+                        style={[Styles.transForm180]} />
+                </View>
+            </TouchableOpacity>
+        );
     }
 
     return (
@@ -406,37 +447,98 @@ export default function Learn(props) {
                                 {
                                     (selectedResourceSubType == 0 || selectedResourceSubType == 1) ?
                                         <Fragment>
-                                            <FlatList data={resourceData}
-                                                bounces={false}
-                                                overScrollMode={'never'}
-                                                keyboardShouldPersistTaps={'always'}
-                                                numColumns={2}
-                                                showsVerticalScrollIndicator={false}
-                                                key={'_'}
-                                                keyExtractor={(item, index) => `key_${index}`}
-                                                renderItem={({ item, index }) => {
-                                                    return (
-                                                        <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
-                                                            <ResourcesCard data={item}
-                                                                onPressFavorite={() => _toggleFavorite(1, !item.is_favorite, index)}
-                                                                onPress={_handleResourceCard} />
-                                                        </View>
-                                                    )
-                                                }} />
-                                        </Fragment> :
+                                            {
+                                                (apiLoading) ?
+                                                    <View style={[Styles.flexOne, Styles.center]}>
+                                                        <ActivityIndicator color={COLORS.LOGO_BLUE} size={'small'} />
+                                                    </View>
+                                                    :
+                                                    <FlatList data={courseData}
+                                                        bounces={false}
+                                                        overScrollMode={'never'}
+                                                        keyboardShouldPersistTaps={'always'}
+                                                        numColumns={2}
+                                                        showsVerticalScrollIndicator={false}
+                                                        key={'_'}
+                                                        keyExtractor={(item, index) => `key_${index}`}
+                                                        renderItem={({ item, index }) => {
+                                                            return (
+                                                                <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
+                                                                    <ResourcesCard data={item}
+                                                                        onPressFavorite={() => _toggleFavorite(1, !item.is_favorite, index)}
+                                                                        onPress={_handleResourceCard} />
+                                                                </View>
+                                                            )
+                                                        }} />
+                                            }
+
+                                        </Fragment>
+                                        :
                                         // training tracking component 
                                         <Fragment>
-                                            <TrainingTracking data={trainingData} />
-                                            {/* <TrainingTracking
-                                                icon={'book'}
-                                                title={'No of course complete'}
-                                                count={0}
-                                                status={'courses completed'}
-                                                navigation={}  /> */}
+                                            {/* complete course */}
+                                            {
+                                                (trainingData.completed_course != 0) && (
+                                                    < TrainingTracking
+                                                        icon={'book'}
+                                                        title={'No of course complete'}
+                                                        count={trainingData.completed_course}
+                                                        status={'courses completed'}
+                                                        navigation={'course_status'} />
+
+                                                )
+                                            }
+
+                                            {/* on going course */}
+                                            {
+                                                (trainingData.ongoing_course != 0) && (
+                                                    <TrainingTracking
+                                                        icon={'up-skill'}
+                                                        title={'On going courses'}
+                                                        count={trainingData.ongoing_course}
+                                                        status={'course in progress '}
+                                                        navigation={'on_going_course_status'} />
+                                                )
+                                            }
+
+                                            {/* quiz complete */}
+                                            {
+                                                (trainingData.completed_quiz != 0) && (
+                                                    <TrainingTracking
+                                                        icon={'cup'}
+                                                        title={'Quiz completed'}
+                                                        count={trainingData.completed_quiz}
+                                                        status={'quizzes played'}
+                                                        navigation={'quiz_status'} />
+                                                )
+
+                                            }
+
+                                            {/* video watched */}
+                                            {
+                                                (trainingData.video_watched != 0) && (
+                                                    <TrainingTracking
+                                                        icon={'video-watch'}
+                                                        title={'Videos watched'}
+                                                        count={trainingData.video_watched}
+                                                        status={'Videos watched'}
+                                                        navigation={'video_watched_status'} />
+                                                )
+
+                                            }
+
+                                            {/* flash quiz */}
+                                            {
+                                                (trainingData.flash_quiz != 0) && (
+                                                    <TrainingTracking
+                                                        icon={'flash'}
+                                                        title={'Flash quiz taken'}
+                                                        count={trainingData.flash_quiz}
+                                                        status={'flash quizzes played'}
+                                                        navigation={'flash_quiz_status'} />
+                                                )
+                                            }
                                         </Fragment>
-
-
-
                                 }
                             </Fragment>
                             : (selectedTypeIndex == 1) ? (
@@ -480,8 +582,10 @@ export default function Learn(props) {
             </ScrollView>
 
             {
-                filterModalVisible == true && (
-                    <LearnFilterModal show={filterModalVisible}
+                (filterModalVisible == true) && (
+                    <LearnFilterModal
+                        data={filterData}
+                        show={filterModalVisible}
                         onClose={_handleFilterModal} />
                 )
             }
