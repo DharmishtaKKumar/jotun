@@ -16,34 +16,6 @@ import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
 import { Service } from "../../../Service";
 
-// course completed data
-const COURSE_COMPLETED = [
-    {
-        id: 1,
-        title: 'Sales training: practical sales techniques.',
-        section: '14 sections',
-        hours: '4',
-        completed_date: '12 Nov 2023',
-        earned_point: 50
-    },
-    {
-        id: 2,
-        title: 'Sales training: practical sales techniques.',
-        section: '14 sections',
-        hours: '4',
-        completed_date: '12 Nov 2023',
-        earned_point: 50
-    },
-    {
-        id: 3,
-        title: 'Sales training: practical sales techniques.',
-        section: '14 sections',
-        hours: '4',
-        completed_date: '12 Nov 2023',
-        earned_point: 50
-    },
-];
-
 export default function CourseStatus() {
 
     // useState variable
@@ -62,11 +34,10 @@ export default function CourseStatus() {
         let params = null;
         try {
             let response = await Service(get, api, params, token);
-            console.log('completed course new  ::>', JSON.stringify(response));
             if (response.status_code == 200) {
                 setCourseData(response.data);
             } else {
-                console.log('this is error');
+                console.log('api error');
             };
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
@@ -97,7 +68,7 @@ export default function CourseStatus() {
 
                         <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.padding4]}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                                {props.data.sections} sections
+                                {props.data.modules} {(props.data.modules == 1) ? 'module' : 'modules'}
                             </Text>
                             <View style={[Styles.heightWidth4, Styles.borderRadius4, Styles.backgroundColorSilver, Styles.marginTop8, Styles.marginHorizontal2]} />
                             <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>

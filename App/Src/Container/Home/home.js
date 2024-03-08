@@ -23,7 +23,7 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
 import { PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
 import { QuizModal, JotunAlert } from "../../Components/Modal";
-import { ProgressBar, SectionTitle } from "../../Components/Other";
+import { ProgressBar, SectionTitle, ActivityIndicators } from "../../Components/Other";
 import { HomeBanner, MarketingBanner } from "../../Components/Banners";
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
@@ -165,9 +165,8 @@ export default function Home() {
 
             {
                 (pageLoading) ?
-                    <View style={[Styles.flexOne, Styles.center]}>
-                        <ActivityIndicator color={COLORS.LOGO_BLUE} size={'small'} />
-                    </View>
+                    // page loader
+                    <ActivityIndicators />
                     :
 
                     <View style={[Styles.flexOne]}>
@@ -210,7 +209,7 @@ export default function Home() {
 
                                     {/* user image */}
                                     <View style={[Styles.heightWidth56, Styles.borderRadius16, Styles.backgroundColorBlueChalk, Styles.overFlow, Styles.marginBottom8]}>
-                                        <Image source={require('../../../Assets/images/user-profile.png')}
+                                        <Image source={{ uri: homeData.customer_image }}
                                             style={[Styles.heightWidth56]}
                                             resizeMode={'contain'} />
                                     </View>
@@ -232,7 +231,7 @@ export default function Home() {
                                     </View>
 
                                     {/* progress bar */}
-                                    <ProgressBar progress={50}
+                                    <ProgressBar progress={homeData.progress.achieved / homeData.progress.max_point}
                                         selectedColor={COLORS.LOGO_YELLOW}
                                         unSelectedColor={COLORS.MID_NIGHT} />
 

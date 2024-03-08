@@ -11,5 +11,6 @@ import Chip from "./chip";
 import ProgressBar from "./progress-bar";
 import SectionTitle from "./section-title";
 import Tab from "./tab";
+import ActivityIndicators from "./activity-indicator";
 
-export { CustomNavigation, Chip, ProgressBar, SectionTitle, Tab };
+export { CustomNavigation, Chip, ProgressBar, SectionTitle, Tab, ActivityIndicators };

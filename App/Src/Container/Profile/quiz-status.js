@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { Fragment } from "react";
+import React, { useEffect, useState, Fragment } from "react";
 import { View, ScrollView, Image, Text, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -15,39 +15,38 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
-
-
-// quiz completed data
-const QUIZ_COMPLETED = [
-    {
-        id: 1,
-        title: 'Sales training: practical sales techniques.',
-        answer: 3,
-        question: 5,
-        earned_point: 50
-    },
-    {
-        id: 2,
-        title: 'Sales training: practical sales techniques.',
-        answer: 3,
-        question: 5,
-        earned_point: 50
-    },
-    {
-        id: 3,
-        title: 'Sales training: practical sales techniques.',
-        answer: 3,
-        question: 5,
-        earned_point: 50
-    },
-];
-
+import { Service } from "../../../Service";
 
 
 export default function QuizStatus() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useState variable
+    const [completedQuiz, setCompletedQuiz] = useState([]);
+
+    // initial get data 
+    useEffect(() => {
+        _getCompletedQuiz();
+    }, []);
+
+    // API Function - get quiz completed data
+    async function _getCompletedQuiz() {
+        let get = true;
+        let api = "training/tracking/quiz";
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                setCompletedQuiz(response.data);
+            } else {
+                console.log('api error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
 
     // INLINE - COMPONENT learning status card
     function LearningStatusCard(props) {
@@ -58,11 +57,11 @@ export default function QuizStatus() {
                     <View >
                         {/* course title */}
                         <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                            {props.data.title}
+                            {props.data.quiz_name}
                         </Text>
                         {/* course start date */}
                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                            Answered 3 out of 5 question
+                            Answered {props.data.answered_questions} out of {props.data.total_questions}  question
                         </Text>
                     </View>
                     {/* course status */}
@@ -70,7 +69,7 @@ export default function QuizStatus() {
                         <Image source={require('../../../Assets/images/lit.png')}
                             style={[Styles.heightWidth16]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.paddingHorizontal4]}>
-                            {props.data.earned_point}
+                            {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
                             points earned
@@ -113,12 +112,12 @@ export default function QuizStatus() {
                     {/* course status */}
                     <View style={[Styles.flexOne, Styles.padding16]}>
                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                            3 quizzes completed
+                            {completedQuiz.completed_quiz} quizzes completed
                         </Text>
 
                         {/* learning status list */}
                         <View style={[Styles.flexOne]}>
-                            <FlatList data={QUIZ_COMPLETED}
+                            <FlatList data={completedQuiz.data}
                                 bounces={false}
                                 horizontal={false}
                                 overScrollMode={'never'}

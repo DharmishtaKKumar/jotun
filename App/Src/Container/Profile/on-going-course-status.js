@@ -6,51 +6,50 @@
  * Version:1.1
  */
 
-import React, { Fragment } from "react";
-import { View, StatusBar, ScrollView, Image, Text, FlatList } from "react-native";
+import React, { useState, useEffect, Fragment } from "react";
+import { View, ScrollView, Image, Text, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
-
-
-// on going course data
-const ON_GOING_COURSE = [
-    {
-        id: 1,
-        title: 'Sales training: practical sales techniques.',
-        start_date: '12 Nov 2023',
-        earned_point: 50
-    },
-    {
-        id: 2,
-        title: 'Sales training: practical sales techniques.',
-        start_date: '12 Nov 2023',
-        earned_point: 50
-    },
-    {
-        id: 3,
-        title: 'Sales training: practical sales techniques.',
-        start_date: '12 Nov 2023',
-        earned_point: 50
-    },
-];
-
-
-
+import { Service } from "../../../Service";
 
 export default function OnGoingCourseStatus(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+    // useState variable
+    const [courseData, setCourseData] = useState([]);
+
+      // initial get data 
+      useEffect(() => {
+        _getOnGoingCourse();
+    }, []);
+
     // Function - handle continue learning
     function _handleContinueLearning() {
         console.log('continue learning');
+    }
+
+    // API Function - get on going course data
+    async function _getOnGoingCourse() {
+        let get = true;
+        let api = "training/tracking/ongoing-course";
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                setCourseData(response.data);
+            } else {
+                console.log('api error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
     }
 
     // INLINE - COMPONENT learning status card
@@ -62,11 +61,11 @@ export default function OnGoingCourseStatus(props) {
                     <View >
                         {/* course title */}
                         <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                            {props.data.title}
+                            {props.data.course_name}
                         </Text>
                         {/* course start date */}
                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                            Course started on: 12 Nov 2023
+                            Course started on: {props.data.started_on}
                         </Text>
 
                     </View>
@@ -75,7 +74,7 @@ export default function OnGoingCourseStatus(props) {
                         <Image source={require('../../../Assets/images/lit.png')}
                             style={[Styles.heightWidth16]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.paddingHorizontal4]}>
-                            {props.data.earned_point}
+                            {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
                             points will credit after completing course
@@ -127,12 +126,12 @@ export default function OnGoingCourseStatus(props) {
                     {/* course status */}
                     <View style={[Styles.flexOne, Styles.padding16]}>
                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                            1 course
+                            {courseData.ongoing_course} course
                         </Text>
 
                         {/* learning status list */}
                         <View style={[Styles.flexOne]}>
-                            <FlatList data={ON_GOING_COURSE}
+                            <FlatList data={courseData.data}
                                 bounces={false}
                                 horizontal={false}
                                 overScrollMode={'never'}

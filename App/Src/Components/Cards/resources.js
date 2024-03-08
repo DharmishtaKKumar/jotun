@@ -18,10 +18,12 @@ function ResourcesCard(props) {
 
     // useState variables
     const [data, setData] = useState(props.data);
+    const [type, setType] = useState(props.type);
 
     // initial set data
     useEffect(() => {
         setData(props.data);
+        setType(props.type);
     }, [props.data]);
 
     // Function - handling favorite
@@ -47,9 +49,9 @@ function ResourcesCard(props) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleFavorite()}
                     style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
-                    <Icon name={data.is_favorite == true ? 'favorites-fill' : 'favorites'}
+                    <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'favorites'}
                         size={CONSTANTS.Width16}
-                        color={data.is_favorite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
+                        color={(data.is_favourite == true || type == 2) ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                 </TouchableOpacity>
             </ImageBackground>
 
@@ -62,7 +64,7 @@ function ResourcesCard(props) {
 
             <View style={[Styles.row, Styles.alignItemsCenter]}>
                 <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey]}>
-                    {data.section_text}
+                    {data.modules} {(data.modules == 1) ? 'module' : 'modules'}
                 </Text>
 
                 <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorDavyGrey, Styles.borderRadius4]} />

@@ -22,10 +22,12 @@ function SalesPerformanceCard(props) {
 
     // useState variable
     const [data, setData] = useState(props.data);
+    const [type, setType] = useState(props.type);
 
     // initial set data
     useEffect(() => {
         console.log('props data ::=>', props.data);
+        setType(props.type);
         setData(props.data);
     }, [props.data]);
 
@@ -37,7 +39,7 @@ function SalesPerformanceCard(props) {
     return (
         <Fragment>
             <SectionTitle leftLabel={props.label}
-                rightLabel={props.type == 1 ? 'See all' : null}
+                rightLabel={type == 1 ? 'See all' : null}
                 onPressRightLabel={_handleSeeAll} />
 
             <View style={[Styles.backgroundColorSoftPeach, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
@@ -79,7 +81,7 @@ function SalesPerformanceCard(props) {
                             color={COLORS.LOGO_RED}
                             style={[Styles.marginRight4]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
-                            {data.premium_sales}
+                            {(type == 1) ? data.premium_sales : data.premium_sale}
                         </Text>
                     </View>
                 </View>

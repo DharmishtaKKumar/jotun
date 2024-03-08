@@ -7,45 +7,46 @@
  */
 
 import React, { useState, useEffect, Fragment } from "react";
-import { View, StatusBar, ScrollView, Image, Text, FlatList } from "react-native";
+import { View, ScrollView, Image, Text, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
-
-// video watch data
-const VIDEO_WATCH_DATA = [
-    {
-        id: 1,
-        title: 'Sales training: practical sales techniques.',
-        time: '4',
-        watch_date: '12 Nov 2023',
-        earned_point: 50
-    },
-    {
-        id: 2,
-        title: 'Sales training: practical sales techniques.',
-        time: '4',
-        watch_date: '12 Nov 2023',
-        earned_point: 50
-    },
-    {
-        id: 3,
-        title: 'Sales training: practical sales techniques.',
-        time: '4',
-        watch_date: '12 Nov 2023',
-        earned_point: 50
-    },
-];
-
-
+import { Service } from "../../../Service";
 
 export default function VideoWatchedStatus(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+
+    // useState variable
+    const [videoData, setVideoData] = useState([]);
+
+    // initial get data 
+    useEffect(() => {
+        _getVideosWatched();
+    }, []);
+
+    // API Function - get quiz completed data
+    async function _getVideosWatched() {
+        let get = true;
+        let api = "training/tracking/video-watched";
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                setVideoData(response.data);
+            } else {
+                console.log('api error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
 
 
     // INLINE - COMPONENT learning status card
@@ -58,16 +59,16 @@ export default function VideoWatchedStatus(props) {
                         <View style={[Styles.Width164]}>
                             {/* course title */}
                             <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                                {props.data.title}
+                                {props.data.video_name}
                             </Text>
                             {/* course start date */}
                             <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                                Video watched on: 12 Nov 2023
+                                Video watched on: {props.data.watched_on}
                             </Text>
                         </View>
 
                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                            2 mins
+                            {props.data.duration}
                         </Text>
                     </View>
                     {/* course status */}
@@ -75,7 +76,7 @@ export default function VideoWatchedStatus(props) {
                         <Image source={require('../../../Assets/images/lit.png')}
                             style={[Styles.heightWidth16]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.paddingHorizontal4]}>
-                            {props.data.earned_point}
+                            {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
                             earned points
@@ -118,12 +119,12 @@ export default function VideoWatchedStatus(props) {
                     {/* course status */}
                     <View style={[Styles.flexOne, Styles.padding16]}>
                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                            2 videos watched
+                            {videoData.video_watched} videos watched
                         </Text>
 
                         {/* learning status list */}
                         <View style={[Styles.flexOne]}>
-                            <FlatList data={VIDEO_WATCH_DATA}
+                            <FlatList data={videoData.data}
                                 bounces={false}
                                 horizontal={false}
                                 overScrollMode={'never'}

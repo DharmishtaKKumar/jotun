@@ -12,49 +12,49 @@ import { View, Text, Modal, Image, TouchableOpacity, TouchableWithoutFeedback, F
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 
-const ALL_RESOURCES = [
-    {
-        id: 1,
-        icon: 'bookmark',
-        label: 'Currently pursuing'
-    },
-    {
-        id: 2,
-        icon: 'video-play',
-        label: 'Completed or watched'
-    },
-];
-
-const PRODUCT_CATEGORIES = [
-    {
-        id: 1,
-        label: 'Building - exterior'
-    },
-    {
-        id: 2,
-        label: 'Building - interior'
-    },
-    {
-        id: 3,
-        label: 'Sales skills'
-    },
-    {
-        id: 4,
-        label: 'Shop tools'
-    },
-];
-
 export default function LearnFilterModal(props) {
 
     // useState variables
     const [data, setData] = useState(props.data);
     const [allResourcesSelections, setAllResourcesSelections] = useState([1]);
     const [productCategoriesSelections, setProductCategoriesSelections] = useState([]);
+    const [selectedItem, setSelectedItem] = useState(props.selectFilterItem);
 
     // initial get filter data
     useEffect(() => {
+        console.log('selected item ::=>', selectedItem);
         setData(props.data);
-    }, [props.data]);
+        let arr = props.data.filter_by;
+        // // console.log('filter data :;=>', arr);
+        // // arr = arr.filter(item => item.id == selectedItem);
+        // // console.log('update arr ::=>', arr);
+        // // setAllResourcesSelections(arr);
+        arr = arr.concat(props.selectFilterItem);
+        console.log('arr value ::+', arr);
+        setAllResourcesSelections(arr);
+
+        // if (true) {
+
+        //     console.log('filter data ::=>', arr, is_selected);
+        //     if (is_selected) {
+        //         arr = arr.filter(item => item != id);
+        //         setAllResourcesSelections(arr);
+        //     } else {
+        //         arr = arr.concat(id);
+        //         setAllResourcesSelections(arr);
+        //     }
+        // } else {
+        //     let arr = productCategoriesSelections;
+        //     if (is_selected) {
+        //         arr = arr.filter(item => item != id);
+        //         setProductCategoriesSelections(arr);
+        //     } else {
+        //         arr = arr.concat(id);
+        //         setProductCategoriesSelections(arr);
+        //     }
+        // }
+
+    }, [props.data, props.selectFilterItem]);
 
     // Function - handling on close
     const _onClose = () => {
@@ -63,26 +63,8 @@ export default function LearnFilterModal(props) {
 
     // Function - handling filter selections
     const _handleSelections = (type, id, is_selected) => {
-        if (type == 1) {
-            let arr = allResourcesSelections;
-            console.log('filter data ::=>', arr, is_selected);
-            if (is_selected) {
-                arr = arr.filter(item => item != id);
-                setAllResourcesSelections(arr);
-            } else {
-                arr = arr.concat(id);
-                setAllResourcesSelections(arr);
-            }
-        } else {
-            let arr = productCategoriesSelections;
-            if (is_selected) {
-                arr = arr.filter(item => item != id);
-                setProductCategoriesSelections(arr);
-            } else {
-                arr = arr.concat(id);
-                setProductCategoriesSelections(arr);
-            }
-        }
+        console.log('type, id, is_selected :=>', type, id, is_selected);
+        props.onSelect(type, id, is_selected);
     }
 
     // Inline component - FilterItem

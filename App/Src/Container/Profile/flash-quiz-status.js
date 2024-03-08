@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { Fragment } from "react";
+import React, { useState, useEffect, Fragment } from "react";
 import { View, ScrollView, Image, Text, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -14,40 +14,38 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
-
-// flash quiz data
-const FLASH_QUIZ_DATA = [
-    {
-        id: 1,
-        title: 'Sales training: practical sales techniques.',
-        answer: 3,
-        question: 5,
-        earned_point: 50
-    },
-    {
-        id: 2,
-        title: 'Sales training: practical sales techniques.',
-        answer: 3,
-        question: 5,
-        earned_point: 50
-    },
-    {
-        id: 3,
-        title: 'Sales training: practical sales techniques.',
-        answer: 3,
-        question: 5,
-        earned_point: 50
-    },
-];
-
-
-
+import { Service } from "../../../Service";
 
 export default function FlashQuizStatus() {
+
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+    // useState variable
+    const [flashQuizData, setFlashQuizData] = useState([]);
+
+    // initial get data 
+    useEffect(() => {
+        _getFlashQuizData();
+    }, []);
+
+    // API Function - get quiz completed data
+    async function _getFlashQuizData() {
+        let get = true;
+        let api = "training/tracking/flash-quiz";
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                setFlashQuizData(response.data);
+            } else {
+                console.log('api error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
     // INLINE - COMPONENT learning status card
     function LearningStatusCard(props) {
         return (
@@ -57,11 +55,11 @@ export default function FlashQuizStatus() {
                     <View >
                         {/* course title */}
                         <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                            {props.data.title}
+                            {props.data.quiz_name}
                         </Text>
                         {/* course start date */}
                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                            Answered 3 out of 5 question
+                            Answered {props.data.answered_questions} out of {props.data.total_questions} question
                         </Text>
                     </View>
                     {/* course status */}
@@ -72,7 +70,7 @@ export default function FlashQuizStatus() {
                             {props.data.earned_point}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            points earned
+                            {props.data.points} earned
                         </Text>
                     </View>
                 </View >
@@ -112,12 +110,12 @@ export default function FlashQuizStatus() {
                     {/* course status */}
                     <View style={[Styles.flexOne, Styles.padding16]}>
                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                            3 quizzes completed
+                            {flashQuizData.completed_quiz} quizzes completed
                         </Text>
 
                         {/* learning status list */}
                         <View style={[Styles.flexOne]}>
-                            <FlatList data={FLASH_QUIZ_DATA}
+                            <FlatList data={flashQuizData.data}
                                 bounces={false}
                                 horizontal={false}
                                 overScrollMode={'never'}

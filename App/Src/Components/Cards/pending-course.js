@@ -38,7 +38,7 @@ function PendingCourseCard(props) {
 
                 <View style={[Styles.row, Styles.alignItemsCenter]}>
                     <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorGrey]}>
-                        {data.completed_section}sections
+                        {data.completed_modules} {(data.completed_modules == 1) ? 'module' : 'modules'}
                     </Text>
 
                     <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorGrey, Styles.borderRadius4]} />
@@ -61,12 +61,12 @@ function PendingCourseCard(props) {
                     Completed:
                 </Text>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorGrey]}>
-                    {data.completed_section}/{data.total_section}
+                    {data.completed_modules}/{data.total_modules}
                 </Text>
             </View>
 
             {/* progress bar */}
-            <ProgressBar progress={data.completed_section / data.total_section}
+            <ProgressBar progress={data.completed_modules / data.total_modules}
                 selectedColor={COLORS.LOGO_YELLOW}
                 unSelectedColor={COLORS.DUST_STORM} />
 

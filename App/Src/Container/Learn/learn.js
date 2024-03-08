@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect, Fragment, useMemo } from "react";
-import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
+import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -15,7 +15,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CouponCard, QuizCard, ResourcesCard, VideoCard } from "../../Components/Cards";
-import { CustomNavigation, Tab } from "../../Components/Other";
+import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
 import { Dropdown } from "../../Components/DropDown";
 import { LearnFilterModal } from "../../Components/Modal";
 import { SearchInput } from "../../Components/FormElements";
@@ -40,7 +40,7 @@ const RESOURCES_DATA = [
         section: 14,
         hours: 4,
         image: require('../../../Assets/images/resources-1.png'),
-        is_favorite: true,
+        is_favourite: true,
     },
     {
         id: 2,
@@ -48,7 +48,7 @@ const RESOURCES_DATA = [
         section: 10,
         hours: 2,
         image: require('../../../Assets/images/resources-2.png'),
-        is_favorite: false,
+        is_favourite: false,
     },
     {
         id: 3,
@@ -56,7 +56,7 @@ const RESOURCES_DATA = [
         section: 14,
         hours: 4,
         image: require('../../../Assets/images/resources-3.png'),
-        is_favorite: false,
+        is_favourite: false,
     },
     {
         id: 4,
@@ -64,7 +64,7 @@ const RESOURCES_DATA = [
         section: 14,
         hours: 4,
         image: require('../../../Assets/images/resources-1.png'),
-        is_favorite: true,
+        is_favourite: true,
     },
     {
         id: 5,
@@ -72,28 +72,28 @@ const RESOURCES_DATA = [
         section: 14,
         hours: 4,
         image: require('../../../Assets/images/resources-1.png'),
-        is_favorite: false,
+        is_favourite: false,
     },
 ];
 
 const VIDEOS_DATA = [
     {
-        is_favorite: true,
+        is_favourite: true,
     },
     {
-        is_favorite: false,
+        is_favourite: false,
     },
     {
-        is_favorite: false,
+        is_favourite: false,
     },
     {
-        is_favorite: false,
+        is_favourite: false,
     },
     {
-        is_favorite: true,
+        is_favourite: true,
     },
     {
-        is_favorite: false,
+        is_favourite: false,
     },
 ];
 
@@ -153,7 +153,7 @@ export default function Learn(props) {
     const isFocused = useIsFocused();
 
     // useState variables
-    const [apiLoading, setApiLoading] = useState(false);
+    const [apiLoading, setApiLoading] = useState(true);
     const [resourceTypeVisible, setResourceTypeVisible] = useState(false);
     const [selectedTypeIndex, setSelectedTypeIndex] = useState(0);
     const [selectedResourceSubType, setSelectedResourceSubType] = useState(0);
@@ -164,7 +164,7 @@ export default function Learn(props) {
     const [filterData, setFilterData] = useState([]);
     const [courseData, setCourseData] = useState([]);
     const [courseType, setCourseType] = useState(1);
-
+    const [selectedFilterData, setSelectedFilterData] = useState([1]);
 
     // initial get data
     useEffect(() => {
@@ -201,32 +201,27 @@ export default function Learn(props) {
         setFilterModalVisible(status);
     }
 
+    // Function - handle 
+    const _handleFilterSelection = (type, id) => {
+        setFilterModalVisible(false);
+        let new_array = selectedFilterData;
+        new_array.push(id);
+        setSelectedFilterData(new_array);
+    }
+
     // handling resource sub type selection
     const _handleResourceSubType = (index) => {
         console.log('type ::=>', index);
         setSelectedResourceSubType(index);
         if (index == 0 || index == 1) {
             setApiLoading(true)
-            _getCourseData(index+1);
+            _getCourseData(index + 1);
         }
     }
 
     // Function - handling resource card
     const _handleResourceCard = () => {
         navigation.navigate('course-details');
-    }
-
-    // Function - handling favorite toggle
-    const _toggleFavorite = (type, status, index) => {
-        if (type == 1) {            // TYPE-1 :- resource
-            let arr = [...resourceData];
-            arr[index].is_favorite = status;
-            setResourceData(arr);
-        } else {                    // TYPE-2 :- videos
-            let arr = [...videosData];
-            arr[index].is_favorite = status;
-            setVideosData(arr);
-        }
     }
 
     // Function - handling video card
@@ -256,6 +251,48 @@ export default function Learn(props) {
     }
 
 
+
+    // API Function - get filter data
+    async function _getFilterData() {
+        let get = true;
+        let api = "training/filter-data";
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                setFilterData(response.data);
+            } else {
+                console.log('api error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+    // API Function - get course data
+    async function _getCourseData(course_type) {
+        let get = false;
+        let api = "training/course";
+        let params = {
+            type: course_type
+        };
+        console.log('course data ::=>', params);
+        try {
+
+            let response = await Service(get, api, params);
+            console.log('course data ::=>', response.data);
+            if (response.status_code == 200) {
+                setCourseData(response.data);
+            } else {
+                console.log('api error');
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
     // API Function - get training tracking data
     async function _trainingTracking() {
         let get = true;
@@ -274,35 +311,21 @@ export default function Learn(props) {
         }
     }
 
-    // API Function - get filter data
-    async function _getFilterData() {
-        let get = true;
-        let api = "training/filter-data";
-        let params = null;
-        try {
-            let response = await Service(get, api, params);
-            console.log('filter data ::>', JSON.stringify(response));
-            if (response.status_code == 200) {
-                setFilterData(response.data);
-            } else {
-                console.log('api error');
-            };
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-        }
-    }
-
-    // API Function - get course data
-    async function _getCourseData(course_type) {
+    // API Function - toggle favorite courses 
+    async function _toggleFavorite(type, status, index, id) {
         let get = false;
-        let api = "training/course";
+        let api = "favourite/resource";
         let params = {
-            type: course_type
+            id: id,
+            type: (type == 1) ? "COURSE" : "VIDEO"
         };
         try {
             let response = await Service(get, api, params);
+            console.log('favorite resource response ::=>', response);
             if (response.status_code == 200) {
-                setCourseData(response.data);
+                let arr = [...courseData];
+                arr[index].is_favourite = status;
+                setCourseData(arr);
             } else {
                 console.log('api error');
             };
@@ -312,9 +335,6 @@ export default function Learn(props) {
             setApiLoading(false);
         }
     }
-
-
-
 
     // Function - training tracking use memo 
     const TrainingTracking = (tt_props) = useMemo(() => {
@@ -324,7 +344,6 @@ export default function Learn(props) {
 
     // INLINE COMPONENT - TRAINING TRACKING
     function MemoizedTrainingTracking(tt_props) {
-        console.log('tt_props ::=>', tt_props);
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => { _handleNavigation(tt_props.navigation) }}
@@ -408,8 +427,8 @@ export default function Learn(props) {
                     <Dropdown visible={resourceTypeVisible}
                         options={UP_SKILL_TYPES}
                         defaultIndex={selectedTypeIndex}
-                        dropdownTextStyle={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}
-                        dropdownTextHighlightStyle={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorBoulder]}
+                        dropdownTextStyle={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorBoulder]}
+                        dropdownTextHighlightStyle={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}
                         onSelect={_selectUpSkillType} />
 
                     {
@@ -449,9 +468,7 @@ export default function Learn(props) {
                                         <Fragment>
                                             {
                                                 (apiLoading) ?
-                                                    <View style={[Styles.flexOne, Styles.center]}>
-                                                        <ActivityIndicator color={COLORS.LOGO_BLUE} size={'small'} />
-                                                    </View>
+                                                    <ActivityIndicators />
                                                     :
                                                     <FlatList data={courseData}
                                                         bounces={false}
@@ -465,7 +482,8 @@ export default function Learn(props) {
                                                             return (
                                                                 <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
                                                                     <ResourcesCard data={item}
-                                                                        onPressFavorite={() => _toggleFavorite(1, !item.is_favorite, index)}
+                                                                        type={1}
+                                                                        onPressFavorite={() => _toggleFavorite(1, !item.is_favourite, index, item.course_id)}
                                                                         onPress={_handleResourceCard} />
                                                                 </View>
                                                             )
@@ -570,7 +588,8 @@ export default function Learn(props) {
                                         return (
                                             <View style={[Styles.marginBottom8]}>
                                                 <VideoCard data={item}
-                                                    onPressFavorite={() => _toggleFavorite(2, !item.is_favorite, index)}
+                                                    type={1}
+                                                    onPressFavorite={() => _toggleFavorite(2, !item.is_favourite, index)}
                                                     onPress={_handleVideoCard} />
                                             </View>
                                         )
@@ -586,6 +605,8 @@ export default function Learn(props) {
                     <LearnFilterModal
                         data={filterData}
                         show={filterModalVisible}
+                        selectFilterItem={selectedFilterData}
+                        onSelect={_handleFilterSelection}
                         onClose={_handleFilterModal} />
                 )
             }
