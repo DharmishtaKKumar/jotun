@@ -103,8 +103,8 @@ export default function Home() {
     }
 
     // Function - handling course resume
-    const _navigateToCourseDetails = () => {
-        navigation.navigate('course-details');
+    const _navigateToCourseDetails = (id) => {
+        navigation.navigate('course-details', { course_id: id });
     }
 
     // handling quiz modal visibility
@@ -229,7 +229,6 @@ export default function Home() {
                                             {' '}{homeData.progress.achieved}
                                         </Text>
                                     </View>
-
                                     {/* progress bar */}
                                     <ProgressBar progress={homeData.progress.achieved / homeData.progress.max_point}
                                         selectedColor={COLORS.LOGO_YELLOW}
@@ -335,7 +334,7 @@ export default function Home() {
                                     renderItem={({ item, index }) => {
                                         return (
                                             <PendingCourseCard data={item}
-                                                onPress={() => _navigateToCourseDetails()} />
+                                                onPress={_navigateToCourseDetails} />
                                         )
                                     }} />
 

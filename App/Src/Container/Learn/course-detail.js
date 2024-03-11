@@ -23,12 +23,13 @@ import { check, PERMISSIONS, request } from 'react-native-permissions';
 import RNFetchBlob from 'rn-fetch-blob';
 import SystemNavigationBar from 'react-native-system-navigation-bar';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { Service } from "../../../Service";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation, Tab } from "../../Components/Other";
-import { ProgressBar } from "../../Components/Other";
+import { ProgressBar, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
 import { ProductCard } from "../../Components/Cards";
@@ -155,7 +156,7 @@ const PRODUCT_DATA = [
     }
 ]
 
-export default function CourseDetails() {
+export default function CourseDetails(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
@@ -169,12 +170,16 @@ export default function CourseDetails() {
 
 
     // useState variables
-    const [isFavorite, setIsFavorite] = useState(false);
+    const [pageLoading, setPageLoading] = useState(true);
+    const [isFavourite, setIsFavourite] = useState(false);
     const [fullScreenEnabled, setFullScreenEnabled] = useState(false);
     const [isPaused, setIsPaused] = useState(true);
     const [activeSection, setActiveSection] = useState([]);
     const [showCourseInfo, setShowCourseInfo] = useState([]);
     const [videoUrl, setVideoUrl] = useState(RESOURCE_VIDEOS[0].video);
+    const [courseDetailData, setCourseDetailData] = useState([]);
+    const [courseId, setCourseId] = useState(props.route.params.course_id);
+
 
     // course info variables
     const [courseInfoSubTypeIndex, setCourseInfoSubTypeIndex] = useState(0);
@@ -187,6 +192,11 @@ export default function CourseDetails() {
     const [notesValue, setNotesValue] = useState('');
     const [isNotesFocused, setIsNotesFocused] = useState(false);
 
+    // initial get data
+    useEffect(() => {
+        _getCourseDetail(props.route.params.course_id);
+    }, []);
+
     useEffect(() => {
         if (isAndroid.current) {
             SystemNavigationBar.navigationShow();
@@ -194,7 +204,9 @@ export default function CourseDetails() {
                 Orientation.lockToLandscape();
                 SystemNavigationBar.navigationHide();
             } else {
-                videoPlayerRef.current.state.isFullscreen = false;
+                if (videoPlayerRef.current != null && videoPlayerRef.current != undefined) {
+                    videoPlayerRef.current.state.isFullscreen = false;
+                }
                 Orientation.lockToPortrait();
                 SystemNavigationBar.navigationShow();
             }
@@ -203,17 +215,15 @@ export default function CourseDetails() {
 
     useEffect(() => {
         const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
-            videoPlayerRef.current.state.isFullscreen = false;
+            if (videoPlayerRef.current != null && videoPlayerRef.current != undefined) {
+                videoPlayerRef.current.state.isFullscreen = false;
+            }
             setFullScreenEnabled(false);
             return fullScreenEnabled;
         });
         return () => backHandler.remove();
     }, [fullScreenEnabled]);
 
-    // Function - handling favorite
-    const _handleFavourite = () => {
-        setIsFavorite(!isFavorite);
-    }
 
     // Function - handling course share
     const _shareCourse = async () => {
@@ -358,6 +368,57 @@ export default function CourseDetails() {
             });
     }
 
+
+    // API Function - get course detail data
+    async function _getCourseDetail(course_id) {
+        console.log('course id ::=>', course_id);
+        let get = false;
+        let api = "training/course-detail";
+        let params = {
+            id: course_id
+        };
+        try {
+            let response = await Service(get, api, params);
+            console.log('course detail ::>', JSON.stringify(response.data.modules[0].resource_url));
+            if (response.status_code == 200) {
+                setCourseDetailData(response.data);
+                if (response.data.is_favorite == true) {
+                    setIsFavourite(true);
+                } else {
+                    setIsFavourite(false);
+                }
+
+            } else {
+                console.log('api error');
+            };
+            setPageLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setPageLoading(false);
+        }
+    }
+
+
+    // Function - handling favorite
+    async function _handleFavourite() {
+        let get = false;
+        let api = "favourite/resource";
+        let params = {
+            id: courseId,
+            type: "COURSE"
+        };
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                setIsFavourite(!isFavourite);
+            } else {
+                console.log('api error');
+            };
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
     // INLINE COMPONENT - accordion header
     const RenderHeader = React.useCallback((section, index, is_active, type) => {
         return (
@@ -412,7 +473,7 @@ export default function CourseDetails() {
                                 </Text>
                             </View>
 
-                            <FlatList data={resourceVideos}
+                            <FlatList data={courseDetailData.modules}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 keyboardShouldPersistTaps={'always'}
@@ -439,18 +500,18 @@ export default function CourseDetails() {
                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
                                                     <Icon name={is_watching ? 'pause-circle' : (item.watched == true ? 'tick-circle' : 'play-circle')}
                                                         size={CONSTANTS.Width24}
-                                                        color={is_watching ? 'orange' : (item.watched == true ? COLORS.CARIBBEAN_GREEN : COLORS.LOGO_RED)}
+                                                        color={item.is_watched ? 'orange' : (item.is_watched == true ? COLORS.CARIBBEAN_GREEN : COLORS.LOGO_RED)}
                                                         style={[Styles.marginRight8]} />
 
                                                     <View style={[Styles.row, Styles.alignItemsCenter]}>
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                                            {item.title}
+                                                            {item.name}
                                                         </Text>
 
                                                         <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
 
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
-                                                            {item.type == 2 && 'Video '}{item.time}{item.type == 1 && ' read'}
+                                                            {item.resource_type && 'Video '}{item.duration_in_text}{item.type && ' read'}
                                                         </Text>
                                                     </View>
                                                 </View>
@@ -491,7 +552,7 @@ export default function CourseDetails() {
                         </Fragment>
                     ) : (courseInfoSubTypeIndex == 1) ? (
                         <Fragment>
-                            <FlatList data={PRODUCT_DATA}
+                            <FlatList data={courseDetailData.products}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 keyboardShouldPersistTaps={'always'}
@@ -508,7 +569,7 @@ export default function CourseDetails() {
                         </Fragment>
                     ) : (courseInfoSubTypeIndex == 2) ? (
                         <Fragment>
-                            <FlatList data={downloads}
+                            <FlatList data={courseDetailData.downloads}
                                 bounces={false}
                                 overScrollMode={'never'}
                                 keyboardShouldPersistTaps={'always'}
@@ -528,13 +589,13 @@ export default function CourseDetails() {
 
                                                     <View style={[Styles.row, Styles.alignItemsCenter]}>
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                                            {item.title}
+                                                            {item.name}
                                                         </Text>
 
                                                         <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
 
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
-                                                            {item.time}{' read'}
+                                                            {item.duration_in_text}{' read'}
                                                         </Text>
                                                     </View>
                                                 </View>
@@ -562,7 +623,7 @@ export default function CourseDetails() {
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
                                                     numberOfLines={2}
                                                     ellipsizeMode={'tail'}>
-                                                    {item.description} {item.description}
+                                                    {item.description}
                                                 </Text>
                                             </View>
                                         </View>
@@ -592,7 +653,7 @@ export default function CourseDetails() {
                                 }
                                 onChange={_updateAccordion}
                                 renderContent={(section, index, is_active) => index == 0 ? (
-                                   <NotesSection/>
+                                    <NotesSection />
                                 ) : (
                                     <AnnouncementsSection />
                                 )} />
@@ -639,173 +700,182 @@ export default function CourseDetails() {
         return (
             <View style={[Styles.paddingVertical16]}>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                    This course will make offline from next week. Consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
+                    {courseDetailData.announcement}
                 </Text>
             </View>
         )
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, (pageLoading) ? Styles.backgroundColorWhite : Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'}
                 hidden={fullScreenEnabled} />
 
-            {   // hide the ui above the video player when full screen is enabled
-                isAndroid.current ? !fullScreenEnabled &&
-                    <>
-                        {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-                        <CustomNavigation title={'Course details'} />
-                    </>
+            {
+                (pageLoading) ?
+                    // page loader
+                    <ActivityIndicators />
                     :
-                    <>
-                        {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-                        <CustomNavigation title={'Course details'} />
-                    </>
-            }
-            <KeyboardAvoidingView behavior={Platform.OS == 'ios' ? 'padding' : null}
-                style={[Styles.flexOne]}>
-                <ScrollView showsVerticalScrollIndicator={false}
-                    bounces={false}
-                    ref={scrollRef}
-                    scrollEnabled={!fullScreenEnabled}
-                    keyboardShouldPersistTaps={'always'}
-                    style={[Styles.fullHeight]}
-                    contentContainerStyle={[Styles.flexGrowOne]}
-                    overScrollMode={'never'}>
-
-                    {
-                        !fullScreenEnabled && (
-                            <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
-                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop14, Styles.marginBottom4]}>
-                                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
-                                        Learn about Jotun interior paints
-                                    </Text>
-
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => _handleFavourite()}>
-                                        <Icon name={isFavorite == true ? 'favorites-fill' : 'favorites'}
-                                            size={CONSTANTS.Width16}
-                                            color={isFavorite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
-                                    </TouchableOpacity>
-                                </View>
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
-                                </Text>
-
-                                <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16]}>
-                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                        Course progress
-                                    </Text>
-
-                                    <View style={[Styles.marginTop20, Styles.marginBottom5]}>
-                                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                            10% <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}>completed</Text>
-                                        </Text>
-                                    </View>
-
-                                    {/* progress bar */}
-                                    <ProgressBar progress={10}
-                                        selectedColor={COLORS.LOGO_RED}
-                                        unSelectedColor={COLORS.PASTEL_PINK} />
-
-                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                                        <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
-                                            rotation={0}
-                                            size={12}
-                                            width={3}
-                                            fill={70}
-                                            tintColor={COLORS.WHITE}
-                                            duration={1000}
-                                            backgroundColor={COLORS.RHINO}
-                                            style={Styles.marginRight8} />
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                            5 modules remining
-                                        </Text>
-                                    </View>
-                                </View>
-                            </View>
-                        )
-                    }
-
-                    {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
-
-                    <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
-                        {
-                            !fullScreenEnabled && (
-                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                                    Introduction to Products
-                                </Text>
-                            )
+                    <View style={[Styles.flexOne]}>
+                        {   // hide the ui above the video player when full screen is enabled
+                            isAndroid.current ? !fullScreenEnabled &&
+                                <>
+                                    {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
+                                    <CustomNavigation title={'Course details'} />
+                                </>
+                                :
+                                <>
+                                    {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
+                                    <CustomNavigation title={'Course details'} />
+                                </>
                         }
 
-                        <CustomVideoPlayer video={videoUrl}
-                            videoPlayerRef={videoPlayerRef}
-                            isPaused={isPaused}
-                            fullScreenEnabled={fullScreenEnabled}
-                            onEnd={() => {
-                                videoPlayerRef.current.seekTo(0);
-                                setIsPaused(true);
-                            }}
-                            onFullScreen={(status) => {
-                                setFullScreenEnabled(status);
-                                setIsPaused(false);
-                            }} />
+                        <KeyboardAvoidingView behavior={Platform.OS == 'ios' ? 'padding' : null}
+                            style={[Styles.flexOne]}>
+                            <ScrollView showsVerticalScrollIndicator={false}
+                                bounces={false}
+                                ref={scrollRef}
+                                scrollEnabled={!fullScreenEnabled}
+                                keyboardShouldPersistTaps={'always'}
+                                style={[Styles.fullHeight]}
+                                contentContainerStyle={[Styles.flexGrowOne]}
+                                overScrollMode={'never'}>
 
-                        {
-                            !fullScreenEnabled && (
-                                <Accordion
-                                    activeSections={showCourseInfo}
-                                    sections={[`Course information's`]}
-                                    touchableComponent={View}
-                                    renderHeader={(section, index, is_active) =>
-                                        RenderHeader(section, index, is_active, 1)
-                                    }
-                                    onChange={_handleCourseInfo}
-                                    renderContent={(section, index, is_active) => (
-                                        <View style={[Styles.backgroundColorRoseWhite, Styles.borderBottomRightRadius8, Styles.borderBottomLeftRadius8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                                            <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorIridium]}>
-                                                Created by {''}
-                                                <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorLogoBlue]}>
-                                                    Jotun admin
+                                {
+                                    !fullScreenEnabled && (
+                                        <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
+                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop14, Styles.marginBottom4]}>
+                                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
+                                                    {courseDetailData.name}
                                                 </Text>
+
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={() => _handleFavourite()}>
+                                                    <Icon name={isFavourite == true ? 'favorites-fill' : 'favorites'}
+                                                        size={CONSTANTS.Width16}
+                                                        color={isFavourite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
+                                                </TouchableOpacity>
+                                            </View>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
+                                                {courseDetailData.description}
                                             </Text>
 
-                                            <View style={[Styles.marginTop12]}>
+                                            <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16]}>
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
+                                                    Course progress
+                                                </Text>
 
-                                                {/* updated date */}
-                                                <View style={[Styles.row]}>
-                                                    <Icon name={'clock-thin'}
-                                                        size={CONSTANTS.Width12}
-                                                        color={COLORS.BALTIC_SEA} />
-                                                    <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey, Styles.marginLeft8]}>
-                                                        Last updated on 29 Nov 2023
+                                                <View style={[Styles.marginTop20, Styles.marginBottom5]}>
+                                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
+                                                        {courseDetailData.progress.percentage}<Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}> completed</Text>
                                                     </Text>
                                                 </View>
 
-                                                {/* language */}
-                                                <View style={[Styles.row, Styles.marginTop12]}>
-                                                    <Icon name={'globe'}
-                                                        size={CONSTANTS.Width12}
-                                                        color={COLORS.BALTIC_SEA} />
-                                                    <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey, Styles.marginLeft8]}>
-                                                        English
+                                                {/* progress bar */}
+                                                <ProgressBar progress={courseDetailData.progress.remaining_modules / courseDetailData.progress.total_modules}
+                                                    selectedColor={COLORS.LOGO_RED}
+                                                    unSelectedColor={COLORS.PASTEL_PINK} />
+
+                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                                                    <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
+                                                        rotation={0}
+                                                        size={12}
+                                                        width={3}
+                                                        fill={70}
+                                                        tintColor={COLORS.WHITE}
+                                                        duration={1000}
+                                                        backgroundColor={COLORS.RHINO}
+                                                        style={Styles.marginRight8} />
+                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
+                                                        {courseDetailData.progress.remaining_modules} {(courseDetailData.progress.remaining_modules == 1) ? 'module' : 'modules'} remaining
                                                     </Text>
                                                 </View>
-
                                             </View>
-
                                         </View>
-                                    )} />
-                            )
-                        }
-                        {/* course section */}
-                        <CourseSection />
+                                    )
+                                }
+
+                                {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
+
+                                <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
+                                    {
+                                        !fullScreenEnabled && (
+                                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                                                Introduction to Products
+                                            </Text>
+                                        )
+                                    }
+
+                                    <CustomVideoPlayer video={courseDetailData.modules[0].resource_url}
+                                        videoPlayerRef={videoPlayerRef}
+                                        isPaused={isPaused}
+                                        fullScreenEnabled={fullScreenEnabled}
+                                        onEnd={() => {
+                                            videoPlayerRef.current.seekTo(0);
+                                            setIsPaused(true);
+                                        }}
+                                        onFullScreen={(status) => {
+                                            setFullScreenEnabled(status);
+                                            setIsPaused(false);
+                                        }} />
+
+                                    {
+                                        !fullScreenEnabled && (
+                                            <Accordion
+                                                activeSections={showCourseInfo}
+                                                sections={[`Course information's`]}
+                                                touchableComponent={View}
+                                                renderHeader={(section, index, is_active) =>
+                                                    RenderHeader(section, index, is_active, 1)
+                                                }
+                                                onChange={_handleCourseInfo}
+                                                renderContent={(section, index, is_active) => (
+                                                    <View style={[Styles.backgroundColorRoseWhite, Styles.borderBottomRightRadius8, Styles.borderBottomLeftRadius8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorIridium]}>
+                                                            Created by {''}
+                                                            <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorLogoBlue]}>
+                                                                {courseDetailData.course_information.created_by}
+                                                            </Text>
+                                                        </Text>
+
+                                                        <View style={[Styles.marginTop12]}>
+
+                                                            {/* updated date */}
+                                                            <View style={[Styles.row]}>
+                                                                <Icon name={'clock-thin'}
+                                                                    size={CONSTANTS.Width12}
+                                                                    color={COLORS.BALTIC_SEA} />
+                                                                <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey, Styles.marginLeft8]}>
+                                                                    Last updated on {courseDetailData.course_information.last_updated}
+                                                                </Text>
+                                                            </View>
+
+                                                            {/* language */}
+                                                            <View style={[Styles.row, Styles.marginTop12]}>
+                                                                <Icon name={'globe'}
+                                                                    size={CONSTANTS.Width12}
+                                                                    color={COLORS.BALTIC_SEA} />
+                                                                <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey, Styles.marginLeft8]}>
+                                                                    {courseDetailData.course_information.language}
+                                                                </Text>
+                                                            </View>
+
+                                                        </View>
+
+                                                    </View>
+                                                )} />
+                                        )
+                                    }
+                                    {/* course section */}
+                                    <CourseSection />
+                                </View>
+                            </ScrollView>
+                        </KeyboardAvoidingView>
                     </View>
-                </ScrollView>
-            </KeyboardAvoidingView>
+            }
         </SafeAreaView>
     )
 }

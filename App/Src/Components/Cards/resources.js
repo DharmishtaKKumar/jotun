@@ -33,7 +33,7 @@ function ResourcesCard(props) {
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            onPress={() => props.onPress()}
+            onPress={() => props.onPress(data.course_id)}
             style={[Styles.width156]}>
             <ImageBackground source={{ uri: data.thumbnail_url }}
                 style={[Styles.width156, Styles.height140, Styles.spaceBetween]}

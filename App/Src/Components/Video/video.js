@@ -26,6 +26,10 @@ export default function CustomVideoPlayer(props) {
     const [fullScreenEnabled, setFullScreenEnabled] = useState(props.fullScreenEnabled);
 
     useEffect(() => {
+        console.log('video url :;=>', props.video);
+    }, [props.video]);
+
+    useEffect(() => {
         setFullScreenEnabled(props.fullScreenEnabled);
     }, [props.fullScreenEnabled]);
 

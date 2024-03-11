@@ -2,7 +2,8 @@
  * File :route.js
  * Description: router file initial file of project
  * Author URI : https://evoqins.com
- * Integrations: react-native-vector-icons,@react-navigation/native,@react-navigation/stack,'@react-navigation/drawer,@react-navigation/bottom-tabs,react-native-encrypted-storage,react-native-safe-area-context,react-native-onesignal,react-native-config
+ * Integrations: react-native-vector-icons,@react-navigation/native,@react-navigation/stack,'@react-navigation/drawer,
+ *               react-native-code-push, @react-navigation/bottom-tabs,react-native-encrypted-storage,react-native-safe-area-context,react-native-onesignal,react-native-config
  * Version:1 .1
  */
 
@@ -18,6 +19,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LogLevel, OneSignal } from 'react-native-onesignal';
 import Config from "react-native-config";
 import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
+import CodePush from "react-native-code-push";
 
 // manual import
 import { TabElement } from "./Tab";
@@ -231,7 +233,7 @@ function LoginStack() {
                     gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-                
+
             <Stack.Screen name="connectivity-error" component={ConnectivityError}
                 options={{
                     headerShown: false,
@@ -536,11 +538,24 @@ export default function App() {
         };
         bootstrapAsync();
 
+        _codePush();
+
 
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
             _initializeOneSignal();
         }
     }, []);
+
+    // Function handle code push
+    function _codePush() {
+        // console.log('code push ');
+        CodePush.sync({
+            updateDialog: false,
+            // installMode: codePush.installMod
+            installMode: CodePush.InstallMode.ON_NEXT_RESTART,
+            minimumBackgroundDuration: 1 * 60 // 30 minutes
+        })
+    }
 
     return (
         <SafeAreaProvider>

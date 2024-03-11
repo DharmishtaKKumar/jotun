@@ -16,7 +16,7 @@ export default function LearnFilterModal(props) {
 
     // useState variables
     const [data, setData] = useState(props.data);
-    const [allResourcesSelections, setAllResourcesSelections] = useState([1]);
+    const [allResourcesSelections, setAllResourcesSelections] = useState([]);
     const [productCategoriesSelections, setProductCategoriesSelections] = useState([]);
     const [selectedItem, setSelectedItem] = useState(props.selectFilterItem);
 
@@ -24,35 +24,16 @@ export default function LearnFilterModal(props) {
     useEffect(() => {
         console.log('selected item ::=>', selectedItem);
         setData(props.data);
-        let arr = props.data.filter_by;
-        // // console.log('filter data :;=>', arr);
-        // // arr = arr.filter(item => item.id == selectedItem);
-        // // console.log('update arr ::=>', arr);
-        // // setAllResourcesSelections(arr);
-        arr = arr.concat(props.selectFilterItem);
-        console.log('arr value ::+', arr);
-        setAllResourcesSelections(arr);
+        // for filter
 
-        // if (true) {
+        let filter_array = props.data.filter_by;
+        filter_array = filter_array.concat(props.selectFilterItem);
+        setAllResourcesSelections(filter_array);
 
-        //     console.log('filter data ::=>', arr, is_selected);
-        //     if (is_selected) {
-        //         arr = arr.filter(item => item != id);
-        //         setAllResourcesSelections(arr);
-        //     } else {
-        //         arr = arr.concat(id);
-        //         setAllResourcesSelections(arr);
-        //     }
-        // } else {
-        //     let arr = productCategoriesSelections;
-        //     if (is_selected) {
-        //         arr = arr.filter(item => item != id);
-        //         setProductCategoriesSelections(arr);
-        //     } else {
-        //         arr = arr.concat(id);
-        //         setProductCategoriesSelections(arr);
-        //     }
-        // }
+        // for category filter
+        let categories_array = props.data.product_category;
+        categories_array = categories_array.concat(props.selectCategoryItem);
+        setProductCategoriesSelections(categories_array);
 
     }, [props.data, props.selectFilterItem]);
 
@@ -63,7 +44,6 @@ export default function LearnFilterModal(props) {
 
     // Function - handling filter selections
     const _handleSelections = (type, id, is_selected) => {
-        console.log('type, id, is_selected :=>', type, id, is_selected);
         props.onSelect(type, id, is_selected);
     }
 

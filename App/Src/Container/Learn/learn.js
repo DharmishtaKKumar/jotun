@@ -165,6 +165,7 @@ export default function Learn(props) {
     const [courseData, setCourseData] = useState([]);
     const [courseType, setCourseType] = useState(1);
     const [selectedFilterData, setSelectedFilterData] = useState([1]);
+    const [selectedCategoryData, setSelectedCategoryData] = useState([1]);
 
     // initial get data
     useEffect(() => {
@@ -201,12 +202,27 @@ export default function Learn(props) {
         setFilterModalVisible(status);
     }
 
-    // Function - handle 
-    const _handleFilterSelection = (type, id) => {
+    // Function - handle filter selection 
+    const _handleFilterSelection = (type, id, status) => {
         setFilterModalVisible(false);
-        let new_array = selectedFilterData;
-        new_array.push(id);
-        setSelectedFilterData(new_array);
+        if (type == 1) {
+            let filter_array = selectedFilterData;
+            if (status == true) {
+                filter_array.splice(filter_array.findIndex(item => item === id), 1)
+            } else {
+                filter_array.push(id);    
+            }
+            setSelectedFilterData(filter_array)
+
+        } else {
+            let category_array = selectedCategoryData;
+            if (status == true) {
+                category_array.splice(category_array.findIndex(item => item === id), 1)
+            } else {
+                category_array.push(id);
+            }
+            setSelectedCategoryData(category_array);
+        }
     }
 
     // handling resource sub type selection
@@ -220,8 +236,9 @@ export default function Learn(props) {
     }
 
     // Function - handling resource card
-    const _handleResourceCard = () => {
-        navigation.navigate('course-details');
+    const _handleResourceCard = (id) => {
+        console.log('course id ::=>', id)
+        navigation.navigate('course-details', { course_id: id });
     }
 
     // Function - handling video card
@@ -261,6 +278,7 @@ export default function Learn(props) {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 setFilterData(response.data);
+                console.log('filter data response ::=>', response.data);
             } else {
                 console.log('api error');
             };
@@ -606,6 +624,7 @@ export default function Learn(props) {
                         data={filterData}
                         show={filterModalVisible}
                         selectFilterItem={selectedFilterData}
+                        selectCategoryItem={selectedCategoryData}
                         onSelect={_handleFilterSelection}
                         onClose={_handleFilterModal} />
                 )
