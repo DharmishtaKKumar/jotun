@@ -41,6 +41,7 @@ export default function CustomVideoPlayer(props) {
             {
                 isAndroid.current ? (
                     <VideoPlayer source={{ uri: convertToProxyURL(props.video) }}
+                        // poster={require("../../../Assets/images/gmail.png")}
                         ref={props.videoPlayerRef}
                         disableBack={true}
                         disableVolume={true}
@@ -54,6 +55,8 @@ export default function CustomVideoPlayer(props) {
                         style={{ ...StyleSheet.absoluteFill, }}
                         videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
                         onEnd={() => props.onEnd()}
+                        onPause={() => props.onPause()}
+                        onProgress={(value) => props.onProgress(value)}
                         onEnterFullscreen={() => props.onFullScreen(true)}
                         onExitFullscreen={() => props.onFullScreen(false)}
                         tapAnywhereToPause={false} />

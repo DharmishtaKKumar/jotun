@@ -2,7 +2,8 @@
  * File :course-detail.js
  * Description: Course details screen
  * Author URI : https://evoqins.com
- * Integrations: react-native-collapsible, react-native-orientation-locker, react-native-circular-progress, rn-fetch-blob, react-native-circular-progress
+ * Integrations: react-native-collapsible, react-native-orientation-locker, react-native-circular-progress, 
+ *               rn-fetch-blob, react-native-circular-progress,react-native-toast-message
  * Version:1.1
  */
 
@@ -24,6 +25,8 @@ import RNFetchBlob from 'rn-fetch-blob';
 import SystemNavigationBar from 'react-native-system-navigation-bar';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Service } from "../../../Service";
+import Toast from 'react-native-toast-message';
+
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -167,6 +170,7 @@ export default function CourseDetails(props) {
     const circularProgressBarAnimationRef = useRef();
     const scrollRef = useRef();
     const notesRef = useRef();
+    const videoTimerRef = useRef(0);
 
 
     // useState variables
@@ -179,6 +183,7 @@ export default function CourseDetails(props) {
     const [videoUrl, setVideoUrl] = useState(RESOURCE_VIDEOS[0].video);
     const [courseDetailData, setCourseDetailData] = useState([]);
     const [courseId, setCourseId] = useState(props.route.params.course_id);
+    const [videoTimer, setVideoTimer] = useState(0);
 
 
     // course info variables
@@ -271,6 +276,8 @@ export default function CourseDetails(props) {
         // videoPlayerRef.current.seekTo(0);
         _scrollToVideoPlayer();
         setIsPaused(false);
+
+        console.log('video push status ::=>');
     }
 
     // Function - permission check
@@ -295,12 +302,13 @@ export default function CourseDetails(props) {
 
     // Function - handling loaders of downloads and resources
     const _updateLoader = (type, index, status) => {
+        console.log('loader data  ::=>', type, index, status);
         if (type == 1) {
-            let arr = resourceVideos;
+            let arr = courseDetailData.modules;
             arr[index].is_downloading = status;
             setResourceVideos(arr);
         } else {
-            let arr = downloads;
+            let arr = courseDetailData.downloads;
             arr[index].is_downloading = status;
             if (status == false) {
                 arr[index].is_downloaded = true;
@@ -324,17 +332,19 @@ export default function CourseDetails(props) {
 
     // Function - downloading docs
     const _downloadDocs = async (index, type) => {
+        console.log('index and type ::=>', index, type);
         // type = 1 :- for downloads of resource tab
         // type = 2 :- for downloads of downloads tab
         const { config, fs } = RNFetchBlob;
         if (Platform.OS == 'android') {
             let is_permission_enabled = await _checkPermission();
+            console.log('permission ::=>', is_permission_enabled);
             if (is_permission_enabled == false) {
                 return;
             }
         }
         _updateLoader(type, index, true);
-        let file_url = type == 1 ? resourceVideos[index].doc_url : downloads[index].doc_url;
+        let file_url = type == 1 ? courseDetailData.modules[index].resource_url : courseDetailData.downloads[index].download_url;
         let fileName = file_url.substring(file_url.lastIndexOf('/') + 1, file_url.length).split('?')[0].trim();     //get file name from link
         let RootDir = fs.dirs.DownloadDir;  //assigns rootdir to downloads folder
         let options = {
@@ -353,10 +363,12 @@ export default function CourseDetails(props) {
                 if (Platform.OS === 'ios') {
                     RNFetchBlob.ios.openDocument(res.data);
                     setTimeout(() => {
+                        _handleDownloadResource(type, index);
                         _updateLoader(type, index, false);
                     }, 1000);
                 } else {
                     setTimeout(() => {
+                        _handleDownloadResource(type, index);
                         _updateLoader(type, index, false);
                     }, 1000);
                 }
@@ -379,7 +391,7 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
-            console.log('course detail ::>', JSON.stringify(response.data.modules[0].resource_url));
+            console.log('course detail ::>', JSON.stringify(response.data));
             if (response.status_code == 200) {
                 setCourseDetailData(response.data);
                 if (response.data.is_favorite == true) {
@@ -399,8 +411,9 @@ export default function CourseDetails(props) {
     }
 
 
-    // Function - handling favorite
+    // Function - handling favourite
     async function _handleFavourite() {
+        setIsFavourite(!isFavourite);
         let get = false;
         let api = "favourite/resource";
         let params = {
@@ -410,7 +423,34 @@ export default function CourseDetails(props) {
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
+                console.log('api response ::=>', response.data);
+            } else {
                 setIsFavourite(!isFavourite);
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+    // Function - handling favourite
+    async function _handleVideoProgress(status, video_id) {
+        let get = false;
+        let api = "training/course/update-progress";
+        let params = {
+            course_id: courseDetailData.course_id,
+            enrolled_id: courseDetailData.enrolled_id,
+            video_id: video_id,
+            progress: Math.round(videoTimerRef.current),
+            is_completed: status
+        };
+        console.log('params data ::=>', params);
+        try {
+            let response = await Service(get, api, params);
+            console.log('update_progress ::=>', response);
+            if (response.status_code == 200) {
+                console.log('video progress status ::=>', response.data);
             } else {
                 console.log('api error');
             };
@@ -419,6 +459,36 @@ export default function CourseDetails(props) {
             console.log('Something went wrong while fetching data. ', err);
         }
     }
+
+
+    // Function - handle download resource
+    async function _handleDownloadResource(type, index) {
+        let get = false;
+        let api = "training/course/download-resource";
+        let params = {
+            enrolled_id: courseDetailData.enrolled_id,
+            resource_id: courseDetailData.downloads[index].download_id,
+            is_general: (type == 1) ? false : true               //is general ->  False for resource  , True for general items(downloads)
+        };
+        console.log('params data ::=>', params);
+        try {
+            let response = await Service(get, api, params);
+            console.log('download progress ::=>', response);
+            if (response.status_code == 200) {
+
+            } else {
+                console.log('api error');
+            };
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+
+
+
+
     // INLINE COMPONENT - accordion header
     const RenderHeader = React.useCallback((section, index, is_active, type) => {
         return (
@@ -518,7 +588,8 @@ export default function CourseDetails(props) {
 
                                                 {/* download button */}
                                                 {
-                                                    item.has_docs == true ? (
+                                                    // TODO::=>  need to add type
+                                                    (true) ? (
                                                         item.is_downloading == true ? (
                                                             <View style={[Styles.marginLeft4]}>
                                                                 <ActivityIndicator size={CONSTANTS.Width16}
@@ -775,7 +846,7 @@ export default function CourseDetails(props) {
                                                 </View>
 
                                                 {/* progress bar */}
-                                                <ProgressBar progress={courseDetailData.progress.remaining_modules / courseDetailData.progress.total_modules}
+                                                <ProgressBar progress={(courseDetailData.progress.total_modules - courseDetailData.progress.remaining_modules) / courseDetailData.progress.total_modules}
                                                     selectedColor={COLORS.LOGO_RED}
                                                     unSelectedColor={COLORS.PASTEL_PINK} />
 
@@ -784,7 +855,7 @@ export default function CourseDetails(props) {
                                                         rotation={0}
                                                         size={12}
                                                         width={3}
-                                                        fill={70}
+                                                        fill={((courseDetailData.progress.total_modules - courseDetailData.progress.remaining_modules) / courseDetailData.progress.total_modules) * 100}
                                                         tintColor={COLORS.WHITE}
                                                         duration={1000}
                                                         backgroundColor={COLORS.RHINO}
@@ -813,8 +884,11 @@ export default function CourseDetails(props) {
                                         videoPlayerRef={videoPlayerRef}
                                         isPaused={isPaused}
                                         fullScreenEnabled={fullScreenEnabled}
+                                        onPause={() => { _handleVideoProgress(false, courseDetailData.modules[0].resource_id) }}
+                                        onProgress={(timer) => { videoTimerRef.current = timer.currentTime }}
                                         onEnd={() => {
                                             videoPlayerRef.current.seekTo(0);
+                                            _handleVideoProgress(true, courseDetailData.modules[0].resource_id)
                                             setIsPaused(true);
                                         }}
                                         onFullScreen={(status) => {

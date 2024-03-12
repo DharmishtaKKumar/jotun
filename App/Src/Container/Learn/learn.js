@@ -207,12 +207,19 @@ export default function Learn(props) {
         setFilterModalVisible(false);
         if (type == 1) {
             let filter_array = selectedFilterData;
-            if (status == true) {
-                filter_array.splice(filter_array.findIndex(item => item === id), 1)
-            } else {
-                filter_array.push(id);    
+            console.log('filter array data ::=>', filter_array);
+            //selection of All 
+            if (id == 1) {
+                setSelectedFilterData([1]);
             }
-            setSelectedFilterData(filter_array)
+            if (status == true) {
+                filter_array.splice(filter_array.findIndex(item => item === id), 1);
+                setSelectedFilterData(filter_array);
+            } else {
+                filter_array.push(id);
+                filter_array.length == 3 ? setSelectedFilterData([1]) : setSelectedFilterData(filter_array);
+            }
+
 
         } else {
             let category_array = selectedCategoryData;

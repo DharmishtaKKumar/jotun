@@ -185,8 +185,8 @@ export default function DrawerContent({ navigation }) {
                                 navigationId={'my-points'}
                                 icon={'cup'} />
 
-                            {/* Favorites */}
-                            <DrawerItem label={'Favorites '}
+                            {/* Favourites */}
+                            <DrawerItem label={'Favourites '}
                                 navigationId={'favorites'}
                                 icon={'favorites'} />
 

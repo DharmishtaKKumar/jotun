@@ -34,7 +34,7 @@ const TAB_DATA = [
     }
 ];
 
-export default function Favorites() {
+export default function Favourites() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
