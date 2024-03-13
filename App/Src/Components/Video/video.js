@@ -41,13 +41,15 @@ export default function CustomVideoPlayer(props) {
             {
                 isAndroid.current ? (
                     <VideoPlayer source={{ uri: convertToProxyURL(props.video) }}
-                        // poster={require("../../../Assets/images/gmail.png")}
+                        poster={props.poster}
                         ref={props.videoPlayerRef}
+                        // currentPlaybackTime={20}
                         disableBack={true}
                         disableVolume={true}
                         fullscreenAutorotate={true}
                         fullscreenOrientation="landscape"
                         fullScreen={fullScreenEnabled}
+                        posterResizeMode={"cover"}
                         resizeMode={"contain"}
                         showSeekBar={true}
                         // endWithThumbnail={true}

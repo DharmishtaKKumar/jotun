@@ -41,7 +41,8 @@ export default function Chip(props) {
                 )
             }
 
-            <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight10, Styles.colorDarkJungleGreen,
+            <Text numberOfLines={1} ellipsizeMode="tail"
+            style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight10, Styles.colorDarkJungleGreen,
             props.type == 3 && [Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite],      // resource card
             props.type == 4 && [Styles.colorWhite],         // news card
             props.type == 5 && [Styles.notoSansSemiBold],       // quiz card
