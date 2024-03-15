@@ -16,14 +16,22 @@ let THEME = '#eaeaea';
 let WHITE = '#fff';
 let BORDER = '#d9d9d9';
 let BLACK = '#000';
+let DUNE = '#323232';
+let BOULDER = "#797979";
+
 
 // Static Padding
 DROPDOWN_WIDTH = (320 / 360) * width;
 PADDING_VERTICAL = (13 / 640) * height;
 BORDER_RADIUS = (7 / 360) * width;
+WIDTH_24 = (24 / 360) * width;
+WIDTH_16 = (16 / 360) * width;
+WIDTH_250 = (250 / 360) * width;
+
+
 
 // Font
-FONT12 = (12 / 360) * width;
+FONT14 = (14 / 360) * width;
 
 export default StyleSheet.create({
 	button: {
@@ -31,7 +39,6 @@ export default StyleSheet.create({
 	},
 	modal: {
 		flexGrow: 1,
-		paddingTop: 8,
 	},
 	dropdown: {
 		shadowColor: "#000",
@@ -44,31 +51,28 @@ export default StyleSheet.create({
 		elevation: Platform.OS == 'ios' ? 0.7 : 2,
 		borderRadius: BORDER_RADIUS,
 		backgroundColor: '#fff',
-		width: (220 / 360 * width)
+		width: WIDTH_250
 	},
 	loading: {
 		alignSelf: "center"
 	},
 	rowText: {
-		paddingHorizontal: width * 0.05,
-		paddingVertical: PADDING_VERTICAL,
-		fontSize: FONT12,
-		color: BLACK,
-		fontFamily: 'Aller-Light'
+		paddingHorizontal: WIDTH_16,
+		paddingTop: WIDTH_24,
+		fontSize: FONT14,
+		color: DUNE,
+		fontFamily: 'NotoSans-Regular',
 	},
 	highlightedRowText: {
-		fontSize: FONT12,
-		fontFamily: 'Aller-Bold',
-		color: BLACK
+		fontSize: FONT14,
+		fontFamily: 'NotoSans-Regular',
+		color: BOULDER
 	},
 	separator: {
 		height: StyleSheet.hairlineWidth,
 		backgroundColor: BORDER
 	},
 	selectedRow: {
-		borderWidth: CONSTANTS.Width1,
-		borderColor: COLORS.LOGO_RED,
-		borderRadius: CONSTANTS.Width8,
-		backgroundColor: COLORS.VERY_LIGHT_PINK
+		color: COLORS.BOULDER
 	}
 })

@@ -222,6 +222,9 @@ export default StyleSheet.create({
 
 
 	// font size
+	fontSize8: {
+		...BASE.fontSize8
+	},
 	fontSize9: {
 		...BASE.fontSize9
 	},
@@ -547,6 +550,9 @@ export default StyleSheet.create({
 	colorThunder: {
 		...BASE.colorThunder
 	},
+	colorDune: {
+		...BASE.colorDune
+	},
 
 	// background Color
 	backgroundColorPrimary: {
@@ -633,8 +639,8 @@ export default StyleSheet.create({
 	backgroundTransparent: {
 		...BASE.backgroundTransparent
 	},
-	backgroundRoseWhite: {
-		...BASE.backgroundRoseWhite
+	backgroundColorRoseWhite: {
+		...BASE.backgroundColorRoseWhite
 	},
 	backgroundColorSilver: {
 		...BASE.backgroundColorSilver
@@ -677,6 +683,18 @@ export default StyleSheet.create({
 	},
 	backgroundColorSnowDrift: {
 		...BASE.backgroundColorSnowDrift
+	},
+	backgroundColorVistaWhite: {
+		...BASE.backgroundColorVistaWhite
+	},
+	backgroundColorWhiteRock: {
+		...BASE.backgroundColorWhiteRock
+	},
+	backgroundColorToastGreen:{
+		...BASE.backgroundColorToastGreen
+	},
+	backgroundColorToastRed:{
+		...BASE.backgroundColorToastRed
 	},
 
 	//margin
@@ -1544,6 +1562,9 @@ export default StyleSheet.create({
 	Width59: {
 		...BASE.Width59
 	},
+	Width64: {
+		...BASE.Width64
+	},
 	Width65: {
 		...BASE.Width65
 	},
@@ -1552,6 +1573,9 @@ export default StyleSheet.create({
 	},
 	Width78: {
 		...BASE.Width78
+	},
+	width80: {
+		...BASE.Width80
 	},
 	width84: {
 		...BASE.Width84
@@ -1736,6 +1760,9 @@ export default StyleSheet.create({
 	width283: {
 		...BASE.width283
 	},
+	width286: {
+		...BASE.width286
+	},
 	width291: {
 		...BASE.width291
 	},
@@ -1904,6 +1931,9 @@ export default StyleSheet.create({
 	height84: {
 		...BASE.height84
 	},
+	height88: {
+		...BASE.height88
+	},
 	height90: {
 		...BASE.height90
 	},
@@ -1969,6 +1999,9 @@ export default StyleSheet.create({
 	},
 	height158: {
 		...BASE.height158
+	},
+	height159:{
+		...BASE.height159
 	},
 	height171: {
 		...BASE.height171
@@ -2125,6 +2158,9 @@ export default StyleSheet.create({
 	},
 	paddingHorizontal20: {
 		...BASE.paddingHorizontal20
+	},
+	paddingHorizontal21:{
+		...BASE.paddingHorizontal21
 	},
 	paddingHorizontal24: {
 		...BASE.paddingHorizontal24

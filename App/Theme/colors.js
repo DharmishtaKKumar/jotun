@@ -71,6 +71,10 @@ var COLOUR = {
 	'LILY_WHITE':'#EDF7FF',
 	'SNOW_DRIFT':'#F9F9F9',
 	'THUNDER':'#2D2D2D',
+	'VISTA_WHITE':'#FFF6F6',
+	'WHITE_ROCK':'#E5E5E5',
+	'TOAST_GREEN': '#0BA070',
+    'TOAST_RED': '#EA5151',
 
 	'BLUR': 'rgba(0,0,0,0.5)',
 }

@@ -18,9 +18,12 @@ function ResourcesCard(props) {
 
     // useState variables
     const [data, setData] = useState(props.data);
-    
+    const [type, setType] = useState(props.type);
+
+    // initial set data
     useEffect(() => {
         setData(props.data);
+        setType(props.type);
     }, [props.data]);
 
     // Function - handling favorite
@@ -30,44 +33,44 @@ function ResourcesCard(props) {
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            onPress={() => props.onPress()}
+            onPress={() => props.onPress(data.course_id)}
             style={[Styles.width156]}>
-            <ImageBackground source={data.image}
+            <ImageBackground source={{ uri: data.thumbnail_url }}
                 style={[Styles.width156, Styles.height140, Styles.spaceBetween]}
                 imageStyle={[Styles.borderRadius4]}>
 
                 {/* new tag */}
                 <Chip type={3}
-                    item={'New'}
-                    chipStyle={[Styles.alignSelfFlexStart, Styles.top10, Styles.left10]}
+                    item={data.status_text}
+                    chipStyle={[Styles.alignSelfFlexStart, Styles.top10, Styles.left10,Styles.maxWidth114]}
                     isDisabled={true} />
 
                 <View style={[Styles.backgroundColorBlur, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleFavorite()}
                     style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
-                    <Icon name={data.is_favorite == true ? 'favorites-fill' : 'favorites'}
+                    <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'favorites'}
                         size={CONSTANTS.Width16}
-                        color={data.is_favorite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
+                        color={(data.is_favourite == true || type == 2) ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                 </TouchableOpacity>
             </ImageBackground>
 
             <View style={[Styles.marginTop16, Styles.marginBottom8, Styles.height32]}>
                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}
                     numberOfLines={2}>
-                    {data.title}
+                    {data.name}
                 </Text>
             </View>
 
             <View style={[Styles.row, Styles.alignItemsCenter]}>
                 <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey]}>
-                    {data.section} sections
+                    {data.modules} {(data.modules == 1) ? 'module' : 'modules'}
                 </Text>
 
                 <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorDavyGrey, Styles.borderRadius4]} />
 
                 <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey]}>
-                    {data.hours} hours
+                    {data.duration_in_text}
                 </Text>
             </View>
         </TouchableOpacity>

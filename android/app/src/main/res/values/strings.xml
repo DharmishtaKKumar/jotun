@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Jotun</string>
+    <string moduleConfig="true" name="CodePushDeploymentKey">eXWRyEHXvaiuX3YfUtZz9CPzBNq1hQo_m7p3D</string>
 </resources>

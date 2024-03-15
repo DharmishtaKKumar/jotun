@@ -9,7 +9,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { SafeAreaView,useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -17,9 +18,10 @@ import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
 import { PhoneInput } from "../../Components/FormElements";
+import { Service } from "../../../Service";
 
 export default function SignUp() {
-    
+
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
@@ -56,8 +58,8 @@ export default function SignUp() {
         let valid = _validate();
         if (valid == true) {
             Keyboard.dismiss();
-            // setApiLoading(true);
-            navigation.navigate('verifyOtp', { flow_type: 'signup' });
+            setApiLoading(true);
+            _getOtp();
         };
     };
 
@@ -78,6 +80,31 @@ export default function SignUp() {
     // Function - handle gmail login
     function _handleGmailLogin() {
 
+    }
+
+    // API Function - get otp
+    async function _getOtp() {
+        let get = false;
+        let api = "auth/get-reg-otp";
+        let token = null;
+        let params = {
+            country_code: "+91",
+            mobile: phone,
+            type: null
+        };
+        try {
+            let response = await Service(get, api, params, token);
+            // console.log('get otp response :;=>',response); 
+            if (response.status_code == 200) {
+                navigation.navigate('verifyOtp', { flow_type: 'signup', phone_number: phone });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
     }
 
 
@@ -109,7 +136,7 @@ export default function SignUp() {
                         {/* phone input */}
                         <PhoneInput id={'phone'}
                             label={'Phone number*'}
-                            placeholder={'983-456-7890'}
+                            placeholder={'9834567890'}
                             value={phone}
                             focusId={focusId}
                             editable={true}
@@ -134,7 +161,7 @@ export default function SignUp() {
                         <View style={[Styles.marginTop135]}>
                             <PrimaryButton type={1}
                                 label={'Sign up with phone'}
-                                loading={false}
+                                loading={apiLoading}
                                 isDisabled={false}
                                 onPress={_handleSingUp} />
                         </View>

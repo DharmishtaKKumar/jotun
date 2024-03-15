@@ -12,12 +12,10 @@ import convertToProxyURL from 'react-native-video-cache';
 import VideoPlayerIos from 'react-native-video-player';
 
 // manual imports
-import { COLORS, Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import VideoPlayer from '../../Plugins/VideoPlayer';
 
-// window dimensions
-const windowWidth = Dimensions.get('window').width;
-const windowHeight = Dimensions.get('window').height;
+
 
 export default function CustomVideoPlayer(props) {
 
@@ -28,23 +26,30 @@ export default function CustomVideoPlayer(props) {
     const [fullScreenEnabled, setFullScreenEnabled] = useState(props.fullScreenEnabled);
 
     useEffect(() => {
+        console.log('video url :;=>', props.video);
+    }, [props.video]);
+
+    useEffect(() => {
         setFullScreenEnabled(props.fullScreenEnabled);
     }, [props.fullScreenEnabled]);
 
     return (
         <View style={[isAndroid.current ?
-            fullScreenEnabled ? [{ width: '100%', height: '100%'}] : [Styles.marginVertical16, Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
-            [Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]
+            fullScreenEnabled ? [{ width: '100%', height: '100%' }] : [Styles.marginVertical16, Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
+            [Styles.marginVertical16, Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]
         ]}>
             {
                 isAndroid.current ? (
                     <VideoPlayer source={{ uri: convertToProxyURL(props.video) }}
+                        poster={props.poster}
                         ref={props.videoPlayerRef}
+                        // currentPlaybackTime={20}
                         disableBack={true}
                         disableVolume={true}
                         fullscreenAutorotate={true}
                         fullscreenOrientation="landscape"
                         fullScreen={fullScreenEnabled}
+                        posterResizeMode={"cover"}
                         resizeMode={"contain"}
                         showSeekBar={true}
                         // endWithThumbnail={true}
@@ -52,6 +57,8 @@ export default function CustomVideoPlayer(props) {
                         style={{ ...StyleSheet.absoluteFill, }}
                         videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
                         onEnd={() => props.onEnd()}
+                        onPause={() => props.onPause()}
+                        onProgress={(value) => props.onProgress(value)}
                         onEnterFullscreen={() => props.onFullScreen(true)}
                         onExitFullscreen={() => props.onFullScreen(false)}
                         tapAnywhereToPause={false} />

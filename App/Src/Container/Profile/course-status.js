@@ -6,56 +6,50 @@
  * Version:1.1
  */
 
-import React, { Fragment } from "react";
-import { View, StatusBar, ScrollView, Image, Text, FlatList } from "react-native";
+import React, { Fragment, useEffect, useState } from "react";
+import { View, ScrollView, Image, Text, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
-
-// course completed data
-const COURSE_COMPLETED = [
-    {
-        id: 1,
-        title: 'Sales training: practical sales techniques.',
-        section: '14 sections',
-        hours: '4',
-        completed_date: '12 Nov 2023',
-        earned_point: 50
-    },
-    {
-        id: 2,
-        title: 'Sales training: practical sales techniques.',
-        section: '14 sections',
-        hours: '4',
-        completed_date: '12 Nov 2023',
-        earned_point: 50
-    },
-    {
-        id: 3,
-        title: 'Sales training: practical sales techniques.',
-        section: '14 sections',
-        hours: '4',
-        completed_date: '12 Nov 2023',
-        earned_point: 50
-    },
-];
-
-
-
-
-
-
+import { Service } from "../../../Service";
 
 export default function CourseStatus() {
 
-     // useSafeAreaInsets variable
-     const insets = useSafeAreaInsets();
+    // useState variable
+    const [courseData, setCourseData] = useState([]);
 
-    // INLINE - COMPONENT learning status card
-    function LearningStatusCard(props) {
+    // initial get data 
+    useEffect(() => {
+        _getCourseComplete();
+    }, []);
+
+    // API Function - get course complete data
+    async function _getCourseComplete() {
+        let get = true;
+        let api = "training/tracking/course-complete";
+        let token = null;
+        let params = null;
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                setCourseData(response.data);
+            } else {
+                console.log('api error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
+    // INLINE - COMPONENT learning s card
+    function CoursesComplete(props) {
         return (
             <Fragment>
                 {/* course status card */}
@@ -64,21 +58,21 @@ export default function CourseStatus() {
                         <View style={[Styles.Width164]}>
                             {/* course title */}
                             <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                                {props.data.title}
+                                {props.data.course_name}
                             </Text>
                             {/* course start date */}
                             <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                                Course started on: 12 Nov 2023
+                                Course started on: {props.data.completed_at}
                             </Text>
                         </View>
 
                         <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.padding4]}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                                14 sections
+                                {props.data.modules} {(props.data.modules == 1) ? 'module' : 'modules'}
                             </Text>
                             <View style={[Styles.heightWidth4, Styles.borderRadius4, Styles.backgroundColorSilver, Styles.marginTop8, Styles.marginHorizontal2]} />
                             <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                                4 hours
+                                {props.data.duration}
                             </Text>
                         </View>
 
@@ -89,7 +83,7 @@ export default function CourseStatus() {
                         <Image source={require('../../../Assets/images/lit.png')}
                             style={[Styles.heightWidth16]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.paddingHorizontal4]}>
-                            {props.data.earned_point}
+                            {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
                             earned points
@@ -132,12 +126,12 @@ export default function CourseStatus() {
                     {/* course status */}
                     <View style={[Styles.flexOne, Styles.padding16]}>
                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                            3 course completed
+                            {courseData.completed_course} course completed
                         </Text>
 
                         {/* learning status list */}
                         <View style={[Styles.flexOne]}>
-                            <FlatList data={COURSE_COMPLETED}
+                            <FlatList data={courseData.data}
                                 bounces={false}
                                 horizontal={false}
                                 overScrollMode={'never'}
@@ -146,7 +140,7 @@ export default function CourseStatus() {
                                 renderItem={({ item, index }) => {
                                     return (
                                         // learning status card
-                                        <LearningStatusCard data={item} />
+                                        <CoursesComplete data={item} />
                                     );
                                 }} />
 

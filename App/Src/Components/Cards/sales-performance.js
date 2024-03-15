@@ -2,11 +2,11 @@
  * File :sales-performance.js
  * Description: sales performance card
  * Author URI : https://evoqins.com
- * Integrations:NA
+ * Integrations: @react-navigation/native
  * Version:1.1
 */
 
-import React, { memo, Fragment } from 'react';
+import React, { useEffect, useState, memo, Fragment } from 'react';
 import { View, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
@@ -20,6 +20,17 @@ function SalesPerformanceCard(props) {
     // navigation variable
     const navigation = useNavigation();
 
+    // useState variable
+    const [data, setData] = useState(props.data);
+    const [type, setType] = useState(props.type);
+
+    // initial set data
+    useEffect(() => {
+        console.log('props data ::=>', props.data);
+        setType(props.type);
+        setData(props.data);
+    }, [props.data]);
+
     // Function - handling navigation
     const _handleSeeAll = () => {
         navigation.navigate('sales-performance');
@@ -28,7 +39,7 @@ function SalesPerformanceCard(props) {
     return (
         <Fragment>
             <SectionTitle leftLabel={props.label}
-                rightLabel={ props.type == 1 ? 'See all' : null}
+                rightLabel={type == 1 ? 'See all' : null}
                 onPressRightLabel={_handleSeeAll} />
 
             <View style={[Styles.backgroundColorSoftPeach, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
@@ -42,7 +53,7 @@ function SalesPerformanceCard(props) {
                             color={COLORS.LOGO_RED}
                             style={[Styles.marginRight4]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
-                            10
+                            {data.painters_visited}
                         </Text>
                     </View>
                 </View>
@@ -55,8 +66,8 @@ function SalesPerformanceCard(props) {
                             size={CONSTANTS.Width16}
                             color={COLORS.LOGO_RED}
                             style={[Styles.marginRight4]} />
-                        <Text style={[Styles.notoSansBold, Styles.fontSize16,  Styles.colorDarkJungleGreen]}>
-                            50K
+                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
+                            {data.sales_done}
                         </Text>
                     </View>
                 </View>
@@ -70,7 +81,7 @@ function SalesPerformanceCard(props) {
                             color={COLORS.LOGO_RED}
                             style={[Styles.marginRight4]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
-                            10K
+                            {(type == 1) ? data.premium_sales : data.premium_sale}
                         </Text>
                     </View>
                 </View>

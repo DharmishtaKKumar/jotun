@@ -13,5 +13,6 @@ import QuizModal from "./quiz";
 import CustomCalender from './calender'
 import LearnFilterModal from "./filter";
 import RedeemStatusModal from "./redeem-status";
+import JotunAlert from "./jotun-alert";
 
-export { CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal };
+export { CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal, JotunAlert };

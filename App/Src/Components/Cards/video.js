@@ -18,8 +18,10 @@ function VideoCard(props) {
 
     // useState variables
     const [data, setData] = useState(props.data);
+    const [type, setType] = useState(props.type);
 
     useEffect(() => {
+        setType(props.type);
         setData(props.data);
     }, [props.data]);
 
@@ -32,7 +34,7 @@ function VideoCard(props) {
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={() => props.onPress()}
             style={[Styles.fullWidth, Styles.borderRadius16, Styles.backgroundColorTitanWhite]}>
-            <ImageBackground source={require('../../../Assets/images/resource1.png')}
+            <ImageBackground source={{ uri: data.thumbnail_url }}
                 style={[Styles.fullWidth, Styles.height149, Styles.borderRadius16, Styles.center]}
                 imageStyle={[Styles.borderRadius6]}>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -47,20 +49,20 @@ function VideoCard(props) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleFavorite()}
                     style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
-                    <Icon name={data.is_favorite == true ? 'favorites-fill' : 'favorites'}
+                    <Icon name={(data.is_favorite == true || type == 2) ? 'favorites-fill' : 'favorites'}
                         size={CONSTANTS.Width16}
-                        color={data.is_favorite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
+                        color={(data.is_favorite == true || type == 2) ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                 </TouchableOpacity>
             </ImageBackground>
 
             <View style={[Styles.paddingTop12, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                 <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                    Learn about Jotun interior paints
+                    {data.name}
                 </Text>
 
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12, Styles.marginTop8, Styles.flexWrap]}>
                     {
-                        ['Paints', 'Interior', 'Interior wall paints'].map((item, index) => {
+                        data.tags.map((item, index) => {
                             return (
                                 <Chip key={index}
                                     type={1}
@@ -81,7 +83,7 @@ function VideoCard(props) {
                             style={[Styles.heightWidth16, Styles.marginLeft4]}
                             resizeMode={'contain'} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                            50 <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>points</Text>
+                            {data.points} <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>points</Text>
                         </Text>
                     </View>
 
@@ -92,7 +94,7 @@ function VideoCard(props) {
                             style={[Styles.marginRight4]} />
 
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDavyGrey]}>
-                            2 min
+                            {data.duration_in_text}
                         </Text>
                     </View>
                 </View>

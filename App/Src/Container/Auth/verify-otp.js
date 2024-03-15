@@ -11,6 +11,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -18,6 +19,7 @@ import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { OTPInput } from "../../Components/FormElements";
+import { Service } from "../../../Service";
 
 export default function VerifyOtp(props) {
 
@@ -32,8 +34,15 @@ export default function VerifyOtp(props) {
 
     // useState variable
     const [flowType, setFlowType] = useState(props.route.params?.flow_type);
+    const [phoneNumber, setPhoneNumber] = useState(props.route.params.phone_number);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
+    const [second, setSecond] = useState(0);
+    const [apiLoading, setApiLoading] = useState(false);
+
+
+
+
 
 
     // initial set flow type
@@ -47,6 +56,14 @@ export default function VerifyOtp(props) {
         return unsubscribe;
 
     }, [navigation]);
+
+
+    // Set timer
+    useEffect(() => {
+        if (second > 0) {
+            setTimeout(() => setSecond(second - 1), 1000);
+        }
+    }, [second]);
 
     // Function - handle update OTP
     const _handleUpdateOtp = (status, data) => {
@@ -65,24 +82,81 @@ export default function VerifyOtp(props) {
         let valid = _validateFields();
         if (valid == true) {
             setOtp([]);
+            setApiLoading(true);
             Keyboard.dismiss();
             if (flowType == 'login') {
                 navigation.replace('signUp');
-            } else if (flowType == 'signup') {
-                navigation.replace('completeProfile', { flow_type: 'signup' });
             } else {
-                navigation.replace('setPassword', { flow_type: 'forgot_password' });
+                _verifyOtp();
             }
         }
     }
 
-    // otp validation function
+    // Function - otp validation function
     function _validateFields() {
         if (otp.length != 4) {
             setOtpError('Invalid OTP')
             return false;
         }
         return true;
+    }
+
+    //  API Function - verify sign up otp 
+    async function _verifyOtp() {
+        let get = false;
+        let api = 'auth/verify-otp';
+        let token = null;
+        let params = {
+            country_code: '+91',
+            mobile: phoneNumber,
+            otp: otp,
+            type: (flowType == 'signup') ? "SIGNUP" : "FORGET_PASSWORD"
+        };
+        // console.log('params ::=>', params);
+        try {
+            let response = await Service(get, api, params, token);
+            // console.log('response ::=>', response);
+            if (response.status_code == 200) {
+                let temp_token = response.data.temp_token;
+                if (flowType == 'signup') {
+                    navigation.replace('completeProfile', { flow_type: 'signup', temp_token: temp_token });
+                } else {
+                    navigation.replace('setPassword', { flow_type: 'forgot_password', temp_token: temp_token });
+                }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
+    // API Function - resend otp 
+    async function _handleResendOtp() {
+        setSecond(30); // set time 
+        let get = false;
+        let api = 'auth/get-reg-otp';
+        let token = null;
+        let params = {
+            country_code: '+91',
+            mobile: phoneNumber,
+            type: "RESEND"
+        };
+        try {
+            let response = await Service(get, api, params, token);
+            // console.log('resend otp response ::=>', response);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'OTP send on your device successfully' });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
     }
 
     return (
@@ -95,7 +169,7 @@ export default function VerifyOtp(props) {
                 translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                style={[Styles.flexOne]}>
+                style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
                 <ScrollView
                     keyboardShouldPersistTaps={'always'}
@@ -117,26 +191,28 @@ export default function VerifyOtp(props) {
                         </View>
 
                         {/* resend otp button */}
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} >
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} onPress={_handleResendOtp}
+                            disabled={second > 0}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                                 Don’t receive the OTP?{' '}
-                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine]}>
-                                    Resend now
+
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, (second != 0) ? [Styles.colorDarkJungleGreen] : [Styles.colorLogoRed, Styles.underLine]]}>
+                                    {(second == 0) ? "Resend now" : (second > 1) ? second + ' seconds' : second + ' second'}
                                 </Text>
                             </Text>
                         </TouchableOpacity>
                     </View>
                 </ScrollView>
-            </KeyboardAvoidingView>
 
-            {/* verify code  Button */}
-            <View style={[Styles.marginHorizontal16, Styles.marginBottom16]}>
-                <PrimaryButton type={1}
-                    label={'Verify code'}
-                    loading={false}
-                    isDisabled={false}
-                    onPress={_handleVerifyCode} />
-            </View>
+                {/* verify code  Button */}
+                <View style={[Styles.margin16]}>
+                    <PrimaryButton type={1}
+                        label={'Verify code'}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={_handleVerifyCode} />
+                </View>
+            </KeyboardAvoidingView>
         </SafeAreaView >
     )
 }

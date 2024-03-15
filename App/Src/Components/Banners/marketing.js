@@ -26,7 +26,7 @@ function MarketingBanner(props) {
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             style={[Styles.width328, Styles.height138]}
             disabled={data.type == 2}>
-            <Image source={data.image}
+            <Image source={{ uri: data.banner_img }}
                 resizeMode={'contain'}
                 style={[Styles.width328, Styles.fullHeight]} />
         </TouchableOpacity>

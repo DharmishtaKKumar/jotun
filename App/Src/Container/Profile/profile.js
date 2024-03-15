@@ -10,6 +10,7 @@ import React, { Fragment, useState, useMemo, useEffect } from "react";
 import { View, Text, ScrollView, TouchableOpacity, StatusBar, Image, FlatList, ImageBackground } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { Store } from '../../../Store';
 
 // manual import 
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
@@ -74,7 +75,7 @@ const POINT_EARN = [
     },
     {
         id: 2,
-        name: 'Resources',
+        name: 'Courses',
         percentage: 25,
         color: '#4A6AC5'
     },
@@ -90,14 +91,6 @@ const POINT_EARN = [
         percentage: 30,
         color: '#4A6AC5'
     },
-    // {
-    //     id: 5,
-    //     name: 'Resources',
-    //     percentage: 15,
-    //     color: '#324D99'
-    // },
-
-
 ];
 
 // achievements data
@@ -129,6 +122,7 @@ export default function Profile(props) {
 
     // useState variables
     const [selectedTab, setSelectedTab] = useState(0);
+    const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
@@ -208,7 +202,7 @@ export default function Profile(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue,{paddingBottom:-insets.bottom}]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -226,14 +220,14 @@ export default function Profile(props) {
                 overScrollMode={'never'}>
 
                 {/* profile detail */}
-                <View style={[Styles.backgroundColorPrimary, Styles.center, Styles.paddingTop8]}>
+                <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.marginHorizontal16, Styles.center, Styles.paddingVertical24, Styles.marginTop8]}>
                     {/* profile image container */}
                     <View style={[Styles.heightWidth108]}>
                         <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
                             {/* user profile image */}
-                            <Image source={require('../../../Assets/images/user.png')}
+                            <Image source={{ uri: profileData.profile_pic }}
                                 resizeMode="contain"
-                                style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhite]} />
+                                style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhiteRock]} />
                         </View>
                         {/* profile edit button */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -249,22 +243,23 @@ export default function Profile(props) {
 
 
                     {/* user name */}
-                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize22, Styles.lineHeight30, Styles.colorWhite, Styles.marginTop8]}>
-                        John Marcus
+                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize22, Styles.lineHeight30, Styles.colorDarkJungleGreen, Styles.marginTop8]}>
+                        {profileData.name}
                     </Text>
 
                     {/* user email and phone number */}
                     <View style={[Styles.marginTop4, Styles.center, Styles.marginBottom8]}>
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                            johnmarcus@gmail.com
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                            johnmarcus@gmail.com  
+                            {/* TODO need to confirm user email id*/}
                         </Text>
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop2]}>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                +01 234 567 89
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                {profileData.mobile}
                             </Text>
                             <Icon name={'edit'}
                                 size={CONSTANTS.Width16}
-                                color={COLORS.WHITE}
+                                color={COLORS.DARK_JUNGLE_GREEN}
                                 style={[Styles.marginLeft4]} />
                         </View>
                     </View>
@@ -273,143 +268,11 @@ export default function Profile(props) {
                     <View style={[Styles.row]}>
                         <Icon name={'company'}
                             size={CONSTANTS.Width16}
-                            color={COLORS.WHITE} />
-                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite, Styles.marginLeft4]}>
-                            Multicolor Marha Trading
+                            color={COLORS.DARK_JUNGLE_GREEN} />
+                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen, Styles.marginLeft4]}>
+                            {profileData.store}
                         </Text>
                     </View>
-
-                    <View style={[Styles.height64]} />
-                </View>
-
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.padding16, Styles.paddingBottom56, { marginTop: -32 }]}>
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.marginBottom24]}>
-                        {
-                            TAB_DATA.map((item, index) => {
-                                return (
-                                    <Tab key={index}
-                                        type={1}
-                                        item={item}
-                                        isActive={index == selectedTab}
-                                        onPress={() => _handleSelectedTab(index)} />
-                                )
-                            })
-                        }
-                    </View>
-
-                    {
-                        (selectedTab == 0) ?
-                            // training tracking component 
-                            <Fragment>
-                                <TrainingTracking data={TRAINING_DATA} />
-                            </Fragment>
-                            :
-                            <View >
-                                <ImageBackground source={require('../../../Assets/images/profile-bg.png')}
-                                    // resizeMode="contain"
-                                    style={[Styles.width328, Styles.height254, Styles.paddingHorizontal24, Styles.paddingVertical16]}
-                                    imageStyle={[Styles.borderRadius16]} >
-
-                                    <View style={[Styles.center, Styles.marginTop19]}>
-                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                            Total earned points
-                                        </Text>
-                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
-                                            <Image source={require('../../../Assets/images/lit.png')}
-                                                resizeMode="contain"
-                                                style={[Styles.heightWidth24]} />
-                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.colorCarminePink]}>
-                                                560
-                                            </Text>
-                                        </View>
-
-                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginTop14]}>
-                                            Achievements
-                                        </Text>
-
-                                    </View>
-
-                                    {/* achievements  */}
-                                    <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween, Styles.marginTop13, Styles.marginBottom19, Styles.paddingHorizontal14]}>
-                                        {
-                                            ACHIEVEMENTS_DATA.map((item, index) => {
-                                                return (
-                                                    <View style={[Styles.center]}
-                                                        key={index}>
-                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                            <Image source={require('../../../Assets/images/lit.png')}
-                                                                resizeMode="contain"
-                                                                style={[Styles.heightWidth16]} />
-                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                                {item.score}
-                                                            </Text>
-                                                        </View>
-                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
-                                                            {item.name}
-                                                        </Text>
-                                                    </View>
-                                                )
-                                            })
-                                        }
-                                    </View>
-
-                                    {/* redeem button */}
-                                    <PrimaryButton
-                                        type={1}
-                                        label={'Redeem points'}
-                                        loading={false}
-                                        onPress={_handleRedeem} />
-                                </ImageBackground>
-
-
-
-                                {/* point break down */}
-                                <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.padding16, Styles.marginTop16]}>
-                                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack]}>
-                                        Points earned breakdown
-                                    </Text>
-
-                                    {/* points earned bar */}
-                                    <View style={[Styles.row, Styles.fullWidth, Styles.height24, Styles.marginTop16, Styles.borderRadius16]}>
-                                        {
-                                            POINT_EARN.map((item, index) => {
-                                                return (
-                                                    <View key={index} style={[Styles.fullHeight, Styles.borderRadius4, { backgroundColor: item.color, zIndex: -index, marginLeft: (index != 0) && -6, width: (index == 0) ? item.percentage + '%' : 2 + item.percentage + '%' }]} />
-                                                )
-                                            })
-                                        }
-                                    </View>
-
-                                    {/* point break list */}
-                                    <View style={[Styles.marginTop16]}>
-                                        <FlatList data={POINT_EARN}
-                                            bounces={false}
-                                            horizontal={false}
-                                            overScrollMode={'never'}
-                                            showsHorizontalScrollIndicator={false}
-                                            keyExtractor={(item, index) => `key_${index}`}
-                                            renderItem={({ item, index }) => {
-                                                return (
-                                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12]}>
-                                                        {/* color */}
-                                                        <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color }]} />
-                                                        {/* name */}
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDavyGrey, Styles.paddingLeft4]}>
-                                                            {item.name}
-                                                        </Text>
-                                                        {/* percentage */}
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
-                                                            {item.percentage}%
-                                                        </Text>
-                                                    </View>
-                                                );
-                                            }} />
-                                    </View>
-                                </View>
-                            </View>
-                    }
-
-                    <View style={[Styles.height64]} />
                 </View>
             </ScrollView>
         </SafeAreaView >

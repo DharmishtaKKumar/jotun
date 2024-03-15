@@ -15,6 +15,8 @@ import FAQ from "./faq";
 import FAQDetail from "./faq-detail";
 import NewsListing from "./news-listing";
 import NewsDetail from "./news-detail";
+import MyPoints from "./my-points";
+import ConnectivityError from "./connectivity-error";
 
-export { DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail };
+export { DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail, MyPoints, ConnectivityError };
 
