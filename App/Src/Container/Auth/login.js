@@ -69,7 +69,7 @@ export default function Login() {
      // Callback  - check_network_status
      useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            console.log('state of internet :::=>',state.isInternetReachable);
+            // console.log('state of internet :::=>',state.isInternetReachable);
             if (!state.isInternetReachable) {
                 navigation.navigate('connectivity-error');
             }

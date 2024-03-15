@@ -31,6 +31,7 @@ export default function QuizModal(props) {
                 <View style={[{ height: StatusBar.currentHeight }]} />
 
                 <QuizQuestionary type={1}
+                    data={[]}
                     onClose={props.onClose} />
             </View>
         </Modal>

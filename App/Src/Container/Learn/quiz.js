@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { View, StatusBar, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -15,10 +15,11 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
-import { PrimaryButton } from "../../Components/Button";
 import QuizQuestionary from "../../Components/Cards/quiz-questionary";
+import ActivityIndicators from "../../Components/Other/activity-indicator";
+import { Service } from "../../../Service";
 
-export default function Quiz() {
+export default function Quiz(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
@@ -26,9 +27,43 @@ export default function Quiz() {
     // navigation variable
     const navigation = useNavigation();
 
+    // useState variables
+    const [screenLoading, setScreenLoading] = useState(true);
+    const [quizId, setQuizId] = useState(props.route.params.id != undefined ? props.route.params.id : null);
+    const [questionaryData, setQuestionaryData] = useState([]);
+
+    useEffect(() => {
+        const subscribe = navigation.addListener('focus', () => {
+            _getQuestionaryData();
+        });
+        return subscribe;
+    }, []);
+
     // Function - handling back to home
     const _handleBack = () => {
         navigation.popToTop();
+    }
+
+    // API - get the quiz questionary data
+    async function _getQuestionaryData() {
+        let get = false;
+        let api = "training/quiz/list-questionnaire";
+        let params = {
+            quiz_id: quizId
+        };
+
+        try {
+            setScreenLoading(true);
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', { params }, JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                setQuestionaryData(response.data.questionnaire);
+                setScreenLoading(false)
+            }
+        } catch (error) {
+            console.log(api, 'error |', error);
+        }
     }
 
     return (
@@ -52,8 +87,16 @@ export default function Quiz() {
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
 
-                    <QuizQuestionary type={2}
-                        onClose={_handleBack} />
+                    {
+                        screenLoading == true ? (
+                            <ActivityIndicators />
+                        ) : (
+                            <QuizQuestionary type={2}
+                                data={questionaryData}
+                                onClose={_handleBack} />
+                        )
+                    }
+
                 </View>
             </ScrollView>
         </SafeAreaView>

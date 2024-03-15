@@ -60,18 +60,22 @@ function VideoCard(props) {
                     {data.name}
                 </Text>
 
-                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12, Styles.marginTop8, Styles.flexWrap]}>
-                    {
-                        data.tags.map((item, index) => {
-                            return (
-                                <Chip key={index}
-                                    type={1}
-                                    item={item}
-                                    isDisabled={true} />
-                            )
-                        })
-                    }
-                </View>
+                {
+                    (data.tags != undefined && data.tags.length != 0) && (
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12, Styles.marginTop8, Styles.flexWrap]}>
+                            {
+                                data.tags.map((item, index) => {
+                                    return (
+                                        <Chip key={index}
+                                            type={1}
+                                            item={item}
+                                            isDisabled={true} />
+                                    )
+                                })
+                            }
+                        </View>
+                    )
+                }
 
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                     <View style={[Styles.row, Styles.alignItemsCenter]}>

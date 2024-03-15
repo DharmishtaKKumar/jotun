@@ -115,7 +115,7 @@ export default function VerifyOtp(props) {
         // console.log('params ::=>', params);
         try {
             let response = await Service(get, api, params, token);
-            // console.log('response ::=>', response);
+            console.log('response ::=>', response);
             if (response.status_code == 200) {
                 let temp_token = response.data.temp_token;
                 if (flowType == 'signup') {

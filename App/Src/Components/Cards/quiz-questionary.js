@@ -63,6 +63,7 @@ export default function QuizQuestionary(props) {
 
     // useState variables
     const [quizStatus, setQuizStatus] = useState(props.type == 1 ? 1 : 2);
+    const [questionary, setQuestionary] = useState(props.data);
     const [questionIndex, setQuestionIndex] = useState(0);
     const [answers, setAnswers] = useState([]);
     const [timer, setTimer] = useState(30);
@@ -70,6 +71,10 @@ export default function QuizQuestionary(props) {
 
     // type-2 variables
     const [answeredIndex, setAnsweredIndex] = useState(null);
+    
+    useEffect(() => {
+        setQuestionary(props.data);
+    }, [props.data]);
 
     useEffect(() => {
         // countdown for picking answer
