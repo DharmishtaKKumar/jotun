@@ -16,6 +16,7 @@ import { useNavigation } from '@react-navigation/native';
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { PrimaryButton, SecondaryButton } from '../Button';
 import { Easing } from 'react-native-reanimated';
+import { Service } from '../../../Service';
 
 const QUESTIONARY = [
     {
@@ -57,7 +58,7 @@ export default function QuizQuestionary(props) {
 
     // reference variables
     const circularProgressBarAnimationRef = useRef();
-    
+
     // navigation variable
     const navigation = useNavigation();
 
@@ -68,10 +69,11 @@ export default function QuizQuestionary(props) {
     const [answers, setAnswers] = useState([]);
     const [timer, setTimer] = useState(30);
     const [clearTimer, setClearTimer] = useState(false);
+    const [answerLoading, setAnswerLoading] = useState(false);
 
     // type-2 variables
     const [answeredIndex, setAnsweredIndex] = useState(null);
-    
+
     useEffect(() => {
         setQuestionary(props.data);
     }, [props.data]);
@@ -84,7 +86,7 @@ export default function QuizQuestionary(props) {
                 setTimer(timer - 1);
             }
         }, 1000);
-        
+
         // handling next step
         if (props.type == 1 && quizStatus == 2 && timer == 0) {
             _handleAnswer(null);
@@ -134,28 +136,11 @@ export default function QuizQuestionary(props) {
         }
     }
 
-    // Function - handling answer
-    const _handleAnswer = (index) => {
-        if (props.type == 1) {
-            let arr = answers;
-            arr = arr.concat(index);
-            setAnswers(arr);
-            if (questionIndex == QUESTIONARY.length - 1) {
-                setQuizStatus(3);
-            } else {
-                setQuestionIndex(questionIndex + 1);
-            }
-        } else {
-            setAnsweredIndex(index);
-            setClearTimer(true);
-        }
-    }
-
     // Function - handling primary button of type-2
     const handlePrimaryButton = (is_last) => {
-        let arr = answers;
-        arr = arr.concat(answeredIndex);
-        setAnswers(arr);
+        // let arr = answers;
+        // arr = arr.concat(answeredIndex);
+        // setAnswers(arr);
         if (is_last == true) {
             setQuizStatus(3);
         } else {
@@ -164,6 +149,46 @@ export default function QuizQuestionary(props) {
             setTimer(30);
         }
         setAnsweredIndex(null);
+    }
+
+    // API - submitting answer
+    const _handleAnswer = async (id) => {
+        if (id == null) {           // flash quiz(type-1) with no answer selected with in time
+            if (questionIndex == questionary.length - 1) {
+                setQuizStatus(3);
+            } else {
+                setQuestionIndex(questionIndex + 1);
+            }
+        } else {
+            let get = false;
+            let api = "training/quiz/submit-answer";
+            let params = {
+                quiz_id: questionary[questionIndex].quiz_id,
+                question_id: questionary[questionIndex].question_id,
+                answer_id: id
+            };
+
+            try {
+                setAnswerLoading(true);
+                let response = await Service(get, api, params);
+                console.log(api, 'response |', { params }, JSON.stringify(response));
+
+                if (response.status_code == 200) {
+                    if (props.type == 1) {
+                        if (response.is_quiz_completed == true) {
+                            setQuizStatus(3);
+                        } else {
+                            setQuestionIndex(questionIndex + 1);
+                        }
+                    } else {
+                        setQuestionary(response.data.questionnaire);
+                    }
+                }
+                setAnswerLoading(false);
+            } catch (error) {
+                console.log(api, 'error |', error);
+            }
+        }
     }
 
     // INLINE COMPONENT - quiz intro card
@@ -321,7 +346,7 @@ export default function QuizQuestionary(props) {
                                     resizeMode={'contain'} />
 
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight22, Styles.colorDavyGrey]}>
-                                    {`${questionIndex + 1}/${QUESTIONARY.length}`}
+                                    {`${questionIndex + 1}/${questionary.length}`}
                                 </Text>
                             </View>
 
@@ -364,28 +389,37 @@ export default function QuizQuestionary(props) {
                         <View style={[props.type == 1 ? [Styles.marginTop24] : [Styles.marginTop40, Styles.borderRadius16, Styles.paddingHorizontal8, Styles.paddingBottom16, Styles.paddingTop24, Styles.backgroundColorCatskillWhite]]}>
                             <View style={[Styles.marginBottom24]}>
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                    {QUESTIONARY[questionIndex].question}
+                                    {questionary[questionIndex].question}
                                 </Text>
                             </View>
 
                             {
-                                QUESTIONARY[questionIndex].answers.map((item, index) => {
+                                questionary[questionIndex].answers.map((item, index) => {
                                     let is_right_answer = false;
                                     let is_wrong_answer = false;
-                                    if (answeredIndex != null) {
-                                        if (index == QUESTIONARY[questionIndex].correct_answer_index) {
-                                            is_right_answer = true;
-                                        }
 
-                                        if (answeredIndex == index) {
-                                            is_wrong_answer = answeredIndex != QUESTIONARY[questionIndex].correct_answer_index;
+                                    // if user completes the question only we have to show the answers(correct or wrong)
+                                    // if entered answer and result answer are same in result object, user selected correct answer and we can show only correct answer
+                                    // if entered answer and result answer are not same in result object, user selected wrong answer and we have to show both correct and wrong answers
+                                    if (questionary[questionIndex].is_completed == true) {
+                                        if (questionary[questionIndex].result.entered_answer == questionary[questionIndex].result.correct_answer && item.id == questionary[questionIndex].result.entered_answer) {
+                                            is_right_answer = true;         // correct answer selected
+                                        }
+                                        if (questionary[questionIndex].result.entered_answer != questionary[questionIndex].result.correct_answer) {
+                                            if (questionary[questionIndex].result.correct_answer == item.id) {
+                                                is_right_answer = true;     // wrong answer selected and showing this is the correct answer
+                                            }
+                                            if (questionary[questionIndex].result.entered_answer == item.id) {
+                                                is_wrong_answer = true;     // wrong answer selected and showing this is the entered answer
+                                            }
                                         }
                                     }
+
                                     return (
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             key={index}
-                                            disabled={timer == 0 || answeredIndex != null}
-                                            onPress={() => _handleAnswer(index)}
+                                            disabled={timer == 0 || answeredIndex != null || answerLoading}
+                                            onPress={() => _handleAnswer(item.id)}
                                             style={[Styles.height40, Styles.center, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth3, index != 4 && Styles.marginBottom8, Styles.borderColorMercury,
                                             is_wrong_answer && [Styles.borderColorLogoRed, { backgroundColor: '#F9D4D5' }],
                                             is_right_answer && [Styles.borderColorLogoYellow, Styles.backgroundColorEggSour]
@@ -405,7 +439,7 @@ export default function QuizQuestionary(props) {
                                                 answeredIndex != null && (
                                                     (!is_wrong_answer && !is_right_answer) && [Styles.colorDavyGrey]
                                                 )]}>
-                                                {item}
+                                                {item.answers}
                                             </Text>
                                         </TouchableOpacity>
                                     )
@@ -422,7 +456,7 @@ export default function QuizQuestionary(props) {
                                         Hint
                                     </Text>
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                        {QUESTIONARY[questionIndex].hint}
+                                        {questionary[questionIndex].hint}
                                     </Text>
                                 </View>
                             </View>
@@ -430,7 +464,7 @@ export default function QuizQuestionary(props) {
 
                         {
                             props.type == 2 && (
-                                questionIndex != QUESTIONARY.length - 1 ? (
+                                questionIndex != questionary.length - 1 ? (
                                     <View style={[Styles.marginTop16]}>
                                         <PrimaryButton type={1}
                                             label={'Next'}
