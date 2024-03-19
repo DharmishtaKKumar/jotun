@@ -21,9 +21,12 @@ function VideoCard(props) {
     const [type, setType] = useState(props.type);
 
     useEffect(() => {
-        setType(props.type);
         setData(props.data);
     }, [props.data]);
+
+    useEffect(() => {
+        setType(props.type);
+    }, [props.type]);
 
     // Function - handling favorite
     const _handleFavorite = () => {
@@ -32,13 +35,14 @@ function VideoCard(props) {
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            onPress={() => props.onPress()}
+            onPress={() => props.onPress(data.snippet_video_id)}
             style={[Styles.fullWidth, Styles.borderRadius16, Styles.backgroundColorTitanWhite]}>
             <ImageBackground source={{ uri: data.thumbnail_url }}
                 style={[Styles.fullWidth, Styles.height149, Styles.borderRadius16, Styles.center]}
                 imageStyle={[Styles.borderRadius6]}>
+
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => props.onPress()}
+                    onPress={() => props.onPress(data.snippet_video_id)}
                     style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderRadius32]}>
                     <Icon name={'play'}
                         size={CONSTANTS.Width12}
@@ -46,12 +50,13 @@ function VideoCard(props) {
                 </TouchableOpacity>
 
                 <View style={[Styles.backgroundColorBlur, Styles.position, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
+
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleFavorite()}
                     style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
-                    <Icon name={(data.is_favorite == true || type == 2) ? 'favorites-fill' : 'favorites'}
+                    <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'favorites'}
                         size={CONSTANTS.Width16}
-                        color={(data.is_favorite == true || type == 2) ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
+                        color={(data.is_favourite == true || type == 2) ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                 </TouchableOpacity>
             </ImageBackground>
 

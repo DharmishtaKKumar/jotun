@@ -30,6 +30,7 @@ export default function Quiz(props) {
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [quizId, setQuizId] = useState(props.route.params.id != undefined ? props.route.params.id : null);
+    const [totalPoints, setTotalPoints] = useState(props.route.params.total_points && props.route.params.total_points);
     const [questionaryData, setQuestionaryData] = useState([]);
 
     useEffect(() => {
@@ -93,6 +94,7 @@ export default function Quiz(props) {
                         ) : (
                             <QuizQuestionary type={2}
                                 data={questionaryData}
+                                totalPoints={totalPoints != undefined ? totalPoints : 0}
                                 onClose={_handleBack} />
                         )
                     }

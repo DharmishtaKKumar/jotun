@@ -133,7 +133,7 @@ export default function Home() {
     function _handleAlertModal(status) {
         setShowAlert(false);
         if (status == true) {
-            navigation.navigate('quiz');
+            // navigation.navigate('quiz');     // TODO:- needs to pass the id and total_points
         }
     }
 

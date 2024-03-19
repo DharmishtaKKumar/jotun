@@ -65,18 +65,30 @@ export default function QuizQuestionary(props) {
     // useState variables
     const [quizStatus, setQuizStatus] = useState(props.type == 1 ? 1 : 2);
     const [questionary, setQuestionary] = useState(props.data);
+    const [totalPoints, setTotalPoints] = useState(props.totalPoints);
     const [questionIndex, setQuestionIndex] = useState(0);
     const [answers, setAnswers] = useState([]);
     const [timer, setTimer] = useState(30);
     const [clearTimer, setClearTimer] = useState(false);
     const [answerLoading, setAnswerLoading] = useState(false);
 
+    const [quizResult, setQuizResult] = useState({
+        points_earned: 0,
+        correct_answers: 0
+    });
+
     // type-2 variables
-    const [answeredIndex, setAnsweredIndex] = useState(null);
+    const [isAnswered, setIsAnswered] = useState(false);
 
     useEffect(() => {
         setQuestionary(props.data);
     }, [props.data]);
+
+    useEffect(() => {
+        if (props.data[questionIndex].is_completed) {
+            setIsAnswered(true);
+        }
+    }, [questionIndex]);
 
     useEffect(() => {
         // countdown for picking answer
@@ -132,15 +144,14 @@ export default function QuizQuestionary(props) {
             setQuizStatus(1);
         } else {
             navigation.pop();
-            navigation.navigate('quiz-summary');
+            navigation.navigate('quiz-summary', {
+                id: questionary[0].quiz_id          // TODO:- needs to update with the new quiz id once we get it from backend
+            });
         }
     }
 
     // Function - handling primary button of type-2
     const handlePrimaryButton = (is_last) => {
-        // let arr = answers;
-        // arr = arr.concat(answeredIndex);
-        // setAnswers(arr);
         if (is_last == true) {
             setQuizStatus(3);
         } else {
@@ -148,7 +159,7 @@ export default function QuizQuestionary(props) {
             setQuestionIndex(questionIndex + 1);
             setTimer(30);
         }
-        setAnsweredIndex(null);
+        setIsAnswered(false);
     }
 
     // API - submitting answer
@@ -174,8 +185,17 @@ export default function QuizQuestionary(props) {
                 console.log(api, 'response |', { params }, JSON.stringify(response));
 
                 if (response.status_code == 200) {
+                    if (response.data.is_quiz_completed == true) {
+                        let arr = response.data.questionnaire.filter((item) => item.result.entered_answer == item.result.correct_answer);
+                        console.log('arr |', arr);
+                        setQuizResult({
+                            points_earned: response.data.points != null ? response.data.points : 0,
+                            correct_answers: arr.length
+                        });
+                    }
+
                     if (props.type == 1) {
-                        if (response.is_quiz_completed == true) {
+                        if (response.data.is_quiz_completed == true) {
                             setQuizStatus(3);
                         } else {
                             setQuestionIndex(questionIndex + 1);
@@ -183,6 +203,7 @@ export default function QuizQuestionary(props) {
                     } else {
                         setQuestionary(response.data.questionnaire);
                     }
+                    setIsAnswered(true);
                 }
                 setAnswerLoading(false);
             } catch (error) {
@@ -296,7 +317,7 @@ export default function QuizQuestionary(props) {
                         )
                     }
                     <Text style={[Styles.notoSansSemiBold, Styles.fontSize40, Styles.lineHeight56, Styles.textAlignCenter, props.type == 1 ? [Styles.colorLogoYellow] : [Styles.colorCarminePink]]}>
-                        35
+                        {quizResult.points_earned}
                     </Text>
                 </View>
 
@@ -306,7 +327,7 @@ export default function QuizQuestionary(props) {
 
                 <View style={[Styles.marginTop16, Styles.paddingHorizontal24, props.type == 1 ? [Styles.marginBottom24] : [Styles.marginBottom70]]}>
                     <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                        That's so great. You have answered correctly {props.type == 1 ? <Text style={[Styles.notoSansSemiBold, Styles.colorLogoYellow]}>2/3</Text> : '3 out of 5'} questions.
+                        That's so great. You have answered correctly {props.type == 1 ? <Text style={[Styles.notoSansSemiBold, Styles.colorLogoYellow]}>{quizResult.correct_answers}/{questionary.length}</Text> : `${quizResult.correct_answers} out of ${questionary.length}`} questions.
                     </Text>
                 </View>
 
@@ -355,7 +376,7 @@ export default function QuizQuestionary(props) {
                                     style={[Styles.heightWidth16]}
                                     resizeMode={'contain'} />
                                 <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                    50 <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>points</Text>
+                                    {totalPoints} <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>points</Text>
                                 </Text>
                             </View>
 
@@ -418,7 +439,7 @@ export default function QuizQuestionary(props) {
                                     return (
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             key={index}
-                                            disabled={timer == 0 || answeredIndex != null || answerLoading}
+                                            disabled={timer == 0 || isAnswered || answerLoading}
                                             onPress={() => _handleAnswer(item.id)}
                                             style={[Styles.height40, Styles.center, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth3, index != 4 && Styles.marginBottom8, Styles.borderColorMercury,
                                             is_wrong_answer && [Styles.borderColorLogoRed, { backgroundColor: '#F9D4D5' }],
@@ -436,7 +457,7 @@ export default function QuizQuestionary(props) {
                                             <Text numberOfLines={1}
                                                 ellipsizeMode={'tail'}
                                                 style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter,
-                                                answeredIndex != null && (
+                                                isAnswered && (
                                                     (!is_wrong_answer && !is_right_answer) && [Styles.colorDavyGrey]
                                                 )]}>
                                                 {item.answers}
@@ -469,7 +490,7 @@ export default function QuizQuestionary(props) {
                                         <PrimaryButton type={1}
                                             label={'Next'}
                                             loading={false}
-                                            isDisabled={timer == 0 ? false : answeredIndex == null}
+                                            isDisabled={timer == 0 ? false : isAnswered == false}
                                             onPress={() => handlePrimaryButton(false)} />
 
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

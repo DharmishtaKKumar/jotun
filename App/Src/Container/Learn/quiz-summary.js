@@ -47,7 +47,8 @@ export default function QuizSummary(props) {
     // Function - handle continue
     function _handleContinue() {
         navigation.replace('quiz', {
-            id: quizId
+            id: quizId,
+            total_points: data.points
         });
     }
 

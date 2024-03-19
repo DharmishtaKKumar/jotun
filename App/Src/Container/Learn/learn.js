@@ -157,7 +157,7 @@ export default function Learn(props) {
     const [selectedResourceSubType, setSelectedResourceSubType] = useState(0);
     const [resourceData, setResourceData] = useState(RESOURCES_DATA);
     const [quizData, setQuizData] = useState([]);
-    const [videosData, setVideosData] = useState(VIDEOS_DATA);
+    const [videosData, setVideosData] = useState([]);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
     const [trainingData, setTrainingData] = useState([]);
     const [filterData, setFilterData] = useState([]);
@@ -184,6 +184,8 @@ export default function Learn(props) {
                 _getCourseData(1);
             } else if (selectedTypeIndex == 1) {
                 _getQuizData();
+            } else if (selectedTypeIndex == 2) {
+                _getVideosData();
             }
         }
     }, [isFocused, selectedTypeIndex]);
@@ -248,13 +250,12 @@ export default function Learn(props) {
 
     // Function - handling resource card
     const _handleResourceCard = (id) => {
-        console.log('course id ::=>', id)
         navigation.navigate('course-details', { course_id: id });
     }
 
     // Function - handling video card
-    const _handleVideoCard = () => {
-        navigation.navigate('flash-video');
+    const _handleVideoCard = (id) => {
+        navigation.navigate('flash-video', { id: id });
     }
 
     // Function - handling play now
@@ -380,6 +381,26 @@ export default function Learn(props) {
             console.log(api, 'response |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setQuizData(response.data);
+            }
+            setScreenLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setScreenLoading(false);
+        }
+    }
+
+    // API - get videos data
+    async function _getVideosData() {
+        let get = true;
+        let api = "training/videos/get";
+        let params = null;
+
+        try {
+            setScreenLoading(true);
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', { params }, JSON.stringify(response));
+            if (response.status_code == 200) {
+                setVideosData(response.data);
             }
             setScreenLoading(false);
         } catch (err) {

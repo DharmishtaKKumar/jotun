@@ -22,3 +22,10 @@ export const _getAge = (dateString) => {
 export const _formatDate = (dateString) => {
     return dateString.split("-").reverse().join("-");
 };
+
+// Function - converting seconds to minutes and seconds format
+export const _formatDuration = (duration) => {
+    const minutes = Math.floor(duration / 60);
+    const seconds = duration - minutes * 60;
+    return `${minutes}:${seconds}`;
+}
