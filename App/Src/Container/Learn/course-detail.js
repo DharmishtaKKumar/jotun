@@ -416,7 +416,7 @@ export default function CourseDetails(props) {
             let response = await Service(get, api, params);
             console.log(api, ' response|', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
-                
+
                 let temp_data = courseDetailData;
                 if (type == 1) {        // updating the download status in the modules tab
                     temp_data.modules[index].is_downloaded = true;
@@ -425,7 +425,7 @@ export default function CourseDetails(props) {
                 }
                 setCourseDetailData(temp_data);
             } else {
-                Toast.show({type: 'error', text1: response.message});
+                Toast.show({ type: 'error', text1: response.message });
             }
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -441,7 +441,7 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
-            console.log('course detail ::>', JSON.stringify(response.data));
+            console.log(api, 'response |', { params }, JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
                 setCourseDetailData(data);
@@ -847,6 +847,7 @@ export default function CourseDetails(props) {
                                                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                                                         <View style={[Styles.row, Styles.alignItemsCenter]}>
 
+                                                                            {/* TODO:- icons for docs is pending */}
                                                                             <Icon name={index == moduleIndex ? 'pause-circle' : (item.is_watched == true ? 'tick-circle' : 'play-circle')}
                                                                                 size={CONSTANTS.Width24}
                                                                                 color={index == moduleIndex ? 'orange' : (item.is_watched == true ? COLORS.CARIBBEAN_GREEN : COLORS.LOGO_RED)}
