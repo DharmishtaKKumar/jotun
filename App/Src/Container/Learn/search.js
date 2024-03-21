@@ -55,23 +55,29 @@ export default function Search() {
         setFocusId(data);
     };
 
-    // Function - handling recent search press
-    const _handleRecentSearch = (val) => {
-        setSearchValue(val);
-        _handleSearch(val);
-    }
-
     // Function - handle clear all recent search 
     async function _handleClearAll() {
         //
     }
 
     // Function - handling on press of search link
-    function _navigateToDetails(id) {
-        console.log('id |', id);
-        if (id != null) {
+    function _handleLink(obj) {
+
+        // resource_type_id: 2 => course
+        // resource_type_id: 3 => quiz
+        // resource_type_id: 4 => video
+
+        if (obj != null) {
             navigation.pop();
-            navigation.navigate('course-details', { course_id: id });
+            if (obj.resource_type_id == 2) {
+                navigation.navigate('course-details', { id: obj.resource_id });
+            } else if (obj.resource_type_id == 3) {
+                navigation.navigate('quiz-summary', { id: obj.resource_id });
+            } else if (obj.resource_type_id == 4) {
+                navigation.navigate('flash-video', { id: obj.resource_id });
+            }
+            
+            _addSearchedResource(obj);
         }
     }
 
@@ -83,14 +89,14 @@ export default function Search() {
     }
 
     // API - handle search
-    async function _handleSearch(search_value) {
+    async function _handleSearch() {
         if (searchActive) {
             _clearSearch();
         } else {
             let get = false;
-            let api = 'training/course/search';
+            let api = 'training/search';
             let params = {
-                query: search_value
+                query: searchValue
             };
 
             try {
@@ -100,9 +106,6 @@ export default function Search() {
                 if (response.status_code == 200) {
                     setSearchActive(true);
                     setSearchResult(response.data);
-
-                    // updating recent search without calling api
-                    setRecentSearches((arr) => [...arr, { id: null, name: search_value }]);
                 }
                 setSearchLoading(false);
             } catch (error) {
@@ -110,11 +113,28 @@ export default function Search() {
             }
         }
     }
+    
+    // API - add searched resource to search history list
+    const _addSearchedResource = async (obj) => {
+        let get = false;
+        let api = 'training/searched-resource';
+        let params = {
+            resource_type_id: obj.resource_type_id,
+            resource_id: obj.resource_id
+        }
+        
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', { params }, JSON.stringify(response));
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
 
     // API - get recent search history and popular searches
     const _getSearchHistory = async () => {
         let get = true;
-        let api = 'training/course/list-search-history';
+        let api = 'training/list-search-history';
         let params = null;
 
         try {
@@ -166,7 +186,7 @@ export default function Search() {
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={(is_search) => {
                                 if (searchValue.length > 0 && !searchActive) {
-                                    _handleSearch(searchValue);
+                                    _handleSearch();
                                 } else if (is_search) {
                                     _clearSearch();
                                 }
@@ -239,7 +259,7 @@ export default function Search() {
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                             key={index}
                                                             style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart, Styles.paddingTop16]}
-                                                            onPress={() => _handleRecentSearch(item.name)}>
+                                                            onPress={() => _handleLink(item)}>
                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
                                                                 {item.name}
                                                             </Text>
@@ -270,9 +290,9 @@ export default function Search() {
                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                         key={index}
                                                         style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart, Styles.paddingTop16]}
-                                                        onPress={() => _navigateToDetails(item.course_id)}>
+                                                        onPress={() => _handleLink(item)}>
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                            {item.name}
+                                                            {item.resource_name}
                                                         </Text>
                                                         <Icon name={'link'}
                                                             size={CONSTANTS.Width16}

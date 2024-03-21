@@ -35,14 +35,14 @@ function VideoCard(props) {
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            onPress={() => props.onPress(data.snippet_video_id)}
+            onPress={() => props.onPress(props.type == 1 ? data.snippet_video_id : data.video_id)}
             style={[Styles.fullWidth, Styles.borderRadius16, Styles.backgroundColorTitanWhite]}>
             <ImageBackground source={{ uri: data.thumbnail_url }}
                 style={[Styles.fullWidth, Styles.height149, Styles.borderRadius16, Styles.center]}
                 imageStyle={[Styles.borderRadius6]}>
 
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => props.onPress(data.snippet_video_id)}
+                    onPress={() => props.onPress(props.type == 1 ? data.snippet_video_id : data.video_id)}
                     style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderRadius32]}>
                     <Icon name={'play'}
                         size={CONSTANTS.Width12}

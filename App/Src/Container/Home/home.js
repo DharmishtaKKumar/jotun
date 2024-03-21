@@ -104,7 +104,7 @@ export default function Home() {
 
     // Function - handling course resume
     const _navigateToCourseDetails = (id) => {
-        navigation.navigate('course-details', { course_id: id });
+        navigation.navigate('course-details', { id: id });
     }
 
     // handling quiz modal visibility
@@ -147,13 +147,10 @@ export default function Home() {
             console.log('home data ::>', JSON.stringify(response));
             if (response.status_code == 200) {
                 setHomeData(response.data);
-            } else {
-                // signOut();
-            };
+            }
             setPageLoading(false);
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-            setPageLoading(false);
+            console.log(api, 'catch error |', err);
         }
     }
 

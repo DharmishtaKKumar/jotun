@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, Fragment } from "react";
 import { View, Text, StatusBar, ScrollView, TouchableOpacity, StyleSheet, Image, FlatList, ImageBackground, Platform } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import convertToProxyURL from 'react-native-video-cache';
@@ -68,7 +68,7 @@ export default function FlashVideo(props) {
     const [screenLoading, setScreenLoading] = useState(true);
     const [isPaused, setIsPaused] = useState(false);
     const [isVideoCompleted, setIsVideoCompleted] = useState(false);
-    const [pointsEarned, setPointsEarned] = useState(0);
+    const [pointsEarned, setPointsEarned] = useState(null);
     const [otherVideos, setOtherVideos] = useState([]);
 
     useEffect(() => {
@@ -118,16 +118,13 @@ export default function FlashVideo(props) {
             console.log(api, 'response |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data != null) {
-                    if (response.data.points != null) {
-                        setPointsEarned(response.data.points);
-                    }
+                    setPointsEarned(response.data.points);
                     setOtherVideos(response.data.other_videos);
                 }
             }
             setScreenLoading(false);
         } catch (err) {
             console.log(api, 'catch error |', err);
-            setScreenLoading(false);
         }
     }
 
@@ -151,7 +148,6 @@ export default function FlashVideo(props) {
             setScreenLoading(false);
         } catch (err) {
             console.log(api, 'catch error |', err);
-            setScreenLoading(false);
         }
     }
 
@@ -224,32 +220,34 @@ export default function FlashVideo(props) {
                             bounces={false}
                             keyboardShouldPersistTaps={'always'}
                             style={[Styles.fullHeight]}
-                            contentContainerStyle={[Styles.flexGrowOne]}
+                            contentContainerStyle={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
                             overScrollMode={'never'}>
                             <View style={[{ height: StatusBar.currentHeight }]} />
 
-                            <Image source={require('../../../Assets/images/video-reward.png')}
-                                style={[Styles.alignSelfCenter, Styles.width218, Styles.height141, Styles.marginTop56, Styles.marginBottom14]}
-                                resizeMode={'contain'} />
-
                             {
-                                pointsEarned > 0 && (
-                                    <View style={[Styles.marginBottom8, Styles.row, Styles.center]}>
-                                        <Image source={require('../../../Assets/images/lit.png')}
-                                            style={[Styles.heightWidth40]}
+                                pointsEarned != null && (
+                                    <Fragment>
+                                        <Image source={require('../../../Assets/images/video-reward.png')}
+                                            style={[Styles.alignSelfCenter, Styles.width218, Styles.height141, Styles.marginTop56, Styles.marginBottom14]}
                                             resizeMode={'contain'} />
-                                        <Text style={[Styles.notoSansSemiBold, Styles.fontSize40, Styles.colorCarminePink]}>
-                                            {pointsEarned}
+
+                                        <View style={[Styles.marginBottom8, Styles.row, Styles.center]}>
+                                            <Image source={require('../../../Assets/images/lit.png')}
+                                                style={[Styles.heightWidth40]}
+                                                resizeMode={'contain'} />
+                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize40, Styles.colorCarminePink]}>
+                                                {pointsEarned}
+                                            </Text>
+                                        </View>
+
+                                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize16, Styles.lineHeight21, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                            Watch points rewards added to your profile
                                         </Text>
-                                    </View>
+                                    </Fragment>
                                 )
                             }
 
-                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize16, Styles.lineHeight21, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                Watch points rewards added to your profile {pointsEarned == 0 && 'already'}
-                            </Text>
-
-                            <View style={[Styles.marginTop4]}>
+                            <View style={pointsEarned != null ? [Styles.marginTop4] : [Styles.marginTop56]}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.textAlignCenter]}>
                                     Watch more videos to earn more rewards.
                                 </Text>
@@ -276,7 +274,7 @@ export default function FlashVideo(props) {
                                     renderItem={({ item, index }) => {
 
                                         let duration_width = (item.progress / item.duration) * 100;      // progress in percentage
-                                        let formatted_duration = _formatDuration(item.duration);        // formatted duration to minutes and seconds format
+                                        let formatted_duration = _formatDuration(item.duration);        // formatted duration to min:sec format
 
                                         return (
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

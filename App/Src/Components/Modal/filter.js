@@ -15,27 +15,28 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 export default function LearnFilterModal(props) {
 
     // useState variables
-    const [data, setData] = useState(props.data);
-    const [allResourcesSelections, setAllResourcesSelections] = useState([]);
-    const [productCategoriesSelections, setProductCategoriesSelections] = useState([]);
-    const [selectedItem, setSelectedItem] = useState(props.selectFilterItem);
+    const [filters, setFilters] = useState([]);
+    const [categories, setCategories] = useState([]);
+    const [selectedFilterData, setSelectedFilterData] = useState([]);
+    const [selectedCategoryData, setSelectedCategoryData] = useState([]);
 
-    // initial get filter data
     useEffect(() => {
-        console.log('selected item ::=>', selectedItem);
-        setData(props.data);
-        // for filter
+        // let filter_by = [{ id: null, name: 'All' }];
+        // filter_by = filter_by.concat(props.data.filter_by);
+        setFilters(props.data.filter_by);
 
-        let filter_array = props.data.filter_by;
-        filter_array = filter_array.concat(props.selectFilterItem);
-        setAllResourcesSelections(filter_array);
-
-        // for category filter
-        let categories_array = props.data.product_category;
-        categories_array = categories_array.concat(props.selectCategoryItem);
-        setProductCategoriesSelections(categories_array);
-
-    }, [props.data, props.selectFilterItem]);
+        let product_category = [{ id: null, name: 'All' }];
+        product_category = product_category.concat(props.data.product_category);
+        setCategories(product_category);
+    }, [props.data]);
+    
+    useEffect(() => {
+        setSelectedFilterData(props.selectedFilterData);
+    }, [props.selectedFilterData]);
+    
+    useEffect(() => {
+        setSelectedCategoryData(props.selectedCategoryData);
+    }, [props.selectedCategoryData]);
 
     // Function - handling on close
     const _onClose = () => {
@@ -51,19 +52,19 @@ export default function LearnFilterModal(props) {
     function FilterItem({ type, item_data }) {
         let is_selected;
         if (type == 1) {
-            is_selected = allResourcesSelections.includes(item_data.id);
+            is_selected = selectedFilterData.includes(item_data.id);
         } else {
-            is_selected = productCategoriesSelections.includes(item_data.id);
+            is_selected = selectedCategoryData.includes(item_data.id);
         }
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.rowCenter]}
                 onPress={() => _handleSelections(type, item_data.id, is_selected)}>
                 {
-                    item_data.active_icon != undefined && (
+                    (item_data.active_icon != undefined && item_data.inactive_icon != undefined) && (
                         <Image
                             tintColor={is_selected ? COLORS.LOGO_RED : COLORS.DARK_GREY}
-                            source={{ uri: item_data.active_icon }}
+                            source={{ uri: is_selected ? item_data.active_icon : item_data.inactive_icon }}
                             style={[Styles.heightWidth16, Styles.marginRight4]} />
                     )
                 }
@@ -104,7 +105,7 @@ export default function LearnFilterModal(props) {
                     </View>
 
                     {/* all resources */}
-                    <FlatList data={data.filter_by}
+                    <FlatList data={filters}
                         bounces={false}
                         overScrollMode={'never'}
                         showsVerticalScrollIndicator={false}
@@ -117,7 +118,7 @@ export default function LearnFilterModal(props) {
                     <View style={[Styles.marginVertical16, Styles.fullWidth, Styles.height1, { backgroundColor: '#C7C9D9' }]} />
 
                     {/* product categories */}
-                    <FlatList data={data.product_category}
+                    <FlatList data={categories}
                         bounces={false}
                         overScrollMode={'never'}
                         showsVerticalScrollIndicator={false}

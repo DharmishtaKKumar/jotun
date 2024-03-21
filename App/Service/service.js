@@ -12,7 +12,7 @@ import Config from 'react-native-config';
 import { Store } from '../Store';
 
 var Service = async function (isGet, api, params, auth_token) {
-    if (auth_token == undefined) {
+    if (auth_token === undefined) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
     // console.log('auth_token service ::>>', auth_token);

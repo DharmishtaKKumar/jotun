@@ -6,10 +6,9 @@
  * Version:1.1
  */
 
-
-import React, { Fragment, useEffect, useState } from "react";
-import { View, ScrollView, FlatList } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import React, { useEffect, useState } from "react";
+import { View, ScrollView, FlatList, Text } from "react-native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
@@ -18,7 +17,6 @@ import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
 import { ResourcesCard, VideoCard } from "../../Components/Cards";
 import { Service } from "../../../Service";
-
 
 // favorites tab data
 const TAB_DATA = [
@@ -41,57 +39,57 @@ export default function Favourites() {
 
     // navigation declaration
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     // useState variables
-    const [apiLoading, setApiLoading] = useState(true);
+    const [screenLoading, setScreenLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState(0);
     const [favoriteData, setFavoriteData] = useState([]);
 
     // initial get data
     useEffect(() => {
-        _getFavoriteData(1);
-    }, []);
+        if (isFocused) {
+            _getFavoriteData();
+        }
+    }, [isFocused, selectedTab]);
 
     // Function - handle selected tab
-    function _handleSelectedTab(id) {
-        setApiLoading(true);
-        _getFavoriteData(id + 1);
-        setSelectedTab(id);
+    function _handleSelectedTab(index) {
+        setScreenLoading(true);
+        setSelectedTab(index);
     }
 
     // Function - handle resource card
-    function _handleResourceCard() {
-        navigation.navigate('course-details');
+    function _handleResourceCard(id) {
+        navigation.navigate('course-details', { id: id });
     }
 
     // Function - handle video card
-    function _handleVideoCard() {
-        navigation.navigate('course-details');
+    function _handleVideoCard(id) {
+        navigation.navigate('flash-video', { id: id });
     }
 
     // API Function - get favorite data
-    async function _getFavoriteData(type) {
+    async function _getFavoriteData() {
         let get = false;
         let api = "favourite/get-favourite";
         let params = {
-            type: (type == 1) ? "COURSE" : "VIDEO"
+            type: (selectedTab == 0) ? "COURSE" : "VIDEO"
         };
         try {
             let response = await Service(get, api, params);
+            console.log(api, 'response |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setFavoriteData(response.data);
-            } else {
-                console.log('api error');
-            };
-            setApiLoading(false);
+            }
+            setScreenLoading(false);
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-            setApiLoading(false);
+            console.log(api, 'catch error', err);
         }
     }
 
     // API Function - remove favorite courses 
-    async function _handleFavorite(type, id) {
+    async function _handleFavorite(type, index, id) {
         let get = false;
         let api = "favourite/resource";
         let params = {
@@ -100,20 +98,16 @@ export default function Favourites() {
         };
         try {
             let response = await Service(get, api, params);
+            console.log(api, 'response |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
-                let new_array = [...favoriteData];
-                new_array.splice(new_array.findIndex(item => item.course_id === id), 1)
-                setFavoriteData(new_array);
-            } else {
-                console.log('api error');
-            };
-            setApiLoading(false);
+                let arr = [...favoriteData];
+                arr.splice(index, 1);
+                setFavoriteData(arr);
+            }
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-            setApiLoading(false);
+            console.log(api, 'catch error', err);
         }
     }
-
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
@@ -144,7 +138,8 @@ export default function Favourites() {
                         {
                             TAB_DATA.map((item, index) => {
                                 return (
-                                    <Tab type={2}
+                                    <Tab key={index}
+                                        type={2}
                                         icon={item.icon}
                                         item={item.name}
                                         isActive={index == selectedTab}
@@ -155,55 +150,64 @@ export default function Favourites() {
                     </View>
 
                     {
-                        (apiLoading) ?
+                        (screenLoading) ? (
                             <ActivityIndicators />
-                            :
-                            <Fragment>
-                                {
-
-                                    (selectedTab == 0) ?
-                                        // resources card
-                                        <FlatList data={favoriteData}
-                                            bounces={false}
-                                            overScrollMode={'never'}
-                                            keyboardShouldPersistTaps={'always'}
-                                            numColumns={2}
-                                            showsVerticalScrollIndicator={false}
-                                            key={'_'}
-                                            keyExtractor={(item, index) => `key_${index}`}
-                                            renderItem={({ item, index }) => {
-                                                return (
-                                                    <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
-                                                        <ResourcesCard data={item}
-                                                            type={2}
-                                                            onPressFavorite={() => _handleFavorite(1, item.course_id)}
-                                                            onPress={_handleResourceCard} />
-                                                    </View>
-                                                )
-                                            }} />
-                                        :
-                                        // video card
-                                        <FlatList data={favoriteData}
-                                            bounces={false}
-                                            overScrollMode={'never'}
-                                            keyboardShouldPersistTaps={'always'}
-                                            numColumns={1}
-                                            showsVerticalScrollIndicator={false}
-                                            contentContainerStyle={Styles.paddingBottom80}
-                                            key={'-'}
-                                            keyExtractor={(item, index) => `key_-${index}`}
-                                            renderItem={({ item, index }) => {
-                                                return (
-                                                    <View style={[Styles.marginBottom16]}>
-                                                        <VideoCard data={item}
-                                                            type={2}
-                                                            onPressFavorite={() => _handleFavorite(2, item.video_id)}
-                                                            onPress={_handleVideoCard} />
-                                                    </View>
-                                                )
-                                            }} />
-                                }
-                            </Fragment>
+                        ) : (
+                            (selectedTab == 0) ? (
+                                <FlatList data={favoriteData}
+                                    bounces={false}
+                                    overScrollMode={'never'}
+                                    keyboardShouldPersistTaps={'always'}
+                                    numColumns={2}
+                                    showsVerticalScrollIndicator={false}
+                                    key={'_'}
+                                    keyExtractor={(item, index) => `key_${index}`}
+                                    ListEmptyComponent={() => (
+                                        <View style={[Styles.marginVertical24]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                                No Data Found...
+                                            </Text>
+                                        </View>
+                                    )}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
+                                                <ResourcesCard data={item}
+                                                    type={2}
+                                                    onPressFavorite={() => _handleFavorite(1, index, item.course_id)}
+                                                    onPress={_handleResourceCard} />
+                                            </View>
+                                        )
+                                    }} />
+                            ) : (
+                                <FlatList data={favoriteData}
+                                    bounces={false}
+                                    overScrollMode={'never'}
+                                    keyboardShouldPersistTaps={'always'}
+                                    numColumns={1}
+                                    showsVerticalScrollIndicator={false}
+                                    contentContainerStyle={Styles.paddingBottom80}
+                                    key={'-'}
+                                    keyExtractor={(item, index) => `key_-${index}`}
+                                    ListEmptyComponent={() => (
+                                        <View style={[Styles.marginVertical24]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                                No Data Found...
+                                            </Text>
+                                        </View>
+                                    )}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <View style={[Styles.marginBottom16]}>
+                                                <VideoCard data={item}
+                                                    type={2}
+                                                    onPressFavorite={() => _handleFavorite(2, index, item.video_id)}
+                                                    onPress={_handleVideoCard} />
+                                            </View>
+                                        )
+                                    }} />
+                            )
+                        )
                     }
                 </View>
             </ScrollView>

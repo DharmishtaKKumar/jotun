@@ -174,7 +174,7 @@ export default function CourseDetails(props) {
     const videoTimerRef = useRef(0);
 
     // useState variables
-    const [pageLoading, setPageLoading] = useState(true);
+    const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [isFavourite, setIsFavourite] = useState(false);
     const [fullScreenEnabled, setFullScreenEnabled] = useState(false);
@@ -184,7 +184,7 @@ export default function CourseDetails(props) {
     const [videoUrl, setVideoUrl] = useState();
     const [posterUrl, setPosterUrl] = useState('');
     const [courseDetailData, setCourseDetailData] = useState([]);
-    const [courseId, setCourseId] = useState(props.route.params.course_id);
+    const [courseId, setCourseId] = useState(props.route.params.id);
     const [courseInfoSubTypeIndex, setCourseInfoSubTypeIndex] = useState(0);
     const [moduleIndex, setModuleIndex] = useState(0);
     const [modulesLoaders, setModulesLoaders] = useState([]);
@@ -198,8 +198,8 @@ export default function CourseDetails(props) {
 
     // initial get data
     useEffect(() => {
-        _getCourseDetail(props.route.params.course_id);
-        setCourseId(props.route.params.course_id);
+        _getCourseDetail(props.route.params.id);
+        setCourseId(props.route.params.id);
     }, []);
 
     useEffect(() => {
@@ -283,8 +283,6 @@ export default function CourseDetails(props) {
         // videoPlayerRef.current.seekTo(0);
         _scrollToVideoPlayer();
         setIsPaused(false);
-
-        console.log('video push status ::=>');
     }
 
     // Function - permission check
@@ -433,11 +431,11 @@ export default function CourseDetails(props) {
     }
 
     // API Function - get course detail data
-    async function _getCourseDetail(course_id) {
+    async function _getCourseDetail(id) {
         let get = false;
         let api = "training/course-detail";
         let params = {
-            id: course_id
+            id: id
         };
         try {
             let response = await Service(get, api, params);
@@ -455,13 +453,10 @@ export default function CourseDetails(props) {
                 } else {
                     setIsFavourite(false);
                 }
-            } else {
-                console.log('api error');
-            };
-            setPageLoading(false);
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-            setPageLoading(false);
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
         }
     }
 
@@ -483,12 +478,12 @@ export default function CourseDetails(props) {
                 Toast.show({ type: 'failure', text1: response.message });
             };
 
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
         }
     }
 
-    // Function - handling favourite
+    // Function - handling favorite
     async function _handleVideoProgress(status, video_id) {
         let get = false;
         let api = "training/course/update-progress";
@@ -499,19 +494,15 @@ export default function CourseDetails(props) {
             progress: Math.round(videoTimerRef.current),
             is_completed: status
         };
-        console.log('params data ::=>', params);
+
         try {
             let response = await Service(get, api, params);
-            console.log('update_progress ::=>', response);
+            console.log(api, 'response |', params, JSON.stringify(response));
             if (response.status_code == 200) {
                 //
-                console.log('video progress status ::=>', response.data);
-            } else {
-                console.log('api error');
-            };
-
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+            }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
         }
     }
 
@@ -524,10 +515,10 @@ export default function CourseDetails(props) {
             enrolled_id: courseDetailData.enrolled_id,
             note: notesValue
         }
-        console.log('save note params data ::=>', params);
+
         try {
             let response = await Service(get, api, params);
-            console.log('save note progress data ::=>', response);
+            console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: `you'r note save successfully` });
                 setNotesValue('');
@@ -535,8 +526,8 @@ export default function CourseDetails(props) {
                 Toast.show({ type: 'failure', text1: response.message });
             };
             setApiLoading(false);
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
             setApiLoading(false);
         }
     }
@@ -633,7 +624,7 @@ export default function CourseDetails(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, (pageLoading) ? Styles.backgroundColorWhite : Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, (screenLoading) ? Styles.backgroundColorWhite : Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -641,7 +632,7 @@ export default function CourseDetails(props) {
                 hidden={fullScreenEnabled} />
 
             {
-                (pageLoading) ?
+                (screenLoading) ?
                     // page loader
                     <ActivityIndicators />
                     :
