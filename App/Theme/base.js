@@ -598,6 +598,9 @@ export default StyleSheet.create({
 	backgroundColorDavyGrey: {
 		backgroundColor: COLOURS.DAVY_GREY
 	},
+	backgroundColorGhost: {
+		backgroundColor: COLOURS.GHOST
+	},
 	backgroundColorGrey: {
 		backgroundColor: COLOURS.GREY
 	},

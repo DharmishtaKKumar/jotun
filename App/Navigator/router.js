@@ -327,7 +327,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} /> */}
 
-            <Stack.Screen name='course_status'
+            <Stack.Screen name='course-status'
                 component={CourseStatus}
                 options={{
                     headerShown: false,
@@ -335,7 +335,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='flash_quiz_status'
+            <Stack.Screen name='flash-quiz-status'
                 component={FlashQuizStatus}
                 options={{
                     headerShown: false,
@@ -343,7 +343,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='quiz_status'
+            <Stack.Screen name='quiz-status'
                 component={QuizStatus}
                 options={{
                     headerShown: false,
@@ -351,7 +351,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='video_watched_status'
+            <Stack.Screen name='video-watched-status'
                 component={VideoWatchedStatus}
                 options={{
                     headerShown: false,
@@ -359,7 +359,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='on_going_course_status'
+            <Stack.Screen name='on-going-course-status'
                 component={OnGoingCourseStatus}
                 options={{
                     headerShown: false,

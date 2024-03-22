@@ -588,6 +588,9 @@ export default StyleSheet.create({
 	backgroundColorDavyGrey: {
 		...BASE.backgroundColorDavyGrey
 	},
+	backgroundColorGhost: {
+		...BASE.backgroundColorGhost
+	},
 	backgroundColorGrey: {
 		...BASE.backgroundColorGrey
 	},
@@ -2484,9 +2487,6 @@ export default StyleSheet.create({
 	},
 	borderColorPlatinum: {
 		...BASE.borderColorPlatinum
-	},
-	borderColorGrey: {
-		...BASE.borderColorGrey
 	},
 	borderColorTealishBlue: {
 		...BASE.borderColorTealishBlue

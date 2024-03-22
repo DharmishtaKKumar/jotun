@@ -15,38 +15,16 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import NetInfo from '@react-native-community/netinfo';
-import { AuthContext } from "../../../Navigator/route";
+import { AuthContext } from "../../../Navigator/router";
 
-
-// manual import
+// manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
 import { PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
 import { QuizModal, JotunAlert } from "../../Components/Modal";
 import { ProgressBar, SectionTitle, ActivityIndicators } from "../../Components/Other";
-import { HomeBanner, MarketingBanner } from "../../Components/Banners";
-import { Store } from "../../../Store";
+import { HomeBanner } from "../../Components/Banners";
 import { Service } from "../../../Service";
-
-
-// marketing banners data
-const MARKETING_BANNERS = [
-    {
-        id: 1,
-        image: require('../../../Assets/images/banner-bg1.png'),
-        type: 1,
-    },
-    {
-        id: 2,
-        image: require('../../../Assets/images/banner-bg2.png'),
-        type: 1,
-    },
-    {
-        id: 3,
-        image: require('../../../Assets/images/banner-bg1.png'),
-        type: 2,
-    },
-];
 
 export default function Home() {
 
@@ -60,12 +38,10 @@ export default function Home() {
     const { signOut } = useContext(AuthContext);
 
     // useState variables
+    const [pageLoading, setPageLoading] = useState(true);
     const [quizModalVisible, setQuizModalVisible] = useState(false);
-    const [bannerIndex, setBannerIndex] = useState(0);
     const [showAlert, setShowAlert] = useState(true);
     const [homeData, setHomeData] = useState([]);
-    const [trainingData, setTrainingData] = useState([]);
-    const [pageLoading, setPageLoading] = useState(true);
 
     // initial show quiz modal
     useEffect(() => {
@@ -142,9 +118,10 @@ export default function Home() {
         let get = true;
         let api = "home/get";
         let params = null;
+
         try {
             let response = await Service(get, api, params);
-            console.log('home data ::>', JSON.stringify(response));
+            console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 setHomeData(response.data);
             }
@@ -353,7 +330,6 @@ export default function Home() {
                                     type={1}
                                     onClose={_handleAlertModal} />
                             )
-
                         }
                     </View>
 

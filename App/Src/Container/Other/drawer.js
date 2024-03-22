@@ -15,7 +15,7 @@ import { useDrawerStatus } from '@react-navigation/drawer';
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../../Src/Components/StatusBar';
-import { AuthContext } from "../../../Navigator/route";
+import { AuthContext } from "../../../Navigator/router";
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
 

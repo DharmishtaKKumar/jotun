@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Modal, Image, TouchableOpacity, TouchableWithoutFeedback, FlatList } from 'react-native'
+import { View, Text, Modal, Image, TouchableOpacity, TouchableWithoutFeedback, FlatList, ScrollView } from 'react-native'
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -17,26 +17,21 @@ export default function LearnFilterModal(props) {
     // useState variables
     const [filters, setFilters] = useState([]);
     const [categories, setCategories] = useState([]);
-    const [selectedFilterData, setSelectedFilterData] = useState([]);
-    const [selectedCategoryData, setSelectedCategoryData] = useState([]);
+    const [selectedFilterId, setSelectedFilterId] = useState(props.selectedFilterId);
+    const [selectedCategoryId, setSelectedCategoryId] = useState(props.selectedCategoryId);
 
     useEffect(() => {
-        // let filter_by = [{ id: null, name: 'All' }];
-        // filter_by = filter_by.concat(props.data.filter_by);
         setFilters(props.data.filter_by);
-
-        let product_category = [{ id: null, name: 'All' }];
-        product_category = product_category.concat(props.data.product_category);
-        setCategories(product_category);
+        setCategories(props.data.product_category);
     }, [props.data]);
-    
+
     useEffect(() => {
-        setSelectedFilterData(props.selectedFilterData);
-    }, [props.selectedFilterData]);
-    
+        setSelectedFilterId(props.selectedFilterId);
+    }, [props.selectedFilterId]);
+
     useEffect(() => {
-        setSelectedCategoryData(props.selectedCategoryData);
-    }, [props.selectedCategoryData]);
+        setSelectedCategoryId(props.selectedCategoryId);
+    }, [props.selectedCategoryId]);
 
     // Function - handling on close
     const _onClose = () => {
@@ -45,16 +40,68 @@ export default function LearnFilterModal(props) {
 
     // Function - handling filter selections
     const _handleSelections = (type, id, is_selected) => {
-        props.onSelect(type, id, is_selected);
+        props.onSelect(type, id);
+        // let new_selections;
+        // if (type == 1) {
+        //     if (id == null) {
+        //         new_selections = [null];
+        //     } else {
+        //         if (is_selected == true) {
+        //             let item_index = selectedFilterId.indexOf(id);
+        //             let selections = [...selectedFilterId];
+        //             selections.splice(item_index, 1);
+
+        //             //  if user un-selects the only selected item then selecting the all
+        //             selections.length == 0 ? new_selections = [null] : new_selections = selections;
+        //         } else {
+        //             let selections = [...selectedFilterId];
+        //             let is_all = selections.includes(null);
+        //             if (is_all) {
+        //                 selections.splice(0, 1);
+        //             }
+        //             selections.push(id);
+
+        //             //  if user selects all the filters then selecting all or else selections only
+        //             selections.length == filters.length - 1 ? new_selections = [null] : new_selections = selections;
+        //         }
+        //     }
+        //     props.onSelect(type, new_selections);
+        // } else {
+        //     if (id == null) {
+        //         new_selections = [null];
+        //     } else {
+        //         if (is_selected == true) {
+        //             let item_index = selectedCategoryId.indexOf(id);
+        //             let selections = [...selectedCategoryId];
+        //             selections.splice(item_index, 1);
+
+        //             //  if user un-selects the only selected item then selecting the all
+        //             selections.length == 0 ? new_selections = [null] : new_selections = selections;
+        //         } else {
+        //             let selections = [...selectedCategoryId];
+        //             let is_all = selections.includes(null);
+        //             if (is_all) {
+        //                 selections.splice(0, 1);
+        //             }
+        //             selections.push(id);
+
+        //             //  if user selects all the filters then selecting all or else selections only
+        //             selections.length == categories.length - 1 ? new_selections = [null] : new_selections = selections;
+        //         }
+        //     }
+        //     props.onSelect(type, new_selections);
+        // }
     }
 
     // Inline component - FilterItem
     function FilterItem({ type, item_data }) {
         let is_selected;
         if (type == 1) {
-            is_selected = selectedFilterData.includes(item_data.id);
+            // is_selected = selectedFilterId.includes(item_data.id);
+            is_selected = item_data.id == selectedFilterId;
         } else {
-            is_selected = selectedCategoryData.includes(item_data.id);
+            // is_selected = selectedCategoryId.includes(item_data.id);
+            is_selected = item_data.id == selectedCategoryId;
         }
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -62,8 +109,7 @@ export default function LearnFilterModal(props) {
                 onPress={() => _handleSelections(type, item_data.id, is_selected)}>
                 {
                     (item_data.active_icon != undefined && item_data.inactive_icon != undefined) && (
-                        <Image
-                            tintColor={is_selected ? COLORS.LOGO_RED : COLORS.DARK_GREY}
+                        <Image tintColor={is_selected ? COLORS.LOGO_RED : COLORS.DARK_GREY}
                             source={{ uri: is_selected ? item_data.active_icon : item_data.inactive_icon }}
                             style={[Styles.heightWidth16, Styles.marginRight4]} />
                     )
@@ -80,16 +126,15 @@ export default function LearnFilterModal(props) {
             animationType={"fade"}
             transparent={true}
             visible={props.show}
-            style={[Styles.backgroundColorBlur]}
             onRequestClose={() => _onClose()}>
 
             <TouchableWithoutFeedback onPress={() => _onClose()}>
-                <View style={[Styles.flexOne, Styles.backgroundColorBlur]} />
+                <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
             {/* name of the  dropdown and list*/}
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.padding24, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16, Styles.backgroundColorAliceBlue]}>
+            <View style={[Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull70]}>
+                <View style={[Styles.flexGrowOne, Styles.padding24, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16, Styles.backgroundColorAliceBlue]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom12]}>
                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorOnyx]}>
                             Filter
@@ -104,40 +149,46 @@ export default function LearnFilterModal(props) {
                         </TouchableOpacity>
                     </View>
 
-                    {/* all resources */}
-                    <FlatList data={filters}
-                        bounces={false}
-                        overScrollMode={'never'}
-                        showsVerticalScrollIndicator={false}
-                        keyExtractor={(item, index) => `key-${index}`}
-                        key={'-'}
-                        ItemSeparatorComponent={() => <View style={[Styles.height8]} />}
-                        renderItem={({ item, index }) => <FilterItem type={1} item_data={item} />} />
+                    <ScrollView showsVerticalScrollIndicator={false}
+                        bounces={false}>
 
-                    {/* line separator */}
-                    <View style={[Styles.marginVertical16, Styles.fullWidth, Styles.height1, { backgroundColor: '#C7C9D9' }]} />
+                        {/* all resources */}
+                        <FlatList data={filters}
+                            bounces={false}
+                            scrollEnabled={false}
+                            overScrollMode={'never'}
+                            showsVerticalScrollIndicator={false}
+                            keyExtractor={(item, index) => `key-${index}`}
+                            key={'-'}
+                            ItemSeparatorComponent={() => <View style={[Styles.height8]} />}
+                            renderItem={({ item, index }) => <FilterItem type={1} item_data={item} />} />
 
-                    {/* product categories */}
-                    <FlatList data={categories}
-                        bounces={false}
-                        overScrollMode={'never'}
-                        showsVerticalScrollIndicator={false}
-                        keyExtractor={(item, index) => `key_${index}`}
-                        key={'_'}
-                        ItemSeparatorComponent={() => <View style={[Styles.height8]} />}
-                        ListHeaderComponent={() => (
-                            <View style={[Styles.rowCenter, Styles.marginBottom16]}>
-                                <Icon name={'product-category'}
-                                    size={CONSTANTS.Width16}
-                                    color={COLORS.DARK_JUNGLE_GREEN}
-                                    style={[Styles.marginRight8]} />
+                        {/* line separator */}
+                        <View style={[Styles.marginVertical16, Styles.fullWidth, Styles.height1, Styles.backgroundColorGhost]} />
 
-                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
-                                    Category
-                                </Text>
-                            </View>
-                        )}
-                        renderItem={({ item, index }) => <FilterItem type={2} item_data={item} />} />
+                        {/* product categories */}
+                        <FlatList data={categories}
+                            bounces={false}
+                            scrollEnabled={false}
+                            overScrollMode={'never'}
+                            showsVerticalScrollIndicator={false}
+                            keyExtractor={(item, index) => `key_${index}`}
+                            key={'_'}
+                            ItemSeparatorComponent={() => <View style={[Styles.height8]} />}
+                            ListHeaderComponent={() => (
+                                <View style={[Styles.rowCenter, Styles.marginBottom16]}>
+                                    <Icon name={'product-category'}
+                                        size={CONSTANTS.Width16}
+                                        color={COLORS.DARK_JUNGLE_GREEN}
+                                        style={[Styles.marginRight8]} />
+
+                                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
+                                        Category
+                                    </Text>
+                                </View>
+                            )}
+                            renderItem={({ item, index }) => <FilterItem type={2} item_data={item} />} />
+                    </ScrollView>
                 </View>
             </View>
         </Modal>

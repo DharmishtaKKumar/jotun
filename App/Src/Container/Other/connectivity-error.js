@@ -11,7 +11,7 @@ import NetInfo from "@react-native-community/netinfo";
 import { useNavigation, StackActions } from "@react-navigation/native";
 
 // manual import
-import { AuthContext } from "../../../Navigator/route";
+import { AuthContext } from "../../../Navigator/router";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Store } from "../../../Store";
 import { PrimaryButton } from "../../Components/Button";

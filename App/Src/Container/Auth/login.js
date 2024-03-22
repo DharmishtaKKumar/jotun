@@ -23,7 +23,7 @@ import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
 import { PhoneInput, PasswordInput } from "../../Components/FormElements";
-import { AuthContext } from "../../../Navigator/route";
+import { AuthContext } from "../../../Navigator/router";
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
 

@@ -7,14 +7,6 @@
  * Version:1.1
  */
 
-/**
-README
-in the accordion 
-index == 0 => Course Information section
-index == 1 => Notes section
-index == 2 => announcements section
-*/
-
 import React, { useState, useEffect, useRef, Fragment } from "react";
 import { View, Text, Image, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView, Keyboard } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
@@ -27,7 +19,6 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Service } from "../../../Service";
 import Toast from 'react-native-toast-message';
 
-
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
@@ -36,9 +27,6 @@ import { ProgressBar, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
 import { ProductCard } from "../../Components/Cards";
-import { CustomTextInput } from "../../Components/FormElements";
-
-
 
 // section data
 const SECTION_DATA = [
@@ -56,109 +44,7 @@ const SECTION_DATA = [
 const COURSE_INFO_SUB_TYPES = ['Modules', 'Products', 'Downloads', 'More'];
 
 // video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
-const RESOURCE_VIDEOS = [
-    {
-        watched: true,
-        video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
-        title: 'Introduction to Products',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 1,
-        time: '2 min',
-        has_docs: true,
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-    {
-        watched: false,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
-        title: 'Products information',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 1,
-        time: '2 min',
-        has_docs: true,
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-    {
-        watched: false,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
-        title: 'Lorem sit amet',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 2,
-        time: '2 min',
-        has_docs: true,
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-    {
-        watched: false,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
-        title: 'Lorem sit amet',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 2,
-        time: '2 min',
-        has_docs: true,
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-    {
-        watched: false,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
-        title: 'Lorem sit amet',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 2,
-        time: '2 min',
-        has_docs: true,
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-    {
-        watched: false,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
-        title: 'Lorem sit amet',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 2,
-        time: '2 min',
-        has_docs: true,
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-];
-
-const DOWNLOADS = [
-    {
-        is_downloaded: true,
-        title: 'Introduction to Products',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        time: '2 min',
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-    {
-        is_downloaded: false,
-        title: 'Products information',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        time: '2 min',
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-];
-
-// product data
-const PRODUCT_DATA = [
-    {
-        id: 0,
-        title: 'Jotashield',
-        description: 'Jotashield ColourXtreme Matt is a premium quality exterior paint that has a superior binder technology offering maximum color performance.',
-        image: require('../../../Assets/images/point-box1.png')
-    },
-    {
-        id: 1,
-        title: 'Fenomastic wonderwall life',
-        description: 'Discover luxurious silky walls with absolutely no smell or harmful emissions.',
-        image: require('../../../Assets/images/point-box2.png')
-    }
-]
+// video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4'
 
 export default function CourseDetails(props) {
 
@@ -747,9 +633,7 @@ export default function CourseDetails(props) {
                                             <Accordion activeSections={showCourseInfo}
                                                 sections={[`Course information's`]}
                                                 touchableComponent={View}
-                                                renderHeader={(section, index, is_active) =>
-                                                    RenderHeader(section, index, is_active, 1)
-                                                }
+                                                renderHeader={(section, index, is_active) => RenderHeader(section, index, is_active, 1)}
                                                 onChange={_handleCourseInfo}
                                                 renderContent={(section, index, is_active) => (
                                                     <View style={[Styles.backgroundColorRoseWhite, Styles.borderBottomRightRadius8, Styles.borderBottomLeftRadius8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
@@ -781,9 +665,7 @@ export default function CourseDetails(props) {
                                                                     {courseDetailData.course_information.language}
                                                                 </Text>
                                                             </View>
-
                                                         </View>
-
                                                     </View>
                                                 )} />
                                         )
