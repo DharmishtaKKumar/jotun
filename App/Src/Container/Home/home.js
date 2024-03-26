@@ -39,15 +39,17 @@ export default function Home() {
 
     // useState variables
     const [pageLoading, setPageLoading] = useState(true);
+    const [flashQuizLoader, setFlashQuizLoader] = useState(false);
     const [quizModalVisible, setQuizModalVisible] = useState(false);
-    const [showAlert, setShowAlert] = useState(true);
+    const [flashQuizSummary, setFlashQuizSummary] = useState({});
+    const [showAlert, setShowAlert] = useState(false);
     const [homeData, setHomeData] = useState([]);
 
     // initial show quiz modal
     useEffect(() => {
         setPageLoading(true);
         _geHomeData();
-        _getQuizModalStatus();
+        // _getQuizModalStatus();
         SplashScreen.hide(); // hide splashscreen
     }, []);
 
@@ -124,8 +126,30 @@ export default function Home() {
             console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 setHomeData(response.data);
+
+                if (response.data.is_flash_quiz == true) {
+                    _getFlashQuizData();
+                }
             }
             setPageLoading(false);
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
+    }
+
+    // API - get flash quiz data
+    const _getFlashQuizData = async () => {
+        let get = true;
+        let api = "home/flash-quiz";
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', JSON.stringify(response));
+            if (response.status_code == 200) {
+                setFlashQuizSummary(response.data);
+                setQuizModalVisible(true);
+            }
         } catch (err) {
             console.log(api, 'catch error |', err);
         }
@@ -317,8 +341,9 @@ export default function Home() {
                         </ScrollView>
 
                         {
-                            (false) && (
+                            (quizModalVisible) && (
                                 <QuizModal show={quizModalVisible}
+                                    summary={flashQuizSummary}
                                     onClose={_handleQuizModal} />
                             )
                         }
@@ -326,8 +351,9 @@ export default function Home() {
                         {/* jotun alert modal */}
                         {
                             (showAlert) && (
-                                <JotunAlert show={showAlert}
-                                    type={1}
+                                <JotunAlert type={1}
+                                    show={showAlert}
+                                    loading={false}
                                     onClose={_handleAlertModal} />
                             )
                         }

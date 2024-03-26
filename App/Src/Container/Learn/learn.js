@@ -48,28 +48,30 @@ export default function Learn(props) {
     const [screenLoading, setScreenLoading] = useState(true);
     const [resourceTypeVisible, setResourceTypeVisible] = useState(false);
     const [selectedTypeIndex, setSelectedTypeIndex] = useState(0);
-    const [selectedCourseSubType, setSelectedCourseSubType] = useState(0);
     const [quizData, setQuizData] = useState([]);
     const [videosData, setVideosData] = useState([]);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
     const [trainingData, setTrainingData] = useState([]);
     const [courseData, setCourseData] = useState([]);
-    
+
     // filters
     const [filterData, setFilterData] = useState({});
     const [isFilterApplied, setIsFilterApplied] = useState(false);
 
-    // course filters and categories
+    // course sub-types, filters and categories
     const [selectedCourseFilterId, setSelectedCourseFilterId] = useState(null);
     const [selectedCourseCategoryId, setSelectedCourseCategoryId] = useState(null);
+    const [selectedCourseSubType, setSelectedCourseSubType] = useState(0);
 
-    // quiz filter and categories
+    // quiz sub-types, filter and categories
     const [selectedQuizFilterId, setSelectedQuizFilterId] = useState(null);
     const [selectedQuizCategoryId, setSelectedQuizCategoryId] = useState(null);
+    const [selectedQuizSubType, setSelectedQuizSubType] = useState(0);
 
-    // videos filter and categories
+    // videos sub-types, filter and categories
     const [selectedVideoFilterId, setSelectedVideoFilterId] = useState(null);
     const [selectedVideoCategoryId, setSelectedVideoCategoryId] = useState(null);
+    const [selectedVideoSubType, setSelectedVideoSubType] = useState(0);
 
     useEffect(() => {
         if (isFocused) {
@@ -85,22 +87,23 @@ export default function Learn(props) {
                 navigation.setParams({ tab: null });    // removing the params
             }
 
-            if (selectedTypeIndex == 0) {               // course api's
-                if (selectedCourseSubType == 2) {
-                    _trainingTracking();
-                } else {
-                    _getCourseData();
-                }
-            } else if (selectedTypeIndex == 1) {        // quiz api's
+            // tracking data
+            if ((selectedTypeIndex == 0 && selectedCourseSubType == 2) || (selectedTypeIndex == 1 && selectedQuizSubType == 2) || (selectedTypeIndex == 2 && selectedVideoSubType == 2)) {
+                _trainingTracking();
+            }
+
+            if (selectedTypeIndex == 0 && selectedCourseSubType != 2) {               // course api's
+                _getCourseData();
+            } else if (selectedTypeIndex == 1 && selectedQuizSubType != 2) {        // quiz api's
                 _getQuizData();
-            } else if (selectedTypeIndex == 2) {        // videos api's
+            } else if (selectedTypeIndex == 2 && selectedVideoSubType != 2) {        // videos api's
                 _getVideosData();
             }
 
             // checking filter status on every selection
             _checkFilterStatus();
         }
-    }, [isFocused, selectedTypeIndex, selectedCourseSubType, selectedCourseFilterId, selectedCourseCategoryId, selectedQuizFilterId, selectedQuizCategoryId, selectedVideoFilterId, selectedVideoCategoryId]);
+    }, [isFocused, selectedTypeIndex, selectedCourseSubType, selectedQuizSubType, selectedVideoSubType, selectedCourseFilterId, selectedCourseCategoryId, selectedQuizFilterId, selectedQuizCategoryId, selectedVideoFilterId, selectedVideoCategoryId]);
 
     // Function - handling dropdown
     const _handleDropdown = (status) => {
@@ -150,7 +153,13 @@ export default function Learn(props) {
 
     // handling resource sub type selection
     const _handleResourceSubType = (index) => {
-        setSelectedCourseSubType(index);
+        if (selectedTypeIndex == 0) {
+            setSelectedCourseSubType(index);
+        } else if (selectedTypeIndex == 1) {
+            setSelectedQuizSubType(index);
+        } else {
+            setSelectedVideoSubType(index);
+        }
     }
 
     // Function - handling resource card
@@ -165,7 +174,6 @@ export default function Learn(props) {
 
     // Function - handling play now
     const _handlePlay = (id) => {
-        console.log('id |', id);
         navigation.navigate('quiz-summary', { id: id });
     }
 
@@ -276,7 +284,7 @@ export default function Learn(props) {
         let get = false;
         let api = "training/quiz";
         let params = {
-            type: null,
+            type: selectedQuizSubType == 0 ? 1 : 2,      // type == 1 for products and 2 for skills,
             filter_type: selectedQuizFilterId,
             category_id: selectedQuizCategoryId
         };
@@ -299,7 +307,7 @@ export default function Learn(props) {
         let get = false;
         let api = "training/videos";
         let params = {
-            type: null,
+            type: selectedVideoSubType == 0 ? 1 : 2,      // type == 1 for products and 2 for skills,
             filter_type: selectedVideoFilterId,
             category_id: selectedVideoCategoryId
         };
@@ -327,6 +335,7 @@ export default function Learn(props) {
     function MemoizedTrainingTracking(tt_props) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                disabled={tt_props.count <= 0}
                 onPress={() => _handleNavigation(tt_props.navigation)}
                 style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.paddingLeft8, Styles.paddingTop12, Styles.paddingBottom9, Styles.paddingRight16, Styles.marginBottom8]}>
                 <Icon name={tt_props.icon}
@@ -352,6 +361,49 @@ export default function Learn(props) {
                 </View>
             </TouchableOpacity>
         );
+    }
+
+    // INLINE COMPONENT - common data for training tab in all sections
+    function TrainingData() {
+        return (
+            <Fragment>
+
+                {/* complete course */}
+                <TrainingTracking icon={'book'}
+                    title={'No of course complete'}
+                    count={trainingData.completed_course}
+                    status={'courses completed'}
+                    navigation={'course-status'} />
+
+                {/* on going course */}
+                <TrainingTracking icon={'up-skill'}
+                    title={'On going courses'}
+                    count={trainingData.ongoing_course}
+                    status={'course in progress '}
+                    navigation={'on-going-course-status'} />
+
+                {/* quiz complete */}
+                <TrainingTracking icon={'cup'}
+                    title={'Quiz completed'}
+                    count={trainingData.completed_quiz}
+                    status={'quizzes played'}
+                    navigation={'quiz-status'} />
+
+                {/* videos watched */}
+                <TrainingTracking icon={'video-watch'}
+                    title={'Videos watched'}
+                    count={trainingData.video_watched}
+                    status={'Videos watched'}
+                    navigation={'video-watched-status'} />
+
+                {/* flash quiz */}
+                <TrainingTracking icon={'flash'}
+                    title={'Flash quiz taken'}
+                    count={trainingData.flash_quiz}
+                    status={'flash quizzes played'}
+                    navigation={'flash-quiz-status'} />
+            </Fragment>
+        )
     }
 
     return (
@@ -417,40 +469,47 @@ export default function Learn(props) {
                         onSelect={_selectUpSkillType} />
 
                     {/* tabs only for course section */}
-                    {
-                        (selectedTypeIndex == 0) ? (
-                            <View style={[Styles.row, Styles.alignContentCenter, Styles.spaceBetween, Styles.marginBottom24,]}>
-                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.flexWrap]}>
-                                    {
-                                        RESOURCES_SUB_TYPES.map((item, index) => {
-                                            return (
-                                                <Tab key={index}
-                                                    type={3}
-                                                    item={item}
-                                                    isActive={index == selectedCourseSubType}
-                                                    onPress={() => _handleResourceSubType(index)} />
-                                            )
-                                        })
+                    <View style={[Styles.row, Styles.alignContentCenter, Styles.spaceBetween, Styles.marginBottom24,]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.flexWrap]}>
+                            {
+                                RESOURCES_SUB_TYPES.map((item, index) => {
+
+                                    // checking active sub-tab for particular section
+                                    let is_active = false;
+                                    if (selectedTypeIndex == 0) {
+                                        is_active = index == selectedCourseSubType;
+                                    } else if (selectedTypeIndex == 1) {
+                                        is_active = index == selectedQuizSubType;
+                                    } else {
+                                        is_active = index == selectedVideoSubType;
                                     }
-                                </View>
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => _handleMyPoints()}>
-                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.paddingTop8]}>
-                                        My points
-                                    </Text>
-                                </TouchableOpacity>
+                                    return (
+                                        <Tab key={index}
+                                            type={3}
+                                            item={item}
+                                            isActive={is_active}
+                                            onPress={() => _handleResourceSubType(index)} />
+                                    )
+                                })
+                            }
+                        </View>
 
-                            </View>
-
-                        ) : <View style={[Styles.marginBottom8]} />
-                    }
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _handleMyPoints()}>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.paddingTop8]}>
+                                My points
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
 
                     {
                         screenLoading == true ? (
                             <ActivityIndicators />
                         ) : (
                             (selectedTypeIndex == 0) ? (
-                                (selectedCourseSubType == 0 || selectedCourseSubType == 1) ? (
+
+                                // course section
+                                (selectedCourseSubType == 2) ? <TrainingData /> : (
                                     <FlatList data={courseData}
                                         bounces={false}
                                         overScrollMode={'never'}
@@ -474,110 +533,61 @@ export default function Learn(props) {
                                                 </View>
                                             )
                                         }} />
-                                ) : (
-                                    <Fragment>
-                                        {/* complete course */}
-                                        {
-                                            (trainingData.completed_course != 0) && (
-                                                <TrainingTracking icon={'book'}
-                                                    title={'No of course complete'}
-                                                    count={trainingData.completed_course}
-                                                    status={'courses completed'}
-                                                    navigation={'course-status'} />
-                                            )
-                                        }
-
-                                        {/* on going course */}
-                                        {
-                                            (trainingData.ongoing_course != 0) && (
-                                                <TrainingTracking icon={'up-skill'}
-                                                    title={'On going courses'}
-                                                    count={trainingData.ongoing_course}
-                                                    status={'course in progress '}
-                                                    navigation={'on-going-course-status'} />
-                                            )
-                                        }
-
-                                        {/* quiz complete */}
-                                        {
-                                            (trainingData.completed_quiz != 0) && (
-                                                <TrainingTracking icon={'cup'}
-                                                    title={'Quiz completed'}
-                                                    count={trainingData.completed_quiz}
-                                                    status={'quizzes played'}
-                                                    navigation={'quiz-status'} />
-                                            )
-                                        }
-
-                                        {/* videos watched */}
-                                        {
-                                            (trainingData.video_watched != 0) && (
-                                                <TrainingTracking icon={'video-watch'}
-                                                    title={'Videos watched'}
-                                                    count={trainingData.video_watched}
-                                                    status={'Videos watched'}
-                                                    navigation={'video-watched-status'} />
-                                            )
-                                        }
-
-                                        {/* flash quiz */}
-                                        {
-                                            (trainingData.flash_quiz != 0) && (
-                                                <TrainingTracking icon={'flash'}
-                                                    title={'Flash quiz taken'}
-                                                    count={trainingData.flash_quiz}
-                                                    status={'flash quizzes played'}
-                                                    navigation={'flash-quiz-status'} />
-                                            )
-                                        }
-                                    </Fragment>
                                 )
                             ) : (selectedTypeIndex == 1) ? (
-                                <FlatList data={quizData}
-                                    bounces={false}
-                                    overScrollMode={'never'}
-                                    keyboardShouldPersistTaps={'always'}
-                                    numColumns={1}
-                                    showsVerticalScrollIndicator={false}
-                                    key={'-'}
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    ListEmptyComponent={() => (
-                                        <Text style={[Styles.colorBlack, Styles.textAlignCenter]}>
-                                            No data found...
-                                        </Text>
-                                    )}
-                                    renderItem={({ item, index }) => {
-                                        return (
-                                            <View style={[Styles.marginBottom12]}>
-                                                <QuizCard data={item}
-                                                    onPlay={_handlePlay} />
-                                            </View>
-                                        )
-                                    }} />
+
+                                // quiz section
+                                (selectedQuizSubType == 2) ? <TrainingData /> : (
+                                    <FlatList data={quizData}
+                                        bounces={false}
+                                        overScrollMode={'never'}
+                                        keyboardShouldPersistTaps={'always'}
+                                        numColumns={1}
+                                        showsVerticalScrollIndicator={false}
+                                        key={'-'}
+                                        keyExtractor={(item, i) => `key-${i}`}
+                                        ListEmptyComponent={() => (
+                                            <Text style={[Styles.colorBlack, Styles.textAlignCenter]}>
+                                                No data found...
+                                            </Text>
+                                        )}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <View style={[Styles.marginBottom12]}>
+                                                    <QuizCard data={item}
+                                                        onPlay={_handlePlay} />
+                                                </View>
+                                            )
+                                        }} />
+                                )
                             ) : (
-                                <FlatList data={videosData}
-                                    bounces={false}
-                                    overScrollMode={'never'}
-                                    keyboardShouldPersistTaps={'always'}
-                                    numColumns={1}
-                                    showsVerticalScrollIndicator={false}
-                                    key={'_-'}
-                                    keyExtractor={(item, index) => `key_-${index}`}
-                                    ListEmptyComponent={() => (
-                                        <Text style={[Styles.colorBlack, Styles.textAlignCenter]}>
-                                            No data found...
-                                        </Text>
-                                    )}
-                                    renderItem={({ item, index }) => {
-                                        return (
-                                            <View style={[Styles.marginBottom8]}>
-                                                <VideoCard data={item}
-                                                    type={1}
-                                                    onPressFavorite={() => _toggleFavorite(2, !item.is_favourite, index, item.snippet_video_id)}
-                                                    onPress={_handleVideoCard} />
-                                            </View>
-                                        )
-                                    }} />
+
+                                // videos section
+                                (selectedVideoSubType == 2) ? <TrainingData /> : (
+                                    <FlatList data={videosData}
+                                        bounces={false}
+                                        overScrollMode={'never'}
+                                        keyboardShouldPersistTaps={'always'}
+                                        numColumns={1}
+                                        showsVerticalScrollIndicator={false}
+                                        key={'_-'}
+                                        keyExtractor={(item, index) => `key_-${index}`}
+                                        ListEmptyComponent={() => (
+                                            <Text style={[Styles.colorBlack, Styles.textAlignCenter]}>
+                                                No data found...
+                                            </Text>
+                                        )}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <View style={[Styles.marginBottom8]}>
+                                                    <VideoCard data={item}
+                                                        type={1}
+                                                        onPressFavorite={() => _toggleFavorite(2, !item.is_favourite, index, item.snippet_video_id)}
+                                                        onPress={_handleVideoCard} />
+                                                </View>
+                                            )
+                                        }} />
+                                )
                             )
                         )
                     }

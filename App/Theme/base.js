@@ -210,9 +210,11 @@ export default StyleSheet.create({
 		fontFamily: 'PlayfairDisplay-Regular'
 	},
 
-
-
-
+	// font weights
+	fontWeight500: {
+		fontWeight: '500'
+	},
+	
 	// font size
 	fontSize8: {
 		fontSize: CONSTANTS.Width8

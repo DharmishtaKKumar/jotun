@@ -9,7 +9,6 @@
 import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { View, Text, TouchableOpacity, Image, ScrollView } from 'react-native';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
-import EncryptedStorage from 'react-native-encrypted-storage';
 import { useNavigation } from '@react-navigation/native';
 
 // manual imports
@@ -17,42 +16,6 @@ import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { PrimaryButton, SecondaryButton } from '../Button';
 import { Easing } from 'react-native-reanimated';
 import { Service } from '../../../Service';
-
-const QUESTIONARY = [
-    {
-        question: 'What is the primary purpose of primer in painting?',
-        answers: [
-            'Adds shine',
-            'Promotes adhesion',
-            'Dries quick',
-            'Changes color',
-        ],
-        correct_answer_index: 0,
-        hint: 'Enhances paints grip for a smooth and durablefinish.'
-    },
-    {
-        question: 'Which base color can be added to create various shades?',
-        answers: [
-            'White',
-            'Black',
-            'Yellow',
-            'Red',
-        ],
-        correct_answer_index: 3,
-        hint: 'Lightens and adjusts tones without changing the hue.'
-    },
-    {
-        question: 'How does humidity affect paint drying?',
-        answers: [
-            'Speeds up drying',
-            'Has no effect',
-            'Slows down drying',
-            'Changes paint color',
-        ],
-        correct_answer_index: 2,
-        hint: 'Moisture can extend drying time, affecting the finish quality.'
-    },
-];
 
 export default function QuizQuestionary(props) {
 
@@ -63,14 +26,15 @@ export default function QuizQuestionary(props) {
     const navigation = useNavigation();
 
     // useState variables
-    const [quizStatus, setQuizStatus] = useState(props.type == 1 ? 1 : 2);
+    const [quizStatus, setQuizStatus] = useState(1);
     const [questionary, setQuestionary] = useState(props.data);
     const [totalPoints, setTotalPoints] = useState(props.totalPoints);
-    const [questionIndex, setQuestionIndex] = useState(0);
+    const [questionIndex, setQuestionIndex] = useState(props.questionIndex);
     const [answers, setAnswers] = useState([]);
     const [timer, setTimer] = useState(30);
     const [clearTimer, setClearTimer] = useState(false);
     const [answerLoading, setAnswerLoading] = useState(false);
+    const [nextQuizId, setNextQuizId] = useState(null);
 
     const [quizResult, setQuizResult] = useState({
         points_earned: 0,
@@ -85,7 +49,7 @@ export default function QuizQuestionary(props) {
     }, [props.data]);
 
     useEffect(() => {
-        if (props.data[questionIndex].is_completed) {
+        if (props.data.length > 0 && props.data[questionIndex].is_completed) {
             setIsAnswered(true);
         }
     }, [questionIndex]);
@@ -94,13 +58,13 @@ export default function QuizQuestionary(props) {
         // countdown for picking answer
         var tick = setTimeout(() => {
             // console.log('tick');
-            if (quizStatus == 2 && timer > 0) {
+            if (quizStatus == 1 && timer > 0) {
                 setTimer(timer - 1);
             }
         }, 1000);
 
         // handling next step
-        if (props.type == 1 && quizStatus == 2 && timer == 0) {
+        if (props.type == 1 && quizStatus == 1 && timer == 0) {
             _handleAnswer(null);
         }
 
@@ -113,7 +77,7 @@ export default function QuizQuestionary(props) {
     }, [timer, quizStatus, clearTimer]);
 
     useEffect(() => {
-        if (quizStatus == 2) {
+        if (quizStatus == 1) {
             setTimer(30);
         }
     }, [questionIndex]);
@@ -126,26 +90,15 @@ export default function QuizQuestionary(props) {
         }
     }
 
-    // handling play now
-    const _handlePlayNow = async () => {
-        var today_data = new Date().toLocaleDateString();
-        await EncryptedStorage.setItem('@QUIZ_MODAL_STATUS', 'true');
-        await EncryptedStorage.setItem('@QUIZ_MODAL_DATE', today_data);
-        setQuizStatus(2);
-    }
-
     // Function - handling take new quiz
     const _handleTakeNewQuiz = () => {
         setQuestionIndex(0);
-        setAnswers([]);
+        setQuizStatus(1);
         setClearTimer(false);
-        // setQuizStatus(props.type == 1 ? 1 : 2);
-        if (props.type == 1) {
-            setQuizStatus(1);
-        } else {
-            navigation.pop();
+        navigation.pop(2);
+        if (nextQuizId != null) {
             navigation.navigate('quiz-summary', {
-                id: questionary[0].quiz_id          // TODO:- needs to update with the new quiz id once we get it from backend
+                id: nextQuizId
             });
         }
     }
@@ -153,7 +106,7 @@ export default function QuizQuestionary(props) {
     // Function - handling primary button of type-2
     const handlePrimaryButton = (is_last) => {
         if (is_last == true) {
-            setQuizStatus(3);
+            setQuizStatus(2);
         } else {
             setClearTimer(false);
             setQuestionIndex(questionIndex + 1);
@@ -166,7 +119,7 @@ export default function QuizQuestionary(props) {
     const _handleAnswer = async (id) => {
         if (id == null) {           // flash quiz(type-1) with no answer selected with in time
             if (questionIndex == questionary.length - 1) {
-                setQuizStatus(3);
+                setQuizStatus(2);
             } else {
                 setQuestionIndex(questionIndex + 1);
             }
@@ -196,12 +149,13 @@ export default function QuizQuestionary(props) {
 
                     if (props.type == 1) {
                         if (response.data.is_quiz_completed == true) {
-                            setQuizStatus(3);
+                            setQuizStatus(2);
                         } else {
                             setQuestionIndex(questionIndex + 1);
                         }
                     } else {
                         setQuestionary(response.data.questionnaire);
+                        setNextQuizId(response.data.next_quiz_id);
                     }
                     setIsAnswered(true);
                 }
@@ -210,76 +164,6 @@ export default function QuizQuestionary(props) {
                 console.log(api, 'error |', error);
             }
         }
-    }
-
-    // INLINE COMPONENT - quiz intro card
-    function QuizIntro() {
-        return (
-            <Fragment>
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.position, Styles.right16, Styles.top16]}
-                    onPress={() => _onClose()}>
-                    <Icon name={'close'}
-                        size={CONSTANTS.Width24}
-                        color={COLORS.BALTIC_SEA} />
-                </TouchableOpacity>
-
-                <Image source={require('../../../Assets/images/quiz-gift.png')}
-                    style={[Styles.width184, Styles.height123, Styles.alignSelfCenter, Styles.marginTop16]}
-                    resizeMode={'contain'} />
-
-                <View style={[Styles.marginVertical8]}>
-                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize24, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                        Colorful creations quiz challenge!
-                    </Text>
-                </View>
-
-                <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight22, Styles.colorDavyGrey, Styles.textAlignCenter]}>
-                    Dive into the world of paint and pigments.
-                </Text>
-
-                <View style={[Styles.row, Styles.center, Styles.marginTop16, Styles.marginBottom8]}>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                        Paly and earn
-                    </Text>
-
-                    <Image source={require('../../../Assets/images/lit.png')}
-                        style={[Styles.heightWidth16, Styles.marginLeft4]}
-                        resizeMode={'contain'} />
-                    <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                        50 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}>points</Text>
-                    </Text>
-                </View>
-
-                <View style={[Styles.row, Styles.center, Styles.marginBottom26]}>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                        Average playing time
-                    </Text>
-
-                    <Image source={require('../../../Assets/images/clock.png')}
-                        style={[Styles.heightWidth16, Styles.marginHorizontal4]}
-                        resizeMode={'contain'} />
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                        1 mins
-                    </Text>
-                </View>
-
-                <View style={[Styles.marginHorizontal8, Styles.marginBottom8]}>
-                    <PrimaryButton type={1}
-                        label={'Play now'}
-                        loading={false}
-                        onPress={_handlePlayNow} />
-                </View>
-
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.padding16, Styles.alignSelfCenter]}
-                    onPress={() => _onClose()}>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                        Skip for now
-                    </Text>
-                </TouchableOpacity>
-            </Fragment>
-        )
     }
 
     // INLINE COMPONENT - quiz outro card
@@ -331,12 +215,16 @@ export default function QuizQuestionary(props) {
                     </Text>
                 </View>
 
-                <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
-                    <PrimaryButton type={1}
-                        label={'Take new quiz'}
-                        loading={false}
-                        onPress={_handleTakeNewQuiz} />
-                </View>
+                {
+                    props.type == 2 ? (
+                        <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
+                            <PrimaryButton type={1}
+                                label={'Take new quiz'}
+                                loading={false}
+                                onPress={_handleTakeNewQuiz} />
+                        </View>
+                    ) : <View style={[Styles.height48, Styles.marginBottom16]} />
+                }
 
                 <View style={[Styles.marginHorizontal8]}>
                     <SecondaryButton label={'Back to home'}
@@ -350,9 +238,7 @@ export default function QuizQuestionary(props) {
     return (
         <View style={[Styles.fullWidth, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorWhite, props.type == 2 && [Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32], props.type == 1 && [Styles.maxHeightFull95]]}>
             {
-                quizStatus == 1 ? (
-                    <QuizIntro />
-                ) : quizStatus == 3 ? (
+                quizStatus == 2 ? (
                     <QuizOutro />
                 ) : (
                     <ScrollView showsVerticalScrollIndicator={false}

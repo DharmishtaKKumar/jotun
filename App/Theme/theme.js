@@ -221,6 +221,11 @@ export default StyleSheet.create({
 	},
 
 
+	// font weights
+	fontWeight500: {
+		...BASE.fontWeight500
+	},
+
 	// font size
 	fontSize8: {
 		...BASE.fontSize8

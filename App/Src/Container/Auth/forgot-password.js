@@ -2,10 +2,9 @@
  * File : forgot-password.js
  * Description: forgot password screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native,react-native-safe-area-context
+ * Integrations: @react-navigation/native, react-native-safe-area-context, react-native-config
  * Version:1.1
  */
-
 
 import React, { useState, useRef, useEffect } from "react";
 import { View, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
@@ -13,6 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Service } from "../../../Service";
 import Toast from 'react-native-toast-message';
+import Config from 'react-native-config';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -83,7 +83,7 @@ export default function ForgotPassword() {
         let api = "auth/forget-password";
         let token = null;
         let params = {
-            country_code: "+91",
+            country_code: Config.COUNTRY_CODE,
             mobile: phone,
         };
         try {
@@ -91,7 +91,7 @@ export default function ForgotPassword() {
             // console.log('get otp data ::=>', response);
             if (response.status_code == 200) {
                 setPhone('');
-                navigation.navigate('verifyOtp', { flow_type: 'forgot_password', phone_number: phone });
+                navigation.navigate('verifyOtp', { flow_type: 'FORGOT_PASSWORD', phone_number: phone });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };

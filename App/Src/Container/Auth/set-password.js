@@ -167,7 +167,7 @@ export default function SetPassword(props) {
     // API Function - set password
     async function _setPassword() {
         let get = false;
-        let api = (flowType == 'signup') ? "auth/set-password":"auth/reset-password";
+        let api = (flowType == 'SIGNUP') ? "auth/set-password" : "auth/reset-password";
         let token = null;
         let params = {
             temp_token: tempToken,
@@ -211,12 +211,12 @@ export default function SetPassword(props) {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={(flowType == 'signup') ? `You’ll need to set a ${"\n"}password` : `Create new password ${"\n"}here.`} />
+                    <AuthBanner bannerTitle={(flowType == 'SIGNUP') ? `You’ll need to set a ${"\n"}password` : `Create new password ${"\n"}here.`} />
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* password input */}
                         <PasswordInput id={'password'}
-                            label={(flowType == 'signup') ? 'Password*' : 'Enter new password*'}
+                            label={(flowType == 'SIGNUP') ? 'Password*' : 'Enter new password*'}
                             placeholder={'Enter your password'}
                             value={password}
                             focusId={focusId}
@@ -234,7 +234,7 @@ export default function SetPassword(props) {
                         />
                         {/* Confirm password */}
                         <PasswordInput id={'confirmPassword'}
-                            label={(flowType == 'signup') ? 'Confirm password*' : 'Confirm new password*'}
+                            label={(flowType == 'SIGNUP') ? 'Confirm password*' : 'Confirm new password*'}
                             placeholder={'Re-enter your password'}
                             value={confirmPassword}
                             focusId={focusId}

@@ -32,6 +32,7 @@ export default function Quiz(props) {
     const [quizId, setQuizId] = useState(props.route.params.id != undefined ? props.route.params.id : null);
     const [totalPoints, setTotalPoints] = useState(props.route.params.total_points && props.route.params.total_points);
     const [questionaryData, setQuestionaryData] = useState([]);
+    const [questionIndex, setQuestionIndex] = useState(0);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -59,8 +60,14 @@ export default function Quiz(props) {
             console.log(api, 'response |', { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
-                setQuestionaryData(response.data.questionnaire);
-                setScreenLoading(false)
+                let data = response.data.questionnaire;
+                setQuestionaryData(data);
+                
+                let non_attempted_index = data.findIndex((item) => item.is_completed == false);
+                if (non_attempted_index != -1) {
+                    setQuestionIndex(non_attempted_index);
+                }
+                setScreenLoading(false);
             }
         } catch (error) {
             console.log(api, 'error |', error);
@@ -94,11 +101,11 @@ export default function Quiz(props) {
                         ) : (
                             <QuizQuestionary type={2}
                                 data={questionaryData}
+                                questionIndex={questionIndex}
                                 totalPoints={totalPoints != undefined ? totalPoints : 0}
                                 onClose={_handleBack} />
                         )
                     }
-
                 </View>
             </ScrollView>
         </SafeAreaView>

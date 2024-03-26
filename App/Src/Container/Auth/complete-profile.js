@@ -12,7 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
 
-// manual import
+// manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
@@ -21,30 +21,6 @@ import { SearchStore } from "../../Components/Modal";
 import { CustomTextInput, DatePicker, Dropdown } from "../../Components/FormElements";
 import { _formatDate, _getAge } from "../../../Helper";
 import { Service } from "../../../Service";
-
-// Store data
-const STORE_DATA = [
-    {
-        id: 0,
-        name: 'Jotun auth dealer (Marvel paints)'
-    },
-    {
-        id: 1,
-        name: 'Alpha paints'
-    },
-    {
-        id: 2,
-        name: 'Janat alalwan paints'
-    },
-    {
-        id: 3,
-        name: 'Dolvien al-dahabi est. 1'
-    },
-    {
-        id: 4,
-        name: 'Dar atlas est. 2'
-    }
-]
 
 export default function CompleteProfile(props) {
 
@@ -203,7 +179,7 @@ export default function CompleteProfile(props) {
             console.log('api response ::=>', response);
             if (response.status_code == 200) {
                 let temp_token = response.data.temp_token;
-                navigation.navigate('setPassword', { flow_type: 'signup', temp_token: temp_token });
+                navigation.navigate('setPassword', { flow_type: 'SIGNUP', temp_token: temp_token });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -223,7 +199,7 @@ export default function CompleteProfile(props) {
                 backgroundColor={'transparent'}
                 translucent={true} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
                 <ScrollView
@@ -259,7 +235,6 @@ export default function CompleteProfile(props) {
                             onChangeText={value => {
                                 setName(value);
                             }} />
-
 
                         {/* date picker */}
                         <DatePicker label={'Date of birth*'}

@@ -6,20 +6,22 @@
 */
 
 import React, { useState, useEffect, useContext } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, Image, BackHandler } from "react-native";
+import { View, Text, TouchableOpacity, ActivityIndicator, Image, BackHandler } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
-import { useNavigation, StackActions } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual import
 import { AuthContext } from "../../../Navigator/router";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { Store } from "../../../Store";
 import { PrimaryButton } from "../../Components/Button";
+import { Statusbar } from "../../Components/StatusBar";
 
 export default function ConnectivityError(props) {
 
     // navigation variable
     const navigation = useNavigation();
+    const insets = useSafeAreaInsets();
 
     // context variable
     const { unlock, signOut } = useContext(AuthContext);
@@ -68,23 +70,18 @@ export default function ConnectivityError(props) {
         navigation.popToTop();
     }
 
-    // function _navigateToLogin() {
-    //     navigation.popToTop();
-    //     navigation.push('login');
-    // }
-
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
             <View style={[Styles.flexOne, Styles.center]}>
 
+                <Statusbar barStyle={'light-content'}
+                    backgroundColor={COLORS.PRIMARY_COLOR} />
 
                 <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack, Styles.textAlignCenter]}
                     numberOfLines={1}>
                     No Internet connection !
                 </Text>
-
-
 
                 <View style={[Styles.marginTop16, Styles.fullWidth, Styles.paddingHorizontal32]}>
                     {
