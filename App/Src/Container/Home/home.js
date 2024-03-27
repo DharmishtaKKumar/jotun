@@ -7,9 +7,9 @@
  * Version:1.1
  */
 
-import React, { useState, useEffect, useContext, Fragment } from "react";
+import React, { useState, useEffect, useContext, useRef, Fragment } from "react";
 import { View, Text, ScrollView, ImageBackground, StatusBar, Image, TouchableOpacity, FlatList, Platform, ActivityIndicator } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
@@ -33,6 +33,10 @@ export default function Home() {
 
     // navigation variable
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
+
+    // useRef variables
+    const flashQuizRef = useRef(true);
 
     // useContext variable
     const { signOut } = useContext(AuthContext);
@@ -44,14 +48,16 @@ export default function Home() {
     const [flashQuizSummary, setFlashQuizSummary] = useState({});
     const [showAlert, setShowAlert] = useState(false);
     const [homeData, setHomeData] = useState([]);
+    const [pointsProgress, setPointsProgress] = useState(0);
 
     // initial show quiz modal
     useEffect(() => {
-        setPageLoading(true);
-        _geHomeData();
-        // _getQuizModalStatus();
-        SplashScreen.hide(); // hide splashscreen
-    }, []);
+        if (isFocused) {
+            setPageLoading(true);
+            _getHomeData();
+            SplashScreen.hide();
+        }
+    }, [isFocused]);
 
     // Callback  - check_network_status
     useEffect(() => {
@@ -116,7 +122,7 @@ export default function Home() {
     }
 
     // API Function - get home data
-    async function _geHomeData() {
+    async function _getHomeData() {
         let get = true;
         let api = "home/get";
         let params = null;
@@ -126,7 +132,14 @@ export default function Home() {
             console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 setHomeData(response.data);
+                let progress = response.data.progress;
 
+                if (progress.max_point != null && progress.max_point != 0 && progress.achieved != null) {
+                    let progress_percentage = (progress.achieved / progress.max_point);
+                    setPointsProgress(progress_percentage);
+                }
+
+                // if (response.data.is_flash_quiz == true && flashQuizRef.current == true) {
                 if (response.data.is_flash_quiz == true) {
                     _getFlashQuizData();
                 }
@@ -147,6 +160,7 @@ export default function Home() {
             let response = await Service(get, api, params);
             console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
+                flashQuizRef.current = false;
                 setFlashQuizSummary(response.data);
                 setQuizModalVisible(true);
             }
@@ -228,7 +242,7 @@ export default function Home() {
                                         </Text>
                                     </View>
                                     {/* progress bar */}
-                                    <ProgressBar progress={homeData.progress.achieved / homeData.progress.max_point}
+                                    <ProgressBar progress={pointsProgress}
                                         selectedColor={COLORS.LOGO_YELLOW}
                                         unSelectedColor={COLORS.MID_NIGHT} />
 
@@ -315,7 +329,7 @@ export default function Home() {
                                         type={1} />
                                 </View>
 
-                                <SectionTitle leftLabel={'Training yourself'}
+                                <SectionTitle leftLabel={'Training'}
                                     rightLabel={'See all'}
                                     sectionStyle={[Styles.paddingHorizontal16]}
                                     onPressRightLabel={_handleSeeAllUpSkill} />
@@ -358,7 +372,6 @@ export default function Home() {
                             )
                         }
                     </View>
-
             }
         </SafeAreaView>
     )

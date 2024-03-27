@@ -22,10 +22,7 @@ function PendingCourseCard(props) {
     // initial get data
     useEffect(() => {
         setData(props.data);
-        console.log('course id ::=>', props.data.course_id);
     }, [props.data]);
-
-
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

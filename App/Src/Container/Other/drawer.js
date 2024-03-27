@@ -124,7 +124,7 @@ export default function DrawerContent({ navigation }) {
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}
-                // contentContainerStyle={[Styles.flexOne]}
+                contentContainerStyle={[Styles.flexOne]}
                 ref={scrollRef}>
                 <View style={[Styles.flexOne, Styles.width310]}>
 
@@ -186,9 +186,9 @@ export default function DrawerContent({ navigation }) {
                                 icon={'cup'} />
 
                             {/* Favourites */}
-                            <DrawerItem label={'Favourites '}
+                            {/* <DrawerItem label={'Favourites '}
                                 navigationId={'favorites'}
-                                icon={'favorites'} />
+                                icon={'favorites'} /> */}
 
                             {/* Sales performance */}
                             <DrawerItem label={'Sales performance '}
@@ -196,7 +196,7 @@ export default function DrawerContent({ navigation }) {
                                 icon={'sales'} />
 
                             {/* Jotun news  */}
-                            <DrawerItem label={'Jotun news'}
+                            <DrawerItem label={'News'}
                                 navigationId={'news-listing'}
                                 icon={'jotun-news'} />
 
@@ -211,9 +211,9 @@ export default function DrawerContent({ navigation }) {
                                 icon={'setting'} />
 
                             {/* Support  */}
-                            <DrawerItem label={'Support'}
+                            {/* <DrawerItem label={'Support'}
                                 navigationId={'support'}
-                                icon={'support'} />
+                                icon={'support'} /> */}
 
                         </View>
 

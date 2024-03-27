@@ -26,7 +26,6 @@ function SalesPerformanceCard(props) {
 
     // initial set data
     useEffect(() => {
-        console.log('props data ::=>', props.data);
         setType(props.type);
         setData(props.data);
     }, [props.data]);

@@ -49,7 +49,7 @@ export default function QuizQuestionary(props) {
     }, [props.data]);
 
     useEffect(() => {
-        if (props.data.length > 0 && props.data[questionIndex].is_completed) {
+        if (props.data.length > 0 && props.data[questionIndex].is_completed && props.type == 2) {
             setIsAnswered(true);
         }
     }, [questionIndex]);
@@ -156,8 +156,8 @@ export default function QuizQuestionary(props) {
                     } else {
                         setQuestionary(response.data.questionnaire);
                         setNextQuizId(response.data.next_quiz_id);
+                        setIsAnswered(true);
                     }
-                    setIsAnswered(true);
                 }
                 setAnswerLoading(false);
             } catch (error) {
@@ -216,16 +216,22 @@ export default function QuizQuestionary(props) {
                 </View>
 
                 {
-                    props.type == 2 ? (
+                    props.type == 1 ? (
+                        <View style={[Styles.marginHorizontal8, Styles.marginTop48]}>
+                            <PrimaryButton type={1}
+                                label={'View points'}
+                                loading={false}
+                                onPress={_onClose} />
+                        </View>
+                    ) : (
                         <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
                             <PrimaryButton type={1}
                                 label={'Take new quiz'}
                                 loading={false}
                                 onPress={_handleTakeNewQuiz} />
                         </View>
-                    ) : <View style={[Styles.height48, Styles.marginBottom16]} />
+                    )
                 }
-
                 <View style={[Styles.marginHorizontal8]}>
                     <SecondaryButton label={'Back to home'}
                         loading={false}
