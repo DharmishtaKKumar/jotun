@@ -145,9 +145,9 @@ export default function DrawerContent({ navigation }) {
                                 <Text style={[Styles.playfairDisplayBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
                                     {profileData.name}
                                 </Text>
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorGreyNickel, Styles.marginTop4]}>
+                                {/* <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorGreyNickel, Styles.marginTop4]}>
                                     felixanthonyjohn@gmail.com
-                                </Text>
+                                </Text> */}
                             </View>
 
                         </View>

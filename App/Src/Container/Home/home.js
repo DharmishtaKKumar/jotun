@@ -15,16 +15,16 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import NetInfo from '@react-native-community/netinfo';
-import { AuthContext } from "../../../Navigator/router";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
-import { PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
+import { EmptyList, PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
 import { QuizModal, JotunAlert } from "../../Components/Modal";
 import { ProgressBar, SectionTitle, ActivityIndicators } from "../../Components/Other";
 import { HomeBanner } from "../../Components/Banners";
 import { Service } from "../../../Service";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function Home() {
 
@@ -36,6 +36,7 @@ export default function Home() {
     const isFocused = useIsFocused();
 
     // useRef variables
+    const initialLoadRef = useRef(true);
     const flashQuizRef = useRef(true);
 
     // useContext variable
@@ -53,7 +54,6 @@ export default function Home() {
     // initial show quiz modal
     useEffect(() => {
         if (isFocused) {
-            setPageLoading(true);
             _getHomeData();
             SplashScreen.hide();
         }
@@ -128,19 +128,22 @@ export default function Home() {
         let params = null;
 
         try {
+            if (initialLoadRef.current == true) {       // showing the loader only on initial load and later just silently calling the api without loader
+                setPageLoading(true);
+            }
             let response = await Service(get, api, params);
+            initialLoadRef.current = false;             // updating the initial loader to false in order to not to show the loader on second time and onwards
             console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 setHomeData(response.data);
                 let progress = response.data.progress;
 
-                if (progress.max_point != null && progress.max_point != 0 && progress.achieved != null) {
+                if (progress.max_point != 0) {
                     let progress_percentage = (progress.achieved / progress.max_point);
                     setPointsProgress(progress_percentage);
                 }
 
-                // if (response.data.is_flash_quiz == true && flashQuizRef.current == true) {
-                if (response.data.is_flash_quiz == true) {
+                if (response.data.is_flash_quiz == true && flashQuizRef.current == true) {
                     _getFlashQuizData();
                 }
             }
@@ -323,8 +326,7 @@ export default function Home() {
 
                                 {/* sales performance */}
                                 <View style={[Styles.padding16, Styles.marginBottom8, Styles.marginTop8]}>
-                                    <SalesPerformanceCard
-                                        data={homeData.sales}
+                                    <SalesPerformanceCard data={homeData.sales}
                                         label={'My sales performance'}
                                         type={1} />
                                 </View>
@@ -343,9 +345,11 @@ export default function Home() {
                                     keyExtractor={(item, index) => `key_${index}`}
                                     key={'_'}
                                     ItemSeparatorComponent={() => <View style={[Styles.Width16]} />}
+                                    ListEmptyComponent={() => <EmptyList />}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <PendingCourseCard data={item}
+                                                cardStyle={homeData.upskill.length == 1 && [Styles.width328]}
                                                 onPress={_navigateToCourseDetails} />
                                         )
                                     }} />

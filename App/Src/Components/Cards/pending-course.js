@@ -27,7 +27,7 @@ function PendingCourseCard(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={() => props.onPress(data.course_id)}
-            style={[Styles.width283, Styles.backgroundColorEggSour, Styles.borderRadius16, Styles.padding8]}>
+            style={[Styles.width283, Styles.backgroundColorEggSour, Styles.borderRadius16, Styles.padding8, props.cardStyle && props.cardStyle]}>
 
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom8]}>
                 <View style={[Styles.paddingVertical4, Styles.paddingHorizontal10, Styles.borderRadius16, Styles.backgroundColorBananaMania]}>

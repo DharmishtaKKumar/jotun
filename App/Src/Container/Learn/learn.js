@@ -189,7 +189,7 @@ export default function Learn(props) {
 
     // Function - handle 
     function _handleMyPoints() {
-        navigation.navigate('my-points')
+        navigation.navigate('my-points');
     }
 
     // API Function - get filter data
@@ -415,7 +415,8 @@ export default function Learn(props) {
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
 
-            <CustomNavigation title={'Train yourself'} />
+            <CustomNavigation title={'Train yourself'}
+                isFavorite={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

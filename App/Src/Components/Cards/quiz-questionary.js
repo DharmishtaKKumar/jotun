@@ -90,6 +90,12 @@ export default function QuizQuestionary(props) {
         }
     }
 
+    // Function -  navigating to my points screen
+    const _handleViewPoints = () => {
+        props.onClose(false);
+        navigation.navigate('my-points');
+    }
+
     // Function - handling take new quiz
     const _handleTakeNewQuiz = () => {
         setQuestionIndex(0);
@@ -217,11 +223,11 @@ export default function QuizQuestionary(props) {
 
                 {
                     props.type == 1 ? (
-                        <View style={[Styles.marginHorizontal8, Styles.marginTop48]}>
+                        <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
                             <PrimaryButton type={1}
                                 label={'View points'}
                                 loading={false}
-                                onPress={_onClose} />
+                                onPress={_handleViewPoints} />
                         </View>
                     ) : (
                         <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>

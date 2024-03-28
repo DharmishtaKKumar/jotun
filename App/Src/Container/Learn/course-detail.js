@@ -26,7 +26,7 @@ import { CustomNavigation, Tab } from "../../Components/Other";
 import { ProgressBar, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
-import { ProductCard } from "../../Components/Cards";
+import { EmptyList, ProductCard } from "../../Components/Cards";
 
 // section data
 const SECTION_DATA = [
@@ -52,6 +52,7 @@ export default function CourseDetails(props) {
     const insets = useSafeAreaInsets();
 
     // reference declarations
+    const module_ref = useRef(0);
     const videoPlayerRef = useRef();
     const isAndroid = useRef(Platform.OS == 'android');
     const circularProgressBarAnimationRef = useRef();
@@ -70,6 +71,7 @@ export default function CourseDetails(props) {
     const [videoUrl, setVideoUrl] = useState();
     const [posterUrl, setPosterUrl] = useState('');
     const [courseDetailData, setCourseDetailData] = useState([]);
+    const [modules, setModules] = useState([]);
     const [courseId, setCourseId] = useState(props.route.params.id);
     const [courseInfoSubTypeIndex, setCourseInfoSubTypeIndex] = useState(0);
     const [moduleIndex, setModuleIndex] = useState(0);
@@ -86,6 +88,10 @@ export default function CourseDetails(props) {
     useEffect(() => {
         _getCourseDetail(props.route.params.id);
         setCourseId(props.route.params.id);
+        // return () => {
+        //     let is_completed = Math.round(modules[moduleIndex].duration_in_seconds) == Math.round(videoTimerRef.current);
+        //     console.log('is_completed |', is_completed);
+        // }
     }, []);
 
     useEffect(() => {
@@ -164,8 +170,9 @@ export default function CourseDetails(props) {
     // Function - handling video
     const _handleVideo = (index) => {
         setModuleIndex(index);
-        setVideoUrl(courseDetailData.modules[index].resource_url);
-        setPosterUrl(courseDetailData.modules[index].thumbnail_url);
+        module_ref.current = index;
+        setVideoUrl(modules[index].resource_url);
+        setPosterUrl(modules[index].thumbnail_url);
         // videoPlayerRef.current.seekTo(0);
         _scrollToVideoPlayer();
         setIsPaused(false);
@@ -249,7 +256,7 @@ export default function CourseDetails(props) {
         }
         _updateLoader(type, index, true);
         const { config, fs } = RNFetchBlob;
-        let file_url = type == 1 ? courseDetailData.modules[index].resource_url : courseDetailData.downloads[index].download_url;
+        let file_url = type == 1 ? modules[index].resource_url : courseDetailData.downloads[index].download_url;
         let fileName = file_url.substring(file_url.lastIndexOf('/') + 1, file_url.length).split('?')[0].trim();     //get file name from link
         let RootDir = fs.dirs.DownloadDir;  //assigns rootdir to downloads folder
         let options = {
@@ -285,9 +292,16 @@ export default function CourseDetails(props) {
             });
     }
 
+    // Function - to seek to the progress
+    const _handleSeek = (progress) => {
+        if (progress != undefined) {
+            videoPlayerRef.current.seekTo(progress);
+        }
+    }
+
     // API - update the download status of a resource
     const _updateDownloadStatus = async (index, type) => {
-        let resource_id = type == 1 ? courseDetailData.modules[index].resource_id : courseDetailData.downloads[index].download_id
+        let resource_id = type == 1 ? modules[index].resource_id : courseDetailData.downloads[index].download_id
         let get = false;
         let api = "training/course/download-resource";
         let params = {
@@ -329,9 +343,23 @@ export default function CourseDetails(props) {
             if (response.status_code == 200) {
                 let data = response.data;
                 setCourseDetailData(data);
-                setModuleIndex(0);
+                if (data.modules.length > 0) {
+                    let modules_list = data.modules;
+                    setModules(modules_list);
 
-                setModulesLoaders(data.modules.map((item) => false));       // individual loaders for downloading functionality of modules tab
+                    let module_index = 0;
+                    module_index = modules_list.findIndex((item) => item.resource_type == 'VIDEO' && item.is_watched == false);
+                    if (module_index != -1) {
+                        setModuleIndex(module_index);
+                        module_ref.current = module_index;
+                        setTimeout(() => {
+                            _handleSeek(modules_list[module_index].progress_in_seconds);
+                        }, 100);
+                    }
+
+                    setModulesLoaders(modules_list.map((item) => false));       // individual loaders for downloading functionality of modules tab
+                }
+
                 setDownloadsLoaders(data.downloads.map((item) => false));   // individual loaders for downloading functionality of downloads tab
 
                 if (response.data.is_favorite == true) {
@@ -346,7 +374,55 @@ export default function CourseDetails(props) {
         }
     }
 
-    // Function - handling favourite
+    useEffect(() => {
+        if (modules.length > 0) {
+            console.log('moduleIndex |', moduleIndex, modules[moduleIndex].resource_id);
+        }
+    }, [moduleIndex]);
+
+    // Function - handling favorite
+    async function _handleVideoProgress(status) {
+        console.log('video_id |', moduleIndex, modules[moduleIndex].resource_id, module_ref.current, modules[module_ref.current].resource_id);
+        let get = false;
+        let api = "training/course/update-progress";
+        let params = {
+            course_id: courseDetailData.course_id,
+            enrolled_id: courseDetailData.enrolled_id,
+            video_id: modules[module_ref.current].resource_id,
+            progress: Math.round(videoTimerRef.current),
+            is_completed: status
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', params, JSON.stringify(response));
+            if (response.status_code == 200) {
+                if (status == true) {
+
+                    // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
+                    let modules_list = response.data.modules;
+                    if (modules_list.length - 1 != module_ref.current) {       // play next video if the video is not the last one
+                        console.log('module_ref.current before |', module_ref.current);
+                        let next_index = module_ref.current;
+                        next_index = next_index + 1;
+                        console.log('next_index |', next_index);
+                        setModuleIndex(next_index);
+                        module_ref.current = next_index;
+                        setTimeout(() => {
+                            _handleSeek(0);
+                            setIsPaused(false);
+                        }, 10);
+                    }
+                    setModules(modules_list);
+                }
+            }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
+
+
+    // API - handling favourite
     async function _handleFavourite() {
         setIsFavourite(!isFavourite);
         let get = false;
@@ -369,31 +445,7 @@ export default function CourseDetails(props) {
         }
     }
 
-    // Function - handling favorite
-    async function _handleVideoProgress(status, video_id) {
-        let get = false;
-        let api = "training/course/update-progress";
-        let params = {
-            course_id: courseDetailData.course_id,
-            enrolled_id: courseDetailData.enrolled_id,
-            video_id: video_id,
-            progress: Math.round(videoTimerRef.current),
-            is_completed: status
-        };
-
-        try {
-            let response = await Service(get, api, params);
-            console.log(api, 'response |', params, JSON.stringify(response));
-            if (response.status_code == 200) {
-                //
-            }
-        } catch (error) {
-            console.log(api, 'catch error |', error);
-        }
-    }
-
-
-    // Function - handle download resource
+    // API - handle download resource
     async function _saveNotes() {
         let get = false;
         let api = "training/course/save-notes";
@@ -459,7 +511,7 @@ export default function CourseDetails(props) {
                         // numberOfLines={4}
                         selectionColor={COLORS.PLATINUM}
                         placeholderTextColor={COLORS.BOULDER}
-                        cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                        cursorColor={COLORS.BLUE_BELL}
                         // onFocus={() => setIsNotesFocused(true)}
                         // onBlur={() => setIsNotesFocused(false)}
                         onSubmitEditing={() => notesRef.current.blur()}
@@ -503,7 +555,7 @@ export default function CourseDetails(props) {
         return (
             <View style={[Styles.paddingVertical16]}>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                    {courseDetailData.announcement}
+                    {courseDetailData.announcement != null ? courseDetailData.announcement : 'No announcements as of now'}
                 </Text>
             </View>
         )
@@ -612,16 +664,16 @@ export default function CourseDetails(props) {
                                         )
                                     }
 
-                                    <CustomVideoPlayer video={courseDetailData.modules[moduleIndex].resource_url}
+                                    <CustomVideoPlayer video={modules[moduleIndex].resource_url}
                                         videoPlayerRef={videoPlayerRef}
                                         isPaused={isPaused}
                                         fullScreenEnabled={fullScreenEnabled}
-                                        onPause={() => { _handleVideoProgress(false, courseDetailData.modules[moduleIndex].resource_id) }}
-                                        onProgress={(timer) => { videoTimerRef.current = timer.currentTime }}
+                                        onPause={() => { _handleVideoProgress(false) }}
+                                        onProgress={(timer) => {
+                                            videoTimerRef.current = timer.currentTime;
+                                        }}
                                         onEnd={() => {
-                                            videoPlayerRef.current.seekTo(0);
-                                            _handleVideoProgress(true, courseDetailData.modules[moduleIndex].resource_id)
-                                            setIsPaused(true);
+                                            _handleVideoProgress(true)
                                         }}
                                         onFullScreen={(status) => {
                                             setFullScreenEnabled(status);
@@ -695,7 +747,7 @@ export default function CourseDetails(props) {
                                                         </Text>
                                                     </View>
 
-                                                    <FlatList data={courseDetailData.modules}
+                                                    <FlatList data={modules}
                                                         bounces={false}
                                                         overScrollMode={'never'}
                                                         keyboardShouldPersistTaps={'always'}
@@ -704,13 +756,15 @@ export default function CourseDetails(props) {
                                                         key={'_'}
                                                         keyExtractor={(item, index) => `key_${index}`}
                                                         ListFooterComponent={() => (
-                                                            <PrimaryButton type={1}
-                                                                label={'Resume course'}
-                                                                loading={false}
-                                                                onPress={() => {
-                                                                    setIsPaused(false);
-                                                                    _scrollToVideoPlayer();
-                                                                }} />
+                                                            courseDetailData.progress.percentage != '100%' && (
+                                                                <PrimaryButton type={1}
+                                                                    label={'Resume course'}
+                                                                    loading={false}
+                                                                    onPress={() => {
+                                                                        setIsPaused(false);
+                                                                        _scrollToVideoPlayer();
+                                                                    }} />
+                                                            )
                                                         )}
                                                         renderItem={({ item, index }) => {
                                                             return (
@@ -783,6 +837,7 @@ export default function CourseDetails(props) {
                                                         showsVerticalScrollIndicator={false}
                                                         key={'-'}
                                                         keyExtractor={(item, index) => `key_${index}`}
+                                                        ListEmptyComponent={() => <EmptyList />}
                                                         renderItem={({ item, index }) => {
                                                             return (
                                                                 <ProductCard data={item} />
@@ -800,6 +855,7 @@ export default function CourseDetails(props) {
                                                         showsVerticalScrollIndicator={false}
                                                         key={'-'}
                                                         keyExtractor={(item, index) => `key_${index}`}
+                                                        ListEmptyComponent={() => <EmptyList />}
                                                         renderItem={({ item, index }) => {
                                                             return (
                                                                 <View style={[Styles.marginBottom12, Styles.paddingVertical4, Styles.flexOne]}>
@@ -887,7 +943,7 @@ export default function CourseDetails(props) {
                                                                         // numberOfLines={4}
                                                                         selectionColor={COLORS.PLATINUM}
                                                                         placeholderTextColor={COLORS.BOULDER}
-                                                                        cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                                                                        cursorColor={COLORS.BLUE_BELL}
                                                                         // onFocus={() => setIsNotesFocused(true)}
                                                                         // onBlur={() => setIsNotesFocused(false)}
                                                                         onSubmitEditing={() => notesRef.current.blur()}

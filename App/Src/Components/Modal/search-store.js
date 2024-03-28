@@ -10,7 +10,7 @@ import React, { useEffect, useState, useRef, memo } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
 
 //manual importss
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { SearchInput } from "../FormElements";
 
 export default memo(SearchStore);
@@ -80,7 +80,21 @@ function SearchStore(props) {
                 style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.alignItemsCenter, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
-                <View style={[Styles.fullWidth, Styles.padding24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.backgroundColorWhite, { maxHeight: '70%' }]}>
+                <View style={[Styles.fullWidth, Styles.paddingHorizontal24, Styles.paddingBottom24, Styles.paddingTop16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.backgroundColorWhite, { maxHeight: '70%' }]}>
+
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom16]}>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorOnyx]}>
+                            Filter
+                        </Text>
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.heightWidth32, Styles.center, Styles.borderRadius24, Styles.backgroundColorDawnPink]}
+                            onPress={() => _onClose()}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK} />
+                        </TouchableOpacity>
+                    </View>
 
                     {/* search input */}
                     <SearchInput type={1}

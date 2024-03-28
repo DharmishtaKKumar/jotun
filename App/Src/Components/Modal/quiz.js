@@ -101,7 +101,7 @@ export default function QuizModal(props) {
 
                             <View style={[Styles.row, Styles.center, Styles.marginTop16, Styles.marginBottom8]}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                    Paly and earn
+                                    play and earn
                                 </Text>
 
                                 <Image source={require('../../../Assets/images/lit.png')}

@@ -188,7 +188,7 @@ export default function Chat() {
                     textInputProps={{
                         selectionColor: '#E6E6E6',
                         placeholderTextColor: '#797979',
-                        cursorColor: '#212121',
+                        cursorColor: COLORS.BLUE_BELL,
                         multiline: true,
                         maxHeight: 100  // max height for text input
                     }} // text input style

@@ -134,7 +134,7 @@ export default function PhoneInput(props) {
                         style={Styles.transForm270} />
                 </TouchableOpacity>
 
-                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft16, Styles.alignItemsCenter, Styles.height48]}
+                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48]}
                     placeholder={placeholder}
                     autoCorrect={false}
                     spellCheck={false}
@@ -150,7 +150,7 @@ export default function PhoneInput(props) {
                     autoFocus={false}
                     selectionColor={COLORS.PLATINUM}
                     placeholderTextColor={COLORS.BOULDER}
-                    cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                    cursorColor={COLORS.BLUE_BELL}
                     onFocus={() => onFocus(id)}
                     onBlur={onBlur()}
                     onChangeText={onChangeText}

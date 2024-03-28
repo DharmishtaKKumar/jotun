@@ -47,7 +47,7 @@ export default function CustomTextInput(props) {
                     importantForAutofill={'no'}
                     selectionColor={COLORS.PLATINUM}
                     placeholderTextColor={COLORS.BOULDER}
-                    cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                    cursorColor={COLORS.BLUE_BELL}
                     onFocus={() => onFocus(id)}
                     onBlur={onBlur()}
                     onSubmitEditing={onSubmitEditing}

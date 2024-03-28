@@ -14,7 +14,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { ActivityIndicators, CustomNavigation } from "../../Components/Other";
-import { SalesPerformanceCard } from "../../Components/Cards";
+import { EmptyList, SalesPerformanceCard } from "../../Components/Cards";
 import { Service } from "../../../Service";
 
 export default function SalesPerformance(props) {
@@ -85,8 +85,7 @@ export default function SalesPerformance(props) {
                             <Fragment>
                                 {/* sales performance */}
                                 <View style={[Styles.marginBottom24]}>
-                                    <SalesPerformanceCard
-                                        data={salesData.sale_summary}
+                                    <SalesPerformanceCard data={salesData.sale_summary}
                                         label={'Sales summary'}
                                         type={2} />
                                 </View>
@@ -105,6 +104,7 @@ export default function SalesPerformance(props) {
                                             </Text>
                                         </View>
                                     )}
+                                    ListEmptyComponent={() => <EmptyList />}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>

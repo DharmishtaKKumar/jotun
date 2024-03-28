@@ -47,7 +47,8 @@ export default function SearchInput(props) {
                 autoFocus={autoFocus}
                 selectionColor={COLORS.PLATINUM}
                 placeholderTextColor={(type == 1) ? COLORS.BOULDER : COLORS.GREY_GOOSE}
-                cursorColor={(type == 1) ? COLORS.DARK_JUNGLE_GREEN : COLORS.GREY_GOOSE}
+                // cursorColor={(type == 1) ? COLORS.DARK_JUNGLE_GREEN : COLORS.GREY_GOOSE}
+                cursorColor={COLORS.BLUE_BELL}
                 onFocus={() => onFocus(id)}
                 onBlur={onBlur()}
                 onChangeText={onChangeText}

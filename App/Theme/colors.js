@@ -76,6 +76,7 @@ var COLOUR = {
 	'WHITE_ROCK':'#E5E5E5',
 	'TOAST_GREEN': '#0BA070',
     'TOAST_RED': '#EA5151',
+	'BLUE_BELL': '#8BA0DA',
 
 	'BLUR': 'rgba(0,0,0,0.5)',
 }
