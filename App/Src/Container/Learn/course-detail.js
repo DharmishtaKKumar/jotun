@@ -8,7 +8,7 @@
  */
 
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, Image, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView, Keyboard } from "react-native";
+import { View, Text, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView, Keyboard } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -348,12 +348,16 @@ export default function CourseDetails(props) {
                     setModules(modules_list);
 
                     let module_index = 0;
-                    module_index = modules_list.findIndex((item) => item.resource_type == 'VIDEO' && item.is_watched == false);
+
+                    if (data.progress.remaining_modules != 0) {
+                        module_index = modules_list.findIndex((item) => item.resource_type == 'VIDEO' && item.is_watched == false);
+                    }
+                   
                     if (module_index != -1) {
                         setModuleIndex(module_index);
                         module_ref.current = module_index;
                         setTimeout(() => {
-                            _handleSeek(modules_list[module_index].progress_in_seconds);
+                            _handleSeek(data.progress.remaining_modules == 0? 0 : modules_list[module_index].progress_in_seconds);
                         }, 100);
                     }
 
@@ -398,7 +402,7 @@ export default function CourseDetails(props) {
             console.log(api, 'response |', params, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (status == true) {
-
+                    console.log('module_ref.current :: ',module_ref.current)
                     // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
                     let modules_list = response.data.modules;
                     if (modules_list.length - 1 != module_ref.current) {       // play next video if the video is not the last one
@@ -414,6 +418,10 @@ export default function CourseDetails(props) {
                         }, 10);
                     }
                     setModules(modules_list);
+
+                    let selected_course_data = courseDetailData;
+                    selected_course_data.progress = response.data.progress;
+                    setCourseDetailData(selected_course_data);
                 }
             }
         } catch (error) {
@@ -579,7 +587,7 @@ export default function CourseDetails(props) {
                             isAndroid.current ? !fullScreenEnabled &&
                                 <>
                                     {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-                                    <CustomNavigation title={'Course details'} />
+                                    <CustomNavigation title={''} />
                                 </>
                                 :
                                 <>
@@ -634,20 +642,24 @@ export default function CourseDetails(props) {
                                                     selectedColor={COLORS.LOGO_RED}
                                                     unSelectedColor={COLORS.PASTEL_PINK} />
 
-                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                                                    <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
-                                                        rotation={0}
-                                                        size={12}
-                                                        width={3}
-                                                        fill={((courseDetailData.progress.total_modules - courseDetailData.progress.remaining_modules) / courseDetailData.progress.total_modules) * 100}
-                                                        tintColor={COLORS.WHITE}
-                                                        duration={1000}
-                                                        backgroundColor={COLORS.RHINO}
-                                                        style={Styles.marginRight8} />
-                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                                        {courseDetailData.progress.remaining_modules} {(courseDetailData.progress.remaining_modules == 1) ? 'module' : 'modules'} remaining
-                                                    </Text>
-                                                </View>
+                                                {/* show remaining module count  */}
+                                                {
+                                                    courseDetailData.progress.remaining_modules != 0 &&
+                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                                                            <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
+                                                                rotation={0}
+                                                                size={12}
+                                                                width={3}
+                                                                fill={((courseDetailData.progress.total_modules - courseDetailData.progress.remaining_modules) / courseDetailData.progress.total_modules) * 100}
+                                                                tintColor={COLORS.WHITE}
+                                                                duration={1000}
+                                                                backgroundColor={COLORS.RHINO}
+                                                                style={Styles.marginRight8} />
+                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
+                                                                {courseDetailData.progress.remaining_modules} {(courseDetailData.progress.remaining_modules == 1) ? 'module' : 'modules'} remaining
+                                                            </Text>
+                                                        </View>
+                                                }
                                             </View>
                                         </View>
                                     )
@@ -756,7 +768,7 @@ export default function CourseDetails(props) {
                                                         key={'_'}
                                                         keyExtractor={(item, index) => `key_${index}`}
                                                         ListFooterComponent={() => (
-                                                            courseDetailData.progress.percentage != '100%' && (
+                                                            courseDetailData.progress.remaining_modules != 0 && (
                                                                 <PrimaryButton type={1}
                                                                     label={'Resume course'}
                                                                     loading={false}
@@ -775,9 +787,9 @@ export default function CourseDetails(props) {
                                                                         <View style={[Styles.row, Styles.alignItemsCenter]}>
 
                                                                             {/* TODO:- icons for docs is pending */}
-                                                                            <Icon name={index == moduleIndex ? 'pause-circle' : (item.is_watched == true ? 'tick-circle' : 'play-circle')}
-                                                                                size={CONSTANTS.Width24}
-                                                                                color={index == moduleIndex ? 'orange' : (item.is_watched == true ? COLORS.CARIBBEAN_GREEN : COLORS.LOGO_RED)}
+                                                                            <Icon name= {(index == moduleIndex && courseDetailData.progress.remaining_modules != 0) ? 'pause-circle' : (item.is_watched == true ? 'tick-circle' : 'play-circle')}
+                                                                                size= {CONSTANTS.Width24}
+                                                                                color= {(index == moduleIndex && courseDetailData.progress.remaining_modules != 0) ? 'orange' : (item.is_watched == true ? COLORS.CARIBBEAN_GREEN : COLORS.LOGO_RED)}
                                                                                 style={[Styles.marginRight8]} />
 
                                                                             <View style={[Styles.row, Styles.alignItemsCenter]}>
