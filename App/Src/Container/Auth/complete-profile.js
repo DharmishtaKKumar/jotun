@@ -41,7 +41,7 @@ export default function CompleteProfile(props) {
     const [dateOfBirthError, setDateOfBirthError] = useState('');
     // const [minorStatus, setMinorStatus] = useState(false);
     const [storeData, setStoreData] = useState([]);
-    const [selectedStore, setSelectedStore] = useState(1);
+    const [selectedStore, setSelectedStore] = useState(null);
     const [selectedStoreError, setSelectedStoreError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [maxDate, setMaxDate] = useState('');
@@ -58,6 +58,10 @@ export default function CompleteProfile(props) {
     useEffect(() => {
         setNameError('');
     }, [name]);
+    
+    useEffect(() => {
+        setSelectedStoreError('');
+    }, [selectedStore]);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -130,6 +134,9 @@ export default function CompleteProfile(props) {
             return false;
         } else if (dateOfBirth.length == 0) {
             setDateOfBirthError('Date of birth can not be empty');
+            return false;
+        } else if (selectedStore == null) {
+            setSelectedStoreError('Store cannot br empty');
             return false;
         }
         return true;

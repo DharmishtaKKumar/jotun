@@ -50,6 +50,8 @@ export default function Home() {
     const [showAlert, setShowAlert] = useState(false);
     const [homeData, setHomeData] = useState([]);
     const [pointsProgress, setPointsProgress] = useState(0);
+    
+    const [refreshCounter, setRefreshCounter] = useState(0);
 
     // initial show quiz modal
     useEffect(() => {
@@ -57,7 +59,7 @@ export default function Home() {
             _getHomeData();
             SplashScreen.hide();
         }
-    }, [isFocused]);
+    }, [isFocused, refreshCounter]);
 
     // Callback  - check_network_status
     useEffect(() => {
@@ -94,6 +96,7 @@ export default function Home() {
     // handling quiz modal visibility
     const _handleQuizModal = (status) => {
         setQuizModalVisible(status);
+        setRefreshCounter(refreshCounter + 1);
     }
 
     // handle notification 
