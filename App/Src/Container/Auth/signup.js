@@ -2,7 +2,7 @@
  * File :signup.js
  * Description: signup screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native,react-native-safe-area-context
+ * Integrations: @react-navigation/native, react-native-safe-area-context, react-native-config
  * Version:1.1
  */
 
@@ -10,6 +10,8 @@ import React, { useState, useRef, useEffect } from "react";
 import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from 'react-native-toast-message';
+import Config from 'react-native-config';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -58,8 +60,7 @@ export default function SignUp() {
         if (valid == true) {
             Keyboard.dismiss();
             setApiLoading(true);
-            // _getOtp();
-            navigation.navigate('verifyOtp', { flow_type: 'signup', phone_number: phone });
+            _getOtp();
         };
     };
 
@@ -69,11 +70,12 @@ export default function SignUp() {
             phoneRef.current.focus();
             setPhoneError('Phone number can not be empty');
             return false;
-        } else if (phone.length != 10) {
-            phoneRef.current.focus();
-            setPhoneError('Phone number can only be ten digits');
-            return false;
         }
+        // if (phone.length != 10) {
+        //     phoneRef.current.focus();
+        //     setPhoneError('Phone number can only be ten digits');
+        //     return false;
+        // }
         return true;
     };
 
@@ -88,16 +90,17 @@ export default function SignUp() {
         let api = "auth/get-reg-otp";
         let token = null;
         let params = {
-            country_code: "+91",
+            country_code: Config.COUNTRY_CODE,
             mobile: phone,
             type: null
         };
         try {
             let response = await Service(get, api, params, token);
+            // console.log('get otp response :;=>',response); 
             if (response.status_code == 200) {
-                console.log('testing api response ::=>', response);
+                navigation.navigate('verifyOtp', { flow_type: 'SIGNUP', phone_number: phone });
             } else {
-                console.log('this is error');
+                Toast.show({ type: 'failure', text1: response.message });
             };
             setApiLoading(false);
         } catch (err) {
@@ -105,7 +108,6 @@ export default function SignUp() {
             setApiLoading(false);
         }
     }
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
@@ -135,7 +137,7 @@ export default function SignUp() {
                         {/* phone input */}
                         <PhoneInput id={'phone'}
                             label={'Phone number*'}
-                            placeholder={'983-456-7890'}
+                            placeholder={'9834567890'}
                             value={phone}
                             focusId={focusId}
                             editable={true}
@@ -160,7 +162,7 @@ export default function SignUp() {
                         <View style={[Styles.marginTop135]}>
                             <PrimaryButton type={1}
                                 label={'Sign up with phone'}
-                                loading={false}
+                                loading={apiLoading}
                                 isDisabled={false}
                                 onPress={_handleSingUp} />
                         </View>

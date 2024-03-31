@@ -7,6 +7,6 @@
  */
 
 // manual import
-import { _formatDate, _getAge } from "./converter";
+import { _formatDate, _getAge, _formatDuration } from "./converter";
 
-export { _formatDate, _getAge }
+export { _formatDate, _getAge, _formatDuration }

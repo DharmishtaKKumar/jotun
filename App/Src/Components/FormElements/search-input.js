@@ -8,7 +8,7 @@
 
 
 import React from "react";
-import { View, TouchableOpacity, TextInput } from "react-native";
+import { View, TouchableOpacity, TextInput, ActivityIndicator } from "react-native";
 
 
 //manual imports
@@ -18,7 +18,7 @@ export default function SearchInput(props) {
 
 
     // common props for text input
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, active, editable, returnKeyType, keyboardType, type, onFocus = () => { }, onBlur = () => { }, focusId, inputRef, autoFocus } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, active, editable, returnKeyType, keyboardType, type, onFocus = () => { }, onBlur = () => { }, focusId, inputRef, autoFocus, loading } = { ...props };
 
     return (
 
@@ -47,22 +47,27 @@ export default function SearchInput(props) {
                 autoFocus={autoFocus}
                 selectionColor={COLORS.PLATINUM}
                 placeholderTextColor={(type == 1) ? COLORS.BOULDER : COLORS.GREY_GOOSE}
-                cursorColor={(type == 1) ? COLORS.DARK_JUNGLE_GREEN : COLORS.GREY_GOOSE}
+                // cursorColor={(type == 1) ? COLORS.DARK_JUNGLE_GREEN : COLORS.GREY_GOOSE}
+                cursorColor={COLORS.BLUE_BELL}
                 onFocus={() => onFocus(id)}
                 onBlur={onBlur()}
                 onChangeText={onChangeText}
-                onSubmitEditing={onSubmitEditing} />
+                onSubmitEditing={() => onSubmitEditing(false)} />
 
             {/* search icon */}
             {
-                (value.length > 0) &&
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => { onSubmitEditing() }}>
-                    <Icon name={(active) ? 'close' : 'arrow'}
-                        size={(active) ? CONSTANTS.Width24 : CONSTANTS.Width16}
-                        color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.WHITE}
-                        style={[Styles.transForm180]} />
-                </TouchableOpacity>
+                loading == true ? (
+                    <ActivityIndicator size={'small'} color={COLORS.WHITE} />
+                ) : (
+                    (value.length > 0) &&
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={() => onSubmitEditing(true)}>
+                        <Icon name={(active) ? 'close' : 'arrow'}
+                            size={(active) ? CONSTANTS.Width24 : CONSTANTS.Width16}
+                            color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.WHITE}
+                            style={[Styles.transForm180]} />
+                    </TouchableOpacity>
+                )
             }
         </TouchableOpacity >
 

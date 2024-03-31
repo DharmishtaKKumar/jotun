@@ -6,18 +6,17 @@
  * Version:1.1
  */
 
-
-import React, { useState } from "react";
-import { View, ScrollView, FlatList } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import React, { useEffect, useState } from "react";
+import { View, ScrollView, FlatList, Text } from "react-native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
-import { CustomNavigation, Tab } from "../../Components/Other";
+import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
 import { ResourcesCard, VideoCard } from "../../Components/Cards";
-
+import { Service } from "../../../Service";
 
 // favorites tab data
 const TAB_DATA = [
@@ -33,102 +32,81 @@ const TAB_DATA = [
     }
 ];
 
-// resources data 
-const RESOURCES_DATA = [
-    {
-        id: 1,
-        title: 'Sales training: Practical sales techniques.',
-        section: 14,
-        hours: 4,
-        image: require('../../../Assets/images/resources-1.png'),
-        is_favorite: true,
-    },
-    {
-        id: 2,
-        title: 'Successful negotiation : Essential strategies & skills',
-        section: 10,
-        hours: 2,
-        image: require('../../../Assets/images/resources-2.png'),
-        is_favorite: true,
-    },
-    {
-        id: 3,
-        title: 'Sales training for high performing teams.',
-        section: 14,
-        hours: 4,
-        image: require('../../../Assets/images/resources-3.png'),
-        is_favorite: true,
-    },
-    {
-        id: 4,
-        title: 'professional selling: 3 steps to high-performance.',
-        section: 14,
-        hours: 4,
-        image: require('../../../Assets/images/resources-1.png'),
-        is_favorite: true,
-    },
-];
-
-const VIDEOS_DATA = [
-    {
-        is_favorite: true,
-    },
-    {
-        is_favorite: false,
-    },
-    {
-        is_favorite: false,
-    },
-    {
-        is_favorite: false,
-    },
-    {
-        is_favorite: true,
-    },
-    {
-        is_favorite: false,
-    },
-];
-
-export default function Favorites() {
+export default function Favourites() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
     // navigation declaration
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     // useState variables
+    const [screenLoading, setScreenLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState(0);
-    const [resourceData, setResourceData] = useState(RESOURCES_DATA);
-    const [videosData, setVideosData] = useState(VIDEOS_DATA);
+    const [favoriteData, setFavoriteData] = useState([]);
+
+    // initial get data
+    useEffect(() => {
+        if (isFocused) {
+            _getFavoriteData();
+        }
+    }, [isFocused, selectedTab]);
 
     // Function - handle selected tab
-    function _handleSelectedTab(id) {
-        setSelectedTab(id);
+    function _handleSelectedTab(index) {
+        setScreenLoading(true);
+        setSelectedTab(index);
     }
 
     // Function - handle resource card
-    function _handleResourceCard() {
-        navigation.navigate('course-details');
-    }
-
-    // Function - handling un favorite resource
-    function _handleUnFavorite(type, index) {
-        if (type == 1) {            // TYPE-1 :- resource
-            let arr = [...resourceData];
-            arr = arr.filter((item, iIndex) => iIndex != index);
-            setResourceData(arr);
-        } else {                    // TYPE-2 :- videos
-            let arr = [...videosData];
-            arr = arr.filter((item, iIndex) => iIndex != index);
-            setVideosData(arr);
-        }
+    function _handleResourceCard(id) {
+        navigation.navigate('course-details', { id: id });
     }
 
     // Function - handle video card
-    function _handleVideoCard() {
-        navigation.navigate('course-details');
+    function _handleVideoCard(id) {
+        navigation.navigate('flash-video', { id: id });
+    }
+
+    // API Function - get favorite data
+    async function _getFavoriteData() {
+        let get = false;
+        let api = "favourite/get-favourite";
+        let params = {
+            type: (selectedTab == 0) ? "COURSE" : "VIDEO"
+        };
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', { params }, JSON.stringify(response));
+            if (response.status_code == 200) {
+                setFavoriteData(response.data);
+            }
+            setScreenLoading(false);
+        } catch (err) {
+            console.log(api, 'catch error', err);
+        }
+    }
+
+    // API Function - remove favorite courses 
+    async function _handleFavorite(type, index, id) {
+        let get = false;
+        let api = "favourite/resource";
+        let params = {
+            id: id,
+            type: (type == 1) ? "COURSE" : "VIDEO"
+        };
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', { params }, JSON.stringify(response));
+            if (response.status_code == 200) {
+                let arr = [...favoriteData];
+                arr.splice(index, 1);
+                setFavoriteData(arr);
+            }
+        } catch (err) {
+            console.log(api, 'catch error', err);
+        }
     }
 
     return (
@@ -160,7 +138,8 @@ export default function Favorites() {
                         {
                             TAB_DATA.map((item, index) => {
                                 return (
-                                    <Tab type={2}
+                                    <Tab key={index}
+                                        type={2}
                                         icon={item.icon}
                                         item={item.name}
                                         isActive={index == selectedTab}
@@ -171,45 +150,64 @@ export default function Favorites() {
                     </View>
 
                     {
-                        (selectedTab == 0) ?
-                            // resources card
-                            <FlatList data={resourceData}
-                                bounces={false}
-                                overScrollMode={'never'}
-                                keyboardShouldPersistTaps={'always'}
-                                numColumns={2}
-                                showsVerticalScrollIndicator={false}
-                                key={'_'}
-                                keyExtractor={(item, index) => `key_${index}`}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
-                                            <ResourcesCard data={item}
-                                                onPressFavorite={() => _handleUnFavorite(1, index)}
-                                                onPress={_handleResourceCard} />
+                        (screenLoading) ? (
+                            <ActivityIndicators />
+                        ) : (
+                            (selectedTab == 0) ? (
+                                <FlatList data={favoriteData}
+                                    bounces={false}
+                                    overScrollMode={'never'}
+                                    keyboardShouldPersistTaps={'always'}
+                                    numColumns={2}
+                                    showsVerticalScrollIndicator={false}
+                                    key={'_'}
+                                    keyExtractor={(item, index) => `key_${index}`}
+                                    ListEmptyComponent={() => (
+                                        <View style={[Styles.marginVertical24]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                                No Data Found...
+                                            </Text>
                                         </View>
-                                    )
-                                }} />
-                            :
-                            // video card
-                            <FlatList data={videosData}
-                                bounces={false}
-                                overScrollMode={'never'}
-                                keyboardShouldPersistTaps={'always'}
-                                numColumns={1}
-                                showsVerticalScrollIndicator={false}
-                                contentContainerStyle={Styles.paddingBottom80}
-                                key={'-'}
-                                keyExtractor={(item, index) => `key_-${index}`}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <View style={[Styles.marginBottom16]}>
-                                            <VideoCard data={item}
-                                                onPressFavorite={() => _handleUnFavorite(2, index)}
-                                                onPress={_handleVideoCard} />
+                                    )}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
+                                                <ResourcesCard data={item}
+                                                    type={2}
+                                                    onPressFavorite={() => _handleFavorite(1, index, item.course_id)}
+                                                    onPress={_handleResourceCard} />
+                                            </View>
+                                        )
+                                    }} />
+                            ) : (
+                                <FlatList data={favoriteData}
+                                    bounces={false}
+                                    overScrollMode={'never'}
+                                    keyboardShouldPersistTaps={'always'}
+                                    numColumns={1}
+                                    showsVerticalScrollIndicator={false}
+                                    contentContainerStyle={Styles.paddingBottom80}
+                                    key={'-'}
+                                    keyExtractor={(item, index) => `key_-${index}`}
+                                    ListEmptyComponent={() => (
+                                        <View style={[Styles.marginVertical24]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                                No Data Found...
+                                            </Text>
                                         </View>
-                                    )
-                                }} />
+                                    )}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <View style={[Styles.marginBottom16]}>
+                                                <VideoCard data={item}
+                                                    type={2}
+                                                    onPressFavorite={() => _handleFavorite(2, index, item.video_id)}
+                                                    onPress={_handleVideoCard} />
+                                            </View>
+                                        )
+                                    }} />
+                            )
+                        )
                     }
                 </View>
             </ScrollView>

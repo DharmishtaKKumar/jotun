@@ -2,7 +2,8 @@
  * File :login.js
  * Description:login screen
  * Author URI : https://evoqins.com
- * Integrations:@react-navigation/native,react-native-encrypted-storage,react-native-splash-screen,react-native-safe-area-context
+ * Integrations:@react-navigation/native,react-native-encrypted-storage,react-native-splash-screen,
+ *              react-native-safe-area-context,react-native-toast-message,@react-native-community/netinfo, react-native-config
  * Version:1.1
  */
 
@@ -12,7 +13,9 @@ import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-
+import Toast from 'react-native-toast-message';
+import NetInfo from '@react-native-community/netinfo';
+import Config from 'react-native-config';
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -20,9 +23,9 @@ import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
 import { PhoneInput, PasswordInput } from "../../Components/FormElements";
-import { AuthContext } from "../../../Navigator/route";
+import { AuthContext } from "../../../Navigator/router";
 import { Store } from "../../../Store";
-
+import { Service } from "../../../Service";
 
 export default function Login() {
 
@@ -62,6 +65,17 @@ export default function Login() {
         return unsubscribe;
     }, [navigation]);
 
+     // Callback  - check_network_status
+     useEffect(() => {
+        const unsubscribe = NetInfo.addEventListener(state => {
+            // console.log('state of internet :::=>',state.isInternetReachable);
+            if (!state.isInternetReachable) {
+                navigation.navigate('connectivity-error');
+            }
+        });
+        return unsubscribe;
+    }, []);
+
     // clear phone input error 
     useEffect(() => {
         setPhoneError('');
@@ -90,9 +104,7 @@ export default function Login() {
         if (valid == true) {
             setApiLoading(true);
             Keyboard.dismiss();
-            await EncryptedStorage.setItem('@REFRESH_TOKEN', 'refresh_token');
-            signIn();
-            setApiLoading(false);
+            _login();
         };
     };
 
@@ -120,11 +132,15 @@ export default function Login() {
 
     // Function - handle forgot password
     function _handleForgotPassword() {
+        setPhone('');
+        setPassword('');
         navigation.navigate('forgotPassword');
     }
 
     // Function - handle register user
     function _handleRegister() {
+        setPhone('');
+        setPassword('');
         navigation.navigate('signUp');
     }
 
@@ -133,8 +149,37 @@ export default function Login() {
         console.log('this is gamil login button');
     }
 
+
+    // API Function - login
+    async function _login() {
+        let get = false;
+        let api = "auth/login";
+        let params = {
+            country_code: Config.COUNTRY_CODE,
+            mobile: phone,
+            password: password
+        };
+        try {
+            let response = await Service(get, api, params);
+            console.log('user login response :=>', params, response);
+            if (response.status_code == 200) {
+                let access_token = response.data.access_token;
+                Store.dispatch({ type: 'SIGN_IN', payload: access_token });
+                await EncryptedStorage.setItem('@ACCESS_TOKEN',access_token);
+                signIn();
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
+
     return (
-        <SafeAreaView style={[Styles.flexGrowOne,{ paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -162,7 +207,7 @@ export default function Login() {
                         {/* phone input */}
                         <PhoneInput id={'phone'}
                             label={'Phone number*'}
-                            placeholder={'983-456-7890'}
+                            placeholder={'9834567890'}
                             value={phone}
                             focusId={focusId}
                             editable={true}
@@ -207,7 +252,7 @@ export default function Login() {
                         <View style={[Styles.marginTop57]}>
                             <PrimaryButton type={1}
                                 label={'Login'}
-                                loading={false}
+                                loading={apiLoading}
                                 isDisabled={false}
                                 onPress={_handleLogin} />
                         </View>

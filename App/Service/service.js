@@ -8,15 +8,17 @@
 
 // import Config from 'react-native-config';
 import axios from 'axios';
+import Config from 'react-native-config';
+import { Store } from '../Store';
 
 var Service = async function (isGet, api, params, auth_token) {
-    // if (auth_token == undefined) {
-    //     auth_token = Store.getState().Reducer.USER_TOKEN;
-    // }
-    // console.log('auth_token >>', auth_token);
+    if (auth_token === undefined) {
+        auth_token = Store.getState().Reducer.USER_TOKEN;
+    }
+    // console.log('auth_token service ::>>', auth_token);
 
     try {
-        var API_URL = api;
+        var API_URL = Config.API_URL_AUTH + api;
         if (isGet) {  // get request
             return await await axios.get(API_URL, {
                 headers: {
@@ -25,11 +27,10 @@ var Service = async function (isGet, api, params, auth_token) {
                 }
             })
                 .then(function (response) {
-
                     return (response.data)
                 })
                 .catch(function (error) {
-
+                    console.log('api error ::=>', error);
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {
@@ -63,14 +64,17 @@ var Service = async function (isGet, api, params, auth_token) {
                 });
         } else {  // post methods
             return await await axios.post(API_URL, params, {
+                
                 headers: {
-                    'Authorization': "bearer " + auth_token,
+                    'Authorization': "Bearer " + auth_token,
                     'Content-Type': 'application/json',
                 }
             })
                 .then(function (response) {
                     return (response.data);
+
                 }).catch(function (error) {
+                    // console.log('API_URL, params ::=>',API_URL, params,auth_token);
                     // console.log('auth_token >>', error);
                     if (error.response.status === 400) {
                         return (error.response.data);

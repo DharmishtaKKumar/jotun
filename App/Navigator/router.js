@@ -2,12 +2,13 @@
  * File :route.js
  * Description: router file initial file of project
  * Author URI : https://evoqins.com
- * Integrations: react-native-vector-icons,@react-navigation/native,@react-navigation/stack,'@react-navigation/drawer,@react-navigation/bottom-tabs,react-native-encrypted-storage,react-native-safe-area-context,react-native-onesignal,react-native-config
+ * Integrations: react-native-vector-icons,@react-navigation/native,@react-navigation/stack,'@react-navigation/drawer,
+ *               react-native-code-push, @react-navigation/bottom-tabs,react-native-encrypted-storage,react-native-safe-area-context,react-native-onesignal,react-native-config
  * Version:1 .1
  */
 
 import React, { useEffect } from "react";
-import { LogBox, Platform } from "react-native";
+import { LogBox, Platform, View, } from "react-native";
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
@@ -17,18 +18,20 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LogLevel, OneSignal } from 'react-native-onesignal';
 import Config from "react-native-config";
+import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
+import CodePush from "react-native-code-push";
 
 // manual import
 import { TabElement } from "./Tab";
 import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints } from "../Src/Container/Other";
-import { CONSTANTS } from "../Theme";
+import { Styles, CONSTANTS, COLORS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
 import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
-import { Notification, NotificationDetail } from "../Src/Container/Other";
-import { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus } from "../Src/Container/Profile";
+import { Notification, NotificationDetail, ConnectivityError } from "../Src/Container/Other";
+import { Profile, LearningStatus, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus } from "../Src/Container/Profile";
 
 
 // import icomoon
@@ -44,6 +47,54 @@ export const AuthContext = React.createContext();
 
 // unwanted logs
 LogBox.ignoreAllLogs();
+
+export const toastConfig = {
+    /*
+      Overwrite 'success' type,
+      by modifying the existing `BaseToast` component
+    */
+    success: (props) => (
+        <View>
+            {
+                props.text1 != undefined && // block to avoid unwanted toast while initiating RP SDK. https://github.com/calintamas/react-native-toast-message/issues/428
+                <View style={[Styles.row, Styles.backgroundColorToastGreen, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16]}>
+                    <BaseToast {...props}
+                        style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
+                        contentContainerStyle={[Styles.paddingHorizontal16]}
+                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.notoSansMedium, Styles.fontWeight500]}
+                        text1NumberOfLines={10}
+                        renderTrailingIcon={() =>
+                            <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
+                                <Icon name={'close'}
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.WHITE} />
+                            </View>
+                        } />
+                </View>
+            }
+        </View>
+    ),
+    failure: (props) => (
+        <View style={[Styles.row, Styles.margin8, Styles.marginHorizontal16, Styles.borderRadius8, { minHeight: CONSTANTS.Width48 }]}>
+            <BaseToast {...props}
+                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
+                contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
+                text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.notoSansMedium, Styles.fontWeight500]}
+                text1NumberOfLines={10}
+                renderTrailingIcon={() =>
+                    <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
+                        <Icon name={'close'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.WHITE} />
+                    </View>
+                } />
+        </View>
+    ),
+
+    null: (props) => (
+        <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16, Styles.backgroundColorToastRed]} />
+    )
+};
 
 // navigation variables
 const Stack = createStackNavigator();
@@ -182,6 +233,14 @@ function LoginStack() {
                     gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+
+            <Stack.Screen name="connectivity-error" component={ConnectivityError}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
         </Stack.Navigator>
     )
 }
@@ -199,6 +258,13 @@ function SignIn() {
                 }} />
 
             <Stack.Screen name="notification" component={Notification}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name="connectivity-error" component={ConnectivityError}
                 options={{
                     headerShown: false,
                     gestureEnabled: false,
@@ -261,7 +327,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} /> */}
 
-            <Stack.Screen name='course_status'
+            <Stack.Screen name='course-status'
                 component={CourseStatus}
                 options={{
                     headerShown: false,
@@ -269,7 +335,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='flash_quiz_status'
+            <Stack.Screen name='flash-quiz-status'
                 component={FlashQuizStatus}
                 options={{
                     headerShown: false,
@@ -277,7 +343,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='quiz_status'
+            <Stack.Screen name='quiz-status'
                 component={QuizStatus}
                 options={{
                     headerShown: false,
@@ -285,7 +351,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='video_watched_status'
+            <Stack.Screen name='video-watched-status'
                 component={VideoWatchedStatus}
                 options={{
                     headerShown: false,
@@ -293,7 +359,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='on_going_course_status'
+            <Stack.Screen name='on-going-course-status'
                 component={OnGoingCourseStatus}
                 options={{
                     headerShown: false,
@@ -302,7 +368,7 @@ function SignIn() {
                 }} />
 
             <Stack.Screen name='favorites'
-                component={Favorites}
+                component={Favourites}
                 options={{
                     headerShown: false,
                     gestureEnabled: false,
@@ -404,8 +470,9 @@ export default function App() {
             dispatch({ type: 'LOGIN', token: null });
         },
         signIn: async data => {
-            user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-            dispatch({ type: 'SIGN_IN', token: user_token });
+            let auth_token = await Store.getState().Reducer.USER_TOKEN;
+            console.log('auth_token ::=>', auth_token);
+            dispatch({ type: 'SIGN_IN', token: auth_token });
         },
         signOut: async () => {
             dispatch({ type: 'SIGN_OUT', token: null });
@@ -415,7 +482,7 @@ export default function App() {
 
     async function _clearAll() {
         try {
-            await EncryptedStorage.removeItem("@REFRESH_TOKEN");
+            await EncryptedStorage.removeItem("@ACCESS_TOKEN");
         } catch (error) {
             console.log("error occur to clear EncryptedStorage");
         }
@@ -458,10 +525,11 @@ export default function App() {
         const bootstrapAsync = async () => {
             let user_token = null;
             try {
-                user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+                user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
                 if (user_token == null) {
                     dispatch({ type: 'LOGIN', token: null });
                 } else {
+                    Store.dispatch({ type: 'SIGN_IN', payload: user_token });
                     dispatch({ type: 'SIGN_IN', token: user_token });
                 }
             } catch (error) {
@@ -469,12 +537,23 @@ export default function App() {
             }
         };
         bootstrapAsync();
-
+        _codePush();
 
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
             _initializeOneSignal();
         }
     }, []);
+
+    // Function handle code push
+    function _codePush() {
+        // console.log('code push ');
+        CodePush.sync({
+            updateDialog: false,
+            // installMode: codePush.installMod
+            installMode: CodePush.InstallMode.ON_NEXT_RESTART,
+            minimumBackgroundDuration: 1 * 60 // 30 minutes
+        })
+    }
 
     return (
         <SafeAreaProvider>
@@ -485,12 +564,18 @@ export default function App() {
                             (state.isLoading == false) &&
                             (
                                 (state.userToken == null) ?
+                                    // <SignIn />
                                     <LoginStack />
                                     :
                                     <SignIn />
                             )
                         }
                     </NavigationContainer>
+                    <Toast position='bottom'
+                        bottomOffset={20}
+                        config={toastConfig}
+                        autoHide={true}
+                        onPress={() => Toast.hide()} />
                 </AuthContext.Provider>
             </ReduxProvider>
         </SafeAreaProvider>

@@ -10,8 +10,9 @@ import React, { useState, useRef, useEffect } from "react";
 import { View, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from 'react-native-toast-message';
 
-// manual import
+// manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
@@ -19,32 +20,9 @@ import { PrimaryButton } from "../../Components/Button";
 import { SearchStore } from "../../Components/Modal";
 import { CustomTextInput, DatePicker, Dropdown } from "../../Components/FormElements";
 import { _formatDate, _getAge } from "../../../Helper";
+import { Service } from "../../../Service";
 
-// Store data
-const STORE_DATA = [
-    {
-        id: 0,
-        name: 'Jotun auth dealer (Marvel paints)'
-    },
-    {
-        id: 1,
-        name: 'Alpha paints'
-    },
-    {
-        id: 2,
-        name: 'Janat alalwan paints'
-    },
-    {
-        id: 3,
-        name: 'Dolvien al-dahabi est. 1'
-    },
-    {
-        id: 4,
-        name: 'Dar atlas est. 2'
-    }
-]
-
-export default function CompleteProfile() {
+export default function CompleteProfile(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
@@ -62,11 +40,13 @@ export default function CompleteProfile() {
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
     // const [minorStatus, setMinorStatus] = useState(false);
-    const [selectedStore, setSelectedStore] = useState(1);
+    const [storeData, setStoreData] = useState([]);
+    const [selectedStore, setSelectedStore] = useState(null);
     const [selectedStoreError, setSelectedStoreError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [maxDate, setMaxDate] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
+    const [tempToken, setTempToken] = useState(props.route.params?.temp_token);
 
     // initial set max date
     useEffect(() => {
@@ -78,6 +58,10 @@ export default function CompleteProfile() {
     useEffect(() => {
         setNameError('');
     }, [name]);
+    
+    useEffect(() => {
+        setSelectedStoreError('');
+    }, [selectedStore]);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -95,9 +79,9 @@ export default function CompleteProfile() {
         let valid = _validate();
         if (valid == true) {
             Keyboard.dismiss();
+            _saveUserInfo();
             setApiLoading(true);
-            // _saveUserInfo();
-            navigation.navigate('setPassword', { flow_type: 'signup' });
+
         };
         // setShowStoreModal(true);
     }
@@ -114,7 +98,7 @@ export default function CompleteProfile() {
     }
 
     // handle on select item
-    function _handleOnSelection(id, status, name) {
+    function _handleOnSelection(id) {
         setSelectedStore(id);
     }
 
@@ -151,8 +135,8 @@ export default function CompleteProfile() {
         } else if (dateOfBirth.length == 0) {
             setDateOfBirthError('Date of birth can not be empty');
             return false;
-        } else if (selectedStore.length == 0) {
-            setSelectedStoreError('Select the store');
+        } else if (selectedStore == null) {
+            setSelectedStoreError('Store cannot br empty');
             return false;
         }
         return true;
@@ -162,14 +146,16 @@ export default function CompleteProfile() {
 
     // API Function - get store data
     async function _getStoreData() {
-        let get = false;
+        let get = true;
         let api = 'auth/get-store-data';
         let token = null;
         let params = null;
         try {
             let response = await Service(get, api, params, token);
+            // console.log('store response data ::=>', response);
             if (response.status_code == 200) {
-                console.log('api response ::=>', response);
+                // console.log('api response ::=>', response.data);
+                setStoreData(response.data);
             } else {
                 console.log('this is error');
             };
@@ -182,21 +168,27 @@ export default function CompleteProfile() {
 
     // API Function - save user data
     async function _saveUserInfo() {
+        console.log('temp_token ::=>', tempToken);
+        date = dateOfBirth.split("-").reverse().join("-");
         let get = false;
         let api = 'auth/register';
         let token = null;
         let params = {
             name: name,
-            store_id: "1",
-            date_of_birth: dateOfBirth,
-            temp_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxMDksImV4cGlyZSI6IjIwMjQtMDItMTkgMTM6MzQ6MjMifQ.hDYgrlSd1E3pKftA8SawSg9LMgN0c6NWOqRTaKG5h94"
+            store_id: selectedStore,
+            date_of_birth: date,
+            temp_token: tempToken
         };
+
+        console.log('user info data ::=>', params);
         try {
             let response = await Service(get, api, params, token);
+            console.log('api response ::=>', response);
             if (response.status_code == 200) {
-                console.log('api response ::=>', response);
+                let temp_token = response.data.temp_token;
+                navigation.navigate('setPassword', { flow_type: 'SIGNUP', temp_token: temp_token });
             } else {
-                console.log('this is error');
+                Toast.show({ type: 'failure', text1: response.message });
             };
             setApiLoading(false);
         } catch (err) {
@@ -214,7 +206,7 @@ export default function CompleteProfile() {
                 backgroundColor={'transparent'}
                 translucent={true} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
                 <ScrollView
@@ -259,7 +251,7 @@ export default function CompleteProfile() {
                             onConfirm={_handleDate} />
 
                         {/* store dropdown*/}
-                        <Dropdown value={STORE_DATA[selectedStore].name}
+                        <Dropdown value={storeData[selectedStore - 1]?.store_name}
                             label={'Select your store*'}
                             placeholder={'Jotun auth dealer (Marvel paints)'}
                             error={selectedStoreError}
@@ -271,7 +263,7 @@ export default function CompleteProfile() {
                 <View style={[Styles.padding16]}>
                     <PrimaryButton type={1}
                         label={'Continue'}
-                        loading={false}
+                        loading={apiLoading}
                         isDisabled={false}
                         onPress={_handleContinue} />
                 </View>
@@ -281,7 +273,7 @@ export default function CompleteProfile() {
             {
                 (showStoreModal) &&
                 <SearchStore show={showStoreModal}
-                    data={STORE_DATA}
+                    data={storeData}
                     selectedId={selectedStore}
                     onClose={_handleCloseModal}
                     onSelect={_handleOnSelection} />

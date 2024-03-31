@@ -13,37 +13,25 @@ import { View, FlatList } from 'react-native'
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import MarketingBanner from './marketing';
 
-const MARKETING_BANNERS = [
-    {
-        id: 1,
-        image: require('../../../Assets/images/banner-bg1.png'),
-        type: 1,
-    },
-    {
-        id: 2,
-        image: require('../../../Assets/images/banner-bg2.png'),
-        type: 1,
-    },
-    {
-        id: 3,
-        image: require('../../../Assets/images/banner-bg1.png'),
-        type: 2,
-    },
-];
-
-export default function HomeBanner() {
+export default function HomeBanner(props) {
 
     // reference variables
     const scrollRef = useRef();
 
     // useState variables
+    const [data, setData] = useState([]);
     const [bannerIndex, setBannerIndex] = useState(0);
+
+    // initial get data
+    useEffect(() => {
+        setData(props.data);
+    }, [props.data]);
+
 
     useEffect(() => {
         const autoPlaySlider = setTimeout(() => {
-            // console.log('scrolled');
             var index;
-            if (bannerIndex == 2) {
+            if (bannerIndex == data.length - 1) {
                 index = 0;
             } else {
                 index = bannerIndex + 1;
@@ -63,7 +51,7 @@ export default function HomeBanner() {
 
     return (
         <View>
-            <FlatList data={MARKETING_BANNERS}
+            <FlatList data={data}
                 ref={scrollRef}
                 bounces={false}
                 horizontal={true}
@@ -89,7 +77,7 @@ export default function HomeBanner() {
             {/* banners dot indicators */}
             <View style={[Styles.row, Styles.center]}>
                 {
-                    MARKETING_BANNERS.map((item, index) => <View key={index} style={[Styles.heightWidth4, Styles.borderRadius8, Styles.backgroundColorHawkesBlue, Styles.marginRight3, index == bannerIndex && [Styles.width12, Styles.backgroundColorDeepSaphire]]} />)
+                    data.map((item, index) => <View key={index} style={[Styles.heightWidth4, Styles.borderRadius8, Styles.backgroundColorHawkesBlue, Styles.marginRight3, index == bannerIndex && [Styles.width12, Styles.backgroundColorDeepSaphire]]} />)
                 }
             </View>
         </View>

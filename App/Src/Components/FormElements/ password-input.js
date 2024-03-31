@@ -58,15 +58,15 @@ export default function PasswordInput(props) {
                     // maxLength={8}
                     selectionColor={COLORS.PLATINUM}
                     placeholderTextColor={COLORS.BOULDER}
-                    cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                    cursorColor={COLORS.BLUE_BELL}
                     onFocus={() => onFocus(id)}
                     onBlur={() => onBlur()}
                     onChangeText={onChangeText}
                     onSubmitEditing={onSubmitEditing}
                 />
-                <TouchableOpacity onPress={_handleSecureInput}
+                <TouchableOpacity onPress={() => _handleSecureInput()}
                     hitSlop={CONSTANTS.normalHitSlop}>
-                    <Icon name={secureInput ? 'eye-slash' : 'eye'}
+                    <Icon name={secureInput ? 'eye' : 'eye-slash'}
                         size={CONSTANTS.Width16}
                         color={COLORS.DARK_JUNGLE_GREEN} />
                 </TouchableOpacity>

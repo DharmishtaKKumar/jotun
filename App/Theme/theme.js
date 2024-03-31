@@ -221,6 +221,11 @@ export default StyleSheet.create({
 	},
 
 
+	// font weights
+	fontWeight500: {
+		...BASE.fontWeight500
+	},
+
 	// font size
 	fontSize8: {
 		...BASE.fontSize8
@@ -588,6 +593,9 @@ export default StyleSheet.create({
 	backgroundColorDavyGrey: {
 		...BASE.backgroundColorDavyGrey
 	},
+	backgroundColorGhost: {
+		...BASE.backgroundColorGhost
+	},
 	backgroundColorGrey: {
 		...BASE.backgroundColorGrey
 	},
@@ -689,6 +697,12 @@ export default StyleSheet.create({
 	},
 	backgroundColorWhiteRock: {
 		...BASE.backgroundColorWhiteRock
+	},
+	backgroundColorToastGreen:{
+		...BASE.backgroundColorToastGreen
+	},
+	backgroundColorToastRed:{
+		...BASE.backgroundColorToastRed
 	},
 
 	//margin
@@ -1754,6 +1768,9 @@ export default StyleSheet.create({
 	width283: {
 		...BASE.width283
 	},
+	width286: {
+		...BASE.width286
+	},
 	width291: {
 		...BASE.width291
 	},
@@ -1991,6 +2008,9 @@ export default StyleSheet.create({
 	height158: {
 		...BASE.height158
 	},
+	height159:{
+		...BASE.height159
+	},
 	height171: {
 		...BASE.height171
 	},
@@ -2146,6 +2166,9 @@ export default StyleSheet.create({
 	},
 	paddingHorizontal20: {
 		...BASE.paddingHorizontal20
+	},
+	paddingHorizontal21:{
+		...BASE.paddingHorizontal21
 	},
 	paddingHorizontal24: {
 		...BASE.paddingHorizontal24
@@ -2469,9 +2492,6 @@ export default StyleSheet.create({
 	},
 	borderColorPlatinum: {
 		...BASE.borderColorPlatinum
-	},
-	borderColorGrey: {
-		...BASE.borderColorGrey
 	},
 	borderColorTealishBlue: {
 		...BASE.borderColorTealishBlue

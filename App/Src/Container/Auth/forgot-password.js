@@ -2,16 +2,17 @@
  * File : forgot-password.js
  * Description: forgot password screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native,react-native-safe-area-context
+ * Integrations: @react-navigation/native, react-native-safe-area-context, react-native-config
  * Version:1.1
  */
-
 
 import React, { useState, useRef, useEffect } from "react";
 import { View, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Service } from "../../../Service";
+import Toast from 'react-native-toast-message';
+import Config from 'react-native-config';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -21,7 +22,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { PhoneInput } from "../../Components/FormElements";
 
 export default function ForgotPassword() {
-    
+
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
@@ -58,8 +59,7 @@ export default function ForgotPassword() {
         if (valid == true) {
             Keyboard.dismiss();
             setApiLoading(true);
-            // _getOtp();
-            navigation.navigate('verifyOtp', { flow_type: 'forgot_password', phone_number: phone });
+            _getOtp();
         };
     };
 
@@ -80,18 +80,20 @@ export default function ForgotPassword() {
     // API Function - get otp
     async function _getOtp() {
         let get = false;
-        let api = "auth/forget-password/otp";
+        let api = "auth/forget-password";
         let token = null;
         let params = {
-            country_code: "+91",
+            country_code: Config.COUNTRY_CODE,
             mobile: phone,
         };
         try {
             let response = await Service(get, api, params, token);
+            // console.log('get otp data ::=>', response);
             if (response.status_code == 200) {
-                console.log('testing api response ::=>', response);
+                setPhone('');
+                navigation.navigate('verifyOtp', { flow_type: 'FORGOT_PASSWORD', phone_number: phone });
             } else {
-                console.log('this is error');
+                Toast.show({ type: 'failure', text1: response.message });
             };
             setApiLoading(false);
         } catch (err) {
@@ -128,7 +130,7 @@ export default function ForgotPassword() {
                         {/* phone input */}
                         <PhoneInput id={'phone'}
                             label={'Verify phone number*'}
-                            placeholder={'983-456-7890'}
+                            placeholder={'9834567890'}
                             value={phone}
                             focusId={focusId}
                             editable={true}

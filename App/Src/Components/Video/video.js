@@ -26,6 +26,10 @@ export default function CustomVideoPlayer(props) {
     const [fullScreenEnabled, setFullScreenEnabled] = useState(props.fullScreenEnabled);
 
     useEffect(() => {
+        console.log('video url :;=>', props.video);
+    }, [props.video]);
+
+    useEffect(() => {
         setFullScreenEnabled(props.fullScreenEnabled);
     }, [props.fullScreenEnabled]);
 
@@ -37,12 +41,15 @@ export default function CustomVideoPlayer(props) {
             {
                 isAndroid.current ? (
                     <VideoPlayer source={{ uri: convertToProxyURL(props.video) }}
+                        poster={props.poster}
                         ref={props.videoPlayerRef}
+                        // currentPlaybackTime={20}
                         disableBack={true}
                         disableVolume={true}
                         fullscreenAutorotate={true}
                         fullscreenOrientation="landscape"
                         fullScreen={fullScreenEnabled}
+                        posterResizeMode={"cover"}
                         resizeMode={"contain"}
                         showSeekBar={true}
                         // endWithThumbnail={true}
@@ -50,6 +57,8 @@ export default function CustomVideoPlayer(props) {
                         style={{ ...StyleSheet.absoluteFill, }}
                         videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
                         onEnd={() => props.onEnd()}
+                        onPause={() => props.onPause()}
+                        onProgress={(value) => props.onProgress(value)}
                         onEnterFullscreen={() => props.onFullScreen(true)}
                         onExitFullscreen={() => props.onFullScreen(false)}
                         tapAnywhereToPause={false} />

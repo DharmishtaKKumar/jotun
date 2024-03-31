@@ -45,7 +45,7 @@ export default function Dropdown(props) {
                     editable={false}
                     selectionColor={COLORS.PLATINUM}
                     placeholderTextColor={COLORS.BOULDER}
-                    cursorColor={COLORS.DARK_JUNGLE_GREEN}/>
+                    cursorColor={COLORS.BLUE_BELL}/>
                 <Icon name={'arrow'}
                     size={CONSTANTS.Width16}
                     color={COLORS.DARK_JUNGLE_GREEN}

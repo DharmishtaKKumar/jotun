@@ -21,6 +21,7 @@ function CouponCard(props) {
 
     useEffect(() => {
         setData(props.data);
+        console.log('coupons data :;=>', props.data);
     }, [props.data]);
 
     // Function - handling primary button
@@ -29,7 +30,7 @@ function CouponCard(props) {
     }
 
     return (
-        <ImageBackground source={data.bg_image}
+        <ImageBackground source={require('../../../Assets/images/redeem-bg1.png')}
             style={[Styles.fullWidth]}
             imageStyle={[Styles.borderRadius8]}>
             <View style={[Styles.paddingVertical16, Styles.paddingHorizontal24]}>
@@ -37,19 +38,19 @@ function CouponCard(props) {
                     <Image source={require('../../../Assets/images/lit.png')}
                         resizeMode="contain"
                         style={[Styles.heightWidth24]} />
-                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, data.type == 1 ? [Styles.colorWhite] : [Styles.colorDarkJungleGreen]]}>
-                        {data.points}
+                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.colorWhite]}>
+                        {data.offer_points}
                     </Text>
                 </View>
 
-                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.lineHeight22, data.type == 1 ? [Styles.colorWhite] : [Styles.colorDarkJungleGreen]]}>
-                    {data.title}
+                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite]}>
+                    {data.offer_name}
                 </Text>
 
                 <View style={[Styles.marginTop10, Styles.marginBottom14, Styles.rowCenter]}>
-                    <View style={[Styles.heightWidth2, Styles.borderRadius4, Styles.marginRight6, data.type == 1 ? [Styles.backgroundColorWhite] : [Styles.backgroundColorBlack]]} />
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, data.type == 1 ? [Styles.colorWhite] : [Styles.colorDarkJungleGreen]]}>
-                        {data.commence_date} - {data.expiry_date}
+                    <View style={[Styles.heightWidth2, Styles.borderRadius4, Styles.marginRight6, Styles.backgroundColorWhite]} />
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorWhite]}>
+                        {data.valid_date_from}{data.valid_time_from} - {data.valid_date_to}{data.valid_time_to}
                     </Text>
                 </View>
 

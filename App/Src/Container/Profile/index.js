@@ -9,7 +9,7 @@
 // manual import
 import Profile from "./profile";
 import LearningStatus from "./learning-status";
-import Favorites from "./favourites";
+import Favourites from "./favourites";
 import SalesPerformance from "./sales-performance";
 import CouponsRedemptionsListing from "./coupons";
 import ResetPassword from "./reset-password";
@@ -20,5 +20,5 @@ import VideoWatchedStatus from "./video-watched-status";
 import OnGoingCourseStatus from "./on-going-course-status";
 
 
-export { Profile, LearningStatus, Favorites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus };
+export { Profile, LearningStatus, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus };
 
