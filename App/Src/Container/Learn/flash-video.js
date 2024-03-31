@@ -6,9 +6,9 @@
  * Version:1.1
  */
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, Fragment } from "react";
 import { View, Text, StatusBar, ScrollView, TouchableOpacity, StyleSheet, Image, FlatList, ImageBackground, Platform } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import convertToProxyURL from 'react-native-video-cache';
 import Orientation from 'react-native-orientation-locker';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -17,8 +17,10 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import VideoPlayer from '../../Plugins/VideoPlayer';
-import { Chip } from "../../Components/Other";
+import { ActivityIndicators, Chip } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
+import { Service } from "../../../Service";
+import { _formatDuration } from "../../../Helper";
 
 const SNIPPET_VIDEOS = [
     {
@@ -47,26 +49,34 @@ const SNIPPET_VIDEOS = [
     },
 ];
 
-export default function FlashVideo() {
+export default function FlashVideo(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
     // navigation variables
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     // reference variables
     const videoPlayerRef = useRef();
+    const videoProgressRef = useRef(0);
 
     // useState variables
+    const [videoId, setVideoId] = useState(props.route.params.id && props.route.params.id);
+    const [videoData, setVideoData] = useState({});
+    const [screenLoading, setScreenLoading] = useState(true);
     const [isPaused, setIsPaused] = useState(false);
     const [isVideoCompleted, setIsVideoCompleted] = useState(false);
+    const [pointsEarned, setPointsEarned] = useState(null);
+    const [otherVideos, setOtherVideos] = useState([]);
 
     useEffect(() => {
-        const unsubscribe = navigation.addListener('focus', () => Orientation.lockToPortrait());
-        console.log('paltform type :;=>', Platform.OS);
-        return unsubscribe;
-    }, [navigation]);
+        if (isFocused) {
+            Orientation.lockToPortrait();
+            _getVideoDetails();
+        }
+    }, [isFocused, videoId]);
 
     // Function - handling back button
     const _handleBack = () => {
@@ -74,14 +84,71 @@ export default function FlashVideo() {
     }
 
     // Function - playing new video
-    const _handlePlayNewVideo = () => {
-        setIsVideoCompleted(false);         // TODO: needs to update the new video when implementing the api's
-        setIsPaused(false);
+    const _handlePlayNewVideo = (id) => {
+        if (id != videoId) {
+            setScreenLoading(true);
+            setVideoId(id);
+            setIsVideoCompleted(false);
+        }
     }
 
     // Function - going back to the upSkill tab
     const _handleMoreVideos = () => {
         navigation.navigate('learn', { tab: 2 });
+    }
+
+    // API - update video progress
+    const _updateVideoProgress = async (is_video_completed) => {
+
+        if (is_video_completed) {
+            setIsVideoCompleted(true);
+            setScreenLoading(true);
+        }
+
+        let get = false;
+        let api = 'training/video/update-progress';
+        let params = {
+            video_id: videoId,
+            progress: Math.round(videoProgressRef.current),
+            is_completed: is_video_completed
+        }
+
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', { params }, JSON.stringify(response));
+            if (response.status_code == 200) {
+                if (response.data != null) {
+                    setPointsEarned(response.data.points);
+                    setOtherVideos(response.data.other_videos);
+                }
+            }
+            setScreenLoading(false);
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
+    }
+
+    // API - get the video details
+    const _getVideoDetails = async () => {
+        let get = false;
+        let api = 'training/video/get-url';
+        let params = {
+            video_id: videoId
+        }
+
+        try {
+            setScreenLoading(true);
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', { params }, JSON.stringify(response));
+            if (response.status_code == 200) {
+                setVideoData(response.data);
+                var initial_progress = response.data.progress_in_seconds;
+                videoProgressRef.current = initial_progress;
+            }
+            setScreenLoading(false);
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
     }
 
     // Inline component - video content
@@ -90,7 +157,7 @@ export default function FlashVideo() {
             <View style={[Styles.padding16]}>
                 <View style={[Styles.rowCenter, Styles.flexWrap, Styles.marginBottom8]}>
                     {
-                        ['Sales', 'Technology', 'Skill develop'].map((item, index) => (
+                        videoData.tags.map((item, index) => (
                             <Chip key={index}
                                 type={1}
                                 item={item}
@@ -103,14 +170,14 @@ export default function FlashVideo() {
                 <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite]}
                     ellipsizeMode={'tail'}
                     numberOfLines={2}>
-                    Learn about Jotun interior paints Learn about Jotun interior paints
+                    {videoData.video_name}
                 </Text>
             </View>
         )
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne,{ paddingTop: -insets.top }]}
+        <SafeAreaView style={[Styles.flexOne, { paddingTop: -insets.top }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={isVideoCompleted ? 'dark-content' : 'light-content'}
@@ -125,123 +192,139 @@ export default function FlashVideo() {
             </TouchableOpacity>
 
             {
-                isVideoCompleted == false ? (
-                    <View style={[Styles.flexOne]}>
-                        <VideoPlayer source={{ uri: convertToProxyURL('https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761') }}
-                            ref={videoPlayerRef}
-                            disableBack={true}
-                            disableVolume={true}
-                            fullscreenAutorotate={false}
-                            showSeekBar={false}
-                            fullScreen={false}
-                            resizeMode={'cover'}
-                            paused={isPaused}
-                            showOnStart={false}
-                            style={[{ ...StyleSheet.absoluteFill, }]}
-                            videoStyle={[Styles.fullWidth, Styles.fullHeight]}
-                            videoContent={() => <VideoContent />}
-                            onEnd={() => setIsVideoCompleted(true)}
-                            tapAnywhereToPause={false} />
-                    </View>
+                screenLoading == true ? (
+                    <ActivityIndicators />
                 ) : (
-                    <ScrollView showsVerticalScrollIndicator={false}
-                        bounces={false}
-                        keyboardShouldPersistTaps={'always'}
-                        style={[Styles.fullHeight]}
-                        contentContainerStyle={[Styles.flexGrowOne]}
-                        overScrollMode={'never'}>
-                        <View style={[{ height: StatusBar.currentHeight }]} />
-
-                        <Image source={require('../../../Assets/images/video-reward.png')}
-                            style={[Styles.alignSelfCenter, Styles.width218, Styles.height141, Styles.marginTop56]}
-                            resizeMode={'contain'} />
-
-                        <View style={[Styles.marginTop14, Styles.marginBottom8, Styles.row, Styles.center]}>
-                            <Image source={require('../../../Assets/images/lit.png')}
-                                style={[Styles.heightWidth40]}
-                                resizeMode={'contain'} />
-                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize40, Styles.colorCarminePink]}>
-                                35
-                            </Text>
+                    (isVideoCompleted == false) ? (
+                        <View style={[Styles.flexOne]}>
+                            <VideoPlayer source={{ uri: convertToProxyURL(videoData.video_url) }}
+                                ref={videoPlayerRef}
+                                disableBack={true}
+                                disableVolume={true}
+                                fullscreenAutorotate={false}
+                                showSeekBar={false}
+                                fullScreen={false}
+                                resizeMode={'cover'}
+                                paused={isPaused}
+                                showOnStart={false}
+                                style={[{ ...StyleSheet.absoluteFill, }]}
+                                videoStyle={[Styles.fullWidth, Styles.fullHeight]}
+                                videoContent={() => <VideoContent />}
+                                tapAnywhereToPause={false}
+                                onProgress={(progress) => videoProgressRef.current = progress.currentTime}
+                                onPause={() => _updateVideoProgress(false)}
+                                onEnd={() => _updateVideoProgress(true)} />
                         </View>
+                    ) : (
+                        <ScrollView showsVerticalScrollIndicator={false}
+                            bounces={false}
+                            keyboardShouldPersistTaps={'always'}
+                            style={[Styles.fullHeight]}
+                            contentContainerStyle={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+                            overScrollMode={'never'}>
+                            <View style={[{ height: StatusBar.currentHeight }]} />
 
-                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize16, Styles.lineHeight21, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                            Watch points rewards added to your profile
-                        </Text>
+                            {
+                                pointsEarned != null && (
+                                    <Fragment>
+                                        <Image source={require('../../../Assets/images/video-reward.png')}
+                                            style={[Styles.alignSelfCenter, Styles.width218, Styles.height141, Styles.marginTop56, Styles.marginBottom14]}
+                                            resizeMode={'contain'} />
 
-                        <View style={[Styles.marginTop4]}>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.textAlignCenter]}>
-                                Watch more videos to earn more rewards.
-                            </Text>
-                        </View>
+                                        <View style={[Styles.marginBottom8, Styles.row, Styles.center]}>
+                                            <Image source={require('../../../Assets/images/lit.png')}
+                                                style={[Styles.heightWidth40]}
+                                                resizeMode={'contain'} />
+                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize40, Styles.colorCarminePink]}>
+                                                {pointsEarned}
+                                            </Text>
+                                        </View>
 
-                        <View style={[Styles.fullWidth, Styles.backgroundColorSnowDrift, Styles.borderRadius8, Styles.paddingVertical14, Styles.paddingHorizontal12, Styles.marginTop18]}>
-                            <View style={[Styles.rowCenter, Styles.marginBottom14]}>
-                                <Icon name={'video-octagon'}
-                                    size={CONSTANTS.Width24}
-                                    color={COLORS.LOGO_RED}
-                                    style={[Styles.marginRight8]} />
-                                <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                    Other snippet videos
+                                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize16, Styles.lineHeight21, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                            Watch points rewards added to your profile
+                                        </Text>
+                                    </Fragment>
+                                )
+                            }
+
+                            <View style={pointsEarned != null ? [Styles.marginTop4] : [Styles.marginTop56]}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.textAlignCenter]}>
+                                    Watch more videos to earn more rewards.
                                 </Text>
                             </View>
 
-                            <FlatList data={SNIPPET_VIDEOS}
-                                bounces={false}
-                                overScrollMode={'never'}
-                                horizontal={true}
-                                showsHorizontalScrollIndicator={false}
-                                keyExtractor={(item, index) => `key-${index}`}
-                                ItemSeparatorComponent={() => <View style={[Styles.width20]} />}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            onPress={() => _handlePlayNewVideo()}>
-                                            <ImageBackground source={item.image}
-                                                resizeMode={'contain'}
-                                                style={[Styles.Width138, Styles.height78, Styles.justifyFlexEnd]}
-                                                imageStyle={[Styles.borderRadius8]}>
+                            <View style={[Styles.fullWidth, Styles.backgroundColorSnowDrift, Styles.borderRadius8, Styles.paddingVertical14, Styles.paddingHorizontal12, Styles.marginTop18]}>
+                                <View style={[Styles.rowCenter, Styles.marginBottom14]}>
+                                    <Icon name={'video-octagon'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.LOGO_RED}
+                                        style={[Styles.marginRight8]} />
+                                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                        Other snippet videos
+                                    </Text>
+                                </View>
 
-                                                <View style={[Styles.borderRadius8, Styles.overFlow]}>
+                                <FlatList data={otherVideos}
+                                    bounces={false}
+                                    overScrollMode={'never'}
+                                    horizontal={true}
+                                    showsHorizontalScrollIndicator={false}
+                                    keyExtractor={(item, index) => `key-${index}`}
+                                    ItemSeparatorComponent={() => <View style={[Styles.width20]} />}
+                                    renderItem={({ item, index }) => {
 
-                                                    {/* time */}
-                                                    <View style={[Styles.marginBottom3, Styles.marginRight6, Styles.center, Styles.borderRadius4, Styles.height20, Styles.alignSelfFlexEnd, Styles.paddingHorizontal6, { backgroundColor: '#0F0F0FCC' }]}>
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
-                                                            2:40
-                                                        </Text>
+                                        let duration_width = (item.progress / item.duration) * 100;      // progress in percentage
+                                        let formatted_duration = _formatDuration(item.duration);        // formatted duration to min:sec format
+
+                                        return (
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => _handlePlayNewVideo(item.video_id)}>
+                                                <ImageBackground source={{ uri: item.thumbnail_url }}
+                                                    resizeMode={'cover'}
+                                                    style={[Styles.Width138, Styles.height78, Styles.justifyFlexEnd]}
+                                                    imageStyle={[Styles.borderRadius8]}>
+
+                                                    <View style={[Styles.borderRadius8, Styles.overFlow]}>
+
+                                                        {/* time */}
+                                                        <View style={[Styles.marginBottom3, Styles.marginRight6, Styles.center, Styles.borderRadius4, Styles.height20, Styles.alignSelfFlexEnd, Styles.paddingHorizontal6, { backgroundColor: '#0F0F0FCC' }]}>
+                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
+                                                                {formatted_duration}
+                                                            </Text>
+                                                        </View>
+
+                                                        {/* see bar */}
+                                                        <View style={[Styles.fullWidth, Styles.height3, Styles.backgroundColorWhite40]}>
+                                                            <View style={[Styles.height3, Styles.backgroundColorLogoRed, { width: `${duration_width}%` }]} />
+                                                        </View>
                                                     </View>
+                                                </ImageBackground>
 
-                                                    {/* see bar */}
-                                                    <View style={[Styles.fullWidth, Styles.height3, Styles.backgroundColorWhite40]}>
-                                                        <View style={[Styles.width20, Styles.height3, Styles.backgroundColorLogoRed]} />
-                                                    </View>
+                                                <View style={[Styles.marginTop6, Styles.marginBottom2]}>
+                                                    <Text numberOfLines={1}
+                                                        ellipsizeMode={'tail'}
+                                                        style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                                        {item.name}
+                                                    </Text>
                                                 </View>
-                                            </ImageBackground>
-
-                                            <View style={[Styles.marginTop6, Styles.marginBottom2]}>
                                                 <Text numberOfLines={1}
                                                     ellipsizeMode={'tail'}
-                                                    style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                    {item.title}
+                                                    style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey]}>
+                                                    {item.description}
                                                 </Text>
-                                            </View>
-                                            <Text numberOfLines={1}
-                                                ellipsizeMode={'tail'}
-                                                style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey]}>
-                                                {item.description}
-                                            </Text>
-                                        </TouchableOpacity>
-                                    )
-                                }} />
-                        </View>
+                                            </TouchableOpacity>
+                                        )
+                                    }} />
+                            </View>
 
-                        <View style={[Styles.margin24]}>
-                            <PrimaryButton type={1}
-                                label={'Browse more videos'}
-                                loading={false}
-                                onPress={_handleMoreVideos} />
-                        </View>
-                    </ScrollView>
+                            <View style={[Styles.margin24]}>
+                                <PrimaryButton type={1}
+                                    label={'Browse more videos'}
+                                    loading={false}
+                                    onPress={_handleMoreVideos} />
+                            </View>
+                        </ScrollView>
+                    )
                 )
             }
         </SafeAreaView >

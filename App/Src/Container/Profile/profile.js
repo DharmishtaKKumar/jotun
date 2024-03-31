@@ -29,7 +29,7 @@ const TRAINING_DATA = [
         title: 'No of course complete',
         count: '3',
         status: 'courses completed',
-        navigation: 'course_status'
+        navigation: 'course-status'
     },
     {
         id: 2,
@@ -37,7 +37,7 @@ const TRAINING_DATA = [
         title: 'On going courses',
         count: '1',
         status: '1 course in progress ',
-        navigation: 'on_going_course_status'
+        navigation: 'on-going-course-status'
     },
     {
         id: 3,
@@ -45,7 +45,7 @@ const TRAINING_DATA = [
         title: 'Quiz completed',
         count: '3',
         status: 'quizzes played',
-        navigation: 'quiz_status'
+        navigation: 'quiz-status'
     },
     {
         id: 4,
@@ -53,7 +53,7 @@ const TRAINING_DATA = [
         title: 'Videos watched',
         count: '2',
         status: 'Videos watched',
-        navigation: 'video_watched_status'
+        navigation: 'video-watched-status'
     },
     {
         id: 5,
@@ -61,7 +61,7 @@ const TRAINING_DATA = [
         title: 'Flash quiz taken',
         count: '3',
         status: 'flash quizzes played',
-        navigation: 'flash_quiz_status'
+        navigation: 'flash-quiz-status'
     },
 ];
 
@@ -249,10 +249,9 @@ export default function Profile(props) {
 
                     {/* user email and phone number */}
                     <View style={[Styles.marginTop4, Styles.center, Styles.marginBottom8]}>
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                        {/* <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
                             johnmarcus@gmail.com  
-                            {/* TODO need to confirm user email id*/}
-                        </Text>
+                        </Text> */}
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop2]}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
                                 {profileData.mobile}

@@ -2,6 +2,7 @@ var COLOUR = {
 	'PRIMARY_COLOR':'#213366',
 	'WHITE':'#FFFFFF',
 	'WHITE40':'#FFFFFF66',
+	'GHOST':'#C7C9D9',
 	'BLACK':'#000000',
 	'TEALISH_BLUE':'#030723',
 	'LOGO_RED':'#E02126',
@@ -75,6 +76,7 @@ var COLOUR = {
 	'WHITE_ROCK':'#E5E5E5',
 	'TOAST_GREEN': '#0BA070',
     'TOAST_RED': '#EA5151',
+	'BLUE_BELL': '#8BA0DA',
 
 	'BLUR': 'rgba(0,0,0,0.5)',
 }

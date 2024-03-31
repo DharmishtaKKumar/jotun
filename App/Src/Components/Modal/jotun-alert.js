@@ -46,7 +46,7 @@ export default function JotunAlert(props) {
 
                     {/* modal title */}
                     <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize24, Styles.lineHeight24, Styles.colorDarkJungleGreen, Styles.marginTop32]}>
-                        {(props.type == 1) ? 'Challenge alert':'Weekend workshop alert!'}
+                        {(props.type == 1) ? 'Challenge alert' : 'Weekend workshop alert!'}
                     </Text>
 
                     {/* modal description */}

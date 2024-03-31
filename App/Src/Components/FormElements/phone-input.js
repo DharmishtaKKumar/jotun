@@ -6,7 +6,7 @@
     Version:V1.1
 */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, TextInput, Text, Image, TouchableOpacity } from 'react-native';
 
 // manual imports
@@ -78,7 +78,7 @@ const COUNTRY_DATA = [
 ];
 
 export default function PhoneInput(props) {
-
+    
     // useState variables
     const [showModal, setShowModal] = useState(false);
     const [selectedCountry, setSelectedCountry] = useState(0);
@@ -87,7 +87,6 @@ export default function PhoneInput(props) {
     let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef } = { ...props };
 
     // handle close modal
-
     function _handleCloseModal() {
         setShowModal(false);
     }
@@ -99,7 +98,6 @@ export default function PhoneInput(props) {
 
     // handle on selection
     function _handleOnSelection(id, status, name) {
-        console.log('id ::=>', COUNTRY_DATA[0].country_name,id);
         setSelectedCountry(id);
     }
 
@@ -136,12 +134,12 @@ export default function PhoneInput(props) {
                         style={Styles.transForm270} />
                 </TouchableOpacity>
 
-                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft16, Styles.alignItemsCenter, Styles.height48]}
+                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48]}
                     placeholder={placeholder}
                     autoCorrect={false}
                     spellCheck={false}
                     value={value}
-                    maxLength={10}
+                    // maxLength={10}
                     allowFontScaling={false}
                     editable={editable != undefined ? editable : true}
                     ref={inputRef}
@@ -152,7 +150,7 @@ export default function PhoneInput(props) {
                     autoFocus={false}
                     selectionColor={COLORS.PLATINUM}
                     placeholderTextColor={COLORS.BOULDER}
-                    cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                    cursorColor={COLORS.BLUE_BELL}
                     onFocus={() => onFocus(id)}
                     onBlur={onBlur()}
                     onChangeText={onChangeText}
@@ -185,14 +183,12 @@ export default function PhoneInput(props) {
             {/* country modal */}
             {
                 (showModal) &&
-                <CountryModal
-                    show={showModal}
+                <CountryModal show={showModal}
                     data={COUNTRY_DATA}
                     selectedId={selectedCountry}
                     onClose={_handleCloseModal}
                     onSelect={_handleOnSelection} />
             }
-
         </View>
     )
 }

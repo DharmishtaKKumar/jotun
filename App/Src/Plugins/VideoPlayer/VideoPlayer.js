@@ -1075,7 +1075,7 @@ export default class VideoPlayer extends Component {
     return (
       <View style={styles.seekbar.preContainer}>
         {this.renderPlayPause()}
-        <Text style={{ fontSize: 10, fontFamily: 'NotoSans-Regular', color: '#FFFFFF' }}>{this.calculateTime()}</Text>
+        <Text style={{ fontSize: 10, fontFamily: 'NotoSans-Regular', color: '#FFFFFF' }}>{this.formatTime(this.state.currentTime)}</Text>
         {/* <Text style={{ color: '#fff' }}>{this.formatTime(this.state.currentTime)} / {this.formatTime(this.state.duration)}</Text> */}
         <View
           style={styles.seekbar.container}

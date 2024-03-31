@@ -7,46 +7,24 @@
  * Version:1.1
  */
 
-import React, { useState, useEffect, useContext, Fragment } from "react";
+import React, { useState, useEffect, useContext, useRef, Fragment } from "react";
 import { View, Text, ScrollView, ImageBackground, StatusBar, Image, TouchableOpacity, FlatList, Platform, ActivityIndicator } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import NetInfo from '@react-native-community/netinfo';
-import { AuthContext } from "../../../Navigator/route";
 
-
-// manual import
+// manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
-import { PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
+import { EmptyList, PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
 import { QuizModal, JotunAlert } from "../../Components/Modal";
 import { ProgressBar, SectionTitle, ActivityIndicators } from "../../Components/Other";
-import { HomeBanner, MarketingBanner } from "../../Components/Banners";
-import { Store } from "../../../Store";
+import { HomeBanner } from "../../Components/Banners";
 import { Service } from "../../../Service";
-
-
-// marketing banners data
-const MARKETING_BANNERS = [
-    {
-        id: 1,
-        image: require('../../../Assets/images/banner-bg1.png'),
-        type: 1,
-    },
-    {
-        id: 2,
-        image: require('../../../Assets/images/banner-bg2.png'),
-        type: 1,
-    },
-    {
-        id: 3,
-        image: require('../../../Assets/images/banner-bg1.png'),
-        type: 2,
-    },
-];
+import { AuthContext } from "../../../Navigator/router";
 
 export default function Home() {
 
@@ -55,25 +33,33 @@ export default function Home() {
 
     // navigation variable
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
+
+    // useRef variables
+    const initialLoadRef = useRef(true);
+    const flashQuizRef = useRef(true);
 
     // useContext variable
     const { signOut } = useContext(AuthContext);
 
     // useState variables
-    const [quizModalVisible, setQuizModalVisible] = useState(false);
-    const [bannerIndex, setBannerIndex] = useState(0);
-    const [showAlert, setShowAlert] = useState(true);
-    const [homeData, setHomeData] = useState([]);
-    const [trainingData, setTrainingData] = useState([]);
     const [pageLoading, setPageLoading] = useState(true);
+    const [flashQuizLoader, setFlashQuizLoader] = useState(false);
+    const [quizModalVisible, setQuizModalVisible] = useState(false);
+    const [flashQuizSummary, setFlashQuizSummary] = useState({});
+    const [showAlert, setShowAlert] = useState(false);
+    const [homeData, setHomeData] = useState([]);
+    const [pointsProgress, setPointsProgress] = useState(0);
+    
+    const [refreshCounter, setRefreshCounter] = useState(0);
 
     // initial show quiz modal
     useEffect(() => {
-        setPageLoading(true);
-        _geHomeData();
-        _getQuizModalStatus();
-        SplashScreen.hide(); // hide splashscreen
-    }, []);
+        if (isFocused) {
+            _getHomeData();
+            SplashScreen.hide();
+        }
+    }, [isFocused, refreshCounter]);
 
     // Callback  - check_network_status
     useEffect(() => {
@@ -104,12 +90,13 @@ export default function Home() {
 
     // Function - handling course resume
     const _navigateToCourseDetails = (id) => {
-        navigation.navigate('course-details', { course_id: id });
+        navigation.navigate('course-details', { id: id });
     }
 
     // handling quiz modal visibility
     const _handleQuizModal = (status) => {
         setQuizModalVisible(status);
+        setRefreshCounter(refreshCounter + 1);
     }
 
     // handle notification 
@@ -133,27 +120,58 @@ export default function Home() {
     function _handleAlertModal(status) {
         setShowAlert(false);
         if (status == true) {
-            navigation.navigate('quiz');
+            // navigation.navigate('quiz');     // TODO:- needs to pass the id and total_points
         }
     }
 
     // API Function - get home data
-    async function _geHomeData() {
+    async function _getHomeData() {
         let get = true;
         let api = "home/get";
         let params = null;
+
         try {
+            if (initialLoadRef.current == true) {       // showing the loader only on initial load and later just silently calling the api without loader
+                setPageLoading(true);
+            }
             let response = await Service(get, api, params);
-            console.log('home data ::>', JSON.stringify(response));
+            initialLoadRef.current = false;             // updating the initial loader to false in order to not to show the loader on second time and onwards
+            console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 setHomeData(response.data);
-            } else {
-                // signOut();
-            };
+                let progress = response.data.progress;
+
+                if (progress.max_point != 0) {
+                    let progress_percentage = (progress.achieved / progress.max_point);
+                    setPointsProgress(progress_percentage);
+                }
+
+                if (response.data.is_flash_quiz == true && flashQuizRef.current == true) {
+                    _getFlashQuizData();
+                }
+            }
             setPageLoading(false);
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-            setPageLoading(false);
+            console.log(api, 'catch error |', err);
+        }
+    }
+
+    // API - get flash quiz data
+    const _getFlashQuizData = async () => {
+        let get = true;
+        let api = "home/flash-quiz";
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', JSON.stringify(response));
+            if (response.status_code == 200) {
+                flashQuizRef.current = false;
+                setFlashQuizSummary(response.data);
+                setQuizModalVisible(true);
+            }
+        } catch (err) {
+            console.log(api, 'catch error |', err);
         }
     }
 
@@ -230,7 +248,7 @@ export default function Home() {
                                         </Text>
                                     </View>
                                     {/* progress bar */}
-                                    <ProgressBar progress={homeData.progress.achieved / homeData.progress.max_point}
+                                    <ProgressBar progress={pointsProgress}
                                         selectedColor={COLORS.LOGO_YELLOW}
                                         unSelectedColor={COLORS.MID_NIGHT} />
 
@@ -311,13 +329,12 @@ export default function Home() {
 
                                 {/* sales performance */}
                                 <View style={[Styles.padding16, Styles.marginBottom8, Styles.marginTop8]}>
-                                    <SalesPerformanceCard
-                                        data={homeData.sales}
+                                    <SalesPerformanceCard data={homeData.sales}
                                         label={'My sales performance'}
                                         type={1} />
                                 </View>
 
-                                <SectionTitle leftLabel={'Training yourself'}
+                                <SectionTitle leftLabel={'Training'}
                                     rightLabel={'See all'}
                                     sectionStyle={[Styles.paddingHorizontal16]}
                                     onPressRightLabel={_handleSeeAllUpSkill} />
@@ -331,9 +348,11 @@ export default function Home() {
                                     keyExtractor={(item, index) => `key_${index}`}
                                     key={'_'}
                                     ItemSeparatorComponent={() => <View style={[Styles.Width16]} />}
+                                    ListEmptyComponent={() => <EmptyList />}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <PendingCourseCard data={item}
+                                                cardStyle={homeData.upskill.length == 1 && [Styles.width328]}
                                                 onPress={_navigateToCourseDetails} />
                                         )
                                     }} />
@@ -343,8 +362,9 @@ export default function Home() {
                         </ScrollView>
 
                         {
-                            (false) && (
+                            (quizModalVisible) && (
                                 <QuizModal show={quizModalVisible}
+                                    summary={flashQuizSummary}
                                     onClose={_handleQuizModal} />
                             )
                         }
@@ -352,14 +372,13 @@ export default function Home() {
                         {/* jotun alert modal */}
                         {
                             (showAlert) && (
-                                <JotunAlert show={showAlert}
-                                    type={1}
+                                <JotunAlert type={1}
+                                    show={showAlert}
+                                    loading={false}
                                     onClose={_handleAlertModal} />
                             )
-
                         }
                     </View>
-
             }
         </SafeAreaView>
     )

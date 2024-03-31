@@ -2,18 +2,18 @@
  * File : verify-otp.js
  * Description: verify otp screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native,react-native-safe-area-context
+ * Integrations: @react-navigation/native, react-native-safe-area-context, react-native-config
  * Version:1.1
  */
-
 
 import React, { useState, useEffect, useRef } from "react";
 import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
+import Config from 'react-native-config';
 
-// manual import
+// manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
@@ -40,23 +40,14 @@ export default function VerifyOtp(props) {
     const [second, setSecond] = useState(0);
     const [apiLoading, setApiLoading] = useState(false);
 
-
-
-
-
-
-    // initial set flow type
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             // The screen is focused
             setFlowType(props.route.params.flow_type);
         });
 
-        // Return the function to unsubscribe from the event so it gets removed on unmount
         return unsubscribe;
-
     }, [navigation]);
-
 
     // Set timer
     useEffect(() => {
@@ -69,11 +60,6 @@ export default function VerifyOtp(props) {
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
         setOtp(data);
-        // if (status == true) {
-
-        // } else {
-        //     setOtp('')
-        // }
     }
 
     // Function -  verify code/otp handle button function 
@@ -107,21 +93,21 @@ export default function VerifyOtp(props) {
         let api = 'auth/verify-otp';
         let token = null;
         let params = {
-            country_code: '+91',
+            country_code: Config.COUNTRY_CODE,
             mobile: phoneNumber,
             otp: otp,
-            type: (flowType == 'signup') ? "SIGNUP" : "FORGET_PASSWORD"
+            type: (flowType == 'SIGNUP') ? "SIGNUP" : "FORGET_PASSWORD"
         };
         // console.log('params ::=>', params);
         try {
             let response = await Service(get, api, params, token);
-            // console.log('response ::=>', response);
+            console.log('response ::=>', response);
             if (response.status_code == 200) {
                 let temp_token = response.data.temp_token;
-                if (flowType == 'signup') {
-                    navigation.replace('completeProfile', { flow_type: 'signup', temp_token: temp_token });
+                if (flowType == 'SIGNUP') {
+                    navigation.replace('completeProfile', { flow_type: 'SIGNUP', temp_token: temp_token });
                 } else {
-                    navigation.replace('setPassword', { flow_type: 'forgot_password', temp_token: temp_token });
+                    navigation.replace('setPassword', { flow_type: 'FORGOT_PASSWORD', temp_token: temp_token });
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -140,13 +126,13 @@ export default function VerifyOtp(props) {
         let api = 'auth/get-reg-otp';
         let token = null;
         let params = {
-            country_code: '+91',
+            country_code: Config.COUNTRY_CODE,
             mobile: phoneNumber,
             type: "RESEND"
         };
         try {
             let response = await Service(get, api, params, token);
-            // console.log('resend otp response ::=>', response);
+            console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP send on your device successfully' });
             } else {
@@ -191,7 +177,8 @@ export default function VerifyOtp(props) {
                         </View>
 
                         {/* resend otp button */}
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} onPress={_handleResendOtp}
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _handleResendOtp()}
                             disabled={second > 0}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                                 Don’t receive the OTP?{' '}

@@ -15,7 +15,7 @@ import { useDrawerStatus } from '@react-navigation/drawer';
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../../Src/Components/StatusBar';
-import { AuthContext } from "../../../Navigator/route";
+import { AuthContext } from "../../../Navigator/router";
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
 
@@ -145,9 +145,9 @@ export default function DrawerContent({ navigation }) {
                                 <Text style={[Styles.playfairDisplayBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
                                     {profileData.name}
                                 </Text>
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorGreyNickel, Styles.marginTop4]}>
+                                {/* <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorGreyNickel, Styles.marginTop4]}>
                                     felixanthonyjohn@gmail.com
-                                </Text>
+                                </Text> */}
                             </View>
 
                         </View>
@@ -186,9 +186,9 @@ export default function DrawerContent({ navigation }) {
                                 icon={'cup'} />
 
                             {/* Favourites */}
-                            <DrawerItem label={'Favourites '}
+                            {/* <DrawerItem label={'Favourites '}
                                 navigationId={'favorites'}
-                                icon={'favorites'} />
+                                icon={'favorites'} /> */}
 
                             {/* Sales performance */}
                             <DrawerItem label={'Sales performance '}
@@ -196,7 +196,7 @@ export default function DrawerContent({ navigation }) {
                                 icon={'sales'} />
 
                             {/* Jotun news  */}
-                            <DrawerItem label={'Jotun news'}
+                            <DrawerItem label={'News'}
                                 navigationId={'news-listing'}
                                 icon={'jotun-news'} />
 
@@ -211,9 +211,9 @@ export default function DrawerContent({ navigation }) {
                                 icon={'setting'} />
 
                             {/* Support  */}
-                            <DrawerItem label={'Support'}
+                            {/* <DrawerItem label={'Support'}
                                 navigationId={'support'}
-                                icon={'support'} />
+                                icon={'support'} /> */}
 
                         </View>
 

@@ -61,7 +61,7 @@ export const toastConfig = {
                     <BaseToast {...props}
                         style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
                         contentContainerStyle={[Styles.paddingHorizontal16]}
-                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.notoSansMedium]}
+                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.notoSansMedium, Styles.fontWeight500]}
                         text1NumberOfLines={10}
                         renderTrailingIcon={() =>
                             <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
@@ -79,7 +79,7 @@ export const toastConfig = {
             <BaseToast {...props}
                 style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
                 contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
-                text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.notoSansMedium]}
+                text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.notoSansMedium, Styles.fontWeight500]}
                 text1NumberOfLines={10}
                 renderTrailingIcon={() =>
                     <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
@@ -327,7 +327,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} /> */}
 
-            <Stack.Screen name='course_status'
+            <Stack.Screen name='course-status'
                 component={CourseStatus}
                 options={{
                     headerShown: false,
@@ -335,7 +335,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='flash_quiz_status'
+            <Stack.Screen name='flash-quiz-status'
                 component={FlashQuizStatus}
                 options={{
                     headerShown: false,
@@ -343,7 +343,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='quiz_status'
+            <Stack.Screen name='quiz-status'
                 component={QuizStatus}
                 options={{
                     headerShown: false,
@@ -351,7 +351,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='video_watched_status'
+            <Stack.Screen name='video-watched-status'
                 component={VideoWatchedStatus}
                 options={{
                     headerShown: false,
@@ -359,7 +359,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='on_going_course_status'
+            <Stack.Screen name='on-going-course-status'
                 component={OnGoingCourseStatus}
                 options={{
                     headerShown: false,
@@ -482,7 +482,7 @@ export default function App() {
 
     async function _clearAll() {
         try {
-            await EncryptedStorage.removeItem("@REFRESH_TOKEN");
+            await EncryptedStorage.removeItem("@ACCESS_TOKEN");
         } catch (error) {
             console.log("error occur to clear EncryptedStorage");
         }
@@ -525,7 +525,7 @@ export default function App() {
         const bootstrapAsync = async () => {
             let user_token = null;
             try {
-                user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+                user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
                 if (user_token == null) {
                     dispatch({ type: 'LOGIN', token: null });
                 } else {
@@ -537,9 +537,7 @@ export default function App() {
             }
         };
         bootstrapAsync();
-
         _codePush();
-
 
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
             _initializeOneSignal();

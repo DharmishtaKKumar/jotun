@@ -210,9 +210,11 @@ export default StyleSheet.create({
 		fontFamily: 'PlayfairDisplay-Regular'
 	},
 
-
-
-
+	// font weights
+	fontWeight500: {
+		fontWeight: '500'
+	},
+	
 	// font size
 	fontSize8: {
 		fontSize: CONSTANTS.Width8
@@ -597,6 +599,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorDavyGrey: {
 		backgroundColor: COLOURS.DAVY_GREY
+	},
+	backgroundColorGhost: {
+		backgroundColor: COLOURS.GHOST
 	},
 	backgroundColorGrey: {
 		backgroundColor: COLOURS.GREY

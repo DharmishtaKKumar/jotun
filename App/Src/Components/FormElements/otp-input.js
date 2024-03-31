@@ -137,7 +137,7 @@ export default function OTPInput(props) {
                 style={[Styles.Width32, Styles.position, { color: 'transparent' }]}
                 onSubmitEditing={() => setSelected(null)} selectionColor={COLORS.PLATINUM}
                 placeholderTextColor={COLORS.BOULDER}
-                cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                cursorColor={COLORS.BLUE_BELL}
                 onChangeText={(text) => {
                     setValue(text);
                 }} />

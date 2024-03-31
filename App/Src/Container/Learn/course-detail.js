@@ -7,16 +7,8 @@
  * Version:1.1
  */
 
-/**
-README
-in the accordion 
-index == 0 => Course Information section
-index == 1 => Notes section
-index == 2 => announcements section
-*/
-
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, Image, StatusBar, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView, Keyboard } from "react-native";
+import { View, Text, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView, Keyboard } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -27,7 +19,6 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Service } from "../../../Service";
 import Toast from 'react-native-toast-message';
 
-
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
@@ -35,10 +26,7 @@ import { CustomNavigation, Tab } from "../../Components/Other";
 import { ProgressBar, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
-import { ProductCard } from "../../Components/Cards";
-import { CustomTextInput } from "../../Components/FormElements";
-
-
+import { EmptyList, ProductCard } from "../../Components/Cards";
 
 // section data
 const SECTION_DATA = [
@@ -56,109 +44,7 @@ const SECTION_DATA = [
 const COURSE_INFO_SUB_TYPES = ['Modules', 'Products', 'Downloads', 'More'];
 
 // video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
-const RESOURCE_VIDEOS = [
-    {
-        watched: true,
-        video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
-        title: 'Introduction to Products',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 1,
-        time: '2 min',
-        has_docs: true,
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-    {
-        watched: false,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
-        title: 'Products information',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 1,
-        time: '2 min',
-        has_docs: true,
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-    {
-        watched: false,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
-        title: 'Lorem sit amet',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 2,
-        time: '2 min',
-        has_docs: true,
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-    {
-        watched: false,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
-        title: 'Lorem sit amet',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 2,
-        time: '2 min',
-        has_docs: true,
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-    {
-        watched: false,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
-        title: 'Lorem sit amet',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 2,
-        time: '2 min',
-        has_docs: true,
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-    {
-        watched: false,
-        video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4',
-        title: 'Lorem sit amet',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        type: 2,
-        time: '2 min',
-        has_docs: true,
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-];
-
-const DOWNLOADS = [
-    {
-        is_downloaded: true,
-        title: 'Introduction to Products',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        time: '2 min',
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-    {
-        is_downloaded: false,
-        title: 'Products information',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        time: '2 min',
-        doc_url: 'http://codeskulptor-assets.commondatastorage.googleapis.com/assets_clock_hour_arrow.png',
-        is_downloading: false,
-    },
-];
-
-// product data
-const PRODUCT_DATA = [
-    {
-        id: 0,
-        title: 'Jotashield',
-        description: 'Jotashield ColourXtreme Matt is a premium quality exterior paint that has a superior binder technology offering maximum color performance.',
-        image: require('../../../Assets/images/point-box1.png')
-    },
-    {
-        id: 1,
-        title: 'Fenomastic wonderwall life',
-        description: 'Discover luxurious silky walls with absolutely no smell or harmful emissions.',
-        image: require('../../../Assets/images/point-box2.png')
-    }
-]
+// video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4'
 
 export default function CourseDetails(props) {
 
@@ -166,17 +52,16 @@ export default function CourseDetails(props) {
     const insets = useSafeAreaInsets();
 
     // reference declarations
+    const module_ref = useRef(0);
     const videoPlayerRef = useRef();
     const isAndroid = useRef(Platform.OS == 'android');
     const circularProgressBarAnimationRef = useRef();
     const scrollRef = useRef();
     const notesRef = useRef();
     const videoTimerRef = useRef(0);
-    const videoIdRef = useRef(0);
-
 
     // useState variables
-    const [pageLoading, setPageLoading] = useState(true);
+    const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [isFavourite, setIsFavourite] = useState(false);
     const [fullScreenEnabled, setFullScreenEnabled] = useState(false);
@@ -186,15 +71,12 @@ export default function CourseDetails(props) {
     const [videoUrl, setVideoUrl] = useState();
     const [posterUrl, setPosterUrl] = useState('');
     const [courseDetailData, setCourseDetailData] = useState([]);
-    const [courseId, setCourseId] = useState(props.route.params.course_id);
-    const [videoTimer, setVideoTimer] = useState(0);
-
-
-    // course info variables
+    const [modules, setModules] = useState([]);
+    const [courseId, setCourseId] = useState(props.route.params.id);
     const [courseInfoSubTypeIndex, setCourseInfoSubTypeIndex] = useState(0);
-    // const [videoIndex, setVideoIndex] = useState(0);
-    const [resourceVideos, setResourceVideos] = useState(RESOURCE_VIDEOS);
-    const [downloads, setDownloads] = useState(DOWNLOADS);
+    const [moduleIndex, setModuleIndex] = useState(0);
+    const [modulesLoaders, setModulesLoaders] = useState([]);
+    const [downloadsLoaders, setDownloadsLoaders] = useState([]);
     const [update, setUpdate] = useState(new Date());
 
     // notes section useState variables
@@ -204,8 +86,12 @@ export default function CourseDetails(props) {
 
     // initial get data
     useEffect(() => {
-        _getCourseDetail(props.route.params.course_id, true);
-        setCourseId(props.route.params.course_id);
+        _getCourseDetail(props.route.params.id);
+        setCourseId(props.route.params.id);
+        // return () => {
+        //     let is_completed = Math.round(modules[moduleIndex].duration_in_seconds) == Math.round(videoTimerRef.current);
+        //     console.log('is_completed |', is_completed);
+        // }
     }, []);
 
     useEffect(() => {
@@ -283,15 +169,13 @@ export default function CourseDetails(props) {
 
     // Function - handling video
     const _handleVideo = (index) => {
-        // setVideoIndex(index);
-        videoIdRef.current = index;
-        setVideoUrl(courseDetailData.modules[index].resource_url);
-        setPosterUrl(courseDetailData.modules[index].thumbnail_url);
+        setModuleIndex(index);
+        module_ref.current = index;
+        setVideoUrl(modules[index].resource_url);
+        setPosterUrl(modules[index].thumbnail_url);
         // videoPlayerRef.current.seekTo(0);
         _scrollToVideoPlayer();
         setIsPaused(false);
-
-        console.log('video push status ::=>');
     }
 
     // Function - permission check
@@ -316,18 +200,14 @@ export default function CourseDetails(props) {
 
     // Function - handling loaders of downloads and resources
     const _updateLoader = (type, index, status) => {
-        console.log('loader data  ::=>', type, index, status);
         if (type == 1) {
-            let arr = courseDetailData.modules;
-            arr[index].is_downloading = status;
-            setResourceVideos(arr);
+            let arr = modulesLoaders;
+            arr[index] = status;
+            setModulesLoaders(arr);
         } else {
-            let arr = courseDetailData.downloads;
-            arr[index].is_downloading = status;
-            if (status == false) {
-                arr[index].is_downloaded = true;
-            }
-            setDownloads(arr);
+            let arr = downloadsLoaders;
+            arr[index] = status;
+            setDownloadsLoaders(arr);
         }
         setUpdate(new Date());
     }
@@ -362,19 +242,21 @@ export default function CourseDetails(props) {
 
     // Function - downloading docs
     const _downloadDocs = async (index, type) => {
-        console.log('index and type ::=>', index, type);
         // type = 1 :- for downloads of resource tab
         // type = 2 :- for downloads of downloads tab
-        const { config, fs } = RNFetchBlob;
+
         if (Platform.OS == 'android') {
-            let is_permission_enabled = await _checkPermission();
-            console.log('permission ::=>', is_permission_enabled);
-            if (is_permission_enabled == false) {
-                return;
+            let os_version = Platform.constants['Release'];
+            if (os_version < 13) {
+                let is_permission_enabled = await _checkPermission();
+                if (is_permission_enabled == false) {
+                    return;
+                }
             }
         }
         _updateLoader(type, index, true);
-        let file_url = type == 1 ? courseDetailData.modules[index].resource_url : courseDetailData.downloads[index].download_url;
+        const { config, fs } = RNFetchBlob;
+        let file_url = type == 1 ? modules[index].resource_url : courseDetailData.downloads[index].download_url;
         let fileName = file_url.substring(file_url.lastIndexOf('/') + 1, file_url.length).split('?')[0].trim();     //get file name from link
         let RootDir = fs.dirs.DownloadDir;  //assigns rootdir to downloads folder
         let options = {
@@ -392,13 +274,13 @@ export default function CourseDetails(props) {
             .then((res) => {
                 if (Platform.OS === 'ios') {
                     RNFetchBlob.ios.openDocument(res.data);
+                    _updateDownloadStatus(index, type);
                     setTimeout(() => {
-                        _handleDownloadResource(type, index);
                         _updateLoader(type, index, false);
                     }, 1000);
                 } else {
+                    _updateDownloadStatus(index, type);
                     setTimeout(() => {
-                        _handleDownloadResource(type, index);
                         _updateLoader(type, index, false);
                     }, 1000);
                 }
@@ -410,40 +292,145 @@ export default function CourseDetails(props) {
             });
     }
 
+    // Function - to seek to the progress
+    const _handleSeek = (progress) => {
+        if (progress != undefined) {
+            videoPlayerRef.current.seekTo(progress);
+        }
+    }
+
+    // API - update the download status of a resource
+    const _updateDownloadStatus = async (index, type) => {
+        let resource_id = type == 1 ? modules[index].resource_id : courseDetailData.downloads[index].download_id
+        let get = false;
+        let api = "training/course/download-resource";
+        let params = {
+            enrolled_id: courseDetailData.enrolled_id,
+            resource_id: resource_id,
+            is_general: type == 1 ? false : true,
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, ' response|', { params }, JSON.stringify(response));
+            if (response.status_code == 200) {
+
+                let temp_data = courseDetailData;
+                if (type == 1) {        // updating the download status in the modules tab
+                    temp_data.modules[index].is_downloaded = true;
+                } else {                // updating the download status in the downloads tab
+                    temp_data.downloads[index].is_downloaded = true;
+                }
+                setCourseDetailData(temp_data);
+            } else {
+                Toast.show({ type: 'error', text1: response.message });
+            }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
+
     // API Function - get course detail data
-    async function _getCourseDetail(course_id, status) {
+    async function _getCourseDetail(id) {
         let get = false;
         let api = "training/course-detail";
         let params = {
-            id: course_id
+            id: id
         };
         try {
             let response = await Service(get, api, params);
-            console.log('course detail ::>', JSON.stringify(response.data));
+            console.log(api, 'response |', { params }, JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
                 setCourseDetailData(data);
-                if (status) {
-                    setVideoUrl(data.modules[0].resource_url);
-                    setPosterUrl(data.modules[0].thumbnail_url);
+                if (data.modules.length > 0) {
+                    let modules_list = data.modules;
+                    setModules(modules_list);
+
+                    let module_index = 0;
+
+                    if (data.progress.remaining_modules != 0) {
+                        module_index = modules_list.findIndex((item) => item.resource_type == 'VIDEO' && item.is_watched == false);
+                    }
+                   
+                    if (module_index != -1) {
+                        setModuleIndex(module_index);
+                        module_ref.current = module_index;
+                        setTimeout(() => {
+                            _handleSeek(data.progress.remaining_modules == 0? 0 : modules_list[module_index].progress_in_seconds);
+                        }, 100);
+                    }
+
+                    setModulesLoaders(modules_list.map((item) => false));       // individual loaders for downloading functionality of modules tab
                 }
+
+                setDownloadsLoaders(data.downloads.map((item) => false));   // individual loaders for downloading functionality of downloads tab
 
                 if (response.data.is_favorite == true) {
                     setIsFavourite(true);
                 } else {
                     setIsFavourite(false);
                 }
-            } else {
-                console.log('api error');
-            };
-            setPageLoading(false);
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-            setPageLoading(false);
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
         }
     }
 
-    // Function - handling favourite
+    useEffect(() => {
+        if (modules.length > 0) {
+            console.log('moduleIndex |', moduleIndex, modules[moduleIndex].resource_id);
+        }
+    }, [moduleIndex]);
+
+    // Function - handling favorite
+    async function _handleVideoProgress(status) {
+        console.log('video_id |', moduleIndex, modules[moduleIndex].resource_id, module_ref.current, modules[module_ref.current].resource_id);
+        let get = false;
+        let api = "training/course/update-progress";
+        let params = {
+            course_id: courseDetailData.course_id,
+            enrolled_id: courseDetailData.enrolled_id,
+            video_id: modules[module_ref.current].resource_id,
+            progress: Math.round(videoTimerRef.current),
+            is_completed: status
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', params, JSON.stringify(response));
+            if (response.status_code == 200) {
+                if (status == true) {
+                    console.log('module_ref.current :: ',module_ref.current)
+                    // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
+                    let modules_list = response.data.modules;
+                    if (modules_list.length - 1 != module_ref.current) {       // play next video if the video is not the last one
+                        console.log('module_ref.current before |', module_ref.current);
+                        let next_index = module_ref.current;
+                        next_index = next_index + 1;
+                        console.log('next_index |', next_index);
+                        setModuleIndex(next_index);
+                        module_ref.current = next_index;
+                        setTimeout(() => {
+                            _handleSeek(0);
+                            setIsPaused(false);
+                        }, 10);
+                    }
+                    setModules(modules_list);
+
+                    let selected_course_data = {...courseDetailData};
+                    selected_course_data.progress = response.data.progress;
+                    setCourseDetailData({...selected_course_data});
+                }
+            }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
+
+
+    // API - handling favourite
     async function _handleFavourite() {
         setIsFavourite(!isFavourite);
         let get = false;
@@ -461,65 +448,12 @@ export default function CourseDetails(props) {
                 Toast.show({ type: 'failure', text1: response.message });
             };
 
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
         }
     }
 
-    // Function - handling favourite
-    async function _handleVideoProgress(status, video_id) {
-        let get = false;
-        let api = "training/course/update-progress";
-        let params = {
-            course_id: courseDetailData.course_id,
-            enrolled_id: courseDetailData.enrolled_id,
-            video_id: video_id,
-            progress: Math.round(videoTimerRef.current),
-            is_completed: status
-        };
-        console.log('params data ::=>', params);
-        try {
-            let response = await Service(get, api, params);
-            console.log('update_progress ::=>', response);
-            if (response.status_code == 200) {
-                _getCourseDetail(courseId, false);
-                console.log('video progress status ::=>', response.data);
-            } else {
-                console.log('api error');
-            };
-
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-        }
-    }
-
-
-    // Function - handle download resource
-    async function _handleDownloadResource(type, index) {
-        let get = false;
-        let api = "training/course/download-resource";
-        let params = {
-            enrolled_id: courseDetailData.enrolled_id,
-            resource_id: courseDetailData.downloads[index].download_id,
-            is_general: (type == 1) ? false : true               //is general ->  False for resource  , True for general items(downloads)
-        };
-        console.log('params data ::=>', params);
-        try {
-            let response = await Service(get, api, params);
-            console.log('download progress ::=>', response);
-            if (response.status_code == 200) {
-
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            };
-
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-        }
-    }
-
-
-    // Function - handle download resource
+    // API - handle download resource
     async function _saveNotes() {
         let get = false;
         let api = "training/course/save-notes";
@@ -527,10 +461,10 @@ export default function CourseDetails(props) {
             enrolled_id: courseDetailData.enrolled_id,
             note: notesValue
         }
-        console.log('save note params data ::=>', params);
+
         try {
             let response = await Service(get, api, params);
-            console.log('save note progress data ::=>', response);
+            console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: `you'r note save successfully` });
                 setNotesValue('');
@@ -538,14 +472,11 @@ export default function CourseDetails(props) {
                 Toast.show({ type: 'failure', text1: response.message });
             };
             setApiLoading(false);
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
             setApiLoading(false);
         }
     }
-
-
-
 
     // INLINE COMPONENT - accordion header
     const RenderHeader = React.useCallback((section, index, is_active, type) => {
@@ -574,226 +505,6 @@ export default function CourseDetails(props) {
         )
     }, []);
 
-    // INLINE COMPONENT - Course information section in accordion
-    function CourseSection() {
-        console.log('corse section re-render ')
-        return (
-            <View style={[Styles.paddingVertical16]}>
-                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16, Styles.flexWrap]}>
-                    {
-                        COURSE_INFO_SUB_TYPES.map((item, index) => {
-                            return (
-                                <Tab key={index}
-                                    type={3}
-                                    item={item}
-                                    isActive={index == courseInfoSubTypeIndex}
-                                    onPress={() => _handleTabSelection(index)} />
-                            )
-                        })
-                    }
-                </View>
-
-                {
-                    (courseInfoSubTypeIndex == 0) ? (
-                        <Fragment>
-                            <View style={[Styles.marginBottom16]}>
-                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>
-                                    Your module
-                                </Text>
-                            </View>
-
-                            <FlatList data={courseDetailData.modules}
-                                bounces={false}
-                                overScrollMode={'never'}
-                                keyboardShouldPersistTaps={'always'}
-                                numColumns={1}
-                                showsVerticalScrollIndicator={false}
-                                key={'_'}
-                                keyExtractor={(item, index) => `key_${index}`}
-                                ListFooterComponent={() => (
-                                    <PrimaryButton type={1}
-                                        label={'Resume course'}
-                                        loading={false}
-                                        onPress={() => {
-                                            setIsPaused(false);
-                                            _scrollToVideoPlayer();
-                                        }} />
-                                )}
-                                renderItem={({ item, index }) => {
-                                    let is_watching = index == videoIdRef.current;
-                                    return (
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            onPress={() => _handleVideo(index)}
-                                            style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}>
-                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
-                                                <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                    <Icon name={item.progress_in_seconds == 0 ? 'play-circle' : (item.is_watched == true ? 'tick-circle' : 'pause-circle')}
-                                                        size={CONSTANTS.Width24}
-                                                        color={item.progress_in_seconds == 0 ? COLORS.LOGO_RED : (item.is_watched == true ? COLORS.CARIBBEAN_GREEN : 'orange')}
-                                                        style={[Styles.marginRight8]} />
-
-                                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                                            {item.name}
-                                                        </Text>
-
-                                                        <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
-
-                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
-                                                            {item.resource_type && 'Video '}{item.duration_in_text}{item.type && ' read'}
-                                                        </Text>
-                                                    </View>
-                                                </View>
-
-                                                {/* download button */}
-                                                {
-                                                    // TODO::=>  need to add type
-                                                    (true) ? (
-                                                        item.is_downloading == true ? (
-                                                            <View style={[Styles.marginLeft4]}>
-                                                                <ActivityIndicator size={CONSTANTS.Width16}
-                                                                    color={COLORS.PRIMARY_COLOR} />
-                                                            </View>
-                                                        ) : (
-                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                style={[Styles.marginLeft4]}
-                                                                onPress={() => _downloadDocs(index, 1)}>
-                                                                <Icon name={'download'}
-                                                                    size={CONSTANTS.Width16}
-                                                                    color={COLORS.BALTIC_SEA} />
-                                                            </TouchableOpacity>
-                                                        )
-                                                    ) : (
-                                                        <View style={[Styles.width20]} />
-                                                    )
-                                                }
-                                            </View>
-
-                                            <View style={[Styles.paddingRight24, Styles.paddingLeft32]}>
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
-                                                    numberOfLines={2}
-                                                    ellipsizeMode={'tail'}>
-                                                    {item.description} {item.description}
-                                                </Text>
-                                            </View>
-                                        </TouchableOpacity>
-                                    )
-                                }} />
-                        </Fragment>
-                    ) : (courseInfoSubTypeIndex == 1) ? (
-                        <Fragment>
-                            <FlatList data={courseDetailData.products}
-                                bounces={false}
-                                overScrollMode={'never'}
-                                keyboardShouldPersistTaps={'always'}
-                                numColumns={1}
-                                showsVerticalScrollIndicator={false}
-                                key={'-'}
-                                keyExtractor={(item, index) => `key_${index}`}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <ProductCard data={item} />
-                                    )
-                                }} />
-
-                        </Fragment>
-                    ) : (courseInfoSubTypeIndex == 2) ? (
-                        <Fragment>
-                            <FlatList data={courseDetailData.downloads}
-                                bounces={false}
-                                overScrollMode={'never'}
-                                keyboardShouldPersistTaps={'always'}
-                                numColumns={1}
-                                showsVerticalScrollIndicator={false}
-                                key={'-'}
-                                keyExtractor={(item, index) => `key_${index}`}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <View style={[Styles.marginBottom12, Styles.paddingVertical4, Styles.flexOne]}>
-                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
-                                                <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                    <Icon name={item.is_downloaded ? 'tick-circle' : 'radio-unchecked'}
-                                                        size={CONSTANTS.Width24}
-                                                        color={item.is_downloaded ? COLORS.CARIBBEAN_GREEN : COLORS.BALTIC_SEA}
-                                                        style={[Styles.marginRight8]} />
-
-                                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                                            {item.name}
-                                                        </Text>
-
-                                                        <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
-
-                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
-                                                            {item.duration_in_text}{' read'}
-                                                        </Text>
-                                                    </View>
-                                                </View>
-
-                                                {/* download button */}
-                                                {
-                                                    item.is_downloading == true ? (
-                                                        <View style={[Styles.marginLeft4]}>
-                                                            <ActivityIndicator size={CONSTANTS.Width16}
-                                                                color={COLORS.PRIMARY_COLOR} />
-                                                        </View>
-                                                    ) : (
-                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                            style={[Styles.marginLeft4]}
-                                                            onPress={() => _downloadDocs(index, 2)}>
-                                                            <Icon name={'download'}
-                                                                size={CONSTANTS.Width16}
-                                                                color={COLORS.BALTIC_SEA} />
-                                                        </TouchableOpacity>
-                                                    )
-                                                }
-                                            </View>
-
-                                            <View style={[Styles.paddingRight24, Styles.paddingLeft32]}>
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
-                                                    numberOfLines={2}
-                                                    ellipsizeMode={'tail'}>
-                                                    {item.description}
-                                                </Text>
-                                            </View>
-                                        </View>
-                                    )
-                                }} />
-                        </Fragment>
-                    ) : (
-                        <View>
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _shareCourse()}
-                                style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom8]}>
-                                <Icon name={'share'}
-                                    size={CONSTANTS.Width16}
-                                    color={COLORS.BALTIC_SEA_DARK}
-                                    style={[Styles.marginRight8]} />
-
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                    Share this course
-                                </Text>
-                            </TouchableOpacity>
-                            <Accordion activeSections={activeSection}
-                                sections={SECTION_DATA}
-                                touchableComponent={View}
-                                renderHeader={(section, index, is_active) =>
-                                    // console.log('header render')
-                                    RenderHeader(section, index, is_active, 2)
-                                }
-                                onChange={_updateAccordion}
-                                renderContent={(section, index, is_active) => index == 0 ? (
-                                    <NotesSection />
-                                ) : (
-                                    <AnnouncementsSection />
-                                )} />
-                        </View>
-                    )
-                }
-            </View>
-        )
-    }
-
     // INLINE COMPONENT - Notes section in accordion
     function NotesSection() {
         return (
@@ -808,7 +519,7 @@ export default function CourseDetails(props) {
                         // numberOfLines={4}
                         selectionColor={COLORS.PLATINUM}
                         placeholderTextColor={COLORS.BOULDER}
-                        cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                        cursorColor={COLORS.BLUE_BELL}
                         // onFocus={() => setIsNotesFocused(true)}
                         // onBlur={() => setIsNotesFocused(false)}
                         onSubmitEditing={() => notesRef.current.blur()}
@@ -852,14 +563,14 @@ export default function CourseDetails(props) {
         return (
             <View style={[Styles.paddingVertical16]}>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                    {courseDetailData.announcement}
+                    {courseDetailData.announcement != null ? courseDetailData.announcement : 'No announcements as of now'}
                 </Text>
             </View>
         )
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, (pageLoading) ? Styles.backgroundColorWhite : Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, (screenLoading) ? Styles.backgroundColorWhite : Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -867,7 +578,7 @@ export default function CourseDetails(props) {
                 hidden={fullScreenEnabled} />
 
             {
-                (pageLoading) ?
+                (screenLoading) ?
                     // page loader
                     <ActivityIndicators />
                     :
@@ -876,7 +587,7 @@ export default function CourseDetails(props) {
                             isAndroid.current ? !fullScreenEnabled &&
                                 <>
                                     {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-                                    <CustomNavigation title={'Course details'} />
+                                    <CustomNavigation title={''} />
                                 </>
                                 :
                                 <>
@@ -915,12 +626,12 @@ export default function CourseDetails(props) {
                                                 {courseDetailData.description}
                                             </Text>
 
-                                            <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16]}>
+                                            <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16, { marginBottom: 16}]}>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
                                                     Course progress
                                                 </Text>
 
-                                                <View style={[Styles.marginTop20, Styles.marginBottom5]}>
+                                                <View style={[Styles.marginTop20, Styles.marginBottom8]}>
                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
                                                         {courseDetailData.progress.percentage}<Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}> completed</Text>
                                                     </Text>
@@ -931,20 +642,24 @@ export default function CourseDetails(props) {
                                                     selectedColor={COLORS.LOGO_RED}
                                                     unSelectedColor={COLORS.PASTEL_PINK} />
 
-                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                                                    <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
-                                                        rotation={0}
-                                                        size={12}
-                                                        width={3}
-                                                        fill={((courseDetailData.progress.total_modules - courseDetailData.progress.remaining_modules) / courseDetailData.progress.total_modules) * 100}
-                                                        tintColor={COLORS.WHITE}
-                                                        duration={1000}
-                                                        backgroundColor={COLORS.RHINO}
-                                                        style={Styles.marginRight8} />
-                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                                        {courseDetailData.progress.remaining_modules} {(courseDetailData.progress.remaining_modules == 1) ? 'module' : 'modules'} remaining
-                                                    </Text>
-                                                </View>
+                                                {/* show remaining module count  */}
+                                                {
+                                                    courseDetailData.progress.remaining_modules != 0 &&
+                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                                                            <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
+                                                                rotation={0}
+                                                                size={12}
+                                                                width={3}
+                                                                fill={((courseDetailData.progress.total_modules - courseDetailData.progress.remaining_modules) / courseDetailData.progress.total_modules) * 100}
+                                                                tintColor={COLORS.WHITE}
+                                                                duration={1000}
+                                                                backgroundColor={COLORS.RHINO}
+                                                                style={Styles.marginRight8} />
+                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
+                                                                {courseDetailData.progress.remaining_modules} {(courseDetailData.progress.remaining_modules == 1) ? 'module' : 'modules'} remaining
+                                                            </Text>
+                                                        </View>
+                                                }
                                             </View>
                                         </View>
                                     )
@@ -961,16 +676,16 @@ export default function CourseDetails(props) {
                                         )
                                     }
 
-                                    <CustomVideoPlayer video={courseDetailData.modules[0].resource_url}
+                                    <CustomVideoPlayer video={modules[moduleIndex].resource_url}
                                         videoPlayerRef={videoPlayerRef}
                                         isPaused={isPaused}
                                         fullScreenEnabled={fullScreenEnabled}
-                                        onPause={() => { _handleVideoProgress(false, courseDetailData.modules[0].resource_id) }}
-                                        onProgress={(timer) => { videoTimerRef.current = timer.currentTime }}
+                                        onPause={() => { _handleVideoProgress(false) }}
+                                        onProgress={(timer) => {
+                                            videoTimerRef.current = timer.currentTime;
+                                        }}
                                         onEnd={() => {
-                                            videoPlayerRef.current.seekTo(0);
-                                            _handleVideoProgress(true, courseDetailData.modules[0].resource_id)
-                                            setIsPaused(true);
+                                            _handleVideoProgress(true)
                                         }}
                                         onFullScreen={(status) => {
                                             setFullScreenEnabled(status);
@@ -979,13 +694,10 @@ export default function CourseDetails(props) {
 
                                     {
                                         !fullScreenEnabled && (
-                                            <Accordion
-                                                activeSections={showCourseInfo}
+                                            <Accordion activeSections={showCourseInfo}
                                                 sections={[`Course information's`]}
                                                 touchableComponent={View}
-                                                renderHeader={(section, index, is_active) =>
-                                                    RenderHeader(section, index, is_active, 1)
-                                                }
+                                                renderHeader={(section, index, is_active) => RenderHeader(section, index, is_active, 1)}
                                                 onChange={_handleCourseInfo}
                                                 renderContent={(section, index, is_active) => (
                                                     <View style={[Styles.backgroundColorRoseWhite, Styles.borderBottomRightRadius8, Styles.borderBottomLeftRadius8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
@@ -1017,9 +729,7 @@ export default function CourseDetails(props) {
                                                                     {courseDetailData.course_information.language}
                                                                 </Text>
                                                             </View>
-
                                                         </View>
-
                                                     </View>
                                                 )} />
                                         )
@@ -1041,7 +751,7 @@ export default function CourseDetails(props) {
                                         </View>
 
                                         {
-                                            (courseInfoSubTypeIndex == 0) ? (
+                                            (courseInfoSubTypeIndex == 0) ? (           // modules tab
                                                 <Fragment>
                                                     <View style={[Styles.marginBottom16]}>
                                                         <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>
@@ -1049,7 +759,7 @@ export default function CourseDetails(props) {
                                                         </Text>
                                                     </View>
 
-                                                    <FlatList data={courseDetailData.modules}
+                                                    <FlatList data={modules}
                                                         bounces={false}
                                                         overScrollMode={'never'}
                                                         keyboardShouldPersistTaps={'always'}
@@ -1058,25 +768,28 @@ export default function CourseDetails(props) {
                                                         key={'_'}
                                                         keyExtractor={(item, index) => `key_${index}`}
                                                         ListFooterComponent={() => (
-                                                            <PrimaryButton type={1}
-                                                                label={'Resume course'}
-                                                                loading={false}
-                                                                onPress={() => {
-                                                                    setIsPaused(false);
-                                                                    _scrollToVideoPlayer();
-                                                                }} />
+                                                            courseDetailData.progress.remaining_modules != 0 && (
+                                                                <PrimaryButton type={1}
+                                                                    label={'Resume course'}
+                                                                    loading={false}
+                                                                    onPress={() => {
+                                                                        setIsPaused(false);
+                                                                        _scrollToVideoPlayer();
+                                                                    }} />
+                                                            )
                                                         )}
                                                         renderItem={({ item, index }) => {
-                                                            let is_watching = index == videoIdRef.current;
                                                             return (
                                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                    onPress={() => _handleVideo(index)}
-                                                                    style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}>
+                                                                    style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
+                                                                    onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : null}>
                                                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                                                         <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                                            <Icon name={item.progress_in_seconds == 0 ? 'play-circle' : (item.is_watched == true ? 'tick-circle' : 'pause-circle')}
-                                                                                size={CONSTANTS.Width24}
-                                                                                color={item.progress_in_seconds == 0 ? COLORS.LOGO_RED : (item.is_watched == true ? COLORS.CARIBBEAN_GREEN : 'orange')}
+
+                                                                            {/* TODO:- icons for docs is pending */}
+                                                                            <Icon name= {(index == moduleIndex && courseDetailData.progress.remaining_modules != 0) ? 'pause-circle' : (item.is_watched == true ? 'tick-circle' : 'play-circle')}
+                                                                                size= {CONSTANTS.Width24}
+                                                                                color= {(index == moduleIndex && courseDetailData.progress.remaining_modules != 0) ? 'orange' : (item.is_watched == true ? COLORS.CARIBBEAN_GREEN : COLORS.LOGO_RED)}
                                                                                 style={[Styles.marginRight8]} />
 
                                                                             <View style={[Styles.row, Styles.alignItemsCenter]}>
@@ -1087,16 +800,15 @@ export default function CourseDetails(props) {
                                                                                 <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
 
                                                                                 <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
-                                                                                    {item.resource_type && 'Video '}{item.duration_in_text}{item.type && ' read'}
+                                                                                    {item.resource_type == 'VIDEO' && 'Video '}{item.duration_in_text}{item.resource_type == 'DOC' && ' read'}
                                                                                 </Text>
                                                                             </View>
                                                                         </View>
 
                                                                         {/* download button */}
                                                                         {
-                                                                            // TODO::=>  need to add type
-                                                                            (true) ? (
-                                                                                item.is_downloading == true ? (
+                                                                            (item.resource_type == 'DOC') ? (
+                                                                                modulesLoaders[index] == true ? (
                                                                                     <View style={[Styles.marginLeft4]}>
                                                                                         <ActivityIndicator size={CONSTANTS.Width16}
                                                                                             color={COLORS.PRIMARY_COLOR} />
@@ -1127,7 +839,7 @@ export default function CourseDetails(props) {
                                                             )
                                                         }} />
                                                 </Fragment>
-                                            ) : (courseInfoSubTypeIndex == 1) ? (
+                                            ) : (courseInfoSubTypeIndex == 1) ? (       // products tab
                                                 <Fragment>
                                                     <FlatList data={courseDetailData.products}
                                                         bounces={false}
@@ -1137,6 +849,7 @@ export default function CourseDetails(props) {
                                                         showsVerticalScrollIndicator={false}
                                                         key={'-'}
                                                         keyExtractor={(item, index) => `key_${index}`}
+                                                        ListEmptyComponent={() => <EmptyList />}
                                                         renderItem={({ item, index }) => {
                                                             return (
                                                                 <ProductCard data={item} />
@@ -1144,7 +857,7 @@ export default function CourseDetails(props) {
                                                         }} />
 
                                                 </Fragment>
-                                            ) : (courseInfoSubTypeIndex == 2) ? (
+                                            ) : (courseInfoSubTypeIndex == 2) ? (       // downloads tab
                                                 <Fragment>
                                                     <FlatList data={courseDetailData.downloads}
                                                         bounces={false}
@@ -1154,6 +867,7 @@ export default function CourseDetails(props) {
                                                         showsVerticalScrollIndicator={false}
                                                         key={'-'}
                                                         keyExtractor={(item, index) => `key_${index}`}
+                                                        ListEmptyComponent={() => <EmptyList />}
                                                         renderItem={({ item, index }) => {
                                                             return (
                                                                 <View style={[Styles.marginBottom12, Styles.paddingVertical4, Styles.flexOne]}>
@@ -1179,7 +893,7 @@ export default function CourseDetails(props) {
 
                                                                         {/* download button */}
                                                                         {
-                                                                            item.is_downloading == true ? (
+                                                                            downloadsLoaders[index] == true ? (
                                                                                 <View style={[Styles.marginLeft4]}>
                                                                                     <ActivityIndicator size={CONSTANTS.Width16}
                                                                                         color={COLORS.PRIMARY_COLOR} />
@@ -1207,7 +921,7 @@ export default function CourseDetails(props) {
                                                             )
                                                         }} />
                                                 </Fragment>
-                                            ) : (
+                                            ) : (                                       // more tab
                                                 <View>
                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                         onPress={() => _shareCourse()}
@@ -1241,7 +955,7 @@ export default function CourseDetails(props) {
                                                                         // numberOfLines={4}
                                                                         selectionColor={COLORS.PLATINUM}
                                                                         placeholderTextColor={COLORS.BOULDER}
-                                                                        cursorColor={COLORS.DARK_JUNGLE_GREEN}
+                                                                        cursorColor={COLORS.BLUE_BELL}
                                                                         // onFocus={() => setIsNotesFocused(true)}
                                                                         // onBlur={() => setIsNotesFocused(false)}
                                                                         onSubmitEditing={() => notesRef.current.blur()}

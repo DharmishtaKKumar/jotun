@@ -103,11 +103,6 @@ export default function MyPoints() {
                 {/* my points  data */}
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, { marginTop: -32 }]}>
 
-                    {/* title */}
-                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.marginBottom24, Styles.marginTop2]}>
-                        Rewards
-                    </Text>
-
                     <ImageBackground source={require('../../../Assets/images/profile-bg.png')}
                         // resizeMode="contain"
                         style={[Styles.width328, Styles.paddingHorizontal24, Styles.paddingVertical16]}

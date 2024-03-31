@@ -3,7 +3,7 @@
  * Description:login screen
  * Author URI : https://evoqins.com
  * Integrations:@react-navigation/native,react-native-encrypted-storage,react-native-splash-screen,
- *              react-native-safe-area-context,react-native-toast-message,@react-native-community/netinfo
+ *              react-native-safe-area-context,react-native-toast-message,@react-native-community/netinfo, react-native-config
  * Version:1.1
  */
 
@@ -15,7 +15,7 @@ import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
 import NetInfo from '@react-native-community/netinfo';
-
+import Config from 'react-native-config';
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -23,10 +23,9 @@ import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
 import { PhoneInput, PasswordInput } from "../../Components/FormElements";
-import { AuthContext } from "../../../Navigator/route";
+import { AuthContext } from "../../../Navigator/router";
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
-
 
 export default function Login() {
 
@@ -69,7 +68,7 @@ export default function Login() {
      // Callback  - check_network_status
      useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            console.log('state of internet :::=>',state.isInternetReachable);
+            // console.log('state of internet :::=>',state.isInternetReachable);
             if (!state.isInternetReachable) {
                 navigation.navigate('connectivity-error');
             }
@@ -156,17 +155,17 @@ export default function Login() {
         let get = false;
         let api = "auth/login";
         let params = {
-            country_code: "+91",
+            country_code: Config.COUNTRY_CODE,
             mobile: phone,
             password: password
         };
         try {
             let response = await Service(get, api, params);
-            console.log('user login response :=>', response);
+            console.log('user login response :=>', params, response);
             if (response.status_code == 200) {
                 let access_token = response.data.access_token;
                 Store.dispatch({ type: 'SIGN_IN', payload: access_token });
-                await EncryptedStorage.setItem('@REFRESH_TOKEN',access_token);
+                await EncryptedStorage.setItem('@ACCESS_TOKEN',access_token);
                 signIn();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

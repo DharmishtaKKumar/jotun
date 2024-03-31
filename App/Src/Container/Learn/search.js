@@ -3,27 +3,21 @@
  * File : search.js
  * Description: search screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native,react-native-encrypted-storage,react-native-safe-area-context
+ * Integrations: @react-navigation/native, react-native-safe-area-context
  * Version:1.1
  */
 
 import React, { Fragment, useEffect, useState, useRef } from "react";
 import { View, Text, StatusBar, ScrollView, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import EncryptedStorage from 'react-native-encrypted-storage';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { SearchInput } from "../../Components/FormElements";
-import { Chip, CustomNavigation } from "../../Components/Other";
-
-// popular search data
-const POPULAR_SEARCH_DATA = ['Sales', 'Skill development', 'Marketing', 'Sales and marketing', 'Limited time offer', 'Top selling', 'Marketing strategy'];
-
-// recent search data
-const RECENT_SEARCH_DATA = ['Sales and marketing', 'Market research', 'Marketing analytics', 'Marketing analytics foundation'];
+import { ActivityIndicators, Chip, CustomNavigation } from "../../Components/Other";
+import { Service } from "../../../Service";
 
 export default function Search() {
 
@@ -33,29 +27,23 @@ export default function Search() {
     // navigation declaration
     const navigation = useNavigation();
 
-    // get initial recent search data 
-    useEffect(() => {
-        _getRecentSearchData();
-    }, []);
-
-    // get initial recent search data 
-    useEffect(() => {
-        _getRecentSearchData();
-    }, [searchActive]);
-
     // useState variables
+    const [screenLoading, setScreenLoading] = useState(true);
+    const [searchLoading, setSearchLoading] = useState(false);
+    const [popularSearches, setPopularSearches] = useState([]);
+    const [recentSearches, setRecentSearches] = useState([]);
+    const [searchResult, setSearchResult] = useState([]);
     const [searchValue, setSearchValue] = useState('');
     const [searchActive, setSearchActive] = useState(false);
-    const [recentSearchData, setRecentSearchData] = useState([]);
     const [focusId, setFocusId] = useState('');
 
-    // Function - get recent search data
-    async function _getRecentSearchData() {
-        var recent_search_data = await EncryptedStorage.getItem('@RECENT_SEARCH');
-        if (recent_search_data != null) {
-            setRecentSearchData(JSON.parse(recent_search_data));
-        }
-    }
+    // get initial recent search data 
+    useEffect(() => {
+        const subscribe = navigation.addListener('focus', () => {
+            _getSearchHistory();
+        });
+        return subscribe;
+    }, [navigation]);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -67,35 +55,104 @@ export default function Search() {
         setFocusId(data);
     };
 
-    // Function - handle search
-    async function _handleSearch() {
-        setSearchActive(!searchActive);
-        var new_data = recentSearchData;
-        if (searchActive) {
-            new_data.push(searchValue);
-            await EncryptedStorage.setItem('@RECENT_SEARCH', JSON.stringify(new_data));
+    // Function - handle clear all recent search 
+    async function _handleClearAll() {
+        //
+    }
+
+    // Function - handling on press of search link
+    function _handleLink(obj) {
+
+        // resource_type_id: 2 => course
+        // resource_type_id: 3 => quiz
+        // resource_type_id: 4 => video
+
+        if (obj != null) {
+            navigation.pop();
+            if (obj.resource_type_id == 2) {
+                navigation.navigate('course-details', { id: obj.resource_id });
+            } else if (obj.resource_type_id == 3) {
+                navigation.navigate('quiz-summary', { id: obj.resource_id });
+            } else if (obj.resource_type_id == 4) {
+                navigation.navigate('flash-video', { id: obj.resource_id });
+            }
+            
+            _addSearchedResource(obj);
         }
     }
 
-    // Function - handle popular search
-    function _handlePopularSearch(data) {
-        setSearchValue(data);
+    // Function - clearing search states
+    const _clearSearch = () => {
+        setSearchActive(false);
+        setSearchResult([]);
+        setSearchValue('');
     }
 
-    // Function - handle clear all recent search 
-    async function _handleClearAll() {
-        setRecentSearchData([]);
-        var new_data = await EncryptedStorage.removeItem('@RECENT_SEARCH');
-        _getRecentSearchData();
+    // API - handle search
+    async function _handleSearch() {
+        if (searchActive) {
+            _clearSearch();
+        } else {
+            let get = false;
+            let api = 'training/search';
+            let params = {
+                query: searchValue
+            };
+
+            try {
+                setSearchLoading(true);
+                let response = await Service(get, api, params);
+                console.log(api, 'response |', { params }, JSON.stringify(response));
+                if (response.status_code == 200) {
+                    setSearchActive(true);
+                    setSearchResult(response.data);
+                }
+                setSearchLoading(false);
+            } catch (error) {
+                console.log(api, 'catch error |', error);
+            }
+        }
+    }
+    
+    // API - add searched resource to search history list
+    const _addSearchedResource = async (obj) => {
+        let get = false;
+        let api = 'training/searched-resource';
+        let params = {
+            resource_type_id: obj.resource_type_id,
+            resource_id: obj.resource_id
+        }
+        
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', { params }, JSON.stringify(response));
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
     }
 
-    // Function - handle recent search
-    function _handleRecentSearch() {
+    // API - get recent search history and popular searches
+    const _getSearchHistory = async () => {
+        let get = true;
+        let api = 'training/list-search-history';
+        let params = null;
 
+        try {
+            setScreenLoading(true);
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', JSON.stringify(response));
+            if (response.status_code == 200) {
+                setPopularSearches(response.data.tending_search);
+                setRecentSearches(response.data.search_history);
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue,{ paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -121,55 +178,75 @@ export default function Search() {
                             placeholder={'Search for courses, mcq quiz'}
                             value={searchValue}
                             focusId={focusId}
+                            loading={searchLoading}
                             active={searchActive}
                             autoFocus={true}
+                            editable={!searchLoading}                   // disabling editing while searching
                             onFocus={() => _onFocusAnimation('search')}
                             onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={_handleSearch}
+                            onSubmitEditing={(is_search) => {
+                                if (searchValue.length > 0 && !searchActive) {
+                                    _handleSearch();
+                                } else if (is_search) {
+                                    _clearSearch();
+                                }
+                            }}
                             onChangeText={value => {
                                 setSearchValue(value);
+                                if (value.length == 0) {
+                                    _clearSearch();
+                                }
                             }} />
                     </View>
 
                     <View style={[Styles.height64]} />
                 </View>
-
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingVertical24, Styles.paddingHorizontal16, Styles.marginTopMinus32]}>
 
-                    {/* popular searches */}
                     {
-                        (!searchActive) ?
-                            <Fragment>
-                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                    Popular searches
-                                </Text>
+                        screenLoading == true ? (
+                            <ActivityIndicators />
+                        ) : (
+                            (searchValue.length == 0) ? (
+                                <Fragment>
 
-                                {/* popular search list */}
-                                <View style={[Styles.row, Styles.flexWrap, Styles.paddingTop16]}>
+                                    {/* popular search list */}
                                     {
-                                        POPULAR_SEARCH_DATA.map((item, index) => {
-                                            return (
-                                                <View style={[Styles.marginBottom8]}
-                                                    key={index}>
-                                                    <Chip type={2}
-                                                        item={item}
-                                                        icon={'search-normal'}
-                                                        onPress={() => _handlePopularSearch(item)} />
+                                        popularSearches.length > 0 && (
+                                            <Fragment>
+                                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                                    Popular searches
+                                                </Text>
+
+                                                <View style={[Styles.row, Styles.flexWrap, Styles.paddingTop16]}>
+                                                    {
+                                                        popularSearches.map((item, index) => {
+                                                            return (
+                                                                <View style={[Styles.marginBottom8]}
+                                                                    key={index}>
+                                                                    <Chip type={2}
+                                                                        item={item.name}
+                                                                        icon={'search-normal'}
+                                                                        onPress={() => setSearchValue(item.name)} />
+                                                                </View>
+                                                            )
+                                                        })
+                                                    }
                                                 </View>
-                                            )
-                                        })
+                                            </Fragment>
+                                        )
                                     }
-                                </View>
-                                <View>
+
+                                    {/* recent searches */}
                                     {
-                                        (recentSearchData.length > 0) &&
+                                        (recentSearches.length > 0) &&
                                         <View>
                                             <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop16, Styles.marginBottom8]}>
                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
                                                     Recent searches
                                                 </Text>
                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={_handleClearAll}>
+                                                    onPress={() => _handleClearAll()}>
                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLogoRed]}>
                                                         Clear all
                                                     </Text>
@@ -177,13 +254,14 @@ export default function Search() {
                                             </View>
 
                                             {
-                                                recentSearchData.map((item) => {
+                                                recentSearches.map((item, index) => {
                                                     return (
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                            style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingTop16]}
-                                                            onPress={_handleRecentSearch}>
+                                                            key={index}
+                                                            style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart, Styles.paddingTop16]}
+                                                            onPress={() => _handleLink(item)}>
                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                                {item}
+                                                                {item.name}
                                                             </Text>
                                                             <Icon name={'link'}
                                                                 size={CONSTANTS.Width16}
@@ -194,38 +272,48 @@ export default function Search() {
                                             }
                                         </View>
                                     }
-                                </View>
-                            </Fragment>
-                            :
-                            <Fragment>
-                                {/* Search results*/}
-                                <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexEnd, Styles.marginBottom8]}>
-                                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                        Search results
-                                    </Text>
-                                </View>
+                                </Fragment>
+                            ) : (
+                                <Fragment>
+                                    {/* Search results*/}
+                                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexEnd, Styles.marginBottom8]}>
+                                        <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                            Search results
+                                        </Text>
+                                    </View>
 
-                                {/* recent search list */}
-                                {
-                                    RECENT_SEARCH_DATA.map((item) => {
-                                        return (
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexEnd, Styles.paddingTop16]}
-                                                onPress={_handleRecentSearch}>
+                                    {/* recent search list */}
+                                    {
+                                        searchResult.length > 0 ? (
+                                            searchResult.map((item, index) => {
+                                                return (
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        key={index}
+                                                        style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart, Styles.paddingTop16]}
+                                                        onPress={() => _handleLink(item)}>
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                                            {item.resource_name}
+                                                        </Text>
+                                                        <Icon name={'link'}
+                                                            size={CONSTANTS.Width16}
+                                                            color={COLORS.DARK_JUNGLE_GREEN} />
+                                                    </TouchableOpacity>
+                                                )
+                                            })
+                                        ) : searchActive && (
+                                            <View style={[Styles.marginVertical16]}>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                    {item}
+                                                    No Data Found...
                                                 </Text>
-                                                <Icon name={'link'}
-                                                    size={CONSTANTS.Width16}
-                                                    color={COLORS.DARK_JUNGLE_GREEN} />
-                                            </TouchableOpacity>
+                                            </View>
                                         )
-                                    })
-                                }
-                            </Fragment>
+                                    }
+                                </Fragment>
+                            )
+                        )
                     }
                 </View>
             </ScrollView>
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }
