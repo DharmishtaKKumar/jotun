@@ -419,9 +419,9 @@ export default function CourseDetails(props) {
                     }
                     setModules(modules_list);
 
-                    let selected_course_data = courseDetailData;
+                    let selected_course_data = {...courseDetailData};
                     selected_course_data.progress = response.data.progress;
-                    setCourseDetailData(selected_course_data);
+                    setCourseDetailData({...selected_course_data});
                 }
             }
         } catch (error) {
@@ -626,12 +626,12 @@ export default function CourseDetails(props) {
                                                 {courseDetailData.description}
                                             </Text>
 
-                                            <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16]}>
+                                            <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16, { marginBottom: 16}]}>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
                                                     Course progress
                                                 </Text>
 
-                                                <View style={[Styles.marginTop20, Styles.marginBottom5]}>
+                                                <View style={[Styles.marginTop20, Styles.marginBottom8]}>
                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
                                                         {courseDetailData.progress.percentage}<Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}> completed</Text>
                                                     </Text>
@@ -781,8 +781,8 @@ export default function CourseDetails(props) {
                                                         renderItem={({ item, index }) => {
                                                             return (
                                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                    onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : null}
-                                                                    style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}>
+                                                                    style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
+                                                                    onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : null}>
                                                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                                                         <View style={[Styles.row, Styles.alignItemsCenter]}>
 
