@@ -315,7 +315,7 @@ export default function Learn(props) {
         try {
             setScreenLoading(true);
             let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response));
+            console.log(api, 'response training videos |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setVideosData(response.data);
             }

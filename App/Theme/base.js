@@ -711,6 +711,11 @@ export default StyleSheet.create({
 	backgroundColorToastRed: {
 		backgroundColor: COLOURS.TOAST_RED
 	},
+	backgroundColorCaribbeanGreen: {
+		backgroundColor: COLOURS.CARIBBEAN_GREEN
+	},
+
+
 	//margin 
 	margin2: {
 		margin: CONSTANTS.Width2

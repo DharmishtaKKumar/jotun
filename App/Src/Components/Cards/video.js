@@ -21,6 +21,7 @@ function VideoCard(props) {
     const [type, setType] = useState(props.type);
 
     useEffect(() => {
+        console.log('video data ::=>', props.data);
         setData(props.data);
     }, [props.data]);
 

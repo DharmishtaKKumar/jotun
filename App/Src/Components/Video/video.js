@@ -40,6 +40,7 @@ export default function CustomVideoPlayer(props) {
         ]}>
             {
                 isAndroid.current ? (
+                    
                     <VideoPlayer source={{ uri: convertToProxyURL(props.video) }}
                         poster={props.poster}
                         ref={props.videoPlayerRef}

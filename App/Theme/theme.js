@@ -698,11 +698,14 @@ export default StyleSheet.create({
 	backgroundColorWhiteRock: {
 		...BASE.backgroundColorWhiteRock
 	},
-	backgroundColorToastGreen:{
+	backgroundColorToastGreen: {
 		...BASE.backgroundColorToastGreen
 	},
-	backgroundColorToastRed:{
+	backgroundColorToastRed: {
 		...BASE.backgroundColorToastRed
+	},
+	backgroundColorCaribbeanGreen: {
+		...BASE.backgroundColorCaribbeanGreen
 	},
 
 	//margin
@@ -2008,7 +2011,7 @@ export default StyleSheet.create({
 	height158: {
 		...BASE.height158
 	},
-	height159:{
+	height159: {
 		...BASE.height159
 	},
 	height171: {
@@ -2167,7 +2170,7 @@ export default StyleSheet.create({
 	paddingHorizontal20: {
 		...BASE.paddingHorizontal20
 	},
-	paddingHorizontal21:{
+	paddingHorizontal21: {
 		...BASE.paddingHorizontal21
 	},
 	paddingHorizontal24: {
