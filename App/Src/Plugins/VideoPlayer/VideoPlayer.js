@@ -1,126 +1,108 @@
 import React, { Component, createRef } from 'react';
 import Video from 'react-native-video';
-import {
-  TouchableWithoutFeedback,
-  TouchableHighlight,
-  ImageBackground,
-  PanResponder,
-  StyleSheet,
-  Animated,
-  SafeAreaView,
-  Easing,
-  Image,
-  View,
-  Text,
-  Dimensions,
-  TouchableOpacity
-} from 'react-native';
+import { TouchableWithoutFeedback, TouchableHighlight, ImageBackground, PanResponder, StyleSheet, Animated, SafeAreaView, Easing, Image, View, Text, Dimensions, TouchableOpacity } from 'react-native';
 import padStart from 'lodash/padStart';
 import { CONSTANTS } from '../../../Theme';
 
 export default class VideoPlayer extends Component {
 
 
-  static defaultProps = {
-    toggleResizeModeOnFullscreen: true,
-    controlAnimationTiming: 500,
-    doubleTapTime: 130,
-    playInBackground: false,
-    playWhenInactive: false,
-    resizeMode: 'contain',
-    isFullscreen: false,
-    showOnStart: true,
-    paused: false,
-    repeat: false,
-    muted: false,
-    volume: 1,
-    title: '',
-    rate: 1,
-  };
+	static defaultProps = {
+		toggleResizeModeOnFullscreen: true,
+		controlAnimationTiming: 500,
+		doubleTapTime: 130,
+		playInBackground: false,
+		playWhenInactive: false,
+		resizeMode: 'contain',
+		isFullscreen: false,
+		showOnStart: true,
+		paused: false,
+		repeat: false,
+		muted: false,
+		volume: 1,
+		title: '',
+		rate: 1,
+  	};
 
-  constructor(props) {
-    super(props);
+  	constructor(props) {
+		super(props);
+		this.progress = createRef();
 
+		/**
+		 * All of our values that are updated by the
+		 * methods and listeners in this class
+		 * 
+		 */
+		this.state = {
+			// Video
+			resizeMode: this.props.resizeMode,
+			paused: this.props.paused,
+			muted: this.props.muted,
+			volume: this.props.volume,
+			rate: this.props.rate,
+			// Controls
 
+			isFullscreen:
+				this.props.isFullScreen || this.props.resizeMode === 'cover' || false,
+			showTimeRemaining: true,
+			volumeTrackWidth: 0,
+			volumeFillWidth: 0,
+			seekerFillWidth: this.props.fillWidth,
+			showControls: this.props.showOnStart,
+			volumePosition: 0,
+			seekerPosition: 0,
+			volumeOffset: 0,
+			seekerOffset: 0,
+			seeking: false,
+			originallyPaused: false,
+			scrubbing: false,
+			loading: false,
+			currentTime: 0,
+			error: false,
+			duration: 0,
+		};
 
+		/**
+		 * Any options that can be set at init.
+		 */
+		this.opts = {
+			playWhenInactive: this.props.playWhenInactive,
+			playInBackground: this.props.playInBackground,
+			repeat: this.props.repeat,
+			title: this.props.title,
+		};
 
+		/**
+		 * Our app listeners and associated methods
+		 */
+		this.events = {
+			onError: this.props.onError || this._onError.bind(this),
+			onBack: this.props.onBack || this._onBack.bind(this),
+			onEnd: this.props.onEnd || this._onEnd.bind(this),
+			onScreenTouch: this._onScreenTouch.bind(this),
+			onEnterFullscreen: this.props.onEnterFullscreen,
+			onExitFullscreen: this.props.onExitFullscreen,
+			onShowControls: this.props.onShowControls,
+			onHideControls: this.props.onHideControls,
+			onLoadStart: this._onLoadStart.bind(this),
+			onProgress: this._onProgress.bind(this),
+			onSeek: this._onSeek.bind(this),
+			onLoad: this._onLoad.bind(this),
+			onPause: this.props.onPause,
+			onPlay: this.props.onPlay,
+			updateSeek: this._onSeek.bind(this),
+		};
 
-
-    this.progress = createRef();
-
-    /**
-     * All of our values that are updated by the
-     * methods and listeners in this class
-     * 
-     */
-    this.state = {
-      // Video
-      resizeMode: this.props.resizeMode,
-      paused: this.props.paused,
-      muted: this.props.muted,
-      volume: this.props.volume,
-      rate: this.props.rate,
-      // Controls
-
-      isFullscreen:
-        this.props.isFullScreen || this.props.resizeMode === 'cover' || false,
-      showTimeRemaining: true,
-      volumeTrackWidth: 0,
-      volumeFillWidth: 0,
-      seekerFillWidth: this.props.fillWidth,
-      showControls: this.props.showOnStart,
-      volumePosition: 0,
-      seekerPosition: 0,
-      volumeOffset: 0,
-      seekerOffset: 0,
-      seeking: false,
-      originallyPaused: false,
-      scrubbing: false,
-      loading: false,
-      currentTime: 0,
-      error: false,
-      duration: 0,
-    };
-
-    /**
-     * Any options that can be set at init.
-     */
-    this.opts = {
-      playWhenInactive: this.props.playWhenInactive,
-      playInBackground: this.props.playInBackground,
-      repeat: this.props.repeat,
-      title: this.props.title,
-    };
-
-    /**
-     * Our app listeners and associated methods
-     */
-    this.events = {
-      onError: this.props.onError || this._onError.bind(this),
-      onBack: this.props.onBack || this._onBack.bind(this),
-      onEnd: this.props.onEnd || this._onEnd.bind(this),
-      onScreenTouch: this._onScreenTouch.bind(this),
-      onEnterFullscreen: this.props.onEnterFullscreen,
-      onExitFullscreen: this.props.onExitFullscreen,
-      onShowControls: this.props.onShowControls,
-      onHideControls: this.props.onHideControls,
-      onLoadStart: this._onLoadStart.bind(this),
-      onProgress: this._onProgress.bind(this),
-      onSeek: this._onSeek.bind(this),
-      onLoad: this._onLoad.bind(this),
-      onPause: this.props.onPause,
-      onPlay: this.props.onPlay,
-    };
-
-    /**
-     * Functions used throughout the application
-     */
-    this.methods = {
-      toggleFullscreen: this._toggleFullscreen.bind(this),
-      togglePlayPause: this._togglePlayPause.bind(this),
-      toggleControls: this._toggleControls.bind(this),
-      toggleTimer: this._toggleTimer.bind(this),
-    };
+		/**
+		 * Functions used throughout the application
+		 */
+		this.methods = {
+			toggleFullscreen: this._toggleFullscreen.bind(this),
+			togglePlayPause: this._togglePlayPause.bind(this),
+			toggleControls: this._toggleControls.bind(this),
+			toggleTimer: this._toggleTimer.bind(this),
+			
+		};
 
     /**
      * Player information
@@ -282,8 +264,10 @@ export default class VideoPlayer extends Component {
    * @param {object} data The video meta data
    */
   _onSeek(data = {}) {
+	console.log('tada', this.state)
     let state = this.state;
     if (state.scrubbing) {
+		
       state.scrubbing = false;
       state.currentTime = data.currentTime;
 
@@ -764,7 +748,7 @@ export default class VideoPlayer extends Component {
    * we have to handle possible props changes to state changes
    */
   UNSAFE_componentWillReceiveProps(nextProps) {
-    console.log('UNSAFE_componentWillReceiveProps');
+    // console.log('UNSAFE_componentWillReceiveProps');
     if (this.state.paused !== nextProps.paused) {
       this.setState({
         paused: nextProps.paused,
@@ -782,6 +766,8 @@ export default class VideoPlayer extends Component {
     // update the seeker fill with from props
     if (this.props.fillWidth !== nextProps.fillWidth) {
       this.state.seekerFillWidth = nextProps.fillWidth;
+		this.seekTo(nextProps.seekTo)
+	  console.log('change here@@@',nextProps.fillWidth, nextProps.seekTo);
     }
   }
 

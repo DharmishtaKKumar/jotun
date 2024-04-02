@@ -29,7 +29,7 @@ export default function CustomVideoPlayer(props) {
     const [seekFill, setSeekFill] = useState(1);
 
     useEffect(() => {
-        console.log('video url :;=>', props.video);
+        // console.log('video url :;=>', props.video);
     }, [props.video]);
 
     useEffect(() => {
@@ -61,13 +61,17 @@ export default function CustomVideoPlayer(props) {
                         resizeMode={"contain"}
                         showSeekBar={true}
                         fillWidth={seekFill}
+
+                        seekTo= {props.fillWidth}
                         // endWithThumbnail={true}
                         paused={props.isPaused}
                         style={{ ...StyleSheet.absoluteFill, }}
                         videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
                         onLoad={(duration) => {
                             setDuration(duration.duration);
-                            console.log("width", duration.duration);
+                            // console.log("width", props.videoPlayerRef.current);
+                            // props.updateSeek(24);
+                            
                         }}
                         onEnd={() => props.onEnd()}
                         onPause={() => props.onPause()}
