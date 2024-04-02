@@ -62,7 +62,7 @@ export default class VideoPlayer extends Component {
       showTimeRemaining: true,
       volumeTrackWidth: 0,
       volumeFillWidth: 0,
-      seekerFillWidth: 0,
+      seekerFillWidth: this.props.fillWidth,
       showControls: this.props.showOnStart,
       volumePosition: 0,
       seekerPosition: 0,
@@ -173,6 +173,13 @@ export default class VideoPlayer extends Component {
       this.setState({
         isFullscreen,
       });
+    }
+  };
+
+  componentDidUpdate = prevState => {
+    if (prevState.seekerWidth !== this.player.seekerWidth) {
+      console.log('this.player.seekerWidth new ttt::=>', this.player.seekerWidth);
+      console.log('seeker width change $$$$$$$$$$$$$$$$$$ ');
     }
   };
   /**
@@ -586,6 +593,8 @@ export default class VideoPlayer extends Component {
     let state = this.state;
     position = this.constrainToSeekerMinMax(position);
 
+    console.log('seeker position  ::=>', position);
+
     state.seekerFillWidth = position;
     state.seekerPosition = position;
 
@@ -621,6 +630,8 @@ export default class VideoPlayer extends Component {
    */
   calculateSeekerPosition() {
     const percent = this.state.currentTime / this.state.duration;
+    console.log('seek position ::=>', percent);
+    console.log('this.player.seekerWidth ::=>', this.player.seekerWidth);
     return this.player.seekerWidth * percent;
   }
 
@@ -752,14 +763,12 @@ export default class VideoPlayer extends Component {
    * bar based on the volume property supplied to it.
    */
   componentDidMount() {
-    const position = this.calculateVolumePositionFromVolume();
-    let state = this.state;
-    this.setVolumePosition(position);
-    state.volumeOffset = position;
-    this.mounted = true;
-
-    this.setState(state);
+    const positionSeek = this.calculateSeekerPosition();
+    console.log('positionSeek ::=>',positionSeek);
+    // this.setSeekerPosition(positionSeek);
   }
+
+
 
   /**
    * When the component is about to unmount kill the
