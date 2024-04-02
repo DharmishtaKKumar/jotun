@@ -87,10 +87,11 @@ export default function CourseDetails(props) {
     useEffect(() => {
         _getCourseDetail(props.route.params.id);
         setCourseId(props.route.params.id);
-        // return () => {
-        //     let is_completed = Math.round(modules[moduleIndex].duration_in_seconds) == Math.round(videoTimerRef.current);
-        //     console.log('is_completed |', is_completed);
-        // }
+        return () => {
+            _handleVideoProgress(false);
+            // let is_completed = Math.round(modules[moduleIndex].duration_in_seconds) == Math.round(videoTimerRef.current);
+            // console.log('is_completed |', is_completed);
+        }
     }, []);
 
     useEffect(() => {
@@ -713,6 +714,7 @@ export default function CourseDetails(props) {
                                         isPaused={isPaused}
                                         fullScreenEnabled={fullScreenEnabled}
                                         onPause={() => { _handleVideoProgress(false) }}
+                                        fillWidth={modules[module_ref.current].progress_in_seconds}
                                         onProgress={(timer) => {
                                             videoTimerRef.current = timer.currentTime;
                                         }}

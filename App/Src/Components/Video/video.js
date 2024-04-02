@@ -53,6 +53,7 @@ export default function CustomVideoPlayer(props) {
                         posterResizeMode={"cover"}
                         resizeMode={"contain"}
                         showSeekBar={true}
+                        fillWidth={props.fillWidth}
                         // endWithThumbnail={true}
                         paused={props.isPaused}
                         style={{ ...StyleSheet.absoluteFill, }}
