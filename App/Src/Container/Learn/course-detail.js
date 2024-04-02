@@ -8,7 +8,7 @@
  */
 
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, Dimensions, TextInput, KeyboardAvoidingView, Keyboard } from "react-native";
+import { View, Text, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, TextInput, KeyboardAvoidingView, Keyboard } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -22,7 +22,7 @@ import Toast from 'react-native-toast-message';
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { CustomNavigation, Tab } from "../../Components/Other";
+import { CustomNavigation, Tab, Chip } from "../../Components/Other";
 import { ProgressBar, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
@@ -53,7 +53,7 @@ export default function CourseDetails(props) {
 
     // reference declarations
     const module_ref = useRef(0);
-    const videoPlayerRef = useRef();
+    const videoPlayerRef = useRef(null);
     const isAndroid = useRef(Platform.OS == 'android');
     const circularProgressBarAnimationRef = useRef();
     const scrollRef = useRef();
@@ -63,14 +63,14 @@ export default function CourseDetails(props) {
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
+    const [removeNoteLoading, setRemoveNoteLoading] = useState(false);
     const [isFavourite, setIsFavourite] = useState(false);
     const [fullScreenEnabled, setFullScreenEnabled] = useState(false);
     const [isPaused, setIsPaused] = useState(true);
     const [activeSection, setActiveSection] = useState([]);
     const [showCourseInfo, setShowCourseInfo] = useState([]);
-    const [videoUrl, setVideoUrl] = useState();
-    const [posterUrl, setPosterUrl] = useState('');
     const [courseDetailData, setCourseDetailData] = useState([]);
+    const [noteData, setNoteData] = useState([]);
     const [modules, setModules] = useState([]);
     const [courseId, setCourseId] = useState(props.route.params.id);
     const [courseInfoSubTypeIndex, setCourseInfoSubTypeIndex] = useState(0);
@@ -82,7 +82,6 @@ export default function CourseDetails(props) {
     // notes section useState variables
     const [notesValue, setNotesValue] = useState('');
     const [noteError, setNoteError] = useState('');
-    const [isNotesFocused, setIsNotesFocused] = useState(false);
 
     // initial get data
     useEffect(() => {
@@ -171,8 +170,6 @@ export default function CourseDetails(props) {
     const _handleVideo = (index) => {
         setModuleIndex(index);
         module_ref.current = index;
-        setVideoUrl(modules[index].resource_url);
-        setPosterUrl(modules[index].thumbnail_url);
         // videoPlayerRef.current.seekTo(0);
         _scrollToVideoPlayer();
         setIsPaused(false);
@@ -294,6 +291,7 @@ export default function CourseDetails(props) {
 
     // Function - to seek to the progress
     const _handleSeek = (progress) => {
+        console.log('video progress ::=>', progress);
         if (progress != undefined) {
             videoPlayerRef.current.seekTo(progress);
         }
@@ -339,25 +337,26 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response.data));
+            // console.log(api, 'response |', { params }, JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
                 setCourseDetailData(data);
+                setNoteData(data.notes);
                 if (data.modules.length > 0) {
                     let modules_list = data.modules;
                     setModules(modules_list);
 
                     let module_index = 0;
 
-                    if (data.progress.remaining_modules != 0) {
-                        module_index = modules_list.findIndex((item) => item.resource_type == 'VIDEO' && item.is_watched == false);
-                    }
-                   
+                    // if (data.progress.remaining_modules != 0) {
+                    //     module_index = modules_list.findIndex((item) => item.resource_type == 'VIDEO' && item.is_watched == false);
+                    // }
                     if (module_index != -1) {
                         setModuleIndex(module_index);
                         module_ref.current = module_index;
                         setTimeout(() => {
-                            _handleSeek(data.progress.remaining_modules == 0? 0 : modules_list[module_index].progress_in_seconds);
+                            _handleSeek(modules_list[module_index].progress_in_seconds);
+                            videoPlayerRef?.current?.seekTo(modules_list[module_index].progress_in_seconds);
                         }, 100);
                     }
 
@@ -399,17 +398,27 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', params, JSON.stringify(response));
+            // console.log(api, 'response |', params, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (status == true) {
-                    console.log('module_ref.current :: ',module_ref.current)
+                    console.log('module_ref.current :: ', module_ref.current)
                     // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
                     let modules_list = response.data.modules;
+                    console.log('modules_list ::=>', modules_list);
                     if (modules_list.length - 1 != module_ref.current) {       // play next video if the video is not the last one
                         console.log('module_ref.current before |', module_ref.current);
                         let next_index = module_ref.current;
                         next_index = next_index + 1;
-                        console.log('next_index |', next_index);
+
+                        // for auto play video
+                        modules_list.map((item, index) => {
+                            if (item.resource_type == 'DOC') {
+                                if (next_index == index) {
+                                    next_index = next_index + 1;
+                                }
+                            }
+                        });
+                        console.log('next_index new |', next_index);
                         setModuleIndex(next_index);
                         module_ref.current = next_index;
                         setTimeout(() => {
@@ -419,9 +428,9 @@ export default function CourseDetails(props) {
                     }
                     setModules(modules_list);
 
-                    let selected_course_data = {...courseDetailData};
+                    let selected_course_data = { ...courseDetailData };
                     selected_course_data.progress = response.data.progress;
-                    setCourseDetailData({...selected_course_data});
+                    setCourseDetailData({ ...selected_course_data });
                 }
             }
         } catch (error) {
@@ -464,8 +473,9 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', params, response);
+            // console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
+                _getCourseDetail(props.route.params.id); // for getting course note data
                 Toast.show({ type: 'success', text1: `you'r note save successfully` });
                 setNotesValue('');
             } else {
@@ -475,6 +485,33 @@ export default function CourseDetails(props) {
         } catch (error) {
             console.log(api, 'catch error |', error);
             setApiLoading(false);
+        }
+    }
+
+    // API - remove save note
+    async function _removeSaveNote(index, id) {
+        setRemoveNoteLoading(true);
+        let get = false;
+        let api = "training/course/remove-notes";
+        let params = {
+            enrolled_id: courseDetailData.enrolled_id,
+            note_id: id
+        }
+
+        try {
+            let response = await Service(get, api, params);
+            // console.log(api, 'response |', params, response);
+            if (response.status_code == 200) {
+                let arr = [...noteData];
+                arr.splice(index, 1);
+                setNoteData(arr);
+                Toast.show({ type: 'success', text1: `you'r note remove successfully` });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+            setRemoveNoteLoading(false);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
         }
     }
 
@@ -585,15 +622,9 @@ export default function CourseDetails(props) {
                     <View style={[Styles.flexOne]}>
                         {   // hide the ui above the video player when full screen is enabled
                             isAndroid.current ? !fullScreenEnabled &&
-                                <>
-                                    {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
                                     <CustomNavigation title={''} />
-                                </>
                                 :
-                                <>
-                                    {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
                                     <CustomNavigation title={'Course details'} />
-                                </>
                         }
 
                         <KeyboardAvoidingView behavior={Platform.OS == 'ios' ? 'padding' : null}
@@ -626,7 +657,7 @@ export default function CourseDetails(props) {
                                                 {courseDetailData.description}
                                             </Text>
 
-                                            <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16, { marginBottom: 16}]}>
+                                            <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16, { marginBottom: 16 }]}>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
                                                     Course progress
                                                 </Text>
@@ -645,20 +676,20 @@ export default function CourseDetails(props) {
                                                 {/* show remaining module count  */}
                                                 {
                                                     courseDetailData.progress.remaining_modules != 0 &&
-                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                                                            <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
-                                                                rotation={0}
-                                                                size={12}
-                                                                width={3}
-                                                                fill={((courseDetailData.progress.total_modules - courseDetailData.progress.remaining_modules) / courseDetailData.progress.total_modules) * 100}
-                                                                tintColor={COLORS.WHITE}
-                                                                duration={1000}
-                                                                backgroundColor={COLORS.RHINO}
-                                                                style={Styles.marginRight8} />
-                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                                                {courseDetailData.progress.remaining_modules} {(courseDetailData.progress.remaining_modules == 1) ? 'module' : 'modules'} remaining
-                                                            </Text>
-                                                        </View>
+                                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                                                        <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
+                                                            rotation={0}
+                                                            size={12}
+                                                            width={3}
+                                                            fill={((courseDetailData.progress.total_modules - courseDetailData.progress.remaining_modules) / courseDetailData.progress.total_modules) * 100}
+                                                            tintColor={COLORS.WHITE}
+                                                            duration={1000}
+                                                            backgroundColor={COLORS.RHINO}
+                                                            style={Styles.marginRight8} />
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
+                                                            {courseDetailData.progress.remaining_modules} {(courseDetailData.progress.remaining_modules == 1) ? 'module' : 'modules'} remaining
+                                                        </Text>
+                                                    </View>
                                                 }
                                             </View>
                                         </View>
@@ -676,7 +707,8 @@ export default function CourseDetails(props) {
                                         )
                                     }
 
-                                    <CustomVideoPlayer video={modules[moduleIndex].resource_url}
+                                    <CustomVideoPlayer video={modules[module_ref.current].resource_url}
+                                        poster={modules[module_ref.current].thumbnail_url}
                                         videoPlayerRef={videoPlayerRef}
                                         isPaused={isPaused}
                                         fullScreenEnabled={fullScreenEnabled}
@@ -787,9 +819,9 @@ export default function CourseDetails(props) {
                                                                         <View style={[Styles.row, Styles.alignItemsCenter]}>
 
                                                                             {/* TODO:- icons for docs is pending */}
-                                                                            <Icon name= {(index == moduleIndex && courseDetailData.progress.remaining_modules != 0) ? 'pause-circle' : (item.is_watched == true ? 'tick-circle' : 'play-circle')}
-                                                                                size= {CONSTANTS.Width24}
-                                                                                color= {(index == moduleIndex && courseDetailData.progress.remaining_modules != 0) ? 'orange' : (item.is_watched == true ? COLORS.CARIBBEAN_GREEN : COLORS.LOGO_RED)}
+                                                                            <Icon name={(index == moduleIndex) ? 'pause-circle' : 'play-circle'}
+                                                                                size={CONSTANTS.Width24}
+                                                                                color={(index == moduleIndex && courseDetailData.progress.remaining_modules != 0) ? COLORS.LOGO_YELLOW : (item.is_watched == true ? COLORS.CARIBBEAN_GREEN : COLORS.LOGO_RED)} // define orange in colours 
                                                                                 style={[Styles.marginRight8]} />
 
                                                                             <View style={[Styles.row, Styles.alignItemsCenter]}>
@@ -804,6 +836,7 @@ export default function CourseDetails(props) {
                                                                                 </Text>
                                                                             </View>
                                                                         </View>
+
 
                                                                         {/* download button */}
                                                                         {
@@ -828,7 +861,17 @@ export default function CourseDetails(props) {
                                                                         }
                                                                     </View>
 
-                                                                    <View style={[Styles.paddingRight24, Styles.paddingLeft32]}>
+                                                                    {/* show completed status over here */}
+                                                                    {/* Completed chip */}
+                                                                    {
+                                                                        (item.is_watched == true) &&
+                                                                        <Chip type={3}
+                                                                            item={'Completed'}
+                                                                            chipStyle={[Styles.marginLeft32, Styles.width96, Styles.backgroundColorCaribbeanGreen]}
+                                                                            isDisabled={true} />
+                                                                    }
+
+                                                                    <View style={[Styles.paddingRight24, Styles.paddingLeft32, (item.is_watched == true) && Styles.paddingTop4]}>
                                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
                                                                             numberOfLines={2}
                                                                             ellipsizeMode={'tail'}>
@@ -975,21 +1018,58 @@ export default function CourseDetails(props) {
                                                                     </TouchableOpacity>
                                                                 </View>
                                                                 {/* input error */}
-                                                                {
-                                                                    (noteError) &&
-                                                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                                        {/* danger icon */}
-                                                                        <Icon name={'danger'}
-                                                                            size={CONSTANTS.Width16}
-                                                                            color={COLORS.LOGO_RED} />
+                                                                <View style={[Styles.height16, Styles.marginTop4, Styles.marginBottom4]}>
+                                                                    {
+                                                                        (noteError) &&
+                                                                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                                            {/* danger icon */}
+                                                                            <Icon name={'danger'}
+                                                                                size={CONSTANTS.Width16}
+                                                                                color={COLORS.LOGO_RED} />
 
-                                                                        {/* error message */}
-                                                                        <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
-                                                                            numberOfLines={1}>
-                                                                            {noteError}
-                                                                        </Text>
-                                                                    </View>
-                                                                }
+                                                                            {/* error message */}
+                                                                            <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
+                                                                                numberOfLines={1}>
+                                                                                {noteError}
+                                                                            </Text>
+                                                                        </View>
+                                                                    }
+                                                                </View>
+
+                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                                                    Saved notes
+                                                                </Text>
+                                                                <FlatList data={noteData}
+                                                                    bounces={false}
+                                                                    overScrollMode={'never'}
+                                                                    keyboardShouldPersistTaps={'always'}
+                                                                    showsVerticalScrollIndicator={false}
+                                                                    key={'-'}
+                                                                    keyExtractor={(item, index) => `key_${index}`}
+                                                                    ListEmptyComponent={() => <EmptyList />}
+                                                                    renderItem={({ item, index }) => {
+                                                                        return (
+                                                                            <View style={[Styles.backgroundColorRoseWhite, Styles.borderRadius8, Styles.padding16, Styles.marginTop16]}>
+                                                                                <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, Styles.fontSize12]}>
+                                                                                    {item.note}
+                                                                                </Text>
+                                                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                    style={[Styles.paddingTop16]}
+                                                                                    onPress={() => _removeSaveNote(index, item.note_id)}>
+                                                                                    {
+                                                                                        (removeNoteLoading) ?
+                                                                                            <ActivityIndicators />
+                                                                                            :
+                                                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLogoBlue]}>
+                                                                                                Delete
+                                                                                            </Text>
+                                                                                    }
+
+                                                                                </TouchableOpacity>
+                                                                            </View>
+                                                                        )
+                                                                    }} />
+
                                                             </View>
                                                         ) : (
                                                             <AnnouncementsSection />
