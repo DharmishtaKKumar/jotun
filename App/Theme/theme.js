@@ -516,8 +516,8 @@ export default StyleSheet.create({
 	colorPlatinum: {
 		...BASE.colorPlatinum
 	},
-	colorLogoBlue: {
-		...BASE.colorLogoBlue
+	colorPrimary: {
+		...BASE.colorPrimary
 	},
 	colorGreyGoose: {
 		...BASE.colorGreyGoose
@@ -530,9 +530,6 @@ export default StyleSheet.create({
 	},
 	colorBlackCow: {
 		...BASE.colorBlackCow
-	},
-	colorMidNight: {
-		...BASE.colorMidNight
 	},
 	colorMirage: {
 		...BASE.colorMirage
@@ -575,9 +572,6 @@ export default StyleSheet.create({
 	backgroundColorLogoRed: {
 		...BASE.backgroundColorLogoRed
 	},
-	backgroundColorLogoBlue: {
-		...BASE.backgroundColorLogoBlue
-	},
 	backgroundColorCyanBlue: {
 		...BASE.backgroundColorCyanBlue
 	},
@@ -607,9 +601,6 @@ export default StyleSheet.create({
 	},
 	backgroundColorPalePeach: {
 		...BASE.backgroundColorPalePeach
-	},
-	backgroundColorMidNight: {
-		...BASE.backgroundColorMidNight
 	},
 	backgroundColorDustStorm: {
 		...BASE.backgroundColorDustStorm

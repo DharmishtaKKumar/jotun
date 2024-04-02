@@ -81,7 +81,7 @@ function CustomCalender(props) {
             <View style={[Styles.padding8]}>
                 <Icon name={'arrow'}
                     size={CONSTANTS.Width12}
-                    color={COLORS.LOGO_BLUE}
+                    color={COLORS.PRIMARY_COLOR}
                     style={[type == 1 && Styles.transForm180]} />
             </View>
         )
@@ -123,7 +123,7 @@ function CustomCalender(props) {
                         todayTextStyle={[Styles.notoSansSemiBold, Styles.fontSize22, Styles.colorLogoRed]}
                         customDatesStyles={customDatesStyles}
                         dayShape={'square'}
-                        selectedDayStyle={[Styles.backgroundColorLogoBlue, Styles.borderRadius8]}
+                        selectedDayStyle={[Styles.backgroundColorPrimary, Styles.borderRadius8]}
                         selectedDayTextStyle={[Styles.poppinsMedium, Styles.colorWhite, Styles.fontSize12]}
                         onDateChange={(day) => {
                             if (firstRun.current == false) {
@@ -147,7 +147,7 @@ function CustomCalender(props) {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _onConfirm()}
                                 disabled={dateSelected.length == 0}
-                                style={[Styles.backgroundColorLogoBlue, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8]}>
+                                style={[Styles.backgroundColorPrimary, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8]}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20,Styles.colorWhite]}>
                                     Confirm
                                 </Text>

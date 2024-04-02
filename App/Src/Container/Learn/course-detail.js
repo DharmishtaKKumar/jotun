@@ -53,7 +53,7 @@ export default function CourseDetails(props) {
 
     // reference declarations
     const module_ref = useRef(0);
-    const videoPlayerRef = useRef();
+    const videoPlayerRef = useRef(null);
     const isAndroid = useRef(Platform.OS == 'android');
     const circularProgressBarAnimationRef = useRef();
     const scrollRef = useRef();
@@ -82,7 +82,6 @@ export default function CourseDetails(props) {
     // notes section useState variables
     const [notesValue, setNotesValue] = useState('');
     const [noteError, setNoteError] = useState('');
-    const [isNotesFocused, setIsNotesFocused] = useState(false);
 
     // initial get data
     useEffect(() => {
@@ -338,7 +337,7 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response.data));
+            // console.log(api, 'response |', { params }, JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
                 setCourseDetailData(data);
@@ -352,16 +351,12 @@ export default function CourseDetails(props) {
                     // if (data.progress.remaining_modules != 0) {
                     //     module_index = modules_list.findIndex((item) => item.resource_type == 'VIDEO' && item.is_watched == false);
                     // }
-
-                    console.log('module_index ::=>', module_index);
-
                     if (module_index != -1) {
                         setModuleIndex(module_index);
                         module_ref.current = module_index;
                         setTimeout(() => {
-                            console.log('seek function is working');
                             _handleSeek(modules_list[module_index].progress_in_seconds);
-                            videoPlayerRef.current.seekTo(modules_list[module_index].progress_in_seconds);
+                            videoPlayerRef?.current?.seekTo(modules_list[module_index].progress_in_seconds);
                         }, 100);
                     }
 
@@ -403,7 +398,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', params, JSON.stringify(response));
+            // console.log(api, 'response |', params, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (status == true) {
                     console.log('module_ref.current :: ', module_ref.current)
@@ -478,7 +473,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', params, response);
+            // console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 _getCourseDetail(props.route.params.id); // for getting course note data
                 Toast.show({ type: 'success', text1: `you'r note save successfully` });
@@ -505,7 +500,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', params, response);
+            // console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 let arr = [...noteData];
                 arr.splice(index, 1);
@@ -547,6 +542,58 @@ export default function CourseDetails(props) {
         )
     }, []);
 
+    // INLINE COMPONENT - Notes section in accordion
+    function NotesSection() {
+        return (
+            <View style={[Styles.paddingVertical16]}>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
+                    <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.textAlignVerticalCenter]}
+                        placeholder={'Description of what is done here'}
+                        value={notesValue}
+                        ref={notesRef}
+                        returnKeyType={'done'}
+                        // multiline={true}
+                        // numberOfLines={4}
+                        selectionColor={COLORS.PLATINUM}
+                        placeholderTextColor={COLORS.BOULDER}
+                        cursorColor={COLORS.BLUE_BELL}
+                        // onFocus={() => setIsNotesFocused(true)}
+                        // onBlur={() => setIsNotesFocused(false)}
+                        onSubmitEditing={() => notesRef.current.blur()}
+                        onChangeText={(val) => setNotesValue(val)} />
+
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={() => _handleSaveNote()}>
+                        {
+                            (apiLoading) ?
+                                <ActivityIndicators />
+                                :
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
+                                    Save
+                                </Text>
+                        }
+
+                    </TouchableOpacity>
+                </View>
+                {/* input error */}
+                {
+                    (noteError) &&
+                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                        {/* danger icon */}
+                        <Icon name={'danger'}
+                            size={CONSTANTS.Width16}
+                            color={COLORS.LOGO_RED} />
+
+                        {/* error message */}
+                        <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
+                            numberOfLines={1}>
+                            {noteError}
+                        </Text>
+                    </View>
+                }
+            </View>
+        )
+    }
 
     // INLINE COMPONENT - announcements section in accordion
     function AnnouncementsSection() {
@@ -560,7 +607,7 @@ export default function CourseDetails(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, (screenLoading) ? Styles.backgroundColorWhite : Styles.backgroundColorLogoBlue, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, (screenLoading) ? Styles.backgroundColorWhite : Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -575,15 +622,9 @@ export default function CourseDetails(props) {
                     <View style={[Styles.flexOne]}>
                         {   // hide the ui above the video player when full screen is enabled
                             isAndroid.current ? !fullScreenEnabled &&
-                                <>
-                                    {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
                                     <CustomNavigation title={''} />
-                                </>
                                 :
-                                <>
-                                    {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
                                     <CustomNavigation title={'Course details'} />
-                                </>
                         }
 
                         <KeyboardAvoidingView behavior={Platform.OS == 'ios' ? 'padding' : null}
@@ -694,7 +735,7 @@ export default function CourseDetails(props) {
                                                     <View style={[Styles.backgroundColorRoseWhite, Styles.borderBottomRightRadius8, Styles.borderBottomLeftRadius8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorIridium]}>
                                                             Created by {''}
-                                                            <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorLogoBlue]}>
+                                                            <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorPrimary]}>
                                                                 {courseDetailData.course_information.created_by}
                                                             </Text>
                                                         </Text>
@@ -969,7 +1010,7 @@ export default function CourseDetails(props) {
                                                                             (apiLoading) ?
                                                                                 <ActivityIndicators />
                                                                                 :
-                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLogoBlue]}>
+                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
                                                                                     Save
                                                                                 </Text>
                                                                         }

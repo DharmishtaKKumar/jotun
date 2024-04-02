@@ -51,7 +51,7 @@ export default function JotunAlert(props) {
 
                     {/* modal description */}
                     <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingTop24]}>
-                        Can you conquer today’s challenge? Test your knowledge and earn <Text style={[Styles.notoSansSemiBold, Styles.colorLogoBlue]}>500 </Text>extra  points. Click to participate now.
+                        Can you conquer today’s challenge? Test your knowledge and earn <Text style={[Styles.notoSansSemiBold, Styles.colorPrimary]}>500 </Text>extra  points. Click to participate now.
                     </Text>
 
                     {/* modal navigation button */}

@@ -27,7 +27,7 @@ export default function SocialLoginButton(props) {
                         resizeMode={'contain'}
                         style={[Styles.heightWidth24, Styles.marginRight8]} />
 
-                    <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorLogoBlue]}>
+                    <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorPrimary]}>
                         {props.label}
                     </Text>
                 </View>
