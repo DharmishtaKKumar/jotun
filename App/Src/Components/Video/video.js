@@ -69,8 +69,6 @@ export default function CustomVideoPlayer(props) {
                         videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
                         onLoad={(duration) => {
                             setDuration(duration.duration);
-                            // console.log("width", props.videoPlayerRef.current);
-                            // props.updateSeek(24);
                             
                         }}
                         onEnd={() => props.onEnd()}

@@ -78,6 +78,7 @@ export default function CourseDetails(props) {
     const [modulesLoaders, setModulesLoaders] = useState([]);
     const [downloadsLoaders, setDownloadsLoaders] = useState([]);
     const [update, setUpdate] = useState(new Date());
+    const [viewSeconds, setViewSeconds] = useState(0);
 
     // notes section useState variables
     const [notesValue, setNotesValue] = useState('');
@@ -97,20 +98,19 @@ export default function CourseDetails(props) {
 
     useEffect(() => {
         if (isAndroid.current) {
-            // SystemNavigationBar.navigationShow();
-            // if (fullScreenEnabled == true) {
-            //     Orientation.lockToLandscape();
-            //     SystemNavigationBar.navigationHide();
-            // } else {
-            //     if (videoPlayerRef.current != null && videoPlayerRef.current != undefined) {
-            //         videoPlayerRef.current.state.isFullscreen = false;
+            SystemNavigationBar.navigationShow();
+            if (fullScreenEnabled == true) {
+                Orientation.lockToLandscape();
+                SystemNavigationBar.navigationHide();
+            } else {
+                if (videoPlayerRef.current != null && videoPlayerRef.current != undefined) {
+                    videoPlayerRef.current.state.isFullscreen = false;
 
-            //     }
-            //     Orientation.lockToPortrait();
-            //     SystemNavigationBar.navigationShow();
-            // }
+                }
+                Orientation.lockToPortrait();
+                SystemNavigationBar.navigationShow();
+            }
 
-            // console.log(videoPlayerRef.current)
         }
     }, [fullScreenEnabled]);
 
@@ -359,11 +359,17 @@ export default function CourseDetails(props) {
                         setModuleIndex(module_index);
                         module_ref.current = module_index;
                         setTimeout(() => {
-                            // _handleSeek(modules_list[module_index].progress_in_seconds);
-                            
-                            // videoPlayerRef?.current?.seekTo(modules_list[module_index].progress_in_seconds);
+                            if (modules_list[module_index].is_watched == false) {
+                                _handleSeek(modules_list[module_index].progress_in_seconds);
+                                videoPlayerRef?.current?.seekTo(modules_list[module_index].progress_in_seconds);
+                                setViewSeconds(modules_list[module_index].progress_in_seconds);
+                            } else {
+                                _handleSeek(0);
+                                videoPlayerRef?.current?.seekTo(0);
+                                setViewSeconds(0);
+                            }
                             // videoPlayerRef?.current?.updateSeek(modules_list[module_index].progress_in_seconds);
-                            // console.log('REF :: ',  videoPlayerRef.current)
+                            console.log('REF :: ',  modules_list[module_index])
                         }, 100);
                     }
                     
@@ -406,40 +412,40 @@ export default function CourseDetails(props) {
         try {
             let response = await Service(get, api, params);
             // console.log(api, 'response |', params, JSON.stringify(response));
-            // if (response.status_code == 200) {
-            //     if (status == true) {
-            //         console.log('module_ref.current :: ', module_ref.current)
-            //         // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
-            //         let modules_list = response.data.modules;
-            //         console.log('modules_list ::=>', modules_list);
-            //         if (modules_list.length - 1 != module_ref.current) {       // play next video if the video is not the last one
-            //             console.log('module_ref.current before |', module_ref.current);
-            //             let next_index = module_ref.current;
-            //             next_index = next_index + 1;
+            if (response.status_code == 200) {
+                if (status == true) {
+                    console.log('module_ref.current :: ', module_ref.current)
+                    // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
+                    let modules_list = response.data.modules;
+                    console.log('modules_list ::=>', modules_list);
+                    if (modules_list.length - 1 != module_ref.current) {       // play next video if the video is not the last one
+                        console.log('module_ref.current before |', module_ref.current);
+                        let next_index = module_ref.current;
+                        next_index = next_index + 1;
 
-            //             // for auto play video
-            //             modules_list.map((item, index) => {
-            //                 if (item.resource_type == 'DOC') {
-            //                     if (next_index == index) {
-            //                         next_index = next_index + 1;
-            //                     }
-            //                 }
-            //             });
-            //             console.log('next_index new |', next_index);
-            //             setModuleIndex(next_index);
-            //             module_ref.current = next_index;
-            //             setTimeout(() => {
-            //                 _handleSeek(0);
-            //                 setIsPaused(false);
-            //             }, 10);
-            //         }
-            //         setModules(modules_list);
+                        // for auto play video
+                        modules_list.map((item, index) => {
+                            if (item.resource_type == 'DOC') {
+                                if (next_index == index) {
+                                    next_index = next_index + 1;
+                                }
+                            }
+                        });
+                        console.log('next_index new |', next_index);
+                        setModuleIndex(next_index);
+                        module_ref.current = next_index;
+                        setTimeout(() => {
+                            _handleSeek(0);
+                            setIsPaused(false);
+                        }, 10);
+                    }
+                    setModules(modules_list);
 
-            //         let selected_course_data = { ...courseDetailData };
-            //         selected_course_data.progress = response.data.progress;
-            //         setCourseDetailData({ ...selected_course_data });
-            //     }
-            // }
+                    let selected_course_data = { ...courseDetailData };
+                    selected_course_data.progress = response.data.progress;
+                    setCourseDetailData({ ...selected_course_data });
+                }
+            }
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
@@ -720,7 +726,7 @@ export default function CourseDetails(props) {
                                         isPaused={isPaused}
                                         fullScreenEnabled={fullScreenEnabled}
                                         onPause={() => { _handleVideoProgress(false) }}
-                                        fillWidth={modules[module_ref.current].progress_in_seconds}
+                                        fillWidth={viewSeconds}
                                         onProgress={(timer) => {
                                             videoTimerRef.current = timer.currentTime;
                                         }}
