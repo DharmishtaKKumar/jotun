@@ -98,6 +98,7 @@ export default function Home() {
         setQuizModalVisible(status);
         setRefreshCounter(refreshCounter + 1);
     }
+    
 
     // handle notification 
     function _handleNotification() {
@@ -121,6 +122,23 @@ export default function Home() {
         setShowAlert(false);
         if (status == true) {
             // navigation.navigate('quiz');     // TODO:- needs to pass the id and total_points
+        }
+    }
+    
+    // API - skip the flash quiz
+    const _handleSkipQuiz = async () => {
+        setQuizModalVisible(false);
+        let get = false;
+        let api = "home/skip-flash-quiz";
+        let params = {
+            quiz_id: flashQuizSummary.id
+        };
+        
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', JSON.stringify(response));
+        } catch (error) {
+            console.log(api, 'catch error |', error);
         }
     }
 
@@ -365,6 +383,7 @@ export default function Home() {
                             (quizModalVisible) && (
                                 <QuizModal show={quizModalVisible}
                                     summary={flashQuizSummary}
+                                    onSkip={_handleSkipQuiz}
                                     onClose={_handleQuizModal} />
                             )
                         }

@@ -134,7 +134,7 @@ export default function QuizModal(props) {
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 style={[Styles.padding16, Styles.alignSelfCenter]}
-                                onPress={() => props.onClose(false)}>
+                                onPress={() => props.onSkip()}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
                                     Skip for now
                                 </Text>

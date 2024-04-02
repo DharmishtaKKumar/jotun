@@ -30,7 +30,7 @@ function RedemptionHistoryCard(props) {
                         resizeMode="contain"
                         style={[Styles.heightWidth16]} />
                     <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                        {data.points_redeemed}{' '}
+                        {data.points}{' '}
                     </Text>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
                         Points redeemed
@@ -43,7 +43,7 @@ function RedemptionHistoryCard(props) {
             </View>
 
             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey]}>
-                {data.note}
+                {data.description}
             </Text>
         </View>
     )
