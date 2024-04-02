@@ -21,7 +21,6 @@ function CouponCard(props) {
 
     useEffect(() => {
         setData(props.data);
-        console.log('coupons data :;=>', props.data);
     }, [props.data]);
 
     // Function - handling primary button
