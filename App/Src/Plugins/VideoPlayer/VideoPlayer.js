@@ -1,121 +1,108 @@
 import React, { Component, createRef } from 'react';
 import Video from 'react-native-video';
-import {
-  TouchableWithoutFeedback,
-  TouchableHighlight,
-  ImageBackground,
-  PanResponder,
-  StyleSheet,
-  Animated,
-  SafeAreaView,
-  Easing,
-  Image,
-  View,
-  Text,
-  Dimensions,
-  TouchableOpacity
-} from 'react-native';
+import { TouchableWithoutFeedback, TouchableHighlight, ImageBackground, PanResponder, StyleSheet, Animated, SafeAreaView, Easing, Image, View, Text, Dimensions, TouchableOpacity } from 'react-native';
 import padStart from 'lodash/padStart';
 import { CONSTANTS } from '../../../Theme';
 
 export default class VideoPlayer extends Component {
-  static defaultProps = {
-    toggleResizeModeOnFullscreen: true,
-    controlAnimationTiming: 500,
-    doubleTapTime: 130,
-    playInBackground: false,
-    playWhenInactive: false,
-    resizeMode: 'contain',
-    isFullscreen: false,
-    showOnStart: true,
-    paused: false,
-    repeat: false,
-    muted: false,
-    volume: 1,
-    title: '',
-    rate: 1,
-  };
-
-  constructor(props) {
-    super(props);
 
 
+	static defaultProps = {
+		toggleResizeModeOnFullscreen: true,
+		controlAnimationTiming: 500,
+		doubleTapTime: 130,
+		playInBackground: false,
+		playWhenInactive: false,
+		resizeMode: 'contain',
+		isFullscreen: false,
+		showOnStart: true,
+		paused: false,
+		repeat: false,
+		muted: false,
+		volume: 1,
+		title: '',
+		rate: 1,
+  	};
 
-    this.progress = createRef();
+  	constructor(props) {
+		super(props);
+		this.progress = createRef();
 
-    /**
-     * All of our values that are updated by the
-     * methods and listeners in this class
-     * 
-     */
-    this.state = {
-      // Video
-      resizeMode: this.props.resizeMode,
-      paused: this.props.paused,
-      muted: this.props.muted,
-      volume: this.props.volume,
-      rate: this.props.rate,
-      // Controls
+		/**
+		 * All of our values that are updated by the
+		 * methods and listeners in this class
+		 * 
+		 */
+		this.state = {
+			// Video
+			resizeMode: this.props.resizeMode,
+			paused: this.props.paused,
+			muted: this.props.muted,
+			volume: this.props.volume,
+			rate: this.props.rate,
+			// Controls
 
-      isFullscreen:
-        this.props.isFullScreen || this.props.resizeMode === 'cover' || false,
-      showTimeRemaining: true,
-      volumeTrackWidth: 0,
-      volumeFillWidth: 0,
-      seekerFillWidth: 0,
-      showControls: this.props.showOnStart,
-      volumePosition: 0,
-      seekerPosition: 0,
-      volumeOffset: 0,
-      seekerOffset: 0,
-      seeking: false,
-      originallyPaused: false,
-      scrubbing: false,
-      loading: false,
-      currentTime: 0,
-      error: false,
-      duration: 0,
-    };
+			isFullscreen:
+				this.props.isFullScreen || this.props.resizeMode === 'cover' || false,
+			showTimeRemaining: true,
+			volumeTrackWidth: 0,
+			volumeFillWidth: 0,
+			seekerFillWidth: this.props.fillWidth,
+			showControls: this.props.showOnStart,
+			volumePosition: 0,
+			seekerPosition: 0,
+			volumeOffset: 0,
+			seekerOffset: 0,
+			seeking: false,
+			originallyPaused: false,
+			scrubbing: false,
+			loading: false,
+			currentTime: 0,
+			error: false,
+			duration: 0,
+		};
 
-    /**
-     * Any options that can be set at init.
-     */
-    this.opts = {
-      playWhenInactive: this.props.playWhenInactive,
-      playInBackground: this.props.playInBackground,
-      repeat: this.props.repeat,
-      title: this.props.title,
-    };
+		/**
+		 * Any options that can be set at init.
+		 */
+		this.opts = {
+			playWhenInactive: this.props.playWhenInactive,
+			playInBackground: this.props.playInBackground,
+			repeat: this.props.repeat,
+			title: this.props.title,
+		};
 
-    /**
-     * Our app listeners and associated methods
-     */
-    this.events = {
-      onError: this.props.onError || this._onError.bind(this),
-      onBack: this.props.onBack || this._onBack.bind(this),
-      onEnd: this.props.onEnd || this._onEnd.bind(this),
-      onScreenTouch: this._onScreenTouch.bind(this),
-      onEnterFullscreen: this.props.onEnterFullscreen,
-      onExitFullscreen: this.props.onExitFullscreen,
-      onShowControls: this.props.onShowControls,
-      onHideControls: this.props.onHideControls,
-      onLoadStart: this._onLoadStart.bind(this),
-      onProgress: this._onProgress.bind(this),
-      onSeek: this._onSeek.bind(this),
-      onLoad: this._onLoad.bind(this),
-      onPause: this.props.onPause,
-      onPlay: this.props.onPlay,
-    };
+		/**
+		 * Our app listeners and associated methods
+		 */
+		this.events = {
+			onError: this.props.onError || this._onError.bind(this),
+			onBack: this.props.onBack || this._onBack.bind(this),
+			onEnd: this.props.onEnd || this._onEnd.bind(this),
+			onScreenTouch: this._onScreenTouch.bind(this),
+			onEnterFullscreen: this.props.onEnterFullscreen,
+			onExitFullscreen: this.props.onExitFullscreen,
+			onShowControls: this.props.onShowControls,
+			onHideControls: this.props.onHideControls,
+			onLoadStart: this._onLoadStart.bind(this),
+			onProgress: this._onProgress.bind(this),
+			onSeek: this._onSeek.bind(this),
+			onLoad: this._onLoad.bind(this),
+			onPause: this.props.onPause,
+			onPlay: this.props.onPlay,
+			updateSeek: this._onSeek.bind(this),
+		};
 
-    /**
-     * Functions used throughout the application
-     */
-    this.methods = {
-      toggleFullscreen: this._toggleFullscreen.bind(this),
-      togglePlayPause: this._togglePlayPause.bind(this),
-      toggleControls: this._toggleControls.bind(this),
-      toggleTimer: this._toggleTimer.bind(this),
-    };
+		/**
+		 * Functions used throughout the application
+		 */
+		this.methods = {
+			toggleFullscreen: this._toggleFullscreen.bind(this),
+			togglePlayPause: this._togglePlayPause.bind(this),
+			toggleControls: this._toggleControls.bind(this),
+			toggleTimer: this._toggleTimer.bind(this),
+			
+		};
 
     /**
      * Player information
@@ -133,6 +120,7 @@ export default class VideoPlayer extends Component {
       scrubbingTimeStep: this.props.scrubbing || 0,
       tapAnywhereToPause: this.props.tapAnywhereToPause,
     };
+
 
     /**
      * Various animations
@@ -166,13 +154,35 @@ export default class VideoPlayer extends Component {
     };
   }
 
-  componentDidUpdate = prevProps => {
-    const { isFullscreen } = this.props;
+  componentDidUpdate = (prevProps) => {
+    console.log('new query');
+    if (this.props.fillWidth !== prevProps.fillWidth) {
+      console.log('update props');
+    }
+  };
 
+  componentDidMount() {
+    state.seekerFillWidth
+    console.log('this.props.fillWidth ::=>', this.props.fillWidth);
+    this.state.seekerFillWidth = this.props.fillWidth;
+  }
+
+
+  componentDidUpdate = prevProps => {
+    const { isFullscreen, fillWidth } = this.props;
     if (prevProps.isFullscreen !== isFullscreen) {
       this.setState({
         isFullscreen,
       });
+    }
+  };
+
+
+
+  componentDidUpdate = prevState => {
+    if (prevState.seekerWidth !== this.player.seekerWidth) {
+      // console.log('this.player.seekerWidth new ttt::=>', this.player.seekerWidth);
+      // console.log('seeker width change $$$$$$$$$$$$$$$$$$ ');
     }
   };
   /**
@@ -254,8 +264,10 @@ export default class VideoPlayer extends Component {
    * @param {object} data The video meta data
    */
   _onSeek(data = {}) {
+	console.log('tada', this.state)
     let state = this.state;
     if (state.scrubbing) {
+		
       state.scrubbing = false;
       state.currentTime = data.currentTime;
 
@@ -586,6 +598,8 @@ export default class VideoPlayer extends Component {
     let state = this.state;
     position = this.constrainToSeekerMinMax(position);
 
+    // console.log('seeker position  ::=>', position);
+
     state.seekerFillWidth = position;
     state.seekerPosition = position;
 
@@ -621,6 +635,8 @@ export default class VideoPlayer extends Component {
    */
   calculateSeekerPosition() {
     const percent = this.state.currentTime / this.state.duration;
+    // console.log('seek position ::=>', percent, this.state.currentTime, this.state.duration, this.player.seekerWidth);
+    // console.log('this.player.seekerWidth ::=>', this.player.seekerWidth);
     return this.player.seekerWidth * percent;
   }
 
@@ -732,6 +748,7 @@ export default class VideoPlayer extends Component {
    * we have to handle possible props changes to state changes
    */
   UNSAFE_componentWillReceiveProps(nextProps) {
+    // console.log('UNSAFE_componentWillReceiveProps');
     if (this.state.paused !== nextProps.paused) {
       this.setState({
         paused: nextProps.paused,
@@ -745,21 +762,29 @@ export default class VideoPlayer extends Component {
     if (this.styles.containerStyle !== nextProps.style) {
       this.styles.containerStyle = nextProps.style;
     }
+
+    // update the seeker fill with from props
+    if (this.props.fillWidth !== nextProps.fillWidth) {
+      this.state.seekerFillWidth = nextProps.fillWidth;
+		this.seekTo(nextProps.seekTo)
+	  console.log('change here@@@',nextProps.fillWidth, nextProps.seekTo);
+    }
   }
+
+
 
   /**
    * Upon mounting, calculate the position of the volume
    * bar based on the volume property supplied to it.
    */
   componentDidMount() {
-    const position = this.calculateVolumePositionFromVolume();
-    let state = this.state;
-    this.setVolumePosition(position);
-    state.volumeOffset = position;
-    this.mounted = true;
-
-    this.setState(state);
+    const positionSeek = this.calculateSeekerPosition();
+    // this.setSeekerPosition(positionSeek);
+    this.state.seekerFillWidth = this.props.fillWidth;
+    console.log("this.props.fillWidth :=>", this.props.fillWidth);
   }
+
+
 
   /**
    * When the component is about to unmount kill the
@@ -1084,9 +1109,14 @@ export default class VideoPlayer extends Component {
           <View
             style={styles.seekbar.track}
             onLayout={event => {
+              if (this.player.seekerWidth == 0) {
+                this.props.onChangeSeekLayout(event.nativeEvent.layout.width);
+              }
+
               return (
                 // !this.props.fullScreen && (this.setSeekerPosition(event.nativeEvent.layout.width)),
                 (this.player.seekerWidth = event.nativeEvent.layout.width)
+
               );
 
             }

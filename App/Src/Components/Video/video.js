@@ -24,14 +24,22 @@ export default function CustomVideoPlayer(props) {
 
     // useState variables
     const [fullScreenEnabled, setFullScreenEnabled] = useState(props.fullScreenEnabled);
+    const [seekLayoutWidth, setSeekLayoutWidth] = useState(1);
+    const [duration, setDuration] = useState(1);
+    const [seekFill, setSeekFill] = useState(1);
 
     useEffect(() => {
-        console.log('video url :;=>', props.video);
+        // console.log('video url :;=>', props.video);
     }, [props.video]);
 
     useEffect(() => {
         setFullScreenEnabled(props.fullScreenEnabled);
     }, [props.fullScreenEnabled]);
+
+    useEffect(() => {
+        let calculateSeekWidth = (props.fillWidth / duration) * seekLayoutWidth;
+        setSeekFill(calculateSeekWidth);
+    }, [seekLayoutWidth]);
 
     return (
         <View style={[isAndroid.current ?
@@ -39,8 +47,7 @@ export default function CustomVideoPlayer(props) {
             [Styles.marginVertical16, Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]
         ]}>
             {
-                isAndroid.current ? (
-                    
+                (isAndroid.current) ? (
                     <VideoPlayer source={{ uri: convertToProxyURL(props.video) }}
                         poster={props.poster}
                         ref={props.videoPlayerRef}
@@ -53,15 +60,26 @@ export default function CustomVideoPlayer(props) {
                         posterResizeMode={"cover"}
                         resizeMode={"contain"}
                         showSeekBar={true}
+                        fillWidth={seekFill}
+
+                        seekTo= {props.fillWidth}
                         // endWithThumbnail={true}
                         paused={props.isPaused}
                         style={{ ...StyleSheet.absoluteFill, }}
                         videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
+                        onLoad={(duration) => {
+                            setDuration(duration.duration);
+                            
+                        }}
                         onEnd={() => props.onEnd()}
                         onPause={() => props.onPause()}
                         onProgress={(value) => props.onProgress(value)}
                         onEnterFullscreen={() => props.onFullScreen(true)}
                         onExitFullscreen={() => props.onFullScreen(false)}
+                        onChangeSeekLayout={(width) => {
+                            setSeekLayoutWidth(width);
+                            console.log("width2", width);
+                        }}
                         tapAnywhereToPause={false} />
                 ) : (
                     <VideoPlayerIos video={{ uri: convertToProxyURL(props.video) }}
