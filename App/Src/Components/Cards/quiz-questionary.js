@@ -63,8 +63,9 @@ export default function QuizQuestionary(props) {
             }
         }, 1000);
 
-        // handling next step
-        if (props.type == 1 && quizStatus == 1 && timer == 0) {
+        // if customer has not attempted the answer within time calling the
+        // submit answer api with null to tell the backend that it is not answered
+        if (quizStatus == 1 && timer == 0) {
             _handleAnswer(null);
         }
 
@@ -123,7 +124,8 @@ export default function QuizQuestionary(props) {
 
     // API - submitting answer
     const _handleAnswer = async (id) => {
-        if (id == null) {           // flash quiz(type-1) with no answer selected with in time
+        // if (id == null) {           // flash quiz(type-1) with no answer selected with in time
+        if (false) {
             if (questionIndex == questionary.length - 1) {
                 setQuizStatus(2);
             } else {
@@ -388,7 +390,7 @@ export default function QuizQuestionary(props) {
                                         <PrimaryButton type={1}
                                             label={'Next'}
                                             loading={false}
-                                            isDisabled={timer == 0 ? false : isAnswered == false}
+                                            isDisabled={isAnswered == false}
                                             onPress={() => handlePrimaryButton(false)} />
 
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

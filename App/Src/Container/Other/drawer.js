@@ -71,13 +71,15 @@ export default function DrawerContent({ navigation }) {
         _closeDrawer();
     }
 
-       // API Function - get profile data
-       async function _profile() {
+    // API Function - get profile data
+    async function _profile() {
         let get = true;
         let api = "profile/get";
         let params = null;
         try {
             let response = await Service(get, api, params);
+            // console.log(api, 'response |', JSON.stringify(response));
+
             if (response.status_code == 200) {
                 setProfileData(response.data);
                 Store.dispatch({ type: 'PROFILE', payload: response.data });
@@ -120,50 +122,51 @@ export default function DrawerContent({ navigation }) {
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-            <ScrollView bounces={false}
-                overScrollMode={'never'}
-                showsVerticalScrollIndicator={false}
-                style={[Styles.flexOne, Styles.backgroundColorWhite]}
-                contentContainerStyle={[Styles.flexOne]}
-                ref={scrollRef}>
-                <View style={[Styles.flexOne, Styles.width310]}>
+            <View style={[Styles.flexOne, Styles.width310]}>
 
-                    {/* <View style={[{ height: insets.top }]} /> */}
-
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorPrimary, Styles.padding24, Styles.marginBottom16]}>
-
-                        <View style={[Styles.row, Styles.alignContentCenter]}>
-                            {/* user profile image */}
-                            <View style={[Styles.heightWidth48, Styles.borderRadius8, Styles.backgroundColorWhite, Styles.overFlow]}>
-                                <Image source={{ uri: profileData.profile_pic }}
-                                    resizeMode={'contain'}
-                                    style={[Styles.fullHeight, Styles.fullWidth]} />
-                            </View>
-
-                            {/* user name and email id */}
-                            <View style={[Styles.marginLeft12]}>
-                                <Text style={[Styles.playfairDisplayBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
-                                    {profileData.name}
-                                </Text>
-                                {/* <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorGreyNickel, Styles.marginTop4]}>
-                                    felixanthonyjohn@gmail.com
-                                </Text> */}
-                            </View>
-
+                {/* <View style={[{ height: insets.top }]} /> */}
+                <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorPrimary, Styles.padding24]}>
+                    <View style={[Styles.row, Styles.alignContentCenter]}>
+                        {/* user profile image */}
+                        <View style={[Styles.heightWidth48, Styles.borderRadius8, Styles.backgroundColorWhite, Styles.overFlow]}>
+                            <Image source={{ uri: profileData.profile_pic }}
+                                resizeMode={'contain'}
+                                style={[Styles.fullHeight, Styles.fullWidth]} />
                         </View>
 
-
-                        {/* close drawer button */}
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.position, Styles.top8, Styles.right8]}
-                            onPress={_closeDrawer} >
-                            <Icon name={'close'}
-                                color={COLORS.WHITE}
-                                style={[Styles.fontSize24]} />
-                        </TouchableOpacity>
+                        {/* user name and email id */}
+                        <View style={[Styles.marginLeft12, Styles.width203]}>
+                            <Text style={[Styles.playfairDisplayBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
+                                {profileData.name}
+                            </Text>
+                            {
+                                profileData.email != null && (
+                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorGreyNickel, Styles.marginTop4]}>
+                                        {profileData.email}
+                                    </Text>
+                                )
+                            }
+                        </View>
                     </View>
 
-                    <View style={[Styles.flexOne, Styles.column, Styles.spaceBetween]}>
+                    {/* close drawer button */}
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.position, Styles.top8, Styles.right8]}
+                        onPress={_closeDrawer}>
+                        <Icon name={'close'}
+                            color={COLORS.WHITE}
+                            style={[Styles.fontSize24]} />
+                    </TouchableOpacity>
+                </View>
+
+                <ScrollView bounces={false}
+                    overScrollMode={'never'}
+                    showsVerticalScrollIndicator={false}
+                    style={[Styles.flexOne, Styles.backgroundColorWhite]}
+                    // contentContainerStyle={[Styles.flexOne]}
+                    ref={scrollRef}>
+
+                    <View style={[Styles.flexOne, Styles.column, Styles.spaceBetween, Styles.marginTop16]}>
                         <View>
                             {/* home */}
                             <DrawerItem label={'Home'}
@@ -214,7 +217,6 @@ export default function DrawerContent({ navigation }) {
                             {/* <DrawerItem label={'Support'}
                                 navigationId={'support'}
                                 icon={'support'} /> */}
-
                         </View>
 
                         <View style={[Styles.marginTop32]}>
@@ -224,13 +226,13 @@ export default function DrawerContent({ navigation }) {
                                 icon={'faq'} />
 
                             {/* Support  */}
-                            <DrawerItem label={'Logout Account'}
+                            <DrawerItem label={'Logout account'}
                                 navigationId={'logout'}
                                 icon={'logout'} />
                         </View>
                     </View>
-                </View>
-            </ScrollView>
-        </SafeAreaView >
+                </ScrollView>
+            </View>
+        </SafeAreaView>
     )
 }

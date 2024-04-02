@@ -249,17 +249,21 @@ export default function Profile(props) {
 
                     {/* user email and phone number */}
                     <View style={[Styles.marginTop4, Styles.center, Styles.marginBottom8]}>
-                        {/* <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                            johnmarcus@gmail.com  
-                        </Text> */}
+                        {
+                            profileData.email != null && (
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                    {profileData.email}
+                                </Text>
+                            )
+                        }
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop2]}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
                                 {profileData.mobile}
                             </Text>
-                            <Icon name={'edit'}
+                            {/* <Icon name={'edit'}
                                 size={CONSTANTS.Width16}
                                 color={COLORS.DARK_JUNGLE_GREEN}
-                                style={[Styles.marginLeft4]} />
+                                style={[Styles.marginLeft4]} /> */}
                         </View>
                     </View>
 
