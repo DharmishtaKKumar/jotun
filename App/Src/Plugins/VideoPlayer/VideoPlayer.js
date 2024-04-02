@@ -19,6 +19,8 @@ import padStart from 'lodash/padStart';
 import { CONSTANTS } from '../../../Theme';
 
 export default class VideoPlayer extends Component {
+
+
   static defaultProps = {
     toggleResizeModeOnFullscreen: true,
     controlAnimationTiming: 500,
@@ -38,6 +40,9 @@ export default class VideoPlayer extends Component {
 
   constructor(props) {
     super(props);
+
+
+
 
 
 
@@ -134,6 +139,7 @@ export default class VideoPlayer extends Component {
       tapAnywhereToPause: this.props.tapAnywhereToPause,
     };
 
+
     /**
      * Various animations
      */
@@ -166,9 +172,22 @@ export default class VideoPlayer extends Component {
     };
   }
 
-  componentDidUpdate = prevProps => {
-    const { isFullscreen } = this.props;
+  componentDidUpdate = (prevProps) => {
+    console.log('new query');
+    if (this.props.fillWidth !== prevProps.fillWidth) {
+      console.log('update props');
+    }
+  };
 
+  componentDidMount() {
+    state.seekerFillWidth
+    console.log('this.props.fillWidth ::=>', this.props.fillWidth);
+    this.state.seekerFillWidth = this.props.fillWidth;
+  }
+
+
+  componentDidUpdate = prevProps => {
+    const { isFullscreen, fillWidth } = this.props;
     if (prevProps.isFullscreen !== isFullscreen) {
       this.setState({
         isFullscreen,
@@ -176,10 +195,12 @@ export default class VideoPlayer extends Component {
     }
   };
 
+
+
   componentDidUpdate = prevState => {
     if (prevState.seekerWidth !== this.player.seekerWidth) {
-      console.log('this.player.seekerWidth new ttt::=>', this.player.seekerWidth);
-      console.log('seeker width change $$$$$$$$$$$$$$$$$$ ');
+      // console.log('this.player.seekerWidth new ttt::=>', this.player.seekerWidth);
+      // console.log('seeker width change $$$$$$$$$$$$$$$$$$ ');
     }
   };
   /**
@@ -593,7 +614,7 @@ export default class VideoPlayer extends Component {
     let state = this.state;
     position = this.constrainToSeekerMinMax(position);
 
-    console.log('seeker position  ::=>', position);
+    // console.log('seeker position  ::=>', position);
 
     state.seekerFillWidth = position;
     state.seekerPosition = position;
@@ -630,8 +651,8 @@ export default class VideoPlayer extends Component {
    */
   calculateSeekerPosition() {
     const percent = this.state.currentTime / this.state.duration;
-    console.log('seek position ::=>', percent);
-    console.log('this.player.seekerWidth ::=>', this.player.seekerWidth);
+    // console.log('seek position ::=>', percent, this.state.currentTime, this.state.duration, this.player.seekerWidth);
+    // console.log('this.player.seekerWidth ::=>', this.player.seekerWidth);
     return this.player.seekerWidth * percent;
   }
 
@@ -743,6 +764,7 @@ export default class VideoPlayer extends Component {
    * we have to handle possible props changes to state changes
    */
   UNSAFE_componentWillReceiveProps(nextProps) {
+    console.log('UNSAFE_componentWillReceiveProps');
     if (this.state.paused !== nextProps.paused) {
       this.setState({
         paused: nextProps.paused,
@@ -756,7 +778,14 @@ export default class VideoPlayer extends Component {
     if (this.styles.containerStyle !== nextProps.style) {
       this.styles.containerStyle = nextProps.style;
     }
+
+    // update the seeker fill with from props
+    if (this.props.fillWidth !== nextProps.fillWidth) {
+      this.state.seekerFillWidth = nextProps.fillWidth;
+    }
   }
+
+
 
   /**
    * Upon mounting, calculate the position of the volume
@@ -764,8 +793,9 @@ export default class VideoPlayer extends Component {
    */
   componentDidMount() {
     const positionSeek = this.calculateSeekerPosition();
-    console.log('positionSeek ::=>',positionSeek);
     // this.setSeekerPosition(positionSeek);
+    this.state.seekerFillWidth = this.props.fillWidth;
+    console.log("this.props.fillWidth :=>", this.props.fillWidth);
   }
 
 
@@ -1093,9 +1123,14 @@ export default class VideoPlayer extends Component {
           <View
             style={styles.seekbar.track}
             onLayout={event => {
+              if (this.player.seekerWidth == 0) {
+                this.props.onChangeSeekLayout(event.nativeEvent.layout.width);
+              }
+
               return (
                 // !this.props.fullScreen && (this.setSeekerPosition(event.nativeEvent.layout.width)),
                 (this.player.seekerWidth = event.nativeEvent.layout.width)
+
               );
 
             }

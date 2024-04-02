@@ -88,6 +88,7 @@ export default function CourseDetails(props) {
         _getCourseDetail(props.route.params.id);
         setCourseId(props.route.params.id);
         return () => {
+            console.log('handel _handleVideoProgress ');
             _handleVideoProgress(false);
             // let is_completed = Math.round(modules[moduleIndex].duration_in_seconds) == Math.round(videoTimerRef.current);
             // console.log('is_completed |', is_completed);
@@ -292,7 +293,6 @@ export default function CourseDetails(props) {
 
     // Function - to seek to the progress
     const _handleSeek = (progress) => {
-        console.log('video progress ::=>', progress);
         if (progress != undefined) {
             videoPlayerRef.current.seekTo(progress);
         }
@@ -358,9 +358,10 @@ export default function CourseDetails(props) {
                         setTimeout(() => {
                             _handleSeek(modules_list[module_index].progress_in_seconds);
                             videoPlayerRef?.current?.seekTo(modules_list[module_index].progress_in_seconds);
+                            console.log('REF :: ',modules_list[module_index].progress_in_seconds)
                         }, 100);
                     }
-
+                    
                     setModulesLoaders(modules_list.map((item) => false));       // individual loaders for downloading functionality of modules tab
                 }
 
@@ -399,7 +400,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', params, JSON.stringify(response));
+            console.log(api, 'response |', params, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (status == true) {
                     console.log('module_ref.current :: ', module_ref.current)
