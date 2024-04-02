@@ -51,7 +51,7 @@ export default function CustomNavigation(props) {
                             style={[Styles.row, Styles.alignItemsCenter, Styles.marginRight8]}
                             onPress={() => _handleNavigation('favorites')}>
                             <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite]}>
-                                Favorites
+                                View favorites
                             </Text>
                         </TouchableOpacity>
                     )

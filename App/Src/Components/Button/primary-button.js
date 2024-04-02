@@ -17,7 +17,7 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 export default function PrimaryButton(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            style={[Styles.height48, Styles.borderRadius48, Styles.backgroundColorLogoBlue, Styles.center,
+            style={[Styles.height48, Styles.borderRadius48, Styles.backgroundColorPrimary, Styles.center,
             props.type == 2 && [Styles.height36, Styles.alignSelfFlexStart, Styles.borderRadius16, Styles.paddingHorizontal16],
             props.buttonStyle && props.buttonStyle]}
             onPress={() => props.onPress()}

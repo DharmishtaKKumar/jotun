@@ -394,7 +394,7 @@ export default function QuizQuestionary(props) {
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             onPress={() => _onClose()}
                                             style={[Styles.alignSelfCenter, Styles.padding16]}>
-                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight17, Styles.colorLogoBlue, { borderBottomWidth: 1, borderBottomColor: COLORS.LOGO_BLUE }]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight17, Styles.colorPrimary, { borderBottomWidth: 1, borderBottomColor: COLORS.PRIMARY_COLOR }]}>
                                                 Quit quiz
                                             </Text>
                                         </TouchableOpacity>

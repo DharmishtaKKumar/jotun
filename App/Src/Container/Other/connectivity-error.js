@@ -86,7 +86,7 @@ export default function ConnectivityError(props) {
                 <View style={[Styles.marginTop16, Styles.fullWidth, Styles.paddingHorizontal32]}>
                     {
                         (loading) ?
-                            <ActivityIndicator color={COLORS.LOGO_BLUE} size={'small'} />
+                            <ActivityIndicator color={COLORS.PRIMARY_COLOR} size={'small'} />
                             :
 
                             <PrimaryButton type={1}
