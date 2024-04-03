@@ -41,7 +41,7 @@ export default function CompleteProfile(props) {
     const [dateOfBirthError, setDateOfBirthError] = useState('');
     // const [minorStatus, setMinorStatus] = useState(false);
     const [storeData, setStoreData] = useState([]);
-    const [selectedStore, setSelectedStore] = useState(null);
+    const [selectedStore, setSelectedStore] = useState(1);
     const [selectedStoreError, setSelectedStoreError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [maxDate, setMaxDate] = useState('');
@@ -58,7 +58,7 @@ export default function CompleteProfile(props) {
     useEffect(() => {
         setNameError('');
     }, [name]);
-    
+
     useEffect(() => {
         setSelectedStoreError('');
     }, [selectedStore]);
@@ -142,8 +142,6 @@ export default function CompleteProfile(props) {
         return true;
     };
 
-
-
     // API Function - get store data
     async function _getStoreData() {
         let get = true;
@@ -152,9 +150,7 @@ export default function CompleteProfile(props) {
         let params = null;
         try {
             let response = await Service(get, api, params, token);
-            // console.log('store response data ::=>', response);
             if (response.status_code == 200) {
-                // console.log('api response ::=>', response.data);
                 setStoreData(response.data);
             } else {
                 console.log('this is error');
@@ -168,7 +164,6 @@ export default function CompleteProfile(props) {
 
     // API Function - save user data
     async function _saveUserInfo() {
-        console.log('temp_token ::=>', tempToken);
         date = dateOfBirth.split("-").reverse().join("-");
         let get = false;
         let api = 'auth/register';
@@ -180,10 +175,8 @@ export default function CompleteProfile(props) {
             temp_token: tempToken
         };
 
-        console.log('user info data ::=>', params);
         try {
             let response = await Service(get, api, params, token);
-            console.log('api response ::=>', response);
             if (response.status_code == 200) {
                 let temp_token = response.data.temp_token;
                 navigation.navigate('setPassword', { flow_type: 'SIGNUP', temp_token: temp_token });
@@ -253,7 +246,7 @@ export default function CompleteProfile(props) {
                         {/* store dropdown*/}
                         <Dropdown value={storeData[selectedStore - 1]?.store_name}
                             label={'Select your store*'}
-                            placeholder={'Jotun auth dealer (Marvel paints)'}
+                            placeholder={storeData[0]?.store_name}
                             error={selectedStoreError}
                             onSelection={_handleModal} />
                     </View>

@@ -270,10 +270,10 @@ export default function Home() {
                                         selectedColor={COLORS.LOGO_YELLOW}
                                         unSelectedColor={COLORS.MID_NIGHT} />
 
-                                    <View style={[Styles.marginTop8, Styles.paddingHorizontal14, Styles.paddingVertical6, Styles.borderRadius8, Styles.backgroundColorBlueZodiac, Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
+                                    <View style={[Styles.marginTop8, Styles.paddingHorizontal14, Styles.paddingVertical6, Styles.borderRadius8, Styles.backgroundColorBlueZodiac, Styles.row, Styles.alignItemsCenter, Styles.spaceAround]}>
 
                                         {/* quiz completed */}
-                                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                        {/* <View style={[Styles.row, Styles.alignItemsCenter]}>
                                             <Icon name={'cup'}
                                                 size={CONSTANTS.Width24}
                                                 color={COLORS.LOGO_YELLOW} />
@@ -291,7 +291,7 @@ export default function Home() {
                                                     completed
                                                 </Text>
                                             </View>
-                                        </View>
+                                        </View> */}
 
                                         {/* courses completed */}
                                         <View style={[Styles.row, Styles.alignItemsCenter]}>

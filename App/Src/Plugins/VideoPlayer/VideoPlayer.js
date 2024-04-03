@@ -766,8 +766,7 @@ export default class VideoPlayer extends Component {
     // update the seeker fill with from props
     if (this.props.fillWidth !== nextProps.fillWidth) {
       this.state.seekerFillWidth = nextProps.fillWidth;
-		this.seekTo(nextProps.seekTo)
-	  console.log('change here@@@',nextProps.fillWidth, nextProps.seekTo);
+		  this.seekTo(nextProps.seekTo)
     }
   }
 

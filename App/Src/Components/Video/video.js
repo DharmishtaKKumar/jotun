@@ -62,14 +62,13 @@ export default function CustomVideoPlayer(props) {
                         showSeekBar={true}
                         fillWidth={seekFill}
 
-                        seekTo= {props.fillWidth}
+                        seekTo={props.fillWidth}
                         // endWithThumbnail={true}
                         paused={props.isPaused}
                         style={{ ...StyleSheet.absoluteFill, }}
                         videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
                         onLoad={(duration) => {
                             setDuration(duration.duration);
-                            
                         }}
                         onEnd={() => props.onEnd()}
                         onPause={() => props.onPause()}
@@ -78,7 +77,6 @@ export default function CustomVideoPlayer(props) {
                         onExitFullscreen={() => props.onFullScreen(false)}
                         onChangeSeekLayout={(width) => {
                             setSeekLayoutWidth(width);
-                            console.log("width2", width);
                         }}
                         tapAnywhereToPause={false} />
                 ) : (

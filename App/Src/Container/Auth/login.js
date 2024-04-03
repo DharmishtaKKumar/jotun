@@ -65,8 +65,8 @@ export default function Login() {
         return unsubscribe;
     }, [navigation]);
 
-     // Callback  - check_network_status
-     useEffect(() => {
+    // Callback  - check_network_status
+    useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
             // console.log('state of internet :::=>',state.isInternetReachable);
             if (!state.isInternetReachable) {
@@ -165,7 +165,7 @@ export default function Login() {
             if (response.status_code == 200) {
                 let access_token = response.data.access_token;
                 Store.dispatch({ type: 'SIGN_IN', payload: access_token });
-                await EncryptedStorage.setItem('@ACCESS_TOKEN',access_token);
+                await EncryptedStorage.setItem('@ACCESS_TOKEN', access_token);
                 signIn();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
