@@ -7,8 +7,8 @@
  * Version:1.1
  */
 
-import React, { useState, useEffect, useContext, useRef, Fragment } from "react";
-import { View, Text, ScrollView, ImageBackground, StatusBar, Image, TouchableOpacity, FlatList, Platform, ActivityIndicator } from "react-native";
+import React, { useState, useEffect, useContext, useRef} from "react";
+import { View, Text, ScrollView, ImageBackground,  Image, TouchableOpacity, FlatList, Platform, ActivityIndicator } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -50,7 +50,7 @@ export default function Home() {
     const [showAlert, setShowAlert] = useState(false);
     const [homeData, setHomeData] = useState([]);
     const [pointsProgress, setPointsProgress] = useState(0);
-    
+
     const [refreshCounter, setRefreshCounter] = useState(0);
 
     // initial show quiz modal
@@ -98,7 +98,7 @@ export default function Home() {
         setQuizModalVisible(status);
         setRefreshCounter(refreshCounter + 1);
     }
-    
+
 
     // handle notification 
     function _handleNotification() {
@@ -124,7 +124,7 @@ export default function Home() {
             // navigation.navigate('quiz');     // TODO:- needs to pass the id and total_points
         }
     }
-    
+
     // API - skip the flash quiz
     const _handleSkipQuiz = async () => {
         setQuizModalVisible(false);
@@ -133,7 +133,7 @@ export default function Home() {
         let params = {
             quiz_id: flashQuizSummary.id
         };
-        
+
         try {
             let response = await Service(get, api, params);
             console.log(api, 'response |', JSON.stringify(response));
@@ -251,7 +251,8 @@ export default function Home() {
                                     </View>
 
                                     {/* user name */}
-                                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite, { letterSpacing: 0.2 }]}>
+                                    <Text
+                                        style={[Styles.fullWidth, Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite, Styles.textAlignCenter, { letterSpacing: 0.2 }]}>
                                         {homeData.customer_name}
                                     </Text>
                                 </View>

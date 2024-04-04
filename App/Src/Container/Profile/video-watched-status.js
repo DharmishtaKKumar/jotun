@@ -13,8 +13,9 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
-import { CustomNavigation } from "../../Components/Other";
+import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
+import { EmptyList } from "../../Components/Cards";
 
 export default function VideoWatchedStatus(props) {
 
@@ -24,6 +25,7 @@ export default function VideoWatchedStatus(props) {
 
     // useState variable
     const [videoData, setVideoData] = useState([]);
+    const [screenLoading, setScreenLoading] = useState(true);
 
     // initial get data 
     useEffect(() => {
@@ -38,7 +40,9 @@ export default function VideoWatchedStatus(props) {
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
+                console.log('api response :;=>', response);
                 setVideoData(response.data);
+                setScreenLoading(false);
             } else {
                 console.log('api error');
             };
@@ -115,31 +119,44 @@ export default function VideoWatchedStatus(props) {
 
                 {/* courses data */}
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
+                    {
+                        (screenLoading) ?
+                            <View style={[Styles.flexOne, Styles.center]}>
+                                <ActivityIndicators />
+                            </View>
+                            :
+                            (videoData.data.length > 0) ?
+                                <Fragment>
+                                    {/* course status */}
+                                    <View style={[Styles.flexOne, Styles.padding16]}>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
+                                            {videoData.video_watched} Videos watched
+                                        </Text>
 
-                    {/* course status */}
-                    <View style={[Styles.flexOne, Styles.padding16]}>
-                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                            {videoData.video_watched} videos watched
-                        </Text>
+                                        {/* learning status list */}
+                                        <View style={[Styles.flexOne]}>
+                                            <FlatList data={videoData.data}
+                                                bounces={false}
+                                                horizontal={false}
+                                                overScrollMode={'never'}
+                                                showsHorizontalScrollIndicator={false}
+                                                keyExtractor={(item, index) => `key_${index}`}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        // learning status card
+                                                        <LearningStatusCard data={item} />
+                                                    );
+                                                }} />
 
-                        {/* learning status list */}
-                        <View style={[Styles.flexOne]}>
-                            <FlatList data={videoData.data}
-                                bounces={false}
-                                horizontal={false}
-                                overScrollMode={'never'}
-                                showsHorizontalScrollIndicator={false}
-                                keyExtractor={(item, index) => `key_${index}`}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        // learning status card
-                                        <LearningStatusCard data={item} />
-                                    );
-                                }} />
+                                        </View>
 
-                        </View>
-
-                    </View>
+                                    </View>
+                                </Fragment>
+                                :
+                                <View style={[Styles.flexOne, Styles.center]}>
+                                    < EmptyList />
+                                </View>
+                    }
                 </View>
             </ScrollView>
         </SafeAreaView>

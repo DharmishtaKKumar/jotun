@@ -333,7 +333,7 @@ export default function Learn(props) {
     function MemoizedTrainingTracking(tt_props) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                disabled={tt_props.count <= 0}
+                // disabled={tt_props.count <= 0}
                 onPress={() => _handleNavigation(tt_props.navigation)}
                 style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.paddingLeft8, Styles.paddingTop12, Styles.paddingBottom9, Styles.paddingRight16, Styles.marginBottom8]}>
                 <Icon name={tt_props.icon}
@@ -370,14 +370,14 @@ export default function Learn(props) {
                 <TrainingTracking icon={'book'}
                     title={'No of course complete'}
                     count={trainingData.completed_course}
-                    status={'courses completed'}
+                    status={(trainingData.completed_course <= 1) ? 'course completed' : 'courses completed'}
                     navigation={'course-status'} />
 
                 {/* on going course */}
                 <TrainingTracking icon={'up-skill'}
                     title={'On going courses'}
                     count={trainingData.ongoing_course}
-                    status={'course in progress '}
+                    status={(trainingData.ongoing_course <= 1) ? 'course in progress' : 'courses in progress'}
                     navigation={'on-going-course-status'} />
 
                 {/* quiz complete */}
@@ -391,14 +391,14 @@ export default function Learn(props) {
                 <TrainingTracking icon={'video-watch'}
                     title={'Videos watched'}
                     count={trainingData.video_watched}
-                    status={'Videos watched'}
+                    status={(trainingData.video_watched <= 1) ? 'Video watched' : 'Videos watched'}
                     navigation={'video-watched-status'} />
 
                 {/* flash quiz */}
                 <TrainingTracking icon={'flash'}
                     title={'Flash quiz taken'}
                     count={trainingData.flash_quiz}
-                    status={'flash quizzes played'}
+                    status={(trainingData.flash_quiz <= 1) ? 'flash quiz played' : 'flash quizzes played'}
                     navigation={'flash-quiz-status'} />
             </Fragment>
         )

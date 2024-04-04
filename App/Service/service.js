@@ -11,8 +11,8 @@ import axios from 'axios';
 import Config from 'react-native-config';
 import { Store } from '../Store';
 
-var Service = async function (isGet, api, params, auth_token) {
-    if (auth_token === undefined) {
+var Service = async function (isGet, api, params, auth_token = null) {
+    if (auth_token === null) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
     // console.log('auth_token service ::>>', auth_token);
@@ -74,7 +74,7 @@ var Service = async function (isGet, api, params, auth_token) {
                     return (response.data);
 
                 }).catch(function (error) {
-                    // console.log('API_URL, params ::=>',API_URL, params,auth_token);
+                    console.log('API_URL, params ::=>',API_URL, params,auth_token);
                     // console.log('auth_token >>', error);
                     if (error.response.status === 400) {
                         return (error.response.data);

@@ -13,8 +13,9 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
-import { CustomNavigation } from "../../Components/Other";
+import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
+import { EmptyList } from "../../Components/Cards";
 
 export default function FlashQuizStatus() {
 
@@ -23,6 +24,7 @@ export default function FlashQuizStatus() {
     const insets = useSafeAreaInsets();
 
     // useState variable
+    const [screenLoading, setScreenLoading] = useState(true);
     const [flashQuizData, setFlashQuizData] = useState([]);
 
     // initial get data 
@@ -42,6 +44,7 @@ export default function FlashQuizStatus() {
             } else {
                 console.log('api error');
             };
+            setScreenLoading(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
         }
@@ -107,30 +110,44 @@ export default function FlashQuizStatus() {
                 {/* courses data */}
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
 
-                    {/* course status */}
-                    <View style={[Styles.flexOne, Styles.padding16]}>
-                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                            {flashQuizData.completed_quiz} quizzes completed
-                        </Text>
+                    {
+                        (screenLoading) ?
+                            <View style={[Styles.flexOne, Styles.center]}>
+                                <ActivityIndicators />
+                            </View>
+                            :
+                            (flashQuizData.data.length > 0) ?
+                                <Fragment>
+                                    {/* course status */}
+                                    <View style={[Styles.flexOne, Styles.padding16]}>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
+                                            {flashQuizData.completed_quiz} Quiz completed
+                                        </Text>
 
-                        {/* learning status list */}
-                        <View style={[Styles.flexOne]}>
-                            <FlatList data={flashQuizData.data}
-                                bounces={false}
-                                horizontal={false}
-                                overScrollMode={'never'}
-                                showsHorizontalScrollIndicator={false}
-                                keyExtractor={(item, index) => `key_${index}`}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        // learning status card
-                                        <LearningStatusCard data={item} />
-                                    );
-                                }} />
+                                        {/* learning status list */}
+                                        <View style={[Styles.flexOne]}>
+                                            <FlatList data={flashQuizData.data}
+                                                bounces={false}
+                                                horizontal={false}
+                                                overScrollMode={'never'}
+                                                showsHorizontalScrollIndicator={false}
+                                                keyExtractor={(item, index) => `key_${index}`}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        // learning status card
+                                                        <LearningStatusCard data={item} />
+                                                    );
+                                                }} />
 
-                        </View>
+                                        </View>
 
-                    </View>
+                                    </View>
+                                </Fragment>
+                                :
+                                <View style={[Styles.flexOne, Styles.center]}>
+                                    < EmptyList />
+                                </View>
+                    }
                 </View>
             </ScrollView>
         </SafeAreaView>

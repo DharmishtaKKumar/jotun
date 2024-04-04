@@ -62,6 +62,7 @@ export default function Search() {
 
     // Function - handling on press of search link
     function _handleLink(obj) {
+        console.log('obj ::=>',obj);
 
         // resource_type_id: 2 => course
         // resource_type_id: 3 => quiz
@@ -72,12 +73,10 @@ export default function Search() {
             if (obj.resource_type_id == 2) {
                 navigation.navigate('course-details', { id: obj.resource_id });
             } else if (obj.resource_type_id == 3) {
-                navigation.navigate('quiz-summary', { id: obj.resource_id });
-            } else if (obj.resource_type_id == 4) {
                 navigation.navigate('flash-video', { id: obj.resource_id });
             }
 
-            _addSearchedResource(obj);
+            // _addSearchedResource(obj);
         }
     }
 
