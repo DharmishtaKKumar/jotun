@@ -25,37 +25,43 @@ const POINT_EARN = [
         id: 1,
         name: 'Birthday',
         percentage: 15,
-        color: '#718AD1'
+        color: '#c5d0ec',
+        'key': 'birthday'
     },
     {
         id: 2,
         name: 'Painter visit',
         percentage: 15,
-        color: '#4A6AC5'
+        color: '#b2c0e6',
+        'key': 'painter_visit'
     },
     {
         id: 3,
         name: 'Quiz',
         percentage: 15,
-        color: '#718AD1'
+        color: '#8ba0da',
+        'key': 'quiz'
     },
     {
         id: 4,
-        name: 'Resources',
+        name: 'Courses',
         percentage: 15,
-        color: '#4A6AC5'
+        color: '##718AD1',
+        'key': 'resources'
     },
     {
         id: 5,
         name: 'Sales',
         percentage: 15,
-        color: '#718AD1'
+        color: '#4A6AC5',
+        'key': 'sales'
     },
     {
         id: 6,
         name: 'video',
         percentage: 15,
-        color: '#4A6AC5'
+        color: '#324D99',
+        'key': 'video'
     },
 ];
 
@@ -108,12 +114,21 @@ export default function MyPoints() {
         let params = null;
         try {
             let response = await Service(get, api, params);
+            // console.log('response ::',response.data.data.points_breakdown)
             if (response.status_code == 200) {
                 setEarnPointData(response.data.data);
                 // setBreakPointData(response.data.data.points_breakdown);
                 const break_points = response.data.data.points_breakdown;
                 // Convert the object values to an array
-                const break_points_array = Object.values(break_points);
+                let break_points_array = []
+                for(let i=0; i<POINT_EARN.length; i++) {
+                    let temp_data = POINT_EARN[i];
+                    temp_data.points = break_points[POINT_EARN[i].key];
+                    // console.log('temp ::',temp_data,  break_points[POINT_EARN[i].key])
+                    break_points_array.push(temp_data);
+                }
+                // console.log('Data :: ',break_points_array)
+                // const break_points_array = Object.values(break_points);
                 setBreakPointData(break_points_array);
                 setScreenLoading(false);
 
@@ -290,9 +305,18 @@ export default function MyPoints() {
                                     {/* points earned bar */}
                                     <View style={[Styles.row, Styles.fullWidth, Styles.height24, Styles.marginTop16, Styles.borderRadius16]}>
                                         {
-                                            POINT_EARN.map((item, index) => {
+                                            breakPointData.map((item, index) => {
+                                                if (item.points ==0) {
+                                                    return
+                                                }
                                                 return (
-                                                    <View key={index} style={[Styles.fullHeight, Styles.borderRadius4, { backgroundColor: item.color, zIndex: -index, marginLeft: (index != 0) && -6, width: (index == 0) ? breakPointData[index] + '%' : 2 + breakPointData[index] + '%' }]} />
+                                                    <View key={index} 
+                                                        style={[Styles.fullHeight, Styles.borderRadius4, { 
+                                                            backgroundColor: item.color, 
+                                                            zIndex: -index, 
+                                                            marginLeft: (index != 0) && -6, 
+                                                            width: (index == 0) ? item.points + '%' : 2 +item.points + '%' 
+                                                        }]} />
                                                 )
                                             })
                                         }
@@ -307,6 +331,7 @@ export default function MyPoints() {
                                             showsHorizontalScrollIndicator={false}
                                             keyExtractor={(item, index) => `key_${index}`}
                                             renderItem={({ item, index }) => {
+                                                
                                                 return (
                                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12]}>
                                                         {/* color */}
@@ -317,8 +342,9 @@ export default function MyPoints() {
                                                         </Text>
                                                         {/* percentage */}
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
-                                                            {breakPointData[index]}%
+                                                            {item.points}%
                                                         </Text>
+                                                        
                                                     </View>
                                                 );
                                             }} />
