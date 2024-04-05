@@ -9,8 +9,7 @@
 // README:-
 // resources are having 3 sections which depends on selectedTypeIndex value
 // 0 => course section  (default)
-// 1 => quiz section
-// 2 => videos section
+// 1 => videos section
 
 // course section contains 3 sub-types which depends on selectedCourseSubType value
 // 0 => products section  (default)
@@ -32,7 +31,11 @@ import { LearnFilterModal } from "../../Components/Modal";
 import { SearchInput } from "../../Components/FormElements";
 import { Service } from "../../../Service";
 
-const UP_SKILL_TYPES = ['Courses', 'Quiz', 'Videos'];
+// upskill type data
+// const UP_SKILL_TYPES = ['Courses', 'Quiz', 'Videos'];
+const UP_SKILL_TYPES = ['Courses', 'Videos'];
+
+// resources sub type data
 const RESOURCES_SUB_TYPES = ['Products', 'Skills & Services', 'Tracking'];
 
 export default function Learn(props) {
@@ -88,22 +91,20 @@ export default function Learn(props) {
             }
 
             // tracking data
-            if ((selectedTypeIndex == 0 && selectedCourseSubType == 2) || (selectedTypeIndex == 1 && selectedQuizSubType == 2) || (selectedTypeIndex == 2 && selectedVideoSubType == 2)) {
+            if ((selectedTypeIndex == 0 && selectedCourseSubType == 2) || (selectedTypeIndex == 1 && selectedVideoSubType == 2)) {
                 _trainingTracking();
             }
 
             if (selectedTypeIndex == 0 && selectedCourseSubType != 2) {               // course api's
                 _getCourseData();
-            } else if (selectedTypeIndex == 1 && selectedQuizSubType != 2) {        // quiz api's
-                _getQuizData();
-            } else if (selectedTypeIndex == 2 && selectedVideoSubType != 2) {        // videos api's
+            } else if (selectedTypeIndex == 1 && selectedVideoSubType != 2) {        // videos api's
                 _getVideosData();
             }
 
             // checking filter status on every selection
             _checkFilterStatus();
         }
-    }, [isFocused, selectedTypeIndex, selectedCourseSubType, selectedQuizSubType, selectedVideoSubType, selectedCourseFilterId, selectedCourseCategoryId, selectedQuizFilterId, selectedQuizCategoryId, selectedVideoFilterId, selectedVideoCategoryId]);
+    }, [isFocused, selectedTypeIndex, selectedCourseSubType, selectedVideoSubType, selectedCourseFilterId, selectedCourseCategoryId, selectedVideoFilterId, selectedVideoCategoryId]);
 
     // Function - handling dropdown
     const _handleDropdown = (status) => {
@@ -140,13 +141,12 @@ export default function Learn(props) {
     const _handleFilterSelection = (type, id) => {
         // based on selectedTypeIndex we need to update the filter_by and product_category
         // 0 => update course related values
-        // 1 => update quiz related values
-        // 2 => update videos related values
+        // 1 => update videos related values
 
         if (type == 1) {        // type 1 is filter_by
-            selectedTypeIndex == 0 ? setSelectedCourseFilterId(id) : selectedTypeIndex == 1 ? setSelectedQuizFilterId(id) : setSelectedVideoFilterId(id);
+            selectedTypeIndex == 0 ? setSelectedCourseFilterId(id) : setSelectedVideoFilterId(id);
         } else {                // type 2 is product_category
-            selectedTypeIndex == 0 ? setSelectedCourseCategoryId(id) : selectedTypeIndex == 1 ? setSelectedQuizCategoryId(id) : setSelectedVideoCategoryId(id);
+            selectedTypeIndex == 0 ? setSelectedCourseCategoryId(id) : setSelectedVideoCategoryId(id);
         }
         setFilterModalVisible(false);
     }
@@ -155,8 +155,6 @@ export default function Learn(props) {
     const _handleResourceSubType = (index) => {
         if (selectedTypeIndex == 0) {
             setSelectedCourseSubType(index);
-        } else if (selectedTypeIndex == 1) {
-            setSelectedQuizSubType(index);
         } else {
             setSelectedVideoSubType(index);
         }
@@ -179,7 +177,7 @@ export default function Learn(props) {
 
     // Function - handle search
     function _handleSearch() {
-        navigation.navigate('search');
+        navigation.navigate('search')
     }
 
     // Function - handle navigation
@@ -280,27 +278,27 @@ export default function Learn(props) {
     }
 
     // API - get quiz data
-    async function _getQuizData() {
-        let get = false;
-        let api = "training/quiz";
-        let params = {
-            type: selectedQuizSubType == 0 ? 1 : 2,      // type == 1 for products and 2 for skills,
-            filter_type: selectedQuizFilterId,
-            category_id: selectedQuizCategoryId
-        };
+    // async function _getQuizData() {
+    //     let get = false;
+    //     let api = "training/quiz";
+    //     let params = {
+    //         type: selectedQuizSubType == 0 ? 1 : 2,      // type == 1 for products and 2 for skills,
+    //         filter_type: selectedQuizFilterId,
+    //         category_id: selectedQuizCategoryId
+    //     };
 
-        try {
-            setScreenLoading(true);
-            let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response));
-            if (response.status_code == 200) {
-                setQuizData(response.data);
-            }
-            setScreenLoading(false);
-        } catch (err) {
-            console.log(api, 'catch error |', err);
-        }
-    }
+    //     try {
+    //         setScreenLoading(true);
+    //         let response = await Service(get, api, params);
+    //         console.log(api, 'response |', { params }, JSON.stringify(response));
+    //         if (response.status_code == 200) {
+    //             setQuizData(response.data);
+    //         }
+    //         setScreenLoading(false);
+    //     } catch (err) {
+    //         console.log(api, 'catch error |', err);
+    //     }
+    // }
 
     // API - get videos data
     async function _getVideosData() {
@@ -335,7 +333,7 @@ export default function Learn(props) {
     function MemoizedTrainingTracking(tt_props) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                disabled={tt_props.count <= 0}
+                // disabled={tt_props.count <= 0}
                 onPress={() => _handleNavigation(tt_props.navigation)}
                 style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.paddingLeft8, Styles.paddingTop12, Styles.paddingBottom9, Styles.paddingRight16, Styles.marginBottom8]}>
                 <Icon name={tt_props.icon}
@@ -372,35 +370,35 @@ export default function Learn(props) {
                 <TrainingTracking icon={'book'}
                     title={'No of course complete'}
                     count={trainingData.completed_course}
-                    status={'courses completed'}
+                    status={(trainingData.completed_course <= 1) ? 'course completed' : 'courses completed'}
                     navigation={'course-status'} />
 
                 {/* on going course */}
                 <TrainingTracking icon={'up-skill'}
                     title={'On going courses'}
                     count={trainingData.ongoing_course}
-                    status={'course in progress '}
+                    status={(trainingData.ongoing_course <= 1) ? 'course in progress' : 'courses in progress'}
                     navigation={'on-going-course-status'} />
 
                 {/* quiz complete */}
-                <TrainingTracking icon={'cup'}
+                {/* <TrainingTracking icon={'cup'}
                     title={'Quiz completed'}
                     count={trainingData.completed_quiz}
                     status={'quizzes played'}
-                    navigation={'quiz-status'} />
+                    navigation={'quiz-status'} /> */}
 
                 {/* videos watched */}
                 <TrainingTracking icon={'video-watch'}
                     title={'Videos watched'}
                     count={trainingData.video_watched}
-                    status={'Videos watched'}
+                    status={(trainingData.video_watched <= 1) ? 'Video watched' : 'Videos watched'}
                     navigation={'video-watched-status'} />
 
                 {/* flash quiz */}
                 <TrainingTracking icon={'flash'}
                     title={'Flash quiz taken'}
                     count={trainingData.flash_quiz}
-                    status={'flash quizzes played'}
+                    status={(trainingData.flash_quiz <= 1) ? 'flash quiz played' : 'flash quizzes played'}
                     navigation={'flash-quiz-status'} />
             </Fragment>
         )
@@ -479,8 +477,6 @@ export default function Learn(props) {
                                     let is_active = false;
                                     if (selectedTypeIndex == 0) {
                                         is_active = index == selectedCourseSubType;
-                                    } else if (selectedTypeIndex == 1) {
-                                        is_active = index == selectedQuizSubType;
                                     } else {
                                         is_active = index == selectedVideoSubType;
                                     }
@@ -535,32 +531,6 @@ export default function Learn(props) {
                                             )
                                         }} />
                                 )
-                            ) : (selectedTypeIndex == 1) ? (
-
-                                // quiz section
-                                (selectedQuizSubType == 2) ? <TrainingData /> : (
-                                    <FlatList data={quizData}
-                                        bounces={false}
-                                        overScrollMode={'never'}
-                                        keyboardShouldPersistTaps={'always'}
-                                        numColumns={1}
-                                        showsVerticalScrollIndicator={false}
-                                        key={'-'}
-                                        keyExtractor={(item, i) => `key-${i}`}
-                                        ListEmptyComponent={() => (
-                                            <Text style={[Styles.colorBlack, Styles.textAlignCenter]}>
-                                                No data found...
-                                            </Text>
-                                        )}
-                                        renderItem={({ item, index }) => {
-                                            return (
-                                                <View style={[Styles.marginBottom12]}>
-                                                    <QuizCard data={item}
-                                                        onPlay={_handlePlay} />
-                                                </View>
-                                            )
-                                        }} />
-                                )
                             ) : (
 
                                 // videos section
@@ -598,14 +568,13 @@ export default function Learn(props) {
             {/* filter modal */}
             {/* for filter modal all props varies based on the selectedTypeIndex value */}
             {/* for selectedTypeIndex = 0 we need to send course related filter data, filter id and category id */}
-            {/* for selectedTypeIndex = 1 we need to send quiz related filter data, filter id and category id */}
-            {/* for selectedTypeIndex = 2 we need to send video related filter data, filter id and category id */}
+            {/* for selectedTypeIndex = 1 we need to send video related filter data, filter id and category id */}
             {
                 (filterModalVisible == true) && (
                     <LearnFilterModal show={filterModalVisible}
-                        data={selectedTypeIndex == 0 ? filterData['1'] : selectedTypeIndex == 1 ? filterData['2'] : filterData['3']}
-                        selectedFilterId={selectedTypeIndex == 0 ? selectedCourseFilterId : selectedTypeIndex == 1 ? selectedQuizFilterId : selectedVideoFilterId}
-                        selectedCategoryId={selectedTypeIndex == 0 ? selectedCourseCategoryId : selectedTypeIndex == 1 ? selectedQuizCategoryId : selectedVideoCategoryId}
+                        data={selectedTypeIndex == 0 ? filterData['1'] : filterData['3']}
+                        selectedFilterId={selectedTypeIndex == 0 ? selectedCourseFilterId : selectedVideoFilterId}
+                        selectedCategoryId={selectedTypeIndex == 0 ? selectedCourseCategoryId : selectedVideoCategoryId}
                         onSelect={_handleFilterSelection}
                         onClose={_handleFilterModal} />
                 )

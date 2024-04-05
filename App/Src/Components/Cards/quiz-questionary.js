@@ -190,7 +190,7 @@ export default function QuizQuestionary(props) {
                     )
                 }
 
-                <Image source={require('../../../Assets/images/trophy.png')}
+                <Image source={require('../../../Assets/images/win.gif')}
                     style={[Styles.width182, Styles.height137, Styles.alignSelfCenter]}
                     resizeMode={'contain'} />
 

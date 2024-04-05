@@ -94,7 +94,7 @@ export default function FlashVideo(props) {
 
     // Function - going back to the upSkill tab
     const _handleMoreVideos = () => {
-        navigation.navigate('learn', { tab: 2 });
+        navigation.navigate('learn', { tab: 1 });
     }
 
     // API - update video progress

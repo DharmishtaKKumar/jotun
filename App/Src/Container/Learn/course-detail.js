@@ -8,7 +8,7 @@
  */
 
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, TextInput, KeyboardAvoidingView, Keyboard } from "react-native";
+import { View, Text, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, TextInput, KeyboardAvoidingView, Keyboard, Alert } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -18,6 +18,7 @@ import SystemNavigationBar from 'react-native-system-navigation-bar';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Service } from "../../../Service";
 import Toast from 'react-native-toast-message';
+import { useIsFocused } from '@react-navigation/native';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -69,7 +70,7 @@ export default function CourseDetails(props) {
     const [isPaused, setIsPaused] = useState(true);
     const [activeSection, setActiveSection] = useState([]);
     const [showCourseInfo, setShowCourseInfo] = useState([]);
-    const [courseDetailData, setCourseDetailData] = useState([]);
+    const [courseDetailData, setCourseDetailData] = useState({});
     const [noteData, setNoteData] = useState([]);
     const [modules, setModules] = useState([]);
     const [courseId, setCourseId] = useState(props.route.params.id);
@@ -88,13 +89,21 @@ export default function CourseDetails(props) {
     useEffect(() => {
         _getCourseDetail(props.route.params.id);
         setCourseId(props.route.params.id);
-        return () => {
-            console.log('handel _handleVideoProgress ');
-            _handleVideoProgress(false);
-            // let is_completed = Math.round(modules[moduleIndex].duration_in_seconds) == Math.round(videoTimerRef.current);
-            // console.log('is_completed |', is_completed);
-        }
+
     }, []);
+
+    const isFocused = useIsFocused();
+
+    useEffect(() => {
+        if (!isFocused) {
+            _handleVideoProgress(false);
+        }
+    }, [isFocused]);
+
+    const _randomFunction = async () => {
+        console.log('courseDetailData 1 |', courseDetailData);
+    }
+
 
     useEffect(() => {
         if (isAndroid.current) {
@@ -341,7 +350,7 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', { params }, JSON.stringify(response.data));
+            console.log(api, 'response |', { params }, JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
                 setCourseDetailData(data);
@@ -369,10 +378,10 @@ export default function CourseDetails(props) {
                                 setViewSeconds(0);
                             }
                             // videoPlayerRef?.current?.updateSeek(modules_list[module_index].progress_in_seconds);
-                            console.log('REF :: ',  modules_list[module_index])
+                            console.log('REF :: ', modules_list[module_index])
                         }, 100);
                     }
-                    
+
                     setModulesLoaders(modules_list.map((item) => false));       // individual loaders for downloading functionality of modules tab
                 }
 
@@ -398,7 +407,7 @@ export default function CourseDetails(props) {
 
     // Function - handling favorite
     async function _handleVideoProgress(status) {
-        console.log('video_id |', moduleIndex, modules[moduleIndex].resource_id, module_ref.current, modules[module_ref.current].resource_id);
+        // console.log('video_id api call |', moduleIndex, modules[moduleIndex].resource_id, module_ref.current, modules[module_ref.current].resource_id);
         let get = false;
         let api = "training/course/update-progress";
         let params = {
@@ -411,15 +420,12 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', params, JSON.stringify(response));
+            console.log(api, 'response |', params, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (status == true) {
-                    console.log('module_ref.current :: ', module_ref.current)
                     // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
                     let modules_list = response.data.modules;
-                    console.log('modules_list ::=>', modules_list);
                     if (modules_list.length - 1 != module_ref.current) {       // play next video if the video is not the last one
-                        console.log('module_ref.current before |', module_ref.current);
                         let next_index = module_ref.current;
                         next_index = next_index + 1;
 
@@ -431,16 +437,19 @@ export default function CourseDetails(props) {
                                 }
                             }
                         });
-                        console.log('next_index new |', next_index);
                         setModuleIndex(next_index);
                         module_ref.current = next_index;
                         setTimeout(() => {
                             _handleSeek(0);
                             setIsPaused(false);
-                        }, 10);
+                        }, 10); 
+                    }else{
+                        // for pause last video
+                        console.log('last video ::=>',modules_list.length - 1 , module_ref.current);
+                            setIsPaused(true);
                     }
-                    setModules(modules_list);
 
+                    setModules(modules_list);
                     let selected_course_data = { ...courseDetailData };
                     selected_course_data.progress = response.data.progress;
                     setCourseDetailData({ ...selected_course_data });
@@ -489,7 +498,7 @@ export default function CourseDetails(props) {
             // console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 _getCourseDetail(props.route.params.id); // for getting course note data
-                Toast.show({ type: 'success', text1: `you'r note save successfully` });
+                Toast.show({ type: 'success', text1: `You're note saved successfully` });
                 setNotesValue('');
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -503,7 +512,6 @@ export default function CourseDetails(props) {
 
     // API - remove save note
     async function _removeSaveNote(index, id) {
-        setRemoveNoteLoading(true);
         let get = false;
         let api = "training/course/remove-notes";
         let params = {
@@ -518,11 +526,10 @@ export default function CourseDetails(props) {
                 let arr = [...noteData];
                 arr.splice(index, 1);
                 setNoteData(arr);
-                Toast.show({ type: 'success', text1: `you'r note remove successfully` });
+                Toast.show({ type: 'success', text1: `You're note was removed successfully` });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
-            setRemoveNoteLoading(false);
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
@@ -555,58 +562,6 @@ export default function CourseDetails(props) {
         )
     }, []);
 
-    // INLINE COMPONENT - Notes section in accordion
-    function NotesSection() {
-        return (
-            <View style={[Styles.paddingVertical16]}>
-                <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
-                    <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.textAlignVerticalCenter]}
-                        placeholder={'Description of what is done here'}
-                        value={notesValue}
-                        ref={notesRef}
-                        returnKeyType={'done'}
-                        // multiline={true}
-                        // numberOfLines={4}
-                        selectionColor={COLORS.PLATINUM}
-                        placeholderTextColor={COLORS.BOULDER}
-                        cursorColor={COLORS.BLUE_BELL}
-                        // onFocus={() => setIsNotesFocused(true)}
-                        // onBlur={() => setIsNotesFocused(false)}
-                        onSubmitEditing={() => notesRef.current.blur()}
-                        onChangeText={(val) => setNotesValue(val)} />
-
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _handleSaveNote()}>
-                        {
-                            (apiLoading) ?
-                                <ActivityIndicators />
-                                :
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
-                                    Save
-                                </Text>
-                        }
-
-                    </TouchableOpacity>
-                </View>
-                {/* input error */}
-                {
-                    (noteError) &&
-                    <View style={[Styles.row, Styles.alignItemsCenter]}>
-                        {/* danger icon */}
-                        <Icon name={'danger'}
-                            size={CONSTANTS.Width16}
-                            color={COLORS.LOGO_RED} />
-
-                        {/* error message */}
-                        <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
-                            numberOfLines={1}>
-                            {noteError}
-                        </Text>
-                    </View>
-                }
-            </View>
-        )
-    }
 
     // INLINE COMPONENT - announcements section in accordion
     function AnnouncementsSection() {
@@ -635,9 +590,9 @@ export default function CourseDetails(props) {
                     <View style={[Styles.flexOne]}>
                         {   // hide the ui above the video player when full screen is enabled
                             isAndroid.current ? !fullScreenEnabled &&
-                                    <CustomNavigation title={''} />
+                                <CustomNavigation title={''} />
                                 :
-                                    <CustomNavigation title={'Course details'} />
+                                <CustomNavigation title={'Course details'} />
                         }
 
                         <KeyboardAvoidingView behavior={Platform.OS == 'ios' ? 'padding' : null}
@@ -731,7 +686,7 @@ export default function CourseDetails(props) {
                                             videoTimerRef.current = timer.currentTime;
                                         }}
                                         onEnd={() => {
-                                            _handleVideoProgress(true)
+                                            _handleVideoProgress(true);
                                         }}
                                         onFullScreen={(status) => {
                                             setFullScreenEnabled(status);
@@ -781,317 +736,318 @@ export default function CourseDetails(props) {
                                         )
                                     }
                                     {/* course section */}
-                                    <View style={[Styles.paddingVertical16]}>
-                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16, Styles.flexWrap]}>
-                                            {
-                                                COURSE_INFO_SUB_TYPES.map((item, index) => {
-                                                    return (
-                                                        <Tab key={index}
-                                                            type={3}
-                                                            item={item}
-                                                            isActive={index == courseInfoSubTypeIndex}
-                                                            onPress={() => _handleTabSelection(index)} />
-                                                    )
-                                                })
-                                            }
-                                        </View>
-
-                                        {
-                                            (courseInfoSubTypeIndex == 0) ? (           // modules tab
-                                                <Fragment>
-                                                    <View style={[Styles.marginBottom16]}>
-                                                        <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>
-                                                            Your module
-                                                        </Text>
-                                                    </View>
-
-                                                    <FlatList data={modules}
-                                                        bounces={false}
-                                                        overScrollMode={'never'}
-                                                        keyboardShouldPersistTaps={'always'}
-                                                        numColumns={1}
-                                                        showsVerticalScrollIndicator={false}
-                                                        key={'_'}
-                                                        keyExtractor={(item, index) => `key_${index}`}
-                                                        ListFooterComponent={() => (
-                                                            courseDetailData.progress.remaining_modules != 0 && (
-                                                                <PrimaryButton type={1}
-                                                                    label={'Resume course'}
-                                                                    loading={false}
-                                                                    onPress={() => {
-                                                                        setIsPaused(false);
-                                                                        _scrollToVideoPlayer();
-                                                                    }} />
-                                                            )
-                                                        )}
-                                                        renderItem={({ item, index }) => {
+                                    {
+                                        !fullScreenEnabled && (
+                                            <View style={[Styles.paddingVertical16]}>
+                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16, Styles.flexWrap]}>
+                                                    {
+                                                        COURSE_INFO_SUB_TYPES.map((item, index) => {
                                                             return (
-                                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                    style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
-                                                                    onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : null}>
-                                                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
-                                                                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                                <Tab key={index}
+                                                                    type={3}
+                                                                    item={item}
+                                                                    isActive={index == courseInfoSubTypeIndex}
+                                                                    onPress={() => _handleTabSelection(index)} />
+                                                            )
+                                                        })
+                                                    }
+                                                </View>
 
-                                                                            {/* TODO:- icons for docs is pending */}
-                                                                            <Icon name={(index == moduleIndex) ? 'pause-circle' : 'play-circle'}
-                                                                                size={CONSTANTS.Width24}
-                                                                                color={(index == moduleIndex && courseDetailData.progress.remaining_modules != 0) ? COLORS.LOGO_YELLOW : (item.is_watched == true ? COLORS.CARIBBEAN_GREEN : COLORS.LOGO_RED)} // define orange in colours 
-                                                                                style={[Styles.marginRight8]} />
+                                                {
+                                                    (courseInfoSubTypeIndex == 0) ? (           // modules tab
+                                                        <Fragment>
+                                                            <View style={[Styles.marginBottom16]}>
+                                                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>
+                                                                    Your module
+                                                                </Text>
+                                                            </View>
 
-                                                                            <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                                                                    {item.name}
-                                                                                </Text>
+                                                            <FlatList data={modules}
+                                                                bounces={false}
+                                                                overScrollMode={'never'}
+                                                                keyboardShouldPersistTaps={'always'}
+                                                                numColumns={1}
+                                                                showsVerticalScrollIndicator={false}
+                                                                key={'_'}
+                                                                keyExtractor={(item, index) => `key_${index}`}
+                                                                ListFooterComponent={() => (
+                                                                    courseDetailData.progress.remaining_modules != 0 && (
+                                                                        <PrimaryButton type={1}
+                                                                            label={'Resume course'}
+                                                                            loading={false}
+                                                                            onPress={() => {
+                                                                                setIsPaused(false);
+                                                                                _scrollToVideoPlayer();
+                                                                            }} />
+                                                                    )
+                                                                )}
+                                                                renderItem={({ item, index }) => {
+                                                                    return (
+                                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                            style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
+                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : null}>
+                                                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
+                                                                                <View style={[Styles.row, Styles.alignItemsCenter]}>
 
-                                                                                <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
+                                                                                    {/* TODO:- icons for docs is pending */}
+                                                                                    <Icon name={(index == moduleIndex) ? 'pause-circle' : 'play-circle'}
+                                                                                        size={CONSTANTS.Width24}
+                                                                                        color={(item.is_watched == true) ? COLORS.CARIBBEAN_GREEN : (index == moduleIndex && courseDetailData.progress.remaining_modules != 0 ? COLORS.LOGO_YELLOW : COLORS.LOGO_RED)} // define orange in colours 
+                                                                                        style={[Styles.marginRight8]} />
 
-                                                                                <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
-                                                                                    {item.resource_type == 'VIDEO' && 'Video '}{item.duration_in_text}{item.resource_type == 'DOC' && ' read'}
-                                                                                </Text>
-                                                                            </View>
-                                                                        </View>
+                                                                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
+                                                                                            {item.name}
+                                                                                        </Text>
 
+                                                                                        <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
 
-                                                                        {/* download button */}
-                                                                        {
-                                                                            (item.resource_type == 'DOC') ? (
-                                                                                modulesLoaders[index] == true ? (
-                                                                                    <View style={[Styles.marginLeft4]}>
-                                                                                        <ActivityIndicator size={CONSTANTS.Width16}
-                                                                                            color={COLORS.PRIMARY_COLOR} />
+                                                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
+                                                                                            {item.resource_type == 'VIDEO' && 'Video '}{item.duration_in_text}{item.resource_type == 'DOC' && ' read'}
+                                                                                        </Text>
                                                                                     </View>
-                                                                                ) : (
-                                                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                                        style={[Styles.marginLeft4]}
-                                                                                        onPress={() => _downloadDocs(index, 1)}>
-                                                                                        <Icon name={'download'}
-                                                                                            size={CONSTANTS.Width16}
-                                                                                            color={COLORS.BALTIC_SEA} />
-                                                                                    </TouchableOpacity>
-                                                                                )
-                                                                            ) : (
-                                                                                <View style={[Styles.width20]} />
-                                                                            )
-                                                                        }
-                                                                    </View>
+                                                                                </View>
 
-                                                                    {/* show completed status over here */}
-                                                                    {/* Completed chip */}
-                                                                    {
-                                                                        (item.is_watched == true) &&
-                                                                        <Chip type={3}
-                                                                            item={'Completed'}
-                                                                            chipStyle={[Styles.marginLeft32, Styles.width96, Styles.backgroundColorCaribbeanGreen]}
-                                                                            isDisabled={true} />
-                                                                    }
 
-                                                                    <View style={[Styles.paddingRight24, Styles.paddingLeft32, (item.is_watched == true) && Styles.paddingTop4]}>
-                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
-                                                                            numberOfLines={2}
-                                                                            ellipsizeMode={'tail'}>
-                                                                            {item.description} {item.description}
-                                                                        </Text>
-                                                                    </View>
-                                                                </TouchableOpacity>
-                                                            )
-                                                        }} />
-                                                </Fragment>
-                                            ) : (courseInfoSubTypeIndex == 1) ? (       // products tab
-                                                <Fragment>
-                                                    <FlatList data={courseDetailData.products}
-                                                        bounces={false}
-                                                        overScrollMode={'never'}
-                                                        keyboardShouldPersistTaps={'always'}
-                                                        numColumns={1}
-                                                        showsVerticalScrollIndicator={false}
-                                                        key={'-'}
-                                                        keyExtractor={(item, index) => `key_${index}`}
-                                                        ListEmptyComponent={() => <EmptyList />}
-                                                        renderItem={({ item, index }) => {
-                                                            return (
-                                                                <ProductCard data={item} />
-                                                            )
-                                                        }} />
+                                                                                {/* download button */}
+                                                                                {
+                                                                                    (item.resource_type == 'DOC') ? (
+                                                                                        modulesLoaders[index] == true ? (
+                                                                                            <View style={[Styles.marginLeft4]}>
+                                                                                                <ActivityIndicator size={CONSTANTS.Width16}
+                                                                                                    color={COLORS.PRIMARY_COLOR} />
+                                                                                            </View>
+                                                                                        ) : (
+                                                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                                style={[Styles.marginLeft4]}
+                                                                                                onPress={() => _downloadDocs(index, 1)}>
+                                                                                                <Icon name={'download'}
+                                                                                                    size={CONSTANTS.Width16}
+                                                                                                    color={COLORS.BALTIC_SEA} />
+                                                                                            </TouchableOpacity>
+                                                                                        )
+                                                                                    ) : (
+                                                                                        <View style={[Styles.width20]} />
+                                                                                    )
+                                                                                }
+                                                                            </View>
 
-                                                </Fragment>
-                                            ) : (courseInfoSubTypeIndex == 2) ? (       // downloads tab
-                                                <Fragment>
-                                                    <FlatList data={courseDetailData.downloads}
-                                                        bounces={false}
-                                                        overScrollMode={'never'}
-                                                        keyboardShouldPersistTaps={'always'}
-                                                        numColumns={1}
-                                                        showsVerticalScrollIndicator={false}
-                                                        key={'-'}
-                                                        keyExtractor={(item, index) => `key_${index}`}
-                                                        ListEmptyComponent={() => <EmptyList />}
-                                                        renderItem={({ item, index }) => {
-                                                            return (
-                                                                <View style={[Styles.marginBottom12, Styles.paddingVertical4, Styles.flexOne]}>
-                                                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
-                                                                        <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                                            <Icon name={item.is_downloaded ? 'tick-circle' : 'radio-unchecked'}
-                                                                                size={CONSTANTS.Width24}
-                                                                                color={item.is_downloaded ? COLORS.CARIBBEAN_GREEN : COLORS.BALTIC_SEA}
-                                                                                style={[Styles.marginRight8]} />
+                                                                            {/* show completed status over here */}
+                                                                            {/* Completed chip */}
+                                                                            {
+                                                                                (item.is_watched == true) &&
+                                                                                <Chip type={3}
+                                                                                    item={'Completed'}
+                                                                                    chipStyle={[Styles.marginLeft32, Styles.width96, Styles.backgroundColorCaribbeanGreen]}
+                                                                                    isDisabled={true} />
+                                                                            }
 
-                                                                            <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                                                                    {item.name}
+                                                                            <View style={[Styles.paddingRight24, Styles.paddingLeft32, (item.is_watched == true) && Styles.paddingTop4]}>
+                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
+                                                                                    numberOfLines={2}
+                                                                                    ellipsizeMode={'tail'}>
+                                                                                    {item.description} {item.description}
                                                                                 </Text>
+                                                                            </View>
+                                                                        </TouchableOpacity>
+                                                                    )
+                                                                }} />
+                                                        </Fragment>
+                                                    ) : (courseInfoSubTypeIndex == 1) ? (       // products tab
+                                                        <Fragment>
+                                                            <FlatList data={courseDetailData.products}
+                                                                bounces={false}
+                                                                overScrollMode={'never'}
+                                                                keyboardShouldPersistTaps={'always'}
+                                                                numColumns={1}
+                                                                showsVerticalScrollIndicator={false}
+                                                                key={'-'}
+                                                                keyExtractor={(item, index) => `key_${index}`}
+                                                                ListEmptyComponent={() => <EmptyList />}
+                                                                renderItem={({ item, index }) => {
+                                                                    return (
+                                                                        <ProductCard data={item} />
+                                                                    )
+                                                                }} />
 
-                                                                                <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
+                                                        </Fragment>
+                                                    ) : (courseInfoSubTypeIndex == 2) ? (       // downloads tab
+                                                        <Fragment>
+                                                            <FlatList data={courseDetailData.downloads}
+                                                                bounces={false}
+                                                                overScrollMode={'never'}
+                                                                keyboardShouldPersistTaps={'always'}
+                                                                numColumns={1}
+                                                                showsVerticalScrollIndicator={false}
+                                                                key={'-'}
+                                                                keyExtractor={(item, index) => `key_${index}`}
+                                                                ListEmptyComponent={() => <EmptyList />}
+                                                                renderItem={({ item, index }) => {
+                                                                    return (
+                                                                        <View style={[Styles.marginBottom12, Styles.paddingVertical4, Styles.flexOne]}>
+                                                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
+                                                                                <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                                                    <Icon name={item.is_downloaded ? 'tick-circle' : 'radio-unchecked'}
+                                                                                        size={CONSTANTS.Width24}
+                                                                                        color={item.is_downloaded ? COLORS.CARIBBEAN_GREEN : COLORS.BALTIC_SEA}
+                                                                                        style={[Styles.marginRight8]} />
 
-                                                                                <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
-                                                                                    {item.duration_in_text}{' read'}
+                                                                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
+                                                                                            {item.name}
+                                                                                        </Text>
+
+                                                                                        <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
+
+                                                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
+                                                                                            {item.duration_in_text}{' read'}
+                                                                                        </Text>
+                                                                                    </View>
+                                                                                </View>
+
+                                                                                {/* download button */}
+                                                                                {
+                                                                                    downloadsLoaders[index] == true ? (
+                                                                                        <View style={[Styles.marginLeft4]}>
+                                                                                            <ActivityIndicator size={CONSTANTS.Width16}
+                                                                                                color={COLORS.PRIMARY_COLOR} />
+                                                                                        </View>
+                                                                                    ) : (
+                                                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                            style={[Styles.marginLeft4]}
+                                                                                            onPress={() => _downloadDocs(index, 2)}>
+                                                                                            <Icon name={'download'}
+                                                                                                size={CONSTANTS.Width16}
+                                                                                                color={COLORS.BALTIC_SEA} />
+                                                                                        </TouchableOpacity>
+                                                                                    )
+                                                                                }
+                                                                            </View>
+
+                                                                            <View style={[Styles.paddingRight24, Styles.paddingLeft32]}>
+                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
+                                                                                    numberOfLines={2}
+                                                                                    ellipsizeMode={'tail'}>
+                                                                                    {item.description}
                                                                                 </Text>
                                                                             </View>
                                                                         </View>
-
-                                                                        {/* download button */}
-                                                                        {
-                                                                            downloadsLoaders[index] == true ? (
-                                                                                <View style={[Styles.marginLeft4]}>
-                                                                                    <ActivityIndicator size={CONSTANTS.Width16}
-                                                                                        color={COLORS.PRIMARY_COLOR} />
-                                                                                </View>
-                                                                            ) : (
-                                                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                                    style={[Styles.marginLeft4]}
-                                                                                    onPress={() => _downloadDocs(index, 2)}>
-                                                                                    <Icon name={'download'}
-                                                                                        size={CONSTANTS.Width16}
-                                                                                        color={COLORS.BALTIC_SEA} />
-                                                                                </TouchableOpacity>
-                                                                            )
-                                                                        }
-                                                                    </View>
-
-                                                                    <View style={[Styles.paddingRight24, Styles.paddingLeft32]}>
-                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
-                                                                            numberOfLines={2}
-                                                                            ellipsizeMode={'tail'}>
-                                                                            {item.description}
-                                                                        </Text>
-                                                                    </View>
-                                                                </View>
-                                                            )
-                                                        }} />
-                                                </Fragment>
-                                            ) : (                                       // more tab
-                                                <View>
-                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                        onPress={() => _shareCourse()}
-                                                        style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom8]}>
-                                                        <Icon name={'share'}
-                                                            size={CONSTANTS.Width16}
-                                                            color={COLORS.BALTIC_SEA_DARK}
-                                                            style={[Styles.marginRight8]} />
-
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                            Share this course
-                                                        </Text>
-                                                    </TouchableOpacity>
-                                                    <Accordion activeSections={activeSection}
-                                                        sections={SECTION_DATA}
-                                                        touchableComponent={View}
-                                                        renderHeader={(section, index, is_active) =>
-                                                            // console.log('header render')
-                                                            RenderHeader(section, index, is_active, 2)
-                                                        }
-                                                        onChange={_updateAccordion}
-                                                        renderContent={(section, index, is_active) => index == 0 ? (
-                                                            <View style={[Styles.paddingVertical16]}>
-                                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
-                                                                    <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.textAlignVerticalCenter]}
-                                                                        placeholder={'Description of what is done here'}
-                                                                        value={notesValue}
-                                                                        ref={notesRef}
-                                                                        returnKeyType={'done'}
-                                                                        // multiline={true}
-                                                                        // numberOfLines={4}
-                                                                        selectionColor={COLORS.PLATINUM}
-                                                                        placeholderTextColor={COLORS.BOULDER}
-                                                                        cursorColor={COLORS.BLUE_BELL}
-                                                                        // onFocus={() => setIsNotesFocused(true)}
-                                                                        // onBlur={() => setIsNotesFocused(false)}
-                                                                        onSubmitEditing={() => notesRef.current.blur()}
-                                                                        onChangeText={(val) => setNotesValue(val)} />
-
-                                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                        onPress={() => _handleSaveNote()}>
-                                                                        {
-                                                                            (apiLoading) ?
-                                                                                <ActivityIndicators />
-                                                                                :
-                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
-                                                                                    Save
-                                                                                </Text>
-                                                                        }
-
-                                                                    </TouchableOpacity>
-                                                                </View>
-                                                                {/* input error */}
-                                                                <View style={[Styles.height16, Styles.marginTop4, Styles.marginBottom4]}>
-                                                                    {
-                                                                        (noteError) &&
-                                                                        <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                                            {/* danger icon */}
-                                                                            <Icon name={'danger'}
-                                                                                size={CONSTANTS.Width16}
-                                                                                color={COLORS.LOGO_RED} />
-
-                                                                            {/* error message */}
-                                                                            <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
-                                                                                numberOfLines={1}>
-                                                                                {noteError}
-                                                                            </Text>
-                                                                        </View>
-                                                                    }
-                                                                </View>
+                                                                    )
+                                                                }} />
+                                                        </Fragment>
+                                                    ) : (                                       // more tab
+                                                        <View>
+                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                onPress={() => _shareCourse()}
+                                                                style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom8]}>
+                                                                <Icon name={'share'}
+                                                                    size={CONSTANTS.Width16}
+                                                                    color={COLORS.BALTIC_SEA_DARK}
+                                                                    style={[Styles.marginRight8]} />
 
                                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                                    Saved notes
+                                                                    Share this course
                                                                 </Text>
-                                                                <FlatList data={noteData}
-                                                                    bounces={false}
-                                                                    overScrollMode={'never'}
-                                                                    keyboardShouldPersistTaps={'always'}
-                                                                    showsVerticalScrollIndicator={false}
-                                                                    key={'-'}
-                                                                    keyExtractor={(item, index) => `key_${index}`}
-                                                                    ListEmptyComponent={() => <EmptyList />}
-                                                                    renderItem={({ item, index }) => {
-                                                                        return (
-                                                                            <View style={[Styles.backgroundColorRoseWhite, Styles.borderRadius8, Styles.padding16, Styles.marginTop16]}>
-                                                                                <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, Styles.fontSize12]}>
-                                                                                    {item.note}
-                                                                                </Text>
-                                                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                                    style={[Styles.paddingTop16]}
-                                                                                    onPress={() => _removeSaveNote(index, item.note_id)}>
-                                                                                    {
-                                                                                        (removeNoteLoading) ?
-                                                                                            <ActivityIndicators />
-                                                                                            :
+                                                            </TouchableOpacity>
+                                                            <Accordion activeSections={activeSection}
+                                                                sections={SECTION_DATA}
+                                                                touchableComponent={View}
+                                                                renderHeader={(section, index, is_active) =>
+                                                                    // console.log('header render')
+                                                                    RenderHeader(section, index, is_active, 2)
+                                                                }
+                                                                onChange={_updateAccordion}
+                                                                renderContent={(section, index, is_active) => index == 0 ? (
+                                                                    <View style={[Styles.paddingVertical16]}>
+                                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
+                                                                            <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.textAlignVerticalCenter]}
+                                                                                placeholder={'Description of what is done here'}
+                                                                                value={notesValue}
+                                                                                ref={notesRef}
+                                                                                returnKeyType={'done'}
+                                                                                // multiline={true}
+                                                                                // numberOfLines={4}
+                                                                                selectionColor={COLORS.PLATINUM}
+                                                                                placeholderTextColor={COLORS.BOULDER}
+                                                                                cursorColor={COLORS.BLUE_BELL}
+                                                                                // onFocus={() => setIsNotesFocused(true)}
+                                                                                // onBlur={() => setIsNotesFocused(false)}
+                                                                                onSubmitEditing={() => notesRef.current.blur()}
+                                                                                onChangeText={(val) => setNotesValue(val)} />
+
+                                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                onPress={() => _handleSaveNote()}>
+                                                                                {
+                                                                                    (apiLoading) ?
+                                                                                        <ActivityIndicators />
+                                                                                        :
+                                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
+                                                                                            Save
+                                                                                        </Text>
+                                                                                }
+
+                                                                            </TouchableOpacity>
+                                                                        </View>
+                                                                        {/* input error */}
+                                                                        <View style={[Styles.height16, Styles.marginTop4, Styles.marginBottom4]}>
+                                                                            {
+                                                                                (noteError) &&
+                                                                                <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                                                    {/* danger icon */}
+                                                                                    <Icon name={'danger'}
+                                                                                        size={CONSTANTS.Width16}
+                                                                                        color={COLORS.LOGO_RED} />
+
+                                                                                    {/* error message */}
+                                                                                    <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
+                                                                                        numberOfLines={1}>
+                                                                                        {noteError}
+                                                                                    </Text>
+                                                                                </View>
+                                                                            }
+                                                                        </View>
+
+                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                                                            Saved notes
+                                                                        </Text>
+                                                                        {/* notes list */}
+                                                                        <FlatList data={noteData}
+                                                                            bounces={false}
+                                                                            overScrollMode={'never'}
+                                                                            keyboardShouldPersistTaps={'always'}
+                                                                            showsVerticalScrollIndicator={false}
+                                                                            key={'-'}
+                                                                            keyExtractor={(item, index) => `key_${index}`}
+                                                                            ListEmptyComponent={() => <EmptyList />}
+                                                                            renderItem={({ item, index }) => {
+                                                                                return (
+                                                                                    <View style={[Styles.backgroundColorRoseWhite, Styles.borderRadius8, Styles.padding16, Styles.marginTop16]}>
+                                                                                        <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, Styles.fontSize12]}>
+                                                                                            {item.note}
+                                                                                        </Text>
+
+                                                                                        {/* delete button  */}
+                                                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                            style={[Styles.paddingTop16]}
+                                                                                            onPress={() => _removeSaveNote(index, item.note_id)}>
                                                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLogoBlue]}>
                                                                                                 Delete
                                                                                             </Text>
-                                                                                    }
+                                                                                        </TouchableOpacity>
+                                                                                    </View>
+                                                                                )
+                                                                            }} />
 
-                                                                                </TouchableOpacity>
-                                                                            </View>
-                                                                        )
-                                                                    }} />
-
-                                                            </View>
-                                                        ) : (
-                                                            <AnnouncementsSection />
-                                                        )} />
-                                                </View>
-                                            )
-                                        }
-                                    </View>
+                                                                    </View>
+                                                                ) : (
+                                                                    <AnnouncementsSection />
+                                                                )} />
+                                                        </View>
+                                                    )
+                                                }
+                                            </View>
+                                        )
+                                    }
                                 </View>
                             </ScrollView>
                         </KeyboardAvoidingView>

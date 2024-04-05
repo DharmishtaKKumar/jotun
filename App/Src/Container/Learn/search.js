@@ -62,6 +62,7 @@ export default function Search() {
 
     // Function - handling on press of search link
     function _handleLink(obj) {
+        console.log('obj ::=>',obj);
 
         // resource_type_id: 2 => course
         // resource_type_id: 3 => quiz
@@ -72,12 +73,10 @@ export default function Search() {
             if (obj.resource_type_id == 2) {
                 navigation.navigate('course-details', { id: obj.resource_id });
             } else if (obj.resource_type_id == 3) {
-                navigation.navigate('quiz-summary', { id: obj.resource_id });
-            } else if (obj.resource_type_id == 4) {
                 navigation.navigate('flash-video', { id: obj.resource_id });
             }
-            
-            _addSearchedResource(obj);
+
+            // _addSearchedResource(obj);
         }
     }
 
@@ -89,14 +88,14 @@ export default function Search() {
     }
 
     // API - handle search
-    async function _handleSearch() {
+    async function _handleSearch(data) {
         if (searchActive) {
             _clearSearch();
         } else {
             let get = false;
             let api = 'training/search';
             let params = {
-                query: searchValue
+                query: data
             };
 
             try {
@@ -113,7 +112,7 @@ export default function Search() {
             }
         }
     }
-    
+
     // API - add searched resource to search history list
     const _addSearchedResource = async (obj) => {
         let get = false;
@@ -122,7 +121,7 @@ export default function Search() {
             resource_type_id: obj.resource_type_id,
             resource_id: obj.resource_id
         }
-        
+
         try {
             let response = await Service(get, api, params);
             console.log(api, 'response |', { params }, JSON.stringify(response));
@@ -186,7 +185,7 @@ export default function Search() {
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={(is_search) => {
                                 if (searchValue.length > 0 && !searchActive) {
-                                    _handleSearch();
+                                    _handleSearch(searchValue);
                                 } else if (is_search) {
                                     _clearSearch();
                                 }
@@ -227,7 +226,11 @@ export default function Search() {
                                                                     <Chip type={2}
                                                                         item={item.name}
                                                                         icon={'search-normal'}
-                                                                        onPress={() => setSearchValue(item.name)} />
+                                                                        onPress={() => {
+                                                                            setSearchValue(item.name);
+                                                                            _handleSearch(item.name);
+
+                                                                        }} />
                                                                 </View>
                                                             )
                                                         })
