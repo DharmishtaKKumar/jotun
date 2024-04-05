@@ -78,6 +78,7 @@ export default function CustomVideoPlayer(props) {
                             }}
                             onEnd={() => props.onEnd()}
                             onPause={() => props.onPause()}
+                            onPlay={() => props.onPlay()}
                             onProgress={(value) => props.onProgress(value)}
                             onEnterFullscreen={() => {
                                 console.log('enter in full screen');
