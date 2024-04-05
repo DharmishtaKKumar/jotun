@@ -159,7 +159,7 @@ export default function MyPoints() {
                                     style={[Styles.width328, Styles.paddingHorizontal24, Styles.paddingVertical16]}
                                     imageStyle={[Styles.borderRadius16]} >
 
-                                    <View style={[Styles.center, Styles.marginTop19]}>
+                                    <View style={[Styles.center, Styles.marginTop24]}>
                                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                                             Total earned points
                                         </Text>
@@ -263,7 +263,7 @@ export default function MyPoints() {
                                                     {earnPointData.painter_visit}
                                                 </Text>
                                             </View>
-                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
+                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width64]}>
                                                 Milestone Painter visit
                                             </Text>
                                         </View>

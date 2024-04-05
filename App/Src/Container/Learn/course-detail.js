@@ -331,7 +331,7 @@ export default function CourseDetails(props) {
 
     // Function - to seek to the progress
     const _handleSeek = (progress) => {
-        if (progress != undefined && modules[module_ref.current]?.resource_type != 'DOC') {
+        if (progress != undefined && modules[module_ref.current]?.resource_type != 'DOC' && modules[module_ref.current]?.resource_type != undefined) {
             videoPlayerRef.current.seekTo(progress);
         }
     }
@@ -733,7 +733,7 @@ export default function CourseDetails(props) {
 
                                     {/* quiz card */}
                                     {
-                                        !fullScreenEnabled && (
+                                        (!fullScreenEnabled && quizData != null) && (
                                             <Fragment>
                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage, Styles.marginBottom16]}>
                                                     Quiz
@@ -839,7 +839,7 @@ export default function CourseDetails(props) {
                                                                     return (
                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                             style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
-                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item.thumbnail_url)}> 
+                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item.thumbnail_url)}> // TODO need to update url
                                                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
 
