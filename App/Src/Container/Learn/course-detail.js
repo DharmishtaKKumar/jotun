@@ -519,6 +519,9 @@ export default function CourseDetails(props) {
                     // selected_course_data.progress = response.data.progress;
                     // setCourseDetailData({ ...selected_course_data });
                     _getNextItem( response.data);
+                } else{
+                    console.log('isPaused $$$$$ ::=>',isPaused);
+                    setIsPaused(!isPaused);
                 }
             }
         } catch (error) {
@@ -908,7 +911,7 @@ export default function CourseDetails(props) {
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
 
                                                                                     {/* TODO:- icons for docs is pending */}
-                                                                                    <Icon name={(item.resource_type == 'DOC') ? 'Doc' : (item.resource_type == 'PPT') ? 'PPT' : (index == moduleIndex) ? 'pause-circle' : 'play-circle'}
+                                                                                    <Icon name={(item.resource_type == 'DOC') ? 'Doc' : (item.resource_type == 'PPT') ? 'PPT' : (isPaused) ? 'pause-circle' : 'play-circle'}
                                                                                         size={CONSTANTS.Width24}
                                                                                         color={(item.is_watched == true) ? COLORS.CARIBBEAN_GREEN : (index == moduleIndex && courseDetailData.progress.remaining_modules != 0 ? COLORS.LOGO_YELLOW : COLORS.LOGO_RED)} // define orange in colours 
                                                                                         style={[Styles.marginRight8]} />

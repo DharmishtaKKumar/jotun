@@ -62,7 +62,7 @@ export default function Search() {
 
     // Function - handling on press of search link
     function _handleLink(obj) {
-        console.log('obj ::=>',obj);
+        console.log('obj ::=>', obj);
 
         // resource_type_id: 2 => course
         // resource_type_id: 3 => quiz
@@ -206,7 +206,7 @@ export default function Search() {
                         screenLoading == true ? (
                             <ActivityIndicators />
                         ) : (
-                            (searchValue.length == 0) ? (
+                            (searchActive == false) ? (
                                 <Fragment>
 
                                     {/* popular search list */}
