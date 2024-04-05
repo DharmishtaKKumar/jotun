@@ -191,9 +191,9 @@ export default function CourseDetails(props) {
 
     // Function - handle doc
     const _handleDoc = async (url, resource_id) => {
-        url= 'https://google.com'
+        url = 'https://google.com'
         _viewResource(resource_id);
-        console.log('URL :: ',url)
+        console.log('URL :: ', url)
         // Checking if the link is supported for links with custom URL scheme.
         const supported = await Linking.canOpenURL(url);
         console.log(supported);
@@ -387,7 +387,7 @@ export default function CourseDetails(props) {
                     let module_index = 0;
 
                     // if (data.progress.remaining_modules != 0) {
-                        module_index = modules_list.findIndex((item) => item.is_watched == false);
+                    module_index = modules_list.findIndex((item) => item.is_watched == false);
                     // }
                     if (module_index != -1) {
                         setModuleIndex(module_index);
@@ -425,10 +425,10 @@ export default function CourseDetails(props) {
         }
     }
 
-    function _getNextItem (updated_data) {
+    function _getNextItem(updated_data) {
         let modules_list = updated_data.modules;
         // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
-        if (modules_list.length - 1 != module_ref.current) {     
+        if (modules_list.length - 1 != module_ref.current) {
             let next_index = module_ref.current;
             next_index = next_index + 1;
 
@@ -443,13 +443,13 @@ export default function CourseDetails(props) {
             setModuleIndex(next_index);
             module_ref.current = next_index;
 
-            console.log('Data :: ', modules_list[next_index], next_index,  module_ref.current)
+            console.log('Data :: ', modules_list[next_index], next_index, module_ref.current)
             if (modules_list[next_index].resource_type == 'VIDEO') {
                 setTimeout(() => {
                     _handleSeek(0);
                     setIsPaused(false);
                 }, 10);
-            } 
+            }
         } else {
             // for pause last video
             console.log('last video ::=>', modules_list.length - 1, module_ref.current);
@@ -460,14 +460,14 @@ export default function CourseDetails(props) {
             } else {
 
             }
-           
-           
+
+
         }
 
         setModules(modules_list);
         let selected_course_data = { ...courseDetailData };
         selected_course_data.progress = updated_data.progress;
-        setCourseDetailData({ ...selected_course_data }); 
+        setCourseDetailData({ ...selected_course_data });
     }
 
     // Function - handling favorite
@@ -518,10 +518,10 @@ export default function CourseDetails(props) {
                     // let selected_course_data = { ...courseDetailData };
                     // selected_course_data.progress = response.data.progress;
                     // setCourseDetailData({ ...selected_course_data });
-                    _getNextItem( response.data);
-                } else{
-                    console.log('isPaused $$$$$ ::=>',isPaused);
-                    setIsPaused(!isPaused);
+                    _getNextItem(response.data);
+                } else {
+                    console.log('isPaused $$$$$ ::=>', isPaused);
+                    setIsPaused(true);
                 }
             }
         } catch (error) {
@@ -605,7 +605,7 @@ export default function CourseDetails(props) {
     }
 
     // API - update progress of a resource (PPT or DOC)
-    async function _viewResource (resource_id) {
+    async function _viewResource(resource_id) {
         let get = false;
         let api = "training/course/view-resource";
         let params = {
@@ -617,16 +617,16 @@ export default function CourseDetails(props) {
             let response = await Service(get, api, params);
             console.log(api, 'response |', params, response.status_code);
             if (response.status_code == 200) {
-            // //     console.log('Success')
+                // //     console.log('Success')
                 _getNextItem(response.data);
-            // } else {
-            // //     // Toast.show({ type: 'failure', text1: response.message });
-            // //     console.log('Failure')
+                // } else {
+                // //     // Toast.show({ type: 'failure', text1: response.message });
+                // //     console.log('Failure')
             };
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
-        
+
     }
     // INLINE COMPONENT - accordion header
     const RenderHeader = React.useCallback((section, index, is_active, type) => {
@@ -781,6 +781,7 @@ export default function CourseDetails(props) {
                                                     isPaused={isPaused}
                                                     fullScreenEnabled={fullScreenEnabled}
                                                     onPause={() => { _handleVideoProgress(false) }}
+                                                    onPlay={() => { setIsPaused(false); }}
                                                     fillWidth={viewSeconds}
                                                     onProgress={(timer) => {
                                                         videoTimerRef.current = timer.currentTime;
@@ -905,12 +906,12 @@ export default function CourseDetails(props) {
                                                                     return (
                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                             style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
-                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item.resource_url, item.resource_id)}> 
+                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item.resource_url, item.resource_id)}>
                                                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
 
                                                                                     {/* TODO:- icons for docs is pending */}
-                                                                                    <Icon name={(item.resource_type == 'DOC') ? 'Doc' : (item.resource_type == 'PPT') ? 'PPT' : (isPaused) ? 'pause-circle' : 'play-circle'}
+                                                                                    <Icon name={(item.resource_type == 'DOC') ? 'Doc' : (item.resource_type == 'PPT') ? 'PPT' : (!isPaused) ? 'pause-circle' : 'play-circle'}
                                                                                         size={CONSTANTS.Width24}
                                                                                         color={(item.is_watched == true) ? COLORS.CARIBBEAN_GREEN : (index == moduleIndex && courseDetailData.progress.remaining_modules != 0 ? COLORS.LOGO_YELLOW : COLORS.LOGO_RED)} // define orange in colours 
                                                                                         style={[Styles.marginRight8]} />
@@ -971,9 +972,9 @@ export default function CourseDetails(props) {
                                                                                 {
                                                                                     (item.resource_type == 'DOC' || item.resource_type == 'PPT') && (
                                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                                            // style={[Styles.marginLeft4]}
-                                                                                            // onPress={() => _downloadDocs(index, 1)}
-                                                                                            >
+                                                                                        // style={[Styles.marginLeft4]}
+                                                                                        // onPress={() => _downloadDocs(index, 1)}
+                                                                                        >
                                                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.flexOne, Styles.paddingTop8]}>
                                                                                                 Click to open
                                                                                             </Text>
