@@ -94,7 +94,6 @@ export default function CourseDetails(props) {
     useEffect(() => {
         _getCourseDetail(props.route.params.id);
         setCourseId(props.route.params.id);
-
     }, []);
 
     const isFocused = useIsFocused();
@@ -104,11 +103,6 @@ export default function CourseDetails(props) {
             _handleVideoProgress(false);
         }
     }, [isFocused]);
-
-    const _randomFunction = async () => {
-        console.log('courseDetailData 1 |', courseDetailData);
-    }
-
 
     useEffect(() => {
         if (isAndroid.current) {
@@ -196,7 +190,10 @@ export default function CourseDetails(props) {
 
 
     // Function - handle doc
-    const _handleDoc = async (url) => {
+    const _handleDoc = async (url, resource_id) => {
+        url= 'https://google.com'
+        _viewResource(resource_id);
+        console.log('URL :: ',url)
         // Checking if the link is supported for links with custom URL scheme.
         const supported = await Linking.canOpenURL(url);
         console.log(supported);
@@ -390,24 +387,26 @@ export default function CourseDetails(props) {
                     let module_index = 0;
 
                     // if (data.progress.remaining_modules != 0) {
-                    //     module_index = modules_list.findIndex((item) => item.resource_type == 'VIDEO' && item.is_watched == false);
+                        module_index = modules_list.findIndex((item) => item.is_watched == false);
                     // }
                     if (module_index != -1) {
                         setModuleIndex(module_index);
                         module_ref.current = module_index;
-                        setTimeout(() => {
-                            if (modules_list[module_index].is_watched == false) {
-                                _handleSeek(modules_list[module_index].progress_in_seconds);
-                                videoPlayerRef?.current?.seekTo(modules_list[module_index].progress_in_seconds);
-                                setViewSeconds(modules_list[module_index].progress_in_seconds);
-                            } else {
-                                _handleSeek(0);
-                                videoPlayerRef?.current?.seekTo(0);
-                                setViewSeconds(0);
-                            }
-                            // videoPlayerRef?.current?.updateSeek(modules_list[module_index].progress_in_seconds);
-                            console.log('REF :: ', modules_list[module_index])
-                        }, 100);
+                        // if (item.resource_type == 'DOC') {
+                        if (modules_list[module_index].resource_type != 'DOC') {
+                            setTimeout(() => {
+                                if (modules_list[module_index].is_watched == false) {
+                                    _handleSeek(modules_list[module_index].progress_in_seconds);
+                                    videoPlayerRef?.current?.seekTo(modules_list[module_index].progress_in_seconds);
+                                    setViewSeconds(modules_list[module_index].progress_in_seconds);
+                                } else {
+                                    _handleSeek(0);
+                                    videoPlayerRef?.current?.seekTo(0);
+                                    setViewSeconds(0);
+                                }
+                                // videoPlayerRef?.current?.updateSeek(modules_list[module_index].progress_in_seconds);
+                            }, 100);
+                        }
                     }
                     setModulesLoaders(modules_list.map((item) => false));       // individual loaders for downloading functionality of modules tab
                 }
@@ -426,11 +425,50 @@ export default function CourseDetails(props) {
         }
     }
 
-    useEffect(() => {
-        if (modules.length > 0) {
-            console.log('moduleIndex |', moduleIndex, modules[moduleIndex].resource_id);
+    function _getNextItem (updated_data) {
+        let modules_list = updated_data.modules;
+        // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
+        if (modules_list.length - 1 != module_ref.current) {     
+            let next_index = module_ref.current;
+            next_index = next_index + 1;
+
+            // for auto play video
+            // modules_list.map((item, index) => {
+            //     if (item.resource_type == 'DOC') {
+            //         if (next_index == index) {
+            //             next_index = next_index + 1;
+            //         }
+            //     }
+            // });
+            setModuleIndex(next_index);
+            module_ref.current = next_index;
+
+            console.log('Data :: ', modules_list[next_index], next_index,  module_ref.current)
+            if (modules_list[next_index].resource_type == 'VIDEO') {
+                setTimeout(() => {
+                    _handleSeek(0);
+                    setIsPaused(false);
+                }, 10);
+            } 
+        } else {
+            // for pause last video
+            console.log('last video ::=>', modules_list.length - 1, module_ref.current);
+            module_ref.current = 0;
+            if (modules_list[0].resource_type == 'VIDEO') {
+                setIsPaused(true);
+                _handleSeek(0);
+            } else {
+
+            }
+           
+           
         }
-    }, [moduleIndex]);
+
+        setModules(modules_list);
+        let selected_course_data = { ...courseDetailData };
+        selected_course_data.progress = updated_data.progress;
+        setCourseDetailData({ ...selected_course_data }); 
+    }
 
     // Function - handling favorite
     async function _handleVideoProgress(status) {
@@ -451,35 +489,36 @@ export default function CourseDetails(props) {
             if (response.status_code == 200) {
                 if (status == true) {
                     // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
-                    let modules_list = response.data.modules;
-                    if (modules_list.length - 1 != module_ref.current) {       // play next video if the video is not the last one
-                        let next_index = module_ref.current;
-                        next_index = next_index + 1;
+                    // let modules_list = response.data.modules;
+                    // if (modules_list.length - 1 != module_ref.current) {       // play next video if the video is not the last one
+                    //     let next_index = module_ref.current;
+                    //     next_index = next_index + 1;
 
-                        // for auto play video
-                        modules_list.map((item, index) => {
-                            if (item.resource_type == 'DOC') {
-                                if (next_index == index) {
-                                    next_index = next_index + 1;
-                                }
-                            }
-                        });
-                        setModuleIndex(next_index);
-                        module_ref.current = next_index;
-                        setTimeout(() => {
-                            _handleSeek(0);
-                            setIsPaused(false);
-                        }, 10);
-                    } else {
-                        // for pause last video
-                        console.log('last video ::=>', modules_list.length - 1, module_ref.current);
-                        setIsPaused(true);
-                    }
+                    //     // for auto play video
+                    //     modules_list.map((item, index) => {
+                    //         if (item.resource_type == 'DOC') {
+                    //             if (next_index == index) {
+                    //                 next_index = next_index + 1;
+                    //             }
+                    //         }
+                    //     });
+                    //     setModuleIndex(next_index);
+                    //     module_ref.current = next_index;
+                    //     setTimeout(() => {
+                    //         _handleSeek(0);
+                    //         setIsPaused(false);
+                    //     }, 10);
+                    // } else {
+                    //     // for pause last video
+                    //     console.log('last video ::=>', modules_list.length - 1, module_ref.current);
+                    //     setIsPaused(true);
+                    // }
 
-                    setModules(modules_list);
-                    let selected_course_data = { ...courseDetailData };
-                    selected_course_data.progress = response.data.progress;
-                    setCourseDetailData({ ...selected_course_data });
+                    // setModules(modules_list);
+                    // let selected_course_data = { ...courseDetailData };
+                    // selected_course_data.progress = response.data.progress;
+                    // setCourseDetailData({ ...selected_course_data });
+                    _getNextItem( response.data);
                 }
             }
         } catch (error) {
@@ -562,6 +601,30 @@ export default function CourseDetails(props) {
         }
     }
 
+    // API - update progress of a resource (PPT or DOC)
+    async function _viewResource (resource_id) {
+        let get = false;
+        let api = "training/course/view-resource";
+        let params = {
+            enrollment_id: courseDetailData.enrolled_id,
+            resource_id: resource_id
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', params, response.status_code);
+            if (response.status_code == 200) {
+            // //     console.log('Success')
+                _getNextItem(response.data);
+            // } else {
+            // //     // Toast.show({ type: 'failure', text1: response.message });
+            // //     console.log('Failure')
+            };
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+        
+    }
     // INLINE COMPONENT - accordion header
     const RenderHeader = React.useCallback((section, index, is_active, type) => {
         return (
@@ -836,10 +899,11 @@ export default function CourseDetails(props) {
                                                                     )
                                                                 )}
                                                                 renderItem={({ item, index }) => {
+                                                                    // console.log('item :: ',item)
                                                                     return (
                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                             style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
-                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item.thumbnail_url)}> // TODO need to update url
+                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item.resource_url, item.resource_id)}> 
                                                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
 
@@ -904,9 +968,14 @@ export default function CourseDetails(props) {
                                                                                 </Text>
                                                                                 {
                                                                                     (item.resource_type == 'DOC' || item.resource_type == 'PPT') && (
-                                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.flexOne, Styles.paddingTop8]}>
-                                                                                            Click to open
-                                                                                        </Text>
+                                                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                            // style={[Styles.marginLeft4]}
+                                                                                            // onPress={() => _downloadDocs(index, 1)}
+                                                                                            >
+                                                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.flexOne, Styles.paddingTop8]}>
+                                                                                                Click to open
+                                                                                            </Text>
+                                                                                        </TouchableOpacity>
                                                                                     )
                                                                                 }
 
