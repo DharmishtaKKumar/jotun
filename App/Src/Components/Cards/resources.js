@@ -42,7 +42,7 @@ function ResourcesCard(props) {
                 {/* new tag */}
                 <Chip type={3}
                     item={data.status_text}
-                    chipStyle={[Styles.alignSelfFlexStart, Styles.top10, Styles.left10,Styles.maxWidth114]}
+                    chipStyle={[Styles.alignSelfFlexStart, Styles.top10, Styles.left10, Styles.maxWidth114, (data.status_text == "Completed") && Styles.backgroundColorCaribbeanGreen]}
                     isDisabled={true} />
 
                 <View style={[Styles.backgroundColorBlur, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />

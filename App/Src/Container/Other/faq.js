@@ -67,7 +67,7 @@ const FAQ_TYPES = [
     },
     {
         id: 1,
-        title: 'Getting Started'
+        title: 'Getting started'
     },
     {
         id: 2,

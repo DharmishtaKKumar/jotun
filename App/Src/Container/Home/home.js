@@ -163,7 +163,7 @@ export default function Home() {
                     let progress_percentage = (progress.achieved / progress.max_point);
                     setPointsProgress(progress_percentage);
                 }
-
+  
                 if (response.data.is_flash_quiz == true && flashQuizRef.current == true) {
                     _getFlashQuizData();
                 }

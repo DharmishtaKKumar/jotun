@@ -61,7 +61,6 @@ export default function OnGoingCourseStatus(props) {
 
     // INLINE - COMPONENT learning status card
     function LearningStatusCard(props) {
-        console.log('props data ::=>', props);
         return (
             <Fragment>
                 {/* course status card */}
@@ -81,11 +80,11 @@ export default function OnGoingCourseStatus(props) {
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
                         <Image source={require('../../../Assets/images/lit.png')}
                             style={[Styles.heightWidth16]} />
-                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.paddingHorizontal4]}>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.paddingHorizontal4]}>
                             {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            points will credit after completing course
+                            {(props.data.points == 1) ? 'point' : 'points'} will credit after completing course
                         </Text>
                     </View>
 
@@ -143,7 +142,7 @@ export default function OnGoingCourseStatus(props) {
                                     {/* course status */}
                                     <View style={[Styles.flexOne, Styles.padding16]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                                            {courseData.ongoing_course} Course
+                                            {courseData.ongoing_course} {(courseData.ongoing_course == 1) ? 'Course' : 'Courses'}
                                         </Text>
 
                                         {/* learning status list */}

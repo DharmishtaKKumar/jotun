@@ -8,7 +8,7 @@
  */
 
 import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, TextInput, KeyboardAvoidingView, Keyboard, Alert } from "react-native";
+import { View, Text, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, TextInput, KeyboardAvoidingView, Keyboard, Image, Linking } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -18,7 +18,8 @@ import SystemNavigationBar from 'react-native-system-navigation-bar';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Service } from "../../../Service";
 import Toast from 'react-native-toast-message';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
+
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -27,7 +28,7 @@ import { CustomNavigation, Tab, Chip } from "../../Components/Other";
 import { ProgressBar, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
-import { EmptyList, ProductCard } from "../../Components/Cards";
+import { EmptyList, ProductCard, QuizCard } from "../../Components/Cards";
 
 // section data
 const SECTION_DATA = [
@@ -48,6 +49,9 @@ const COURSE_INFO_SUB_TYPES = ['Modules', 'Products', 'Downloads', 'More'];
 // video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4'
 
 export default function CourseDetails(props) {
+
+    // navigation variable
+    const navigation = useNavigation();
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
@@ -80,6 +84,7 @@ export default function CourseDetails(props) {
     const [downloadsLoaders, setDownloadsLoaders] = useState([]);
     const [update, setUpdate] = useState(new Date());
     const [viewSeconds, setViewSeconds] = useState(0);
+    const [quizData, setQuizData] = useState([]);
 
     // notes section useState variables
     const [notesValue, setNotesValue] = useState('');
@@ -189,6 +194,21 @@ export default function CourseDetails(props) {
         setIsPaused(false);
     }
 
+
+    // Function - handle doc
+    const _handleDoc = async (url) => {
+        // Checking if the link is supported for links with custom URL scheme.
+        const supported = await Linking.canOpenURL(url);
+        console.log(supported);
+        if (supported) {
+            // Opening the link with some app, if the URL scheme is "http" the web link should be opened
+            // by some browser in the mobile
+            await Linking.openURL(url);
+        } else {
+            console.log(`Don't know how to open this URL: ${url}`);
+        }
+    }
+
     // Function - permission check
     const _checkPermission = async () => {
         let permission_check = await check(PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE);
@@ -251,6 +271,12 @@ export default function CourseDetails(props) {
         setCourseInfoSubTypeIndex(id);
     }
 
+
+
+    // Function - handling play now
+    const _handlePlay = (id) => {
+        navigation.navigate('quiz-summary', { id: id });
+    }
     // Function - downloading docs
     const _downloadDocs = async (index, type) => {
         // type = 1 :- for downloads of resource tab
@@ -305,7 +331,7 @@ export default function CourseDetails(props) {
 
     // Function - to seek to the progress
     const _handleSeek = (progress) => {
-        if (progress != undefined) {
+        if (progress != undefined && modules[module_ref.current]?.resource_type != 'DOC') {
             videoPlayerRef.current.seekTo(progress);
         }
     }
@@ -355,6 +381,8 @@ export default function CourseDetails(props) {
                 let data = response.data;
                 setCourseDetailData(data);
                 setNoteData(data.notes);
+                setQuizData(data.quiz);
+
                 if (data.modules.length > 0) {
                     let modules_list = data.modules;
                     setModules(modules_list);
@@ -381,7 +409,6 @@ export default function CourseDetails(props) {
                             console.log('REF :: ', modules_list[module_index])
                         }, 100);
                     }
-
                     setModulesLoaders(modules_list.map((item) => false));       // individual loaders for downloading functionality of modules tab
                 }
 
@@ -442,11 +469,11 @@ export default function CourseDetails(props) {
                         setTimeout(() => {
                             _handleSeek(0);
                             setIsPaused(false);
-                        }, 10); 
-                    }else{
+                        }, 10);
+                    } else {
                         // for pause last video
-                        console.log('last video ::=>',modules_list.length - 1 , module_ref.current);
-                            setIsPaused(true);
+                        console.log('last video ::=>', modules_list.length - 1, module_ref.current);
+                        setIsPaused(true);
                     }
 
                     setModules(modules_list);
@@ -668,30 +695,57 @@ export default function CourseDetails(props) {
 
                                 <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
                                     {
-                                        !fullScreenEnabled && (
-                                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                                                Introduction to Products
-                                            </Text>
-                                        )
+                                        (modules[module_ref.current].resource_type == 'DOC') ?
+                                            <Image source={{ uri: modules[module_ref.current].thumbnail_url }}
+                                                resizeMode={'cover'}
+                                                style={[Styles.width328, Styles.height210, Styles.backgroundColorBlack, Styles.borderRadius8, Styles.marginBottom8]} />
+                                            :
+                                            <Fragment>
+                                                {
+                                                    !fullScreenEnabled && (
+                                                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                                                            {modules[module_ref.current].name}
+                                                        </Text>
+                                                    )
+                                                }
+
+                                                <CustomVideoPlayer video={modules[module_ref.current].resource_url}
+                                                    poster={modules[module_ref.current].thumbnail_url}
+                                                    videoPlayerRef={videoPlayerRef}
+                                                    isPaused={isPaused}
+                                                    fullScreenEnabled={fullScreenEnabled}
+                                                    onPause={() => { _handleVideoProgress(false) }}
+                                                    fillWidth={viewSeconds}
+                                                    onProgress={(timer) => {
+                                                        videoTimerRef.current = timer.currentTime;
+                                                    }}
+                                                    onEnd={() => {
+                                                        _handleVideoProgress(true);
+                                                    }}
+                                                    onFullScreen={(status) => {
+                                                        setFullScreenEnabled(status);
+                                                        setIsPaused(false);
+                                                    }} />
+                                            </Fragment>
                                     }
 
-                                    <CustomVideoPlayer video={modules[module_ref.current].resource_url}
-                                        poster={modules[module_ref.current].thumbnail_url}
-                                        videoPlayerRef={videoPlayerRef}
-                                        isPaused={isPaused}
-                                        fullScreenEnabled={fullScreenEnabled}
-                                        onPause={() => { _handleVideoProgress(false) }}
-                                        fillWidth={viewSeconds}
-                                        onProgress={(timer) => {
-                                            videoTimerRef.current = timer.currentTime;
-                                        }}
-                                        onEnd={() => {
-                                            _handleVideoProgress(true);
-                                        }}
-                                        onFullScreen={(status) => {
-                                            setFullScreenEnabled(status);
-                                            setIsPaused(false);
-                                        }} />
+
+
+                                    {/* quiz card */}
+                                    {
+                                        !fullScreenEnabled && (
+                                            <Fragment>
+                                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage, Styles.marginBottom16]}>
+                                                    Quiz
+                                                </Text>
+                                                <View style={[Styles.marginBottom12]}>
+                                                    <QuizCard data={quizData}
+                                                        progressStatus={courseDetailData.progress.remaining_modules != 0}
+                                                        onPlay={_handlePlay} />
+                                                </View>
+                                            </Fragment>
+                                        )
+                                    }
 
                                     {
                                         !fullScreenEnabled && (
@@ -785,12 +839,12 @@ export default function CourseDetails(props) {
                                                                     return (
                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                             style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
-                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : null}>
+                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item.thumbnail_url)}> 
                                                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
 
                                                                                     {/* TODO:- icons for docs is pending */}
-                                                                                    <Icon name={(index == moduleIndex) ? 'pause-circle' : 'play-circle'}
+                                                                                    <Icon name={(item.resource_type == 'DOC') ? 'Doc' : (item.resource_type == 'PPT') ? 'PPT' : (index == moduleIndex) ? 'pause-circle' : 'play-circle'}
                                                                                         size={CONSTANTS.Width24}
                                                                                         color={(item.is_watched == true) ? COLORS.CARIBBEAN_GREEN : (index == moduleIndex && courseDetailData.progress.remaining_modules != 0 ? COLORS.LOGO_YELLOW : COLORS.LOGO_RED)} // define orange in colours 
                                                                                         style={[Styles.marginRight8]} />
@@ -810,7 +864,7 @@ export default function CourseDetails(props) {
 
 
                                                                                 {/* download button */}
-                                                                                {
+                                                                                {/* {
                                                                                     (item.resource_type == 'DOC') ? (
                                                                                         modulesLoaders[index] == true ? (
                                                                                             <View style={[Styles.marginLeft4]}>
@@ -829,7 +883,7 @@ export default function CourseDetails(props) {
                                                                                     ) : (
                                                                                         <View style={[Styles.width20]} />
                                                                                     )
-                                                                                }
+                                                                                } */}
                                                                             </View>
 
                                                                             {/* show completed status over here */}
@@ -848,7 +902,17 @@ export default function CourseDetails(props) {
                                                                                     ellipsizeMode={'tail'}>
                                                                                     {item.description} {item.description}
                                                                                 </Text>
+                                                                                {
+                                                                                    (item.resource_type == 'DOC' || item.resource_type == 'PPT') && (
+                                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.flexOne, Styles.paddingTop8]}>
+                                                                                            Click to open
+                                                                                        </Text>
+                                                                                    )
+                                                                                }
+
                                                                             </View>
+
+
                                                                         </TouchableOpacity>
                                                                     )
                                                                 }} />
