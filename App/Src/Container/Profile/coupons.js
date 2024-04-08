@@ -13,7 +13,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import Toast from 'react-native-toast-message';
 
 // manual imports
-import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { ActivityIndicators, CustomNavigation, Tab } from "../../Components/Other";
 import { CouponCard, EmptyList, RedemptionHistoryCard } from "../../Components/Cards";

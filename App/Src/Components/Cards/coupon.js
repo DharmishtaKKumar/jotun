@@ -49,7 +49,7 @@ function CouponCard(props) {
                 <View style={[Styles.marginTop10, Styles.marginBottom14, Styles.rowCenter]}>
                     <View style={[Styles.heightWidth2, Styles.borderRadius4, Styles.marginRight6, Styles.backgroundColorWhite]} />
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorWhite]}>
-                        {data.valid_date_from}{data.valid_time_from} - {data.valid_date_to}{data.valid_time_to}
+                        {data.valid_date_from}{' '}{data.valid_time_from} - {data.valid_date_to}{' '}{data.valid_time_to}
                     </Text>
                 </View>
 

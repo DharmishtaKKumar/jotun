@@ -35,6 +35,7 @@ export default function QuizQuestionary(props) {
     const [clearTimer, setClearTimer] = useState(false);
     const [answerLoading, setAnswerLoading] = useState(false);
     const [nextQuizId, setNextQuizId] = useState(null);
+    const [resultStatus, setResultStatus] = useState(false);
 
     const [quizResult, setQuizResult] = useState({
         points_earned: 0,
@@ -149,10 +150,18 @@ export default function QuizQuestionary(props) {
                     if (response.data.is_quiz_completed == true) {
                         let arr = response.data.questionnaire.filter((item) => item.result.entered_answer == item.result.correct_answer);
                         console.log('arr |', arr);
+                        console.log('result status ::=>', response.data.questionnaire);
+                        let result = arr.length / response.data.questionnaire.length * 100;
+                        if (result > 35) {
+                            setResultStatus(true);
+                        } else {
+                            setResultStatus(false);
+                        }
                         setQuizResult({
                             points_earned: response.data.points != null ? response.data.points : 0,
                             correct_answers: arr.length
                         });
+
                     }
 
                     if (props.type == 1) {
@@ -190,19 +199,19 @@ export default function QuizQuestionary(props) {
                     )
                 }
 
-                <Image source={require('../../../Assets/images/win.gif')}
-                    style={[Styles.width182, Styles.height137, Styles.alignSelfCenter]}
+                <Image source={(resultStatus) ? require('../../../Assets/images/win.gif') : require('../../../Assets/images/trophy.png')}
+                    style={[Styles.alignSelfCenter, (resultStatus) ? [Styles.width182, Styles.height137] : [Styles.heightWidth94, Styles.marginTop32]]}
                     resizeMode={'contain'} />
 
                 <View style={[Styles.row, Styles.center, props.type == 1 ? [Styles.marginTop24, Styles.marginBottom8] : [Styles.marginTop40, Styles.marginBottom12]]}>
                     <Text style={[Styles.colorDarkJungleGreen, props.type == 1 ? [Styles.playfairDisplayRegular, Styles.fontSize20] : [Styles.playfairDisplayMedium, Styles.fontSize24]]}>
-                        Congratulations 🎉
+                        {(resultStatus) ? 'Congratulations 🎉' : 'Better luck next time 🙂'}
                     </Text>
                 </View>
 
                 <View style={[Styles.row, Styles.center]}>
                     {
-                        props.type == 2 && (
+                        (props.type == 2 && resultStatus) && (
                             <Image source={require('../../../Assets/images/lit.png')}
                                 style={[Styles.heightWidth40]}
                                 resizeMode={'contain'} />
@@ -223,23 +232,14 @@ export default function QuizQuestionary(props) {
                     </Text>
                 </View>
 
-                {
-                    props.type == 1 ? (
-                        <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
-                            <PrimaryButton type={1}
-                                label={'View points'}
-                                loading={false}
-                                onPress={_handleViewPoints} />
-                        </View>
-                    ) : (
-                        <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
-                            <PrimaryButton type={1}
-                                label={'Take new quiz'}
-                                loading={false}
-                                onPress={_handleTakeNewQuiz} />
-                        </View>
-                    )
-                }
+
+                <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
+                    <PrimaryButton type={1}
+                        label={'View points'}
+                        loading={false}
+                        onPress={_handleViewPoints} />
+                </View>
+
                 <View style={[Styles.marginHorizontal8]}>
                     <SecondaryButton label={'Back to home'}
                         loading={false}
