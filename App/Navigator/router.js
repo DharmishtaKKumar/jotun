@@ -23,7 +23,7 @@ import CodePush from "react-native-code-push";
 
 // manual import
 import { TabElement } from "./Tab";
-import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints } from "../Src/Container/Other";
+import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints, AccountVerification } from "../Src/Container/Other";
 import { Styles, CONSTANTS, COLORS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
@@ -447,6 +447,15 @@ function SignIn() {
                     gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+
+            <Stack.Screen name="account-verification"
+                component={AccountVerification}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
         </Stack.Navigator>
     )
 }

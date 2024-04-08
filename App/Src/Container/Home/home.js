@@ -7,8 +7,8 @@
  * Version:1.1
  */
 
-import React, { useState, useEffect, useContext, useRef} from "react";
-import { View, Text, ScrollView, ImageBackground,  Image, TouchableOpacity, FlatList, Platform, ActivityIndicator } from "react-native";
+import React, { useState, useEffect, useContext, useRef } from "react";
+import { View, Text, ScrollView, ImageBackground, Image, TouchableOpacity, FlatList, Platform, ActivityIndicator } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -25,6 +25,7 @@ import { ProgressBar, SectionTitle, ActivityIndicators } from "../../Components/
 import { HomeBanner } from "../../Components/Banners";
 import { Service } from "../../../Service";
 import { AuthContext } from "../../../Navigator/router";
+import { OneSignal } from "react-native-onesignal";
 
 export default function Home() {
 
@@ -57,6 +58,7 @@ export default function Home() {
     useEffect(() => {
         if (isFocused) {
             _getHomeData();
+            _getNotificationId();
             SplashScreen.hide();
         }
     }, [isFocused, refreshCounter]);
@@ -193,6 +195,21 @@ export default function Home() {
         }
     }
 
+    const _handleAccountVeriffication = () => {
+        navigation.navigate('account-verification');
+    }
+
+    // Player Id from One signal
+    const _getNotificationId = async () => {
+        console.log('OneSignal', OneSignal);
+        let permission = OneSignal.Notifications.hasPermission();
+        let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
+        console.log('device_id', device_id);
+        if (permission === true) {
+            console.log('permission true');
+        };
+    };
+
     return (
         <SafeAreaView style={[Styles.flexOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>
 
@@ -255,6 +272,13 @@ export default function Home() {
                                         style={[Styles.fullWidth, Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite, Styles.textAlignCenter, { letterSpacing: 0.2 }]}>
                                         {homeData.customer_name}
                                     </Text>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _handleAccountVeriffication()}>
+                                        <Text
+                                            style={[Styles.fullWidth, Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite, Styles.textAlignCenter, { letterSpacing: 0.2 }]}>
+                                            click
+                                        </Text>
+                                    </TouchableOpacity>
                                 </View>
 
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
