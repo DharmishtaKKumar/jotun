@@ -62,7 +62,7 @@ export default function Search() {
 
     // Function - handling on press of search link
     function _handleLink(obj) {
-        console.log('obj ::=>',obj);
+        console.log('obj ::=>', obj);
 
         // resource_type_id: 2 => course
         // resource_type_id: 3 => quiz
@@ -174,7 +174,7 @@ export default function Search() {
                     <View style={[Styles.marginHorizontal16]}>
                         <SearchInput type={2}
                             id={'search'}
-                            placeholder={'Search for courses, mcq quiz'}
+                            placeholder={'Search for courses, videos'}
                             value={searchValue}
                             focusId={focusId}
                             loading={searchLoading}
@@ -206,7 +206,7 @@ export default function Search() {
                         screenLoading == true ? (
                             <ActivityIndicators />
                         ) : (
-                            (searchValue.length == 0) ? (
+                            (searchActive == false) ? (
                                 <Fragment>
 
                                     {/* popular search list */}

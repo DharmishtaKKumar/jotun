@@ -81,14 +81,14 @@ export default function CourseStatus() {
 
                     </View>
                     {/* course status */}
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.backgroundColor]}>
                         <Image source={require('../../../Assets/images/lit.png')}
                             style={[Styles.heightWidth16]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.paddingHorizontal4]}>
                             {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            earned points
+                            {(props.data.points == 1) ? 'earned point' : 'earned points'}
                         </Text>
                     </View>
                 </View >
@@ -127,41 +127,41 @@ export default function CourseStatus() {
 
                     {
                         (screenLoading) ?
-                        <View style={[Styles.flexOne,Styles.center]}>
-                            <ActivityIndicators />
-                        </View>
-                        :
-                        (courseData.data.length > 0) ?
-                            <Fragment>
-                                {/* course status */}
-                                <View style={[Styles.flexOne, Styles.padding16]}>
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                                        {courseData.completed_course} Course completed
-                                    </Text>
+                            <View style={[Styles.flexOne, Styles.center]}>
+                                <ActivityIndicators />
+                            </View>
+                            :
+                            (courseData.data.length > 0) ?
+                                <Fragment>
+                                    {/* course status */}
+                                    <View style={[Styles.flexOne, Styles.padding16]}>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
+                                            {courseData.completed_course} {(courseData.completed_course == 1) ? 'Course completed' : 'Courses completed'}
+                                        </Text>
 
-                                    {/* learning status list */}
-                                    <View style={[Styles.flexOne]}>
-                                        <FlatList data={courseData.data}
-                                            bounces={false}
-                                            horizontal={false}
-                                            overScrollMode={'never'}
-                                            showsHorizontalScrollIndicator={false}
-                                            keyExtractor={(item, index) => `key_${index}`}
-                                            renderItem={({ item, index }) => {
-                                                return (
-                                                    // learning status card
-                                                    <CoursesComplete data={item} />
-                                                );
-                                            }} />
+                                        {/* learning status list */}
+                                        <View style={[Styles.flexOne]}>
+                                            <FlatList data={courseData.data}
+                                                bounces={false}
+                                                horizontal={false}
+                                                overScrollMode={'never'}
+                                                showsHorizontalScrollIndicator={false}
+                                                keyExtractor={(item, index) => `key_${index}`}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        // learning status card
+                                                        <CoursesComplete data={item} />
+                                                    );
+                                                }} />
+
+                                        </View>
 
                                     </View>
-
+                                </Fragment>
+                                :
+                                <View style={[Styles.flexOne, Styles.center]}>
+                                    < EmptyList />
                                 </View>
-                            </Fragment>
-                            :
-                            <View style={[Styles.flexOne, Styles.center]}>
-                                < EmptyList />
-                            </View>
 
 
                     }

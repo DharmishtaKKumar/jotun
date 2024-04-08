@@ -214,7 +214,7 @@ export default StyleSheet.create({
 	fontWeight500: {
 		fontWeight: '500'
 	},
-	
+
 	// font size
 	fontSize8: {
 		fontSize: CONSTANTS.Width8
@@ -474,6 +474,7 @@ export default StyleSheet.create({
 	borderColorBlueViolet: {
 		borderColor: COLOURS.BLUE_VIOLET
 	},
+	
 
 	// letter spacing
 	letterSpacingNormal: {
@@ -561,6 +562,10 @@ export default StyleSheet.create({
 	colorDune: {
 		color: COLOURS.DUNE
 	},
+	colorMirage: {
+		color: COLOURS.MIRAGE
+	},
+
 
 
 	// background Color
@@ -705,6 +710,10 @@ export default StyleSheet.create({
 	backgroundColorCaribbeanGreen: {
 		backgroundColor: COLOURS.CARIBBEAN_GREEN
 	},
+	backgroundColorTransparent: {
+		backgroundColor: COLOURS.TRANSPARENT
+	},
+	
 
 
 	//margin 
@@ -2064,6 +2073,9 @@ export default StyleSheet.create({
 	},
 	height208: {
 		height: CONSTANTS.Width208
+	},
+	height210: {
+		height: CONSTANTS.Width210
 	},
 	height220: {
 		height: CONSTANTS.Width220

@@ -34,7 +34,7 @@ export default function QuizModal(props) {
         let get = false;
         let api = "training/quiz/list-questionnaire";
         let params = {
-            quiz_id: quizSummary.id
+            quiz_id: 1
         };
 
         try {

@@ -555,6 +555,9 @@ export default StyleSheet.create({
 	colorDune: {
 		...BASE.colorDune
 	},
+	colorMirage:{
+		...BASE.colorMirage
+	},
 
 	// background Color
 	backgroundColorPrimary: {
@@ -697,6 +700,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorCaribbeanGreen: {
 		...BASE.backgroundColorCaribbeanGreen
+	},
+	backgroundColorTransparent:{
+		...BASE.backgroundColorTransparent
 	},
 
 	//margin
@@ -2031,6 +2037,9 @@ export default StyleSheet.create({
 	},
 	height208: {
 		...BASE.height208
+	},
+	height210: {
+		...BASE.height210
 	},
 	height220: {
 		...BASE.height220

@@ -40,7 +40,6 @@ export default function VideoWatchedStatus(props) {
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
-                console.log('api response :;=>', response);
                 setVideoData(response.data);
                 setScreenLoading(false);
             } else {
@@ -83,7 +82,7 @@ export default function VideoWatchedStatus(props) {
                             {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            earned points
+                            {(props.data.points == 1) ? 'earned point' : 'earned points'}
                         </Text>
                     </View>
                 </View >
