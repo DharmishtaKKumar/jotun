@@ -328,6 +328,7 @@ export default function CourseDetails(props) {
 
     // Function - to seek to the progress
     const _handleSeek = (progress) => {
+        console.log('progress ::=>', progress);
         if (progress != undefined && modules[module_ref.current]?.resource_type != 'DOC' && modules[module_ref.current]?.resource_type != undefined) {
             videoPlayerRef.current.seekTo(progress);
         }
@@ -388,6 +389,7 @@ export default function CourseDetails(props) {
 
                     // if (data.progress.remaining_modules != 0) {
                     module_index = modules_list.findIndex((item) => item.is_watched == false);
+                    console.log('module_index ::=>', module_index);
                     // }
                     if (module_index != -1) {
                         setModuleIndex(module_index);
@@ -427,6 +429,7 @@ export default function CourseDetails(props) {
 
     function _getNextItem(updated_data) {
         let modules_list = updated_data.modules;
+        setViewSeconds(0); // make next video timer 0
         // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
         if (modules_list.length - 1 != module_ref.current) {
             let next_index = module_ref.current;
@@ -760,6 +763,8 @@ export default function CourseDetails(props) {
                                 {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
 
                                 <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
+
+                                    {console.log('modules[module_ref.current].resource_type ::=>', module_ref.current)}
                                     {
                                         (modules[module_ref.current].resource_type == 'DOC') ?
                                             <Image source={{ uri: modules[module_ref.current].thumbnail_url }}
@@ -912,7 +917,7 @@ export default function CourseDetails(props) {
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
 
                                                                                     {/* TODO:- icons for docs is pending */}
-                                                                                    <Icon name={(item.resource_type == 'DOC') ? 'Doc' : (item.resource_type == 'PPT') ? 'PPT' : (!isPaused) ? 'pause-circle' : 'play-circle'}
+                                                                                    <Icon name={(item.resource_type == 'DOC') ? 'Doc' : (item.resource_type == 'PPT') ? 'PPT' : (index == moduleIndex && !isPaused) ? 'pause-circle' : 'play-circle'}
                                                                                         size={CONSTANTS.Width24}
                                                                                         color={(item.is_watched == true) ? COLORS.CARIBBEAN_GREEN : (index == moduleIndex && courseDetailData.progress.remaining_modules != 0 ? COLORS.LOGO_YELLOW : COLORS.LOGO_RED)} // define orange in colours 
                                                                                         style={[Styles.marginRight8]} />

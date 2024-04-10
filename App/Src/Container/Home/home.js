@@ -127,6 +127,25 @@ export default function Home() {
         }
     }
 
+    // Function - handle banner navigation
+    const _handleBannerNavigation = async (data) => {
+        if (data.type == "GENERAL") {
+            // Checking if the link is supported for links with custom URL scheme.
+            const supported = await Linking.canOpenURL(data.redirection_url);
+            console.log(supported);
+            if (supported) {
+                // Opening the link with some app, if the URL scheme is "http" the web link should be opened
+                // by some browser in the mobile
+                await Linking.openURL(data.redirection_url);
+            } else {
+                console.log(`Don't know how to open this URL: ${data.redirection_url}`);
+            }
+
+        } else {
+            navigation.navigate('course-details', { id: data.navigation_id });
+        }
+    }
+
     // API - skip the flash quiz
     const _handleSkipQuiz = async () => {
         setQuizModalVisible(false);
@@ -165,7 +184,7 @@ export default function Home() {
                     let progress_percentage = (progress.achieved / progress.max_point);
                     setPointsProgress(progress_percentage);
                 }
-  
+
                 if (response.data.is_flash_quiz == true && flashQuizRef.current == true) {
                     _getFlashQuizData();
                 }
@@ -368,7 +387,8 @@ export default function Home() {
                             <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                                 {/* home banner data */}
-                                <HomeBanner data={homeData.banner} />
+                                <HomeBanner data={homeData.banner}
+                                    onSelect={_handleBannerNavigation} />
 
                                 {/* sales performance */}
                                 <View style={[Styles.padding16, Styles.marginBottom8, Styles.marginTop8]}>

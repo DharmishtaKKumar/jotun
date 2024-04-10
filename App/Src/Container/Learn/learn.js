@@ -332,32 +332,34 @@ export default function Learn(props) {
     // INLINE COMPONENT - TRAINING TRACKING
     function MemoizedTrainingTracking(tt_props) {
         return (
-            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                // disabled={tt_props.count <= 0}
-                onPress={() => _handleNavigation(tt_props.navigation)}
-                style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.paddingLeft8, Styles.paddingTop12, Styles.paddingBottom9, Styles.paddingRight16, Styles.marginBottom8]}>
-                <Icon name={tt_props.icon}
-                    size={CONSTANTS.Width24}
-                    color={COLORS.DARK_JUNGLE_GREEN} />
+            (tt_props.count != 0) && (
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    // disabled={tt_props.count <= 0}
+                    onPress={() => _handleNavigation(tt_props.navigation)}
+                    style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorSpringWood, Styles.paddingLeft8, Styles.paddingTop12, Styles.paddingBottom9, Styles.paddingRight16, Styles.marginBottom8]}>
+                    <Icon name={tt_props.icon}
+                        size={CONSTANTS.Width24}
+                        color={COLORS.DARK_JUNGLE_GREEN} />
 
-                <View style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginLeft16]}>
-                    <View >
-                        <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorPurplyBlue]}>
-                            {tt_props.title}
-                        </Text>
-                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorLogoRed, Styles.paddingTop4]}>
-                            {tt_props.count}{' '}
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey]}>
-                                {tt_props.status}
+                    <View style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginLeft16]}>
+                        <View >
+                            <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorPurplyBlue]}>
+                                {tt_props.title}
                             </Text>
-                        </Text>
+                            <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorLogoRed, Styles.paddingTop4]}>
+                                {tt_props.count}{' '}
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey]}>
+                                    {tt_props.status}
+                                </Text>
+                            </Text>
+                        </View>
+                        <Icon name={'arrow'}
+                            size={CONSTANTS.Width16}
+                            color={COLORS.DARK_JUNGLE_GREEN}
+                            style={[Styles.transForm180]} />
                     </View>
-                    <Icon name={'arrow'}
-                        size={CONSTANTS.Width16}
-                        color={COLORS.DARK_JUNGLE_GREEN}
-                        style={[Styles.transForm180]} />
-                </View>
-            </TouchableOpacity>
+                </TouchableOpacity>
+            )
         );
     }
 

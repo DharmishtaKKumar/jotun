@@ -227,7 +227,7 @@ export default function FlashVideo(props) {
                             {
                                 pointsEarned != null && (
                                     <Fragment>
-                                        <Image source={require('../../../Assets/images/video-reward.png')}
+                                        <Image source={require('../../../Assets/images/win.gif')}
                                             style={[Styles.alignSelfCenter, Styles.width218, Styles.height141, Styles.marginTop56, Styles.marginBottom14]}
                                             resizeMode={'contain'} />
 
@@ -247,82 +247,89 @@ export default function FlashVideo(props) {
                                 )
                             }
 
-                            <View style={pointsEarned != null ? [Styles.marginTop4] : [Styles.marginTop56]}>
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.textAlignCenter]}>
-                                    Watch more videos to earn more rewards.
-                                </Text>
-                            </View>
+                            {
+                                (otherVideos != null) &&
+                                <Fragment>
+                                    <View style={pointsEarned != null ? [Styles.marginTop4] : [Styles.marginTop56]}>
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.textAlignCenter]}>
+                                            Watch more videos to earn more rewards.
+                                        </Text>
+                                    </View>
 
-                            <View style={[Styles.fullWidth, Styles.backgroundColorSnowDrift, Styles.borderRadius8, Styles.paddingVertical14, Styles.paddingHorizontal12, Styles.marginTop18]}>
-                                <View style={[Styles.rowCenter, Styles.marginBottom14]}>
-                                    <Icon name={'video-octagon'}
-                                        size={CONSTANTS.Width24}
-                                        color={COLORS.LOGO_RED}
-                                        style={[Styles.marginRight8]} />
-                                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                        Other snippet videos
-                                    </Text>
-                                </View>
+                                    <View style={[Styles.fullWidth, Styles.backgroundColorSnowDrift, Styles.borderRadius8, Styles.paddingVertical14, Styles.paddingHorizontal12, Styles.marginTop18]}>
+                                        <View style={[Styles.rowCenter, Styles.marginBottom14]}>
+                                            <Icon name={'video-octagon'}
+                                                size={CONSTANTS.Width24}
+                                                color={COLORS.LOGO_RED}
+                                                style={[Styles.marginRight8]} />
+                                            <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                                Other snippet videos
+                                            </Text>
+                                        </View>
 
-                                <FlatList data={otherVideos}
-                                    bounces={false}
-                                    overScrollMode={'never'}
-                                    horizontal={true}
-                                    showsHorizontalScrollIndicator={false}
-                                    keyExtractor={(item, index) => `key-${index}`}
-                                    ItemSeparatorComponent={() => <View style={[Styles.width20]} />}
-                                    renderItem={({ item, index }) => {
+                                        <FlatList data={otherVideos}
+                                            bounces={false}
+                                            overScrollMode={'never'}
+                                            horizontal={true}
+                                            showsHorizontalScrollIndicator={false}
+                                            keyExtractor={(item, index) => `key-${index}`}
+                                            ItemSeparatorComponent={() => <View style={[Styles.width20]} />}
+                                            renderItem={({ item, index }) => {
 
-                                        let duration_width = (item.progress / item.duration) * 100;      // progress in percentage
-                                        let formatted_duration = _formatDuration(item.duration);        // formatted duration to min:sec format
+                                                let duration_width = (item.progress / item.duration) * 100;      // progress in percentage
+                                                let formatted_duration = _formatDuration(item.duration);        // formatted duration to min:sec format
 
-                                        return (
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={() => _handlePlayNewVideo(item.video_id)}>
-                                                <ImageBackground source={{ uri: item.thumbnail_url }}
-                                                    resizeMode={'cover'}
-                                                    style={[Styles.Width138, Styles.height78, Styles.justifyFlexEnd]}
-                                                    imageStyle={[Styles.borderRadius8]}>
+                                                return (
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        onPress={() => _handlePlayNewVideo(item.video_id)}>
+                                                        <ImageBackground source={{ uri: item.thumbnail_url }}
+                                                            resizeMode={'cover'}
+                                                            style={[Styles.Width138, Styles.height78, Styles.justifyFlexEnd]}
+                                                            imageStyle={[Styles.borderRadius8]}>
 
-                                                    <View style={[Styles.borderRadius8, Styles.overFlow]}>
+                                                            <View style={[Styles.borderRadius8, Styles.overFlow]}>
 
-                                                        {/* time */}
-                                                        <View style={[Styles.marginBottom3, Styles.marginRight6, Styles.center, Styles.borderRadius4, Styles.height20, Styles.alignSelfFlexEnd, Styles.paddingHorizontal6, { backgroundColor: '#0F0F0FCC' }]}>
+                                                                {/* time */}
+                                                                {/* <View style={[Styles.marginBottom3, Styles.marginRight6, Styles.center, Styles.borderRadius4, Styles.height20, Styles.alignSelfFlexEnd, Styles.paddingHorizontal6, { backgroundColor: '#0F0F0FCC' }]}>
                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
                                                                 {formatted_duration}
                                                             </Text>
-                                                        </View>
+                                                        </View> */}
 
-                                                        {/* see bar */}
-                                                        <View style={[Styles.fullWidth, Styles.height3, Styles.backgroundColorWhite40]}>
+                                                                {/* see bar */}
+                                                                {/* <View style={[Styles.fullWidth, Styles.height3, Styles.backgroundColorWhite40]}>
                                                             <View style={[Styles.height3, Styles.backgroundColorLogoRed, { width: `${duration_width}%` }]} />
+                                                        </View> */}
+                                                            </View>
+                                                        </ImageBackground>
+
+                                                        <View style={[Styles.marginTop6, Styles.marginBottom2]}>
+                                                            <Text numberOfLines={1}
+                                                                ellipsizeMode={'tail'}
+                                                                style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                                                {item.name}
+                                                            </Text>
                                                         </View>
-                                                    </View>
-                                                </ImageBackground>
+                                                        <Text numberOfLines={1}
+                                                            ellipsizeMode={'tail'}
+                                                            style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey]}>
+                                                            {item.description}
+                                                        </Text>
+                                                    </TouchableOpacity>
+                                                )
+                                            }} />
+                                    </View>
 
-                                                <View style={[Styles.marginTop6, Styles.marginBottom2]}>
-                                                    <Text numberOfLines={1}
-                                                        ellipsizeMode={'tail'}
-                                                        style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                        {item.name}
-                                                    </Text>
-                                                </View>
-                                                <Text numberOfLines={1}
-                                                    ellipsizeMode={'tail'}
-                                                    style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey]}>
-                                                    {item.description}
-                                                </Text>
-                                            </TouchableOpacity>
-                                        )
-                                    }} />
-                            </View>
+                                    <View style={[Styles.margin24]}>
+                                        <PrimaryButton type={1}
+                                            label={'Browse more videos'}
+                                            loading={false}
+                                            onPress={_handleMoreVideos} />
+                                    </View>
+                                </Fragment>
+                            }
 
-                            <View style={[Styles.margin24]}>
-                                <PrimaryButton type={1}
-                                    label={'Browse more videos'}
-                                    loading={false}
-                                    onPress={_handleMoreVideos} />
-                            </View>
+
                         </ScrollView>
                     )
                 )

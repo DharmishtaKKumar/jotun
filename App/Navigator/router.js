@@ -584,7 +584,10 @@ export default function App() {
                         bottomOffset={20}
                         config={toastConfig}
                         autoHide={true}
-                        onPress={() => Toast.hide()} />
+                        onPress={() => {
+                            console.log('toast modal close');
+                            Toast.hide();
+                        }} />
                 </AuthContext.Provider>
             </ReduxProvider>
         </SafeAreaProvider>
