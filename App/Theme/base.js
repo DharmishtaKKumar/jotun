@@ -1188,6 +1188,9 @@ export default StyleSheet.create({
 	paddingBottom9: {
 		paddingBottom: CONSTANTS.Width9
 	},
+	paddingBottom12: {
+		paddingBottom: CONSTANTS.Width12
+	},
 	paddingBottom14: {
 		paddingBottom: CONSTANTS.Width14
 	},
@@ -1300,6 +1303,9 @@ export default StyleSheet.create({
 	},
 	paddingTop46: {
 		paddingTop: CONSTANTS.Width46
+	},
+	paddingTop48: {
+		paddingTop: CONSTANTS.Width48
 	},
 	paddingTop52: {
 		paddingTop: CONSTANTS.Width52
