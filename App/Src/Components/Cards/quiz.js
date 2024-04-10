@@ -56,10 +56,10 @@ function QuizCard(props) {
                             style={[Styles.heightWidth16]}
                             resizeMode={'contain'} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                            {data.points_per_answer}{' '}
+                            {data.points}{' '}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(data.points_per_answer == 1) ? 'point' : 'points'}
+                            {(data.points == 1) ? 'point' : 'points'}
                         </Text>
 
                         <Icon name={'timer'}
@@ -85,7 +85,7 @@ function QuizCard(props) {
                 </View>
 
                 <PrimaryButton type={2}
-                    label={'Play now'}
+                    label={(data.is_completed != true) ? 'Play now' : 'View Quiz'}
                     loading={false}
                     onPress={() => props.onPlay(data.id)} />
             </View>

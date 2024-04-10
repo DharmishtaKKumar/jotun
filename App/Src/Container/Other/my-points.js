@@ -179,7 +179,7 @@ export default function MyPoints() {
                                     </View>
 
                                     {/* achievements  */}
-                                    <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal14, Styles.paddingTop13,Styles.paddingBottom8]}>
+                                    <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal14, Styles.paddingTop13, Styles.paddingBottom8]}>
 
                                         <View style={[Styles.center]}>
                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
@@ -224,7 +224,7 @@ export default function MyPoints() {
                                         </View>
                                     </View>
 
-                                    <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal14,Styles.paddingBottom16]}>
+                                    <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal14, Styles.paddingBottom16]}>
 
                                         <View style={[Styles.center]}>
                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
@@ -292,8 +292,11 @@ export default function MyPoints() {
                                         {
                                             POINT_EARN.map((item, index) => {
                                                 return (
-                                                    <View key={index} style={[Styles.fullHeight, Styles.borderRadius4, { backgroundColor: item.color, zIndex: -index, marginLeft: (index != 0) && -6, width: (index == 0) ? breakPointData[index] + '%' : 2 + breakPointData[index] + '%' }]} />
+                                                    (breakPointData[index] != 0) && (
+                                                        <View key={index} style={[Styles.fullHeight, Styles.borderRadius4, { backgroundColor: item.color, zIndex: -index, marginLeft: (index != 0) && -6, width: (index == 0) ? breakPointData[index] + '%' : 2 + breakPointData[index] + '%' }]} />
+                                                    )
                                                 )
+
                                             })
                                         }
                                     </View>

@@ -393,7 +393,7 @@ export default function Learn(props) {
                 <TrainingTracking icon={'video-watch'}
                     title={'Videos watched'}
                     count={trainingData.video_watched}
-                    status={(trainingData.video_watched <= 1) ? 'Video watched' : 'Videos watched'}
+                    status={(trainingData.video_watched <= 1) ? 'video watched' : 'videos watched'}
                     navigation={'video-watched-status'} />
 
                 {/* flash quiz */}

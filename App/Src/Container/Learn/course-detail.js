@@ -190,20 +190,8 @@ export default function CourseDetails(props) {
 
 
     // Function - handle doc
-    const _handleDoc = async (url, resource_id) => {
-        url = 'https://google.com'
-        _viewResource(resource_id);
-        console.log('URL :: ', url)
-        // Checking if the link is supported for links with custom URL scheme.
-        const supported = await Linking.canOpenURL(url);
-        console.log(supported);
-        if (supported) {
-            // Opening the link with some app, if the URL scheme is "http" the web link should be opened
-            // by some browser in the mobile
-            await Linking.openURL(url);
-        } else {
-            console.log(`Don't know how to open this URL: ${url}`);
-        }
+    const _handleDoc = (data) => {
+        navigation.navigate('webviews', { url: data.resource_url });
     }
 
     // Function - permission check
@@ -389,7 +377,7 @@ export default function CourseDetails(props) {
 
                     // if (data.progress.remaining_modules != 0) {
                     module_index = modules_list.findIndex((item) => item.is_watched == false);
-                    console.log('module_index ::=>', module_index);
+                    
                     // }
                     if (module_index != -1) {
                         setModuleIndex(module_index);
@@ -912,7 +900,7 @@ export default function CourseDetails(props) {
                                                                     return (
                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                             style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
-                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item.resource_url, item.resource_id)}>
+                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item)}>
                                                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
 

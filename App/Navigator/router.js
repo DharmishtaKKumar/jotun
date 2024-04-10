@@ -30,7 +30,7 @@ import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword 
 import { Home } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
-import { Notification, NotificationDetail, ConnectivityError } from "../Src/Container/Other";
+import { Notification, NotificationDetail, ConnectivityError, WebViews } from "../Src/Container/Other";
 import { Profile, LearningStatus, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus } from "../Src/Container/Profile";
 
 
@@ -75,9 +75,9 @@ export const toastConfig = {
         </View>
     ),
     failure: (props) => (
-        <View style={[Styles.row, Styles.margin8, Styles.marginHorizontal16, Styles.borderRadius8, { minHeight: CONSTANTS.Width48 }]}>
+        <View style={[Styles.row, Styles.backgroundColorToastRed, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16]}>
             <BaseToast {...props}
-                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
+                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed,Styles.backgroundColorToastRed]}
                 contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
                 text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.notoSansMedium, Styles.fontWeight500]}
                 text1NumberOfLines={10}
@@ -456,6 +456,17 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+            <Stack.Screen name="webviews"
+                component={WebViews}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+
+            
+
         </Stack.Navigator>
     )
 }
@@ -584,6 +595,7 @@ export default function App() {
                         bottomOffset={20}
                         config={toastConfig}
                         autoHide={true}
+                        swipeable = {false}
                         onPress={() => {
                             console.log('toast modal close');
                             Toast.hide();

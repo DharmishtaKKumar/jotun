@@ -169,12 +169,11 @@ export default function CompleteProfile(props) {
         let api = 'auth/register';
         let token = null;
         let params = {
-            name: name,
+            name: name.replace(/\s+/g, ' '),
             store_id: selectedStore,
             date_of_birth: date,
             temp_token: tempToken
         };
-
         try {
             let response = await Service(get, api, params, token);
             if (response.status_code == 200) {

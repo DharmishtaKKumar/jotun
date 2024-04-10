@@ -291,13 +291,13 @@ export default function Home() {
                                         style={[Styles.fullWidth, Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite, Styles.textAlignCenter, { letterSpacing: 0.2 }]}>
                                         {homeData.customer_name}
                                     </Text>
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={() => _handleAccountVeriffication()}>
                                         <Text
                                             style={[Styles.fullWidth, Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite, Styles.textAlignCenter, { letterSpacing: 0.2 }]}>
                                             click
                                         </Text>
-                                    </TouchableOpacity>
+                                    </TouchableOpacity> */}
                                 </View>
 
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
