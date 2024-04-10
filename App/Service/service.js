@@ -40,6 +40,7 @@ var Service = async function (isGet, api, params, auth_token = null) {
                         // sign out code goes here
                         return (error.response.data);
                     } else if (error.response.status === 500) {
+                        console.log('500 ',error.response)
                         // internal server error
                         return {
                             'status': 'error',
@@ -85,6 +86,7 @@ var Service = async function (isGet, api, params, auth_token = null) {
                         // sign out code goes here
                         return (error.response.data);
                     } else if (error.response.status === 504) {
+                        console.log('500 ',error.response)
                         // sign out code goes here
                         return {
                             'status': 'error',
