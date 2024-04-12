@@ -24,7 +24,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { QuizCard, ResourcesCard, VideoCard } from "../../Components/Cards";
+import { QuizCard, ResourcesCard, VideoCard, EmptyList } from "../../Components/Cards";
 import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
 import { Dropdown } from "../../Components/DropDown";
 import { LearnFilterModal } from "../../Components/Modal";
@@ -518,9 +518,7 @@ export default function Learn(props) {
                                         key={'_'}
                                         keyExtractor={(item, index) => `key_${index}`}
                                         ListEmptyComponent={() => (
-                                            <Text style={[Styles.colorBlack, Styles.textAlignCenter]}>
-                                                No data found...
-                                            </Text>
+                                            <EmptyList type={4} />
                                         )}
                                         renderItem={({ item, index }) => {
                                             return (
@@ -546,9 +544,7 @@ export default function Learn(props) {
                                         key={'_-'}
                                         keyExtractor={(item, index) => `key_-${index}`}
                                         ListEmptyComponent={() => (
-                                            <Text style={[Styles.colorBlack, Styles.textAlignCenter]}>
-                                                No data found...
-                                            </Text>
+                                            <EmptyList type={4} />
                                         )}
                                         renderItem={({ item, index }) => {
                                             return (

@@ -12,6 +12,8 @@ import { View, Text, FlatList, TouchableOpacity, Image } from 'react-native';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
+import { EmptyList } from "../../Components/Cards";
+
 
 
 export default function NotificationCard(props) {
@@ -32,6 +34,7 @@ export default function NotificationCard(props) {
                 vertical={true}
                 showsVerticalScrollIndicator={false}
                 keyExtractor={(item, i) => `key-${i}`}
+                ListEmptyComponent={() => <EmptyList type={8} />}
                 renderItem={({ item, index }) => {
                     return (
                         <Fragment>
@@ -70,8 +73,6 @@ export default function NotificationCard(props) {
                                 // card bottom border
                                 <View style={[Styles.fullWidth, Styles.height2, Styles.backgroundColorLinkWater, Styles.marginTop4]} />
                             }
-
-
                         </Fragment>
                     )
                 }} />

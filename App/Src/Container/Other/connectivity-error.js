@@ -71,33 +71,40 @@ export default function ConnectivityError(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite, { paddingBottom: -insets.bottom }]}
+
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
-            <View style={[Styles.flexOne, Styles.center]}>
 
-                <Statusbar barStyle={'light-content'}
-                    backgroundColor={COLORS.PRIMARY_COLOR} />
+            {/* status bar */}
+            <Statusbar barStyle={'light-content'}
+                backgroundColor={'transparent'} />
+            <View style={[Styles.center, Styles.paddingTop16]}>
+                <Image source={require('../../../Assets/images/logo.png')}
+                    style={[Styles.width100, Styles.height30]}
+                    resizeMode={'contain'} />
 
-                <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack, Styles.textAlignCenter]}
-                    numberOfLines={1}>
-                    No Internet connection !
-                </Text>
+            </View>
 
-                <View style={[Styles.marginTop16, Styles.fullWidth, Styles.paddingHorizontal32]}>
-                    {
-                        (loading) ?
-                            <ActivityIndicator color={COLORS.PRIMARY_COLOR} size={'small'} />
-                            :
 
-                            <PrimaryButton type={1}
-                                label={"Try again"}
-                                disabled={loading}
-                                onPress={_tryAgain} />
-                    }
+
+            <View style={[Styles.height95, Styles.backgroundColorPrimary]} />
+
+            {/* chat container */}
+            <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
+                <View style={[Styles.center, Styles.marginTop24]}>
+                    <Image source={require('../../../Assets/images/no-internet.png')}
+                        style={[Styles.heightWidth72]}
+                        resizeMode={'contain'} />
+
+                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.padding16, Styles.width236, Styles.textAlignCenter]}>
+                        No internet, please check your connection
+                    </Text>
+
+                    <Text style={[Styles.width296,Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDavyGrey, Styles.marginTop32, Styles.textAlignCenter]}>
+                        Ensure your device's Wi-Fi or mobile data is turned on and properly connected.
+                    </Text>
 
                 </View>
-
-
             </View>
         </SafeAreaView >
     )

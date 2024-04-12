@@ -44,13 +44,14 @@ export default function DrawerContent({ navigation }) {
                 y: 0, // Required
                 animated: true
             });
+            // initial get profile data
+            _profile();
         }
+
     }, [isDrawerOpen]);
 
-    // initial get profile data
-    useEffect(() => {
-        _profile();
-    }, []);
+   
+   
 
     // close drawer
     function _closeDrawer() {
@@ -78,7 +79,7 @@ export default function DrawerContent({ navigation }) {
         let params = null;
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', JSON.stringify(response));
+            console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {
                 setProfileData(response.data);
@@ -130,7 +131,7 @@ export default function DrawerContent({ navigation }) {
                         {/* user profile image */}
                         <View style={[Styles.heightWidth48, Styles.borderRadius8, Styles.backgroundColorWhite, Styles.overFlow]}>
                             <Image source={{ uri: profileData.profile_pic }}
-                                resizeMode={'contain'}
+                                resizeMode={'cover'}
                                 style={[Styles.fullHeight, Styles.fullWidth]} />
                         </View>
 

@@ -91,6 +91,7 @@ export default function CouponsRedemptionsListing() {
 
             if (response.status_code == 200) {
                 setRewardData(response.data);
+
             }
             setScreenLoading(false);
         } catch (err) {
@@ -194,10 +195,9 @@ export default function CouponsRedemptionsListing() {
                         screenLoading == true ? (
                             <ActivityIndicators />
                         ) : (
-
                             // redeem section
                             selectedTab == 1 ? (
-                                <Fragment>
+                                < Fragment >
                                     <View style={[Styles.height100, Styles.row, Styles.spaceBetween, Styles.padding12, Styles.borderRadius16, Styles.backgroundColorOasis, Styles.marginBottom24]}>
                                         <View>
                                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
@@ -226,7 +226,7 @@ export default function CouponsRedemptionsListing() {
                                         key={'-'}
                                         keyExtractor={(item, index) => `key_${index}`}
                                         ItemSeparatorComponent={() => <View style={[Styles.marginBottom18]} />}
-                                        ListEmptyComponent={() => <EmptyList />}
+                                        ListEmptyComponent={() => <EmptyList type={1} />}
                                         renderItem={({ item, index }) => {
                                             return (
                                                 <CouponCard data={item}
@@ -245,7 +245,7 @@ export default function CouponsRedemptionsListing() {
                                     key={'_'}
                                     keyExtractor={(item, index) => `key_${index}`}
                                     ItemSeparatorComponent={() => <View style={[Styles.marginBottom18]} />}
-                                    ListEmptyComponent={() => <EmptyList />}
+                                    ListEmptyComponent={() => <EmptyList type={2} />}
                                     onEndReached={_handlePagination}
                                     renderItem={({ item, index }) => {
                                         return (
@@ -266,6 +266,6 @@ export default function CouponsRedemptionsListing() {
                         onHome={_backToHome} />
                 )
             }
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

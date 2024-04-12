@@ -21,7 +21,7 @@ function QuizCard(props) {
 
 
     useEffect(() => {
-        console.log('data  :;=>', data);
+        console.log('quiz data  :;=>', data);
         setData(props.data);
     }, [props.data]);
 

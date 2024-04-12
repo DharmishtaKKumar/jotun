@@ -290,11 +290,11 @@ export default function FlashVideo(props) {
                                                             <View style={[Styles.borderRadius8, Styles.overFlow]}>
 
                                                                 {/* time */}
-                                                                {/* <View style={[Styles.marginBottom3, Styles.marginRight6, Styles.center, Styles.borderRadius4, Styles.height20, Styles.alignSelfFlexEnd, Styles.paddingHorizontal6, { backgroundColor: '#0F0F0FCC' }]}>
-                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
-                                                                {formatted_duration}
-                                                            </Text>
-                                                        </View> */}
+                                                                <View style={[Styles.marginBottom3, Styles.marginRight6, Styles.center, Styles.borderRadius4, Styles.height20, Styles.alignSelfFlexEnd, Styles.paddingHorizontal6, { backgroundColor: '#0F0F0FCC' }]}>
+                                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
+                                                                        {formatted_duration}
+                                                                    </Text>
+                                                                </View>
 
                                                                 {/* see bar */}
                                                                 {/* <View style={[Styles.fullWidth, Styles.height3, Styles.backgroundColorWhite40]}>

@@ -48,9 +48,10 @@ export default function Home() {
     const [flashQuizLoader, setFlashQuizLoader] = useState(false);
     const [quizModalVisible, setQuizModalVisible] = useState(false);
     const [flashQuizSummary, setFlashQuizSummary] = useState({});
-    const [showAlert, setShowAlert] = useState(false);
     const [homeData, setHomeData] = useState([]);
     const [pointsProgress, setPointsProgress] = useState(0);
+    const [alarmData, setAlarmData] = useState([]);
+    const [showAlarm, setShowAlarm] = useState(false);
 
     const [refreshCounter, setRefreshCounter] = useState(0);
 
@@ -121,9 +122,15 @@ export default function Home() {
 
     // Function - handle alert modal
     function _handleAlertModal(status) {
-        setShowAlert(false);
+        setShowAlarm(false);
         if (status == true) {
-            // navigation.navigate('quiz');     // TODO:- needs to pass the id and total_points
+            if (alarmData.resource_type_id == 1) {
+                navigation.navigate('course-details', { id: alarmData.resource_id});
+            } else {
+                navigation.navigate('course-details', { id: alarmData.resource_id }); 
+                
+            }
+    
         }
     }
 
@@ -185,9 +192,17 @@ export default function Home() {
                     setPointsProgress(progress_percentage);
                 }
 
+
+                //  showing  flash quiz or alarm
                 if (response.data.is_flash_quiz == true && flashQuizRef.current == true) {
                     _getFlashQuizData();
+                } else {
+                    if (response.data.alarm_available) {
+                        setAlarmData(response.data.alarm_data);
+                        setShowAlarm(true);
+                    }
                 }
+
             }
             setPageLoading(false);
         } catch (err) {
@@ -283,7 +298,7 @@ export default function Home() {
                                     <View style={[Styles.heightWidth56, Styles.borderRadius16, Styles.backgroundColorBlueChalk, Styles.overFlow, Styles.marginBottom8]}>
                                         <Image source={{ uri: homeData.customer_image }}
                                             style={[Styles.heightWidth56]}
-                                            resizeMode={'contain'} />
+                                            resizeMode={'cover'} />
                                     </View>
 
                                     {/* user name */}
@@ -435,9 +450,10 @@ export default function Home() {
 
                         {/* jotun alert modal */}
                         {
-                            (showAlert) && (
-                                <JotunAlert type={1}
-                                    show={showAlert}
+                            (showAlarm) && (
+                                <JotunAlert
+                                    data={alarmData}
+                                    show={showAlarm}
                                     loading={false}
                                     onClose={_handleAlertModal} />
                             )

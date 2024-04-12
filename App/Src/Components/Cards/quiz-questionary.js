@@ -203,7 +203,7 @@ export default function QuizQuestionary(props) {
                 {
                     (props.data[questionIndex].is_completed) ?
                         <View style={[Styles.flexOne, Styles.center]}>
-                            <Text style={[Styles.notoSansSemiMedium, Styles.fontSize20, Styles.colorDarkJungleGreen,Styles.paddingVertical16]}>Quiz Completed</Text>
+                            <Text style={[Styles.notoSansSemiMedium, Styles.fontSize20, Styles.colorDarkJungleGreen, Styles.paddingVertical16]}>Quiz Completed</Text>
                         </View>
                         :
                         <View>
@@ -303,18 +303,21 @@ export default function QuizQuestionary(props) {
                         </View>
 
                         <View style={[props.type == 2 && [Styles.position, Styles.top0, Styles.left0, Styles.right0]]}>
-                            <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
-                                rotation={0}
-                                size={60}
-                                width={1}
-                                easing={Easing.linear}
-                                prefill={100}
-                                fill={(timer / 30) * 100}
-                                tintColor={COLORS.LOGO_RED}
-                                duration={timer == 30 ? 0 : 1000}
-                                backgroundColor={COLORS.GREEN_WHITE}
-                                style={Styles.alignSelfCenter}
-                                children={() => <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight33, Styles.colorDarkJungleGreen]}>{timer}</Text>} />
+                            {
+                                (!props.data[questionIndex].is_completed) &&
+                                <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
+                                    rotation={0}
+                                    size={60}
+                                    width={1}
+                                    easing={Easing.linear}
+                                    prefill={100}
+                                    fill={(timer / 30) * 100}
+                                    tintColor={COLORS.LOGO_RED}
+                                    duration={timer == 30 ? 0 : 1000}
+                                    backgroundColor={COLORS.GREEN_WHITE}
+                                    style={Styles.alignSelfCenter}
+                                    children={() => <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight33, Styles.colorDarkJungleGreen]}>{timer}</Text>} />
+                            }
                         </View>
 
                         <View style={[props.type == 1 ? [Styles.marginTop24] : [Styles.marginTop40, Styles.borderRadius16, Styles.paddingHorizontal8, Styles.paddingBottom16, Styles.paddingTop24, Styles.backgroundColorCatskillWhite]]}>

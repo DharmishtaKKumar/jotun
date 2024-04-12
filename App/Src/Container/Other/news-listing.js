@@ -16,7 +16,7 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation, Tab } from "../../Components/Other";
 import { SearchInput } from "../../Components/FormElements";
-import { NewsCard } from "../../Components/Cards";
+import { NewsCard, EmptyList } from "../../Components/Cards";
 
 const NEWS_TYPES = [
     {
@@ -198,6 +198,7 @@ export default function NewsListing() {
                         showsVerticalScrollIndicator={false}
                         key={'_'}
                         keyExtractor={(item, index) => `key_${index}`}
+                        ListEmptyComponent={() => (<EmptyList type={7} />)}
                         renderItem={({ item, index }) => {
                             return (
                                 <View style={[Styles.width156, Styles.marginBottom16, index % 2 == 0 ? Styles.marginRight16 : null]}>

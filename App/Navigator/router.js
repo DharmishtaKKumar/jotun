@@ -27,7 +27,7 @@ import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoi
 import { Styles, CONSTANTS, COLORS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
-import { Home } from "../Src/Container/Home";
+import { Home, Update } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail, ConnectivityError, WebViews } from "../Src/Container/Other";
@@ -77,7 +77,7 @@ export const toastConfig = {
     failure: (props) => (
         <View style={[Styles.row, Styles.backgroundColorToastRed, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16]}>
             <BaseToast {...props}
-                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed,Styles.backgroundColorToastRed]}
+                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed, Styles.backgroundColorToastRed]}
                 contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
                 text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.notoSansMedium, Styles.fontWeight500]}
                 text1NumberOfLines={10}
@@ -149,6 +149,21 @@ function Tabs() {
                     paddingBottom: CONSTANTS.Width8,
                 }
             }}>
+                
+            {/* <Stack.Screen name="update" component={Update}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} /> */}
+
+            {/* <Tab.Screen name='update'
+                component={Update}
+                options={({ route }) => ({
+                    tabBarIcon: ({ tintColor, focused }) => (
+                        <TabElement index={0} isFocused={focused} />
+                    )
+                })} /> */}
 
             <Tab.Screen name='home'
                 component={Home}
@@ -250,6 +265,8 @@ function SignIn() {
     return (
         <Stack.Navigator headerShown='none'
             initialRouteName="drawer-screen">
+
+
             <Stack.Screen name="drawer-screen" component={DrawerScreen}
                 options={{
                     headerShown: false,
@@ -258,6 +275,13 @@ function SignIn() {
                 }} />
 
             <Stack.Screen name="notification" component={Notification}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name="update" component={Update}
                 options={{
                     headerShown: false,
                     gestureEnabled: false,
@@ -465,7 +489,7 @@ function SignIn() {
                 }} />
 
 
-            
+
 
         </Stack.Navigator>
     )
@@ -595,7 +619,7 @@ export default function App() {
                         bottomOffset={20}
                         config={toastConfig}
                         autoHide={true}
-                        swipeable = {false}
+                        swipeable={false}
                         onPress={() => {
                             console.log('toast modal close');
                             Toast.hide();

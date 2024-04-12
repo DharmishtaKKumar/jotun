@@ -15,8 +15,9 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
-import { ResourcesCard, VideoCard } from "../../Components/Cards";
+import { ResourcesCard, VideoCard, EmptyList } from "../../Components/Cards";
 import { Service } from "../../../Service";
+
 
 // favorites tab data
 const TAB_DATA = [
@@ -162,13 +163,7 @@ export default function Favourites() {
                                     showsVerticalScrollIndicator={false}
                                     key={'_'}
                                     keyExtractor={(item, index) => `key_${index}`}
-                                    ListEmptyComponent={() => (
-                                        <View style={[Styles.marginVertical24]}>
-                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                No Data Found...
-                                            </Text>
-                                        </View>
-                                    )}
+                                    ListEmptyComponent={() => (<EmptyList type={3} />)}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
@@ -189,13 +184,7 @@ export default function Favourites() {
                                     contentContainerStyle={Styles.paddingBottom80}
                                     key={'-'}
                                     keyExtractor={(item, index) => `key_-${index}`}
-                                    ListEmptyComponent={() => (
-                                        <View style={[Styles.marginVertical24]}>
-                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                No Data Found...
-                                            </Text>
-                                        </View>
-                                    )}
+                                    ListEmptyComponent={() => (<EmptyList type={3} />)}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <View style={[Styles.marginBottom16]}>

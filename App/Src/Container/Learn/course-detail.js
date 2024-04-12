@@ -190,8 +190,9 @@ export default function CourseDetails(props) {
 
 
     // Function - handle doc
-    const _handleDoc = (data) => {
+    const _handleDoc = (data) => {   
         navigation.navigate('webviews', { url: data.resource_url });
+        _viewResource(data.resource_id)
     }
 
     // Function - permission check
@@ -260,7 +261,17 @@ export default function CourseDetails(props) {
 
     // Function - handling play now
     const _handlePlay = (id) => {
-        navigation.navigate('quiz-summary', { id: id });
+        if (quizData.is_completed = true) {
+            navigation.navigate('quiz', {
+                id: id,
+                total_points: quizData.points
+            });
+        } else {
+            navigation.navigate('quiz-summary', { id: id });
+        }
+
+
+
     }
     // Function - downloading docs
     const _downloadDocs = async (index, type) => {
@@ -377,7 +388,7 @@ export default function CourseDetails(props) {
 
                     // if (data.progress.remaining_modules != 0) {
                     module_index = modules_list.findIndex((item) => item.is_watched == false);
-                    
+
                     // }
                     if (module_index != -1) {
                         setModuleIndex(module_index);
@@ -603,16 +614,12 @@ export default function CourseDetails(props) {
             enrollment_id: courseDetailData.enrolled_id,
             resource_id: resource_id
         };
-
+        
         try {
             let response = await Service(get, api, params);
             console.log(api, 'response |', params, response.status_code);
             if (response.status_code == 200) {
-                // //     console.log('Success')
-                _getNextItem(response.data);
-                // } else {
-                // //     // Toast.show({ type: 'failure', text1: response.message });
-                // //     console.log('Failure')
+                _getCourseDetail(props.route.params.id);
             };
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -752,7 +759,7 @@ export default function CourseDetails(props) {
 
                                 <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
 
-                                    {console.log('modules[module_ref.current].resource_type ::=>', module_ref.current)}
+                                    {console.log('modules[module_ref.current].resource_type ::=>', modules[module_ref.current].resource_url)}
                                     {
                                         (modules[module_ref.current].resource_type == 'DOC') ?
                                             <Image source={{ uri: modules[module_ref.current].thumbnail_url }}

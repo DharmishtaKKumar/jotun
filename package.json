@@ -31,6 +31,7 @@
     "react-native-encrypted-storage": "^4.0.3",
     "react-native-gesture-handler": "^2.14.1",
     "react-native-gifted-chat": "^2.4.0",
+    "react-native-image-picker": "^7.1.2",
     "react-native-onesignal": "^5.0.6",
     "react-native-orientation-locker": "^1.6.0",
     "react-native-permissions": "^4.1.1",

@@ -27,5 +27,5 @@ export const _formatDate = (dateString) => {
 export const _formatDuration = (duration) => {
     const minutes = Math.floor(duration / 60);
     const seconds = duration - minutes * 60;
-    return `${minutes}:${seconds}`;
+    return `${minutes}:${(seconds < 10) ? '0' + seconds : seconds}`;
 }

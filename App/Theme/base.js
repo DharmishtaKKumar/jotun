@@ -1489,6 +1489,10 @@ export default StyleSheet.create({
 		width: CONSTANTS.Width192,
 		height: CONSTANTS.Width198,
 	},
+	heightWidth204: {
+		width: CONSTANTS.Width204,
+		height: CONSTANTS.Width204,
+	},
 	heightWidth290: {
 		width: CONSTANTS.Width290,
 		height: CONSTANTS.Width290,
@@ -1990,6 +1994,9 @@ export default StyleSheet.create({
 	},
 	height90: {
 		height: CONSTANTS.Width90
+	},
+	height93: {
+		height: CONSTANTS.Width93
 	},
 	height95: {
 		height: CONSTANTS.Width95
