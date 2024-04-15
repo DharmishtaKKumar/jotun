@@ -47,7 +47,7 @@ function ResourcesCard(props) {
 
                 <View style={[Styles.backgroundColorBlur, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => _handleFavorite()}
+                    onPress={() => _handleFavorite(data)}
                     style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
                     <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'favorites'}
                         size={CONSTANTS.Width16}

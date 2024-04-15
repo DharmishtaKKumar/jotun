@@ -15,14 +15,12 @@ import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 export default function EmptyList(props) {
 
     // useState variables
-    const [data, setData] = useState(props.data);
     const [image, setImage] = useState('');
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
 
 
     useEffect(() => {
-        setData(props.data);
         switch (props.type) {
             case 1:
                 setImage(require('../../../Assets/images/no-rewards.png'));
@@ -59,10 +57,15 @@ export default function EmptyList(props) {
                 setTitle(`There are no news`);
                 setDescription(`Update your preferences to receive news tailored to your interests.`);
                 break;
-            default:
+            case 8:
                 setImage(require('../../../Assets/images/no-notification.png'));
                 setTitle(`There are no notifications`);
                 setDescription(`Notifications will pop up here when there's something you need to know.`);
+                break;
+            default:
+                setImage(require('../../../Assets/images/no-sales.png'));
+                setTitle('No data found');
+                setDescription((props.description) ? props.description : 'No store found.');
                 break;
         }
 
@@ -79,7 +82,7 @@ export default function EmptyList(props) {
                 {title}
             </Text>
 
-            <Text style={[Styles.width296, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDavyGrey, Styles.marginTop32, Styles.textAlignCenter]}>
+            <Text style={[Styles.width296, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDavyGrey, Styles.marginTop32, Styles.textAlignCenter]}>
                 {description}
             </Text>
         </View>

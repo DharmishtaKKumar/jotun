@@ -19,9 +19,8 @@ function QuizCard(props) {
     // useState variables
     const [data, setData] = useState(props.data);
 
-
     useEffect(() => {
-        console.log('quiz data  :;=>', data);
+        console.log('quiz data  new ::=>', data);
         setData(props.data);
     }, [props.data]);
 

@@ -17,13 +17,16 @@ import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
 import { ResourcesCard, VideoCard, EmptyList } from "../../Components/Cards";
 import { Service } from "../../../Service";
+import { _favorite } from "../../../Helper";
+import Toast from 'react-native-toast-message';
+
 
 
 // favorites tab data
 const TAB_DATA = [
     {
         id: 1,
-        name: 'Resources',
+        name: 'Courses',
         icon: 'flash'
     },
     {
@@ -91,22 +94,14 @@ export default function Favourites() {
 
     // API Function - remove favorite courses 
     async function _handleFavorite(type, index, id) {
-        let get = false;
-        let api = "favourite/resource";
-        let params = {
-            id: id,
-            type: (type == 1) ? "COURSE" : "VIDEO"
-        };
-        try {
-            let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response));
-            if (response.status_code == 200) {
-                let arr = [...favoriteData];
-                arr.splice(index, 1);
-                setFavoriteData(arr);
-            }
-        } catch (err) {
-            console.log(api, 'catch error', err);
+        let favourite_data = await _favorite(id, (type == 1) ? "COURSE" : "VIDEO");
+        if (favourite_data.status_code == 200) {
+            Toast.show({ type: 'success', text1: favourite_data.data.message });
+            let arr = [...favoriteData];
+            arr.splice(index, 1);
+            setFavoriteData(arr);
+        } else {
+            Toast.show({ type: 'failure', text1: favourite_data.message});
         }
     }
 

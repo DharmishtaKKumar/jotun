@@ -47,7 +47,6 @@ export default function QuizQuestionary(props) {
 
     useEffect(() => {
         setQuestionary(props.data);
-        console.log('quiz data  %%%%%% ::=>', props.data[questionIndex].is_completed, questionIndex);
     }, [props.data]);
 
     useEffect(() => {
@@ -236,7 +235,7 @@ export default function QuizQuestionary(props) {
 
                             <View style={[Styles.marginTop16, Styles.paddingHorizontal24, props.type == 1 ? [Styles.marginBottom24] : [Styles.marginBottom70]]}>
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                    That's so great. You have answered correctly {props.type == 1 ? <Text style={[Styles.notoSansSemiBold, Styles.colorLogoYellow]}>{quizResult.correct_answers}/{questionary.length}</Text> : `${quizResult.correct_answers} out of ${questionary.length}`} questions.
+                                    {(resultStatus) && `That's so great.`} You have answered correctly {props.type == 1 ? <Text style={[Styles.notoSansSemiBold, Styles.colorLogoYellow]}>{quizResult.correct_answers}/{questionary.length}</Text> : `${quizResult.correct_answers} out of ${questionary.length}`} questions.
                                 </Text>
                             </View>
                         </View>
@@ -251,7 +250,7 @@ export default function QuizQuestionary(props) {
                 </View>
 
                 <View style={[Styles.marginHorizontal8]}>
-                    <SecondaryButton label={'Back to home'}
+                    <SecondaryButton label={(props.type == 1) ? 'Back to home' : 'Back to course'}
                         loading={false}
                         onPress={_onClose} />
                 </View>
@@ -420,7 +419,7 @@ export default function QuizQuestionary(props) {
                                 ) : (
                                     <View style={[Styles.marginTop16]}>
                                         <PrimaryButton type={1}
-                                            label={'View quiz score'}
+                                            label={'Submit and View Score'}
                                             loading={false}
                                             onPress={() => handlePrimaryButton(true)} />
                                     </View>

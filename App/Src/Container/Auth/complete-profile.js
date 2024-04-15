@@ -41,7 +41,8 @@ export default function CompleteProfile(props) {
     const [dateOfBirthError, setDateOfBirthError] = useState('');
     // const [minorStatus, setMinorStatus] = useState(false);
     const [storeData, setStoreData] = useState([]);
-    const [selectedStore, setSelectedStore] = useState(1);
+    const [selectedStore, setSelectedStore] = useState(null);
+    const [storeId, setStoreId] = useState(null);
     const [selectedStoreError, setSelectedStoreError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [maxDate, setMaxDate] = useState('');
@@ -98,8 +99,10 @@ export default function CompleteProfile(props) {
     }
 
     // handle on select item
-    function _handleOnSelection(id) {
+    function _handleOnSelection(store_id, id) {
+        console.log('store_id, id ::=>', store_id, id);
         setSelectedStore(id);
+        setStoreId(store_id);
     }
 
     // get 18 year ago date
@@ -136,7 +139,7 @@ export default function CompleteProfile(props) {
             setDateOfBirthError('Date of birth can not be empty');
             return false;
         } else if (selectedStore == null) {
-            setSelectedStoreError('Store cannot br empty');
+            setSelectedStoreError('Store cannot be empty');
             return false;
         }
         return true;
@@ -170,7 +173,7 @@ export default function CompleteProfile(props) {
         let token = null;
         let params = {
             name: name.replace(/\s+/g, ' '),
-            store_id: selectedStore,
+            store_id: storeId,
             date_of_birth: date,
             temp_token: tempToken
         };
@@ -199,7 +202,8 @@ export default function CompleteProfile(props) {
                 translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+                style={[Styles.flexOne, Styles.backgroundColorWhite]}
+                keyboardShouldPersistTaps={'always'}>
 
                 <ScrollView
                     keyboardShouldPersistTaps={'always'}
@@ -243,9 +247,9 @@ export default function CompleteProfile(props) {
                             onConfirm={_handleDate} />
 
                         {/* store dropdown*/}
-                        <Dropdown value={storeData[selectedStore - 1]?.store_name}
+                        <Dropdown value={storeData[selectedStore]?.store_name}
                             label={'Select your store*'}
-                            placeholder={storeData[0]?.store_name}
+                            placeholder={'Select store'}
                             error={selectedStoreError}
                             onSelection={_handleModal} />
                     </View>

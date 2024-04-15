@@ -15,6 +15,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import NetInfo from '@react-native-community/netinfo';
+import { useSelector } from 'react-redux';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -26,6 +27,7 @@ import { HomeBanner } from "../../Components/Banners";
 import { Service } from "../../../Service";
 import { AuthContext } from "../../../Navigator/router";
 import { OneSignal } from "react-native-onesignal";
+import { Store } from "../../../Store";
 
 export default function Home() {
 
@@ -52,6 +54,14 @@ export default function Home() {
     const [pointsProgress, setPointsProgress] = useState(0);
     const [alarmData, setAlarmData] = useState([]);
     const [showAlarm, setShowAlarm] = useState(false);
+    // const [flashQuizStatus, setFlashQuizStatus] = useState(Store.getState().Reducer.FLASH_QUIZ_STATUS);
+    // const [alarmStatus, setAlarmStatus] = useSelector((state) => state.Reducer.ALARM_STATUS);
+
+
+
+    const ALARM_STATUS = useSelector((state) => state.Reducer.ALARM_STATUS);
+    const FLASH_QUIZ_STATUS = useSelector((state) => state.Reducer.FLASH_QUIZ_STATUS);
+
 
     const [refreshCounter, setRefreshCounter] = useState(0);
 
@@ -123,14 +133,9 @@ export default function Home() {
     // Function - handle alert modal
     function _handleAlertModal(status) {
         setShowAlarm(false);
+        Store.dispatch({ type: 'ALARM', payload: true });
         if (status == true) {
-            if (alarmData.resource_type_id == 1) {
-                navigation.navigate('course-details', { id: alarmData.resource_id});
-            } else {
-                navigation.navigate('course-details', { id: alarmData.resource_id }); 
-                
-            }
-    
+            navigation.navigate('course-details', { id: alarmData.resource_id });
         }
     }
 
@@ -165,6 +170,7 @@ export default function Home() {
         try {
             let response = await Service(get, api, params);
             console.log(api, 'response |', JSON.stringify(response));
+            Store.dispatch({ type: 'FLASH_STATUS', payload: true });
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
@@ -183,6 +189,8 @@ export default function Home() {
             let response = await Service(get, api, params);
             initialLoadRef.current = false;             // updating the initial loader to false in order to not to show the loader on second time and onwards
             console.log(api, 'response |', JSON.stringify(response));
+            console.log('upskill ::=>', response.data.upskill.length)
+
             if (response.status_code == 200) {
                 setHomeData(response.data);
                 let progress = response.data.progress;
@@ -194,10 +202,11 @@ export default function Home() {
 
 
                 //  showing  flash quiz or alarm
-                if (response.data.is_flash_quiz == true && flashQuizRef.current == true) {
+                if (response.data.is_flash_quiz == true && flashQuizRef.current == true && FLASH_QUIZ_STATUS == false) {
                     _getFlashQuizData();
                 } else {
-                    if (response.data.alarm_available) {
+                    console.log('alarm status ::=>', ALARM_STATUS);
+                    if (response.data.alarm_available && ALARM_STATUS == false) {
                         setAlarmData(response.data.alarm_data);
                         setShowAlarm(true);
                     }
@@ -412,8 +421,9 @@ export default function Home() {
                                         type={1} />
                                 </View>
 
+
                                 <SectionTitle leftLabel={'Training'}
-                                    rightLabel={'See all'}
+                                    rightLabel={(homeData.upskill.length != 0) ? 'See all' : null}
                                     sectionStyle={[Styles.paddingHorizontal16]}
                                     onPressRightLabel={_handleSeeAllUpSkill} />
 
@@ -426,7 +436,7 @@ export default function Home() {
                                     keyExtractor={(item, index) => `key_${index}`}
                                     key={'_'}
                                     ItemSeparatorComponent={() => <View style={[Styles.Width16]} />}
-                                    ListEmptyComponent={() => <EmptyList />}
+                                    ListEmptyComponent={() => <EmptyList description={'No course in progress'} />}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <PendingCourseCard data={item}

@@ -50,8 +50,8 @@ export default function DrawerContent({ navigation }) {
 
     }, [isDrawerOpen]);
 
-   
-   
+
+
 
     // close drawer
     function _closeDrawer() {
@@ -92,6 +92,10 @@ export default function DrawerContent({ navigation }) {
         }
     }
 
+    // Function - handle profile navigation 
+    function _handleProfile() {
+        navigation.navigate('profile');
+    }
 
     // drawer item
     function DrawerItem(props) {
@@ -136,18 +140,21 @@ export default function DrawerContent({ navigation }) {
                         </View>
 
                         {/* user name and email id */}
-                        <View style={[Styles.marginLeft12, Styles.width203]}>
-                            <Text style={[Styles.playfairDisplayBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
-                                {profileData.name}
-                            </Text>
-                            {
-                                profileData.email != null && (
-                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorGreyNickel, Styles.marginTop4]}>
-                                        {profileData.email}
-                                    </Text>
-                                )
-                            }
-                        </View>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={_handleProfile}>
+                            <View style={[Styles.marginLeft12, Styles.width203]}>
+                                <Text style={[Styles.playfairDisplayBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
+                                    {profileData.name}
+                                </Text>
+                                {
+                                    profileData.email != null && (
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorGreyNickel, Styles.marginTop4]}>
+                                            {profileData.email}
+                                        </Text>
+                                    )
+                                }
+                            </View>
+                        </TouchableOpacity>
                     </View>
 
                     {/* close drawer button */}

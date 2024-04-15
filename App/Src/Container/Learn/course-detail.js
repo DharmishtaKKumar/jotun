@@ -29,6 +29,7 @@ import { ProgressBar, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
 import { EmptyList, ProductCard, QuizCard } from "../../Components/Cards";
+import { _favorite } from "../../../Helper";
 
 // section data
 const SECTION_DATA = [
@@ -190,7 +191,7 @@ export default function CourseDetails(props) {
 
 
     // Function - handle doc
-    const _handleDoc = (data) => {   
+    const _handleDoc = (data) => {
         navigation.navigate('webviews', { url: data.resource_url });
         _viewResource(data.resource_id)
     }
@@ -261,7 +262,8 @@ export default function CourseDetails(props) {
 
     // Function - handling play now
     const _handlePlay = (id) => {
-        if (quizData.is_completed = true) {
+        console.log('quizData ::=>', quizData.is_completed);
+        if (quizData.is_completed == true) {
             navigation.navigate('quiz', {
                 id: id,
                 total_points: quizData.points
@@ -378,6 +380,7 @@ export default function CourseDetails(props) {
                 let data = response.data;
                 setCourseDetailData(data);
                 setNoteData(data.notes);
+                console.log('notes data ::=>', data.notes.length);
                 setQuizData(data.quiz);
 
                 if (data.modules.length > 0) {
@@ -534,24 +537,12 @@ export default function CourseDetails(props) {
 
     // API - handling favourite
     async function _handleFavourite() {
-        setIsFavourite(!isFavourite);
-        let get = false;
-        let api = "favourite/resource";
-        let params = {
-            id: courseId,
-            type: "COURSE"
-        };
-        try {
-            let response = await Service(get, api, params);
-            if (response.status_code == 200) {
-                console.log('api response ::=>', response.data);
-            } else {
-                setIsFavourite(!isFavourite);
-                Toast.show({ type: 'failure', text1: response.message });
-            };
-
-        } catch (error) {
-            console.log(api, 'catch error |', error);
+        let favourite_data = await _favorite(courseId, "COURSE");
+        if (favourite_data.status_code == 200) {
+            setIsFavourite(!isFavourite);
+            Toast.show({ type: 'success', text1: favourite_data.data.message });
+        } else {
+            Toast.show({ type: 'failure', text1: favourite_data.message });
         }
     }
 
@@ -569,7 +560,7 @@ export default function CourseDetails(props) {
             // console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 _getCourseDetail(props.route.params.id); // for getting course note data
-                Toast.show({ type: 'success', text1: `You're note saved successfully` });
+                Toast.show({ type: 'success', text1: `Note save successfully` });
                 setNotesValue('');
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -597,7 +588,7 @@ export default function CourseDetails(props) {
                 let arr = [...noteData];
                 arr.splice(index, 1);
                 setNoteData(arr);
-                Toast.show({ type: 'success', text1: `You're note was removed successfully` });
+                Toast.show({ type: 'success', text1: `Note remove successfully` });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -614,7 +605,7 @@ export default function CourseDetails(props) {
             enrollment_id: courseDetailData.enrolled_id,
             resource_id: resource_id
         };
-        
+
         try {
             let response = await Service(get, api, params);
             console.log(api, 'response |', params, response.status_code);
@@ -973,9 +964,8 @@ export default function CourseDetails(props) {
                                                                                 {
                                                                                     (item.resource_type == 'DOC' || item.resource_type == 'PPT') && (
                                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                                        // style={[Styles.marginLeft4]}
-                                                                                        // onPress={() => _downloadDocs(index, 1)}
-                                                                                        >
+                                                                                            // style={[Styles.marginLeft4]}
+                                                                                            onPress={() => _handleDoc(item)}>
                                                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.flexOne, Styles.paddingTop8]}>
                                                                                                 Click to open
                                                                                             </Text>
@@ -1126,7 +1116,7 @@ export default function CourseDetails(props) {
                                                                             </TouchableOpacity>
                                                                         </View>
                                                                         {/* input error */}
-                                                                        <View style={[Styles.height16, Styles.marginTop4, Styles.marginBottom4]}>
+                                                                        <View style={[Styles.height16, Styles.marginTop4, (noteData.length != 0) && Styles.marginBottom4]}>
                                                                             {
                                                                                 (noteError) &&
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
@@ -1144,37 +1134,41 @@ export default function CourseDetails(props) {
                                                                             }
                                                                         </View>
 
-                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                                            Saved notes
-                                                                        </Text>
-                                                                        {/* notes list */}
-                                                                        <FlatList data={noteData}
-                                                                            bounces={false}
-                                                                            overScrollMode={'never'}
-                                                                            keyboardShouldPersistTaps={'always'}
-                                                                            showsVerticalScrollIndicator={false}
-                                                                            key={'-'}
-                                                                            keyExtractor={(item, index) => `key_${index}`}
-                                                                            ListEmptyComponent={() => <EmptyList />}
-                                                                            renderItem={({ item, index }) => {
-                                                                                return (
-                                                                                    <View style={[Styles.backgroundColorRoseWhite, Styles.borderRadius8, Styles.padding16, Styles.marginTop16]}>
-                                                                                        <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, Styles.fontSize12]}>
-                                                                                            {item.note}
-                                                                                        </Text>
+                                                                        {
+                                                                            (noteData.length != 0) &&
+                                                                            <Fragment>
+                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                                                                    Saved notes
+                                                                                </Text>
+                                                                                {/* notes list */}
+                                                                                <FlatList data={noteData}
+                                                                                    bounces={false}
+                                                                                    overScrollMode={'never'}
+                                                                                    keyboardShouldPersistTaps={'always'}
+                                                                                    showsVerticalScrollIndicator={false}
+                                                                                    key={'-'}
+                                                                                    keyExtractor={(item, index) => `key_${index}`}
+                                                                                    ListEmptyComponent={() => <EmptyList />}
+                                                                                    renderItem={({ item, index }) => {
+                                                                                        return (
+                                                                                            <View style={[Styles.backgroundColorRoseWhite, Styles.borderRadius8, Styles.padding16, Styles.marginTop16]}>
+                                                                                                <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, Styles.fontSize12]}>
+                                                                                                    {item.note}
+                                                                                                </Text>
 
-                                                                                        {/* delete button  */}
-                                                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                                            style={[Styles.paddingTop16]}
-                                                                                            onPress={() => _removeSaveNote(index, item.note_id)}>
-                                                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLogoBlue]}>
-                                                                                                Delete
-                                                                                            </Text>
-                                                                                        </TouchableOpacity>
-                                                                                    </View>
-                                                                                )
-                                                                            }} />
-
+                                                                                                {/* delete button  */}
+                                                                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                                    style={[Styles.paddingTop16]}
+                                                                                                    onPress={() => _removeSaveNote(index, item.note_id)}>
+                                                                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
+                                                                                                        Delete
+                                                                                                    </Text>
+                                                                                                </TouchableOpacity>
+                                                                                            </View>
+                                                                                        )
+                                                                                    }} />
+                                                                            </Fragment>
+                                                                        }
                                                                     </View>
                                                                 ) : (
                                                                     <AnnouncementsSection />

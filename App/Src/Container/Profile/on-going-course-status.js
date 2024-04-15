@@ -88,7 +88,7 @@ export default function OnGoingCourseStatus(props) {
                         </Text>
                     </View>
 
-                    <View style={[Styles.marginTop16, Styles.Width136]}>
+                    <View style={[Styles.marginTop16]}>
                         <PrimaryButton
                             type={2}
                             label={'Continue learning'}

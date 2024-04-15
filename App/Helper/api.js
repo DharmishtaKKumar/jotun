@@ -33,3 +33,29 @@ export async function _profile(params) {
     })
 };
 
+
+export async function _favorite(courseId, type) {
+    return new Promise(async (resolve) => {
+        let get = false;
+        let api = "favourite/resource";
+        let params = {
+            id: courseId,
+            type: type
+        };
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response ::=>', response);
+            if (response.status_code == 200) {
+                resolve(response);
+            } else {
+                resolve(response);
+            };
+
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+
+    })
+};
+
+

@@ -30,6 +30,10 @@ import { Dropdown } from "../../Components/DropDown";
 import { LearnFilterModal } from "../../Components/Modal";
 import { SearchInput } from "../../Components/FormElements";
 import { Service } from "../../../Service";
+import { _favorite } from "../../../Helper";
+import Toast from 'react-native-toast-message';
+
+
 
 // upskill type data
 // const UP_SKILL_TYPES = ['Courses', 'Quiz', 'Videos'];
@@ -217,6 +221,9 @@ export default function Learn(props) {
             setScreenLoading(true);
             let response = await Service(get, api, params);
             console.log(api, 'response |', { params }, JSON.stringify(response));
+            console.log(api, 'response |', { params }, JSON.stringify(response.data));
+
+
             if (response.status_code == 200) {
                 setTrainingData(response.data);
             }
@@ -228,29 +235,20 @@ export default function Learn(props) {
 
     // API Function - toggle favorite courses 
     async function _toggleFavorite(type, status, index, id) {
-        let get = false;
-        let api = "favourite/resource";
-        let params = {
-            id: id,
-            type: (type == 1) ? "COURSE" : "VIDEO"
-        };
-
-        try {
-            let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response));
-            if (response.status_code == 200) {
-                if (type == 1) {
-                    let arr = [...courseData];
-                    arr[index].is_favourite = status;
-                    setCourseData(arr);
-                } else {
-                    let arr = [...videosData];
-                    arr[index].is_favourite = status;
-                    setVideosData(arr);
-                }
+        let favourite_data = await _favorite(id, (type == 1) ? "COURSE" : "VIDEO");
+        if (favourite_data.status_code == 200) {
+            Toast.show({ type: 'success', text1: favourite_data.data.message });
+            if (type == 1) {
+                let arr = [...courseData];
+                arr[index].is_favourite = status;
+                setCourseData(arr);
+            } else {
+                let arr = [...videosData];
+                arr[index].is_favourite = status;
+                setVideosData(arr);
             }
-        } catch (err) {
-            console.log(api, 'catch error |', err);
+        } else {
+            Toast.show({ type: 'failure', text1: favourite_data.message });
         }
     }
 
@@ -366,43 +364,42 @@ export default function Learn(props) {
     // INLINE COMPONENT - common data for training tab in all sections
     function TrainingData() {
         return (
-            <Fragment>
+            <View>
+                {
+                    (trainingData.completed_course != 0 && trainingData.ongoing_course != 0 && trainingData.video_watched != 0 && trainingData.flash_quiz != 0) ?
+                        <Fragment>
+                            {/* complete course */}
+                            <TrainingTracking icon={'book'}
+                                title={'No of course complete'}
+                                count={trainingData.completed_course}
+                                status={(trainingData.completed_course <= 1) ? 'course completed' : 'courses completed'}
+                                navigation={'course-status'} />
 
-                {/* complete course */}
-                <TrainingTracking icon={'book'}
-                    title={'No of course complete'}
-                    count={trainingData.completed_course}
-                    status={(trainingData.completed_course <= 1) ? 'course completed' : 'courses completed'}
-                    navigation={'course-status'} />
+                            {/* on going course */}
+                            <TrainingTracking icon={'up-skill'}
+                                title={'On going courses'}
+                                count={trainingData.ongoing_course}
+                                status={(trainingData.ongoing_course <= 1) ? 'course in progress' : 'courses in progress'}
+                                navigation={'on-going-course-status'} />
 
-                {/* on going course */}
-                <TrainingTracking icon={'up-skill'}
-                    title={'On going courses'}
-                    count={trainingData.ongoing_course}
-                    status={(trainingData.ongoing_course <= 1) ? 'course in progress' : 'courses in progress'}
-                    navigation={'on-going-course-status'} />
+                            {/* videos watched */}
+                            <TrainingTracking icon={'video-watch'}
+                                title={'Videos watched'}
+                                count={trainingData.video_watched}
+                                status={(trainingData.video_watched <= 1) ? 'video watched' : 'videos watched'}
+                                navigation={'video-watched-status'} />
 
-                {/* quiz complete */}
-                {/* <TrainingTracking icon={'cup'}
-                    title={'Quiz completed'}
-                    count={trainingData.completed_quiz}
-                    status={'quizzes played'}
-                    navigation={'quiz-status'} /> */}
-
-                {/* videos watched */}
-                <TrainingTracking icon={'video-watch'}
-                    title={'Videos watched'}
-                    count={trainingData.video_watched}
-                    status={(trainingData.video_watched <= 1) ? 'video watched' : 'videos watched'}
-                    navigation={'video-watched-status'} />
-
-                {/* flash quiz */}
-                <TrainingTracking icon={'flash'}
-                    title={'Flash quiz taken'}
-                    count={trainingData.flash_quiz}
-                    status={(trainingData.flash_quiz <= 1) ? 'flash quiz played' : 'flash quizzes played'}
-                    navigation={'flash-quiz-status'} />
-            </Fragment>
+                            {/* flash quiz */}
+                            <TrainingTracking icon={'flash'}
+                                title={'Flash quiz taken'}
+                                count={trainingData.flash_quiz}
+                                status={(trainingData.flash_quiz <= 1) ? 'flash quiz played' : 'flash quizzes played'}
+                                navigation={'flash-quiz-status'} />
+                        </Fragment>
+                        :
+                        <EmptyList description={'You haven’t completed courses or videos'} />
+                }
+            </View>
         )
     }
 
