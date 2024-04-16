@@ -18,6 +18,7 @@ import { Statusbar } from '../../../Src/Components/StatusBar';
 import { AuthContext } from "../../../Navigator/router";
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
+import { useSelector } from 'react-redux';
 
 export default function DrawerContent({ navigation }) {
 
@@ -34,7 +35,12 @@ export default function DrawerContent({ navigation }) {
     const scrollRef = useRef(null);
 
     // useState variable
-    const [profileData, setProfileData] = useState([]);
+    const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
+
+    useEffect(() => {
+        // initial get profile data
+        _profile();
+    }, []);
 
     // scroll to top
     useEffect(() => {
@@ -42,16 +48,12 @@ export default function DrawerContent({ navigation }) {
             scrollRef.current.scrollTo({
                 x: 0,
                 y: 0, // Required
-                animated: true
+                animated: true    
             });
-            // initial get profile data
-            _profile();
+            setProfileData(Store.getState().Reducer.USER_DATA);
         }
 
     }, [isDrawerOpen]);
-
-
-
 
     // close drawer
     function _closeDrawer() {

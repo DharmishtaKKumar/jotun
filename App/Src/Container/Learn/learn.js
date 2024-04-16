@@ -60,6 +60,8 @@ export default function Learn(props) {
     const [filterModalVisible, setFilterModalVisible] = useState(false);
     const [trainingData, setTrainingData] = useState([]);
     const [courseData, setCourseData] = useState([]);
+    const [favoriteLoading, setFavoriteLoading] = useState(false);
+
 
     // filters
     const [filterData, setFilterData] = useState({});
@@ -234,21 +236,34 @@ export default function Learn(props) {
     }
 
     // API Function - toggle favorite courses 
-    async function _toggleFavorite(type, status, index, id) {
-        let favourite_data = await _favorite(id, (type == 1) ? "COURSE" : "VIDEO");
+    async function _toggleFavorite(type, data, index) {
+        setFavoriteLoading(true);
+        let favourite_data = await _favorite((type == 1) ? data.course_id : data.snippet_video_id, (type == 1) ? "COURSE" : "VIDEO");
         if (favourite_data.status_code == 200) {
-            Toast.show({ type: 'success', text1: favourite_data.data.message });
             if (type == 1) {
                 let arr = [...courseData];
-                arr[index].is_favourite = status;
+                arr[index].is_favourite = !data.is_favourite;
                 setCourseData(arr);
+                if (!data.is_favourite) {
+                    Toast.show({ type: 'success', text1: 'Course removed from favorites' });
+                } else {
+                    Toast.show({ type: 'success', text1: 'Course added to favorites' });
+                }
+                setFavoriteLoading(false);
             } else {
                 let arr = [...videosData];
-                arr[index].is_favourite = status;
+                arr[index].is_favourite = !data.is_favourite;
                 setVideosData(arr);
+                if (!data.is_favourite) {
+                    Toast.show({ type: 'success', text1: 'Video removed from favorites' });
+                } else {
+                    Toast.show({ type: 'success', text1: 'Video added to favorites' });
+                }
+                setFavoriteLoading(false);
             }
         } else {
             Toast.show({ type: 'failure', text1: favourite_data.message });
+            setFavoriteLoading(false);
         }
     }
 
@@ -521,8 +536,10 @@ export default function Learn(props) {
                                             return (
                                                 <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
                                                     <ResourcesCard data={item}
+                                                        id={index}
                                                         type={1}
-                                                        onPressFavorite={() => _toggleFavorite(1, !item.is_favourite, index, item.course_id)}
+                                                        favoriteDisable={favoriteLoading}
+                                                        onPressFavorite={_toggleFavorite}
                                                         onPress={_handleResourceCard} />
                                                 </View>
                                             )
@@ -547,8 +564,10 @@ export default function Learn(props) {
                                             return (
                                                 <View style={[Styles.marginBottom8]}>
                                                     <VideoCard data={item}
+                                                        id={index}
                                                         type={1}
-                                                        onPressFavorite={() => _toggleFavorite(2, !item.is_favourite, index, item.snippet_video_id)}
+                                                        favoriteDisable={favoriteLoading}
+                                                        onPressFavorite={_toggleFavorite}
                                                         onPress={_handleVideoCard} />
                                                 </View>
                                             )

@@ -21,101 +21,7 @@ import { Service, AwsService } from "../../../Service";
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
 import { CustomNavigation, Tab } from "../../Components/Other";
 import { Statusbar } from "../../Components/StatusBar";
-import { PrimaryButton } from "../../Components/Button";
 
-// profile tab data
-const TAB_DATA = ['Training tracking', 'Rewards tracking'];
-
-// training data
-const TRAINING_DATA = [
-    {
-        id: 1,
-        icon: 'book',
-        title: 'No of course complete',
-        count: '3',
-        status: 'courses completed',
-        navigation: 'course-status'
-    },
-    {
-        id: 2,
-        icon: 'up-skill',
-        title: 'On going courses',
-        count: '1',
-        status: '1 course in progress ',
-        navigation: 'on-going-course-status'
-    },
-    {
-        id: 3,
-        icon: 'cup',
-        title: 'Quiz completed',
-        count: '3',
-        status: 'quizzes played',
-        navigation: 'quiz-status'
-    },
-    {
-        id: 4,
-        icon: 'video-watch',
-        title: 'Videos watched',
-        count: '2',
-        status: 'Videos watched',
-        navigation: 'video-watched-status'
-    },
-    {
-        id: 5,
-        icon: 'flash',
-        title: 'Flash quiz taken',
-        count: '3',
-        status: 'flash quizzes played',
-        navigation: 'flash-quiz-status'
-    },
-];
-
-// point earn data
-const POINT_EARN = [
-    {
-        id: 1,
-        name: 'Quiz',
-        percentage: 15,
-        color: '#718AD1'
-    },
-    {
-        id: 2,
-        name: 'Courses',
-        percentage: 25,
-        color: '#4A6AC5'
-    },
-    {
-        id: 3,
-        name: 'Videos',
-        percentage: 30,
-        color: '#718AD1'
-    },
-    {
-        id: 4,
-        name: 'Quiz',
-        percentage: 30,
-        color: '#4A6AC5'
-    },
-];
-
-// achievements data
-const ACHIEVEMENTS_DATA = [
-    {
-        id: 1,
-        name: 'Completed courses',
-        score: '150'
-    },
-    {
-        id: 2,
-        name: 'Videos watched',
-        score: '150'
-    },
-    {
-        id: 3,
-        name: 'Completed quiz',
-        score: '150'
-    },
-]
 export default function Profile(props) {
 
     // useSafeAreaInsets variable
@@ -126,31 +32,8 @@ export default function Profile(props) {
     const isFocused = useIsFocused();
 
     // useState variables
-    const [selectedTab, setSelectedTab] = useState(0);
     const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
 
-    useEffect(() => {
-        const unsubscribe = navigation.addListener('focus', () => {
-            let nav_params = props.route?.params;
-            if (nav_params != undefined) {
-                if (nav_params.tab != null) {
-                    setSelectedTab(nav_params.tab);
-                }
-                navigation.setParams({ tab: null });    // removing the params
-            }
-        });
-        return unsubscribe;
-    }, [isFocused]);
-
-    // Function - handle selected tab
-    function _handleSelectedTab(id) {
-        setSelectedTab(id);
-    }
-
-    // Function - handle redeem
-    function _handleRedeem() {
-        navigation.navigate('coupons-redemptions');
-    }
 
     // Function - handle navigation
     function _handleNavigation(data) {
@@ -205,7 +88,7 @@ export default function Profile(props) {
         let api = 'profile/image';
         let isGet = false;
         let params = {
-            file_path:file.uri
+            file_path: file.uri
         }
         try {
             // setFileLoading(true);
@@ -324,24 +207,25 @@ export default function Profile(props) {
                 {/* profile detail */}
                 <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.marginHorizontal16, Styles.center, Styles.paddingVertical24, Styles.marginTop8]}>
                     {/* profile image container */}
-                    <View style={[Styles.heightWidth108]}>
-                        <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
-                            {/* user profile image */}
-                            <Image source={{ uri: profileData.profile_pic }}
-                                resizeMode="cover"
-                                style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhiteRock]} />
-                        </View>
-                        {/* profile edit button */}
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite, Styles.position, Styles.bottom0, Styles.right0, Styles.center]}
-                            onPress={() => { _handleFileSelection() }}>
-                            <View style={[Styles.backgroundColorWhiteSmoke, Styles.heightWidth24, Styles.borderRadius100, Styles.center]}>
-                                <Icon name={'edit'}
-                                    size={CONSTANTS.Width16}
-                                    color={COLORS.BLACK} />
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={() => { _handleFileSelection() }}>
+                        <View style={[Styles.heightWidth108]}>
+                            <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
+                                {/* user profile image */}
+                                <Image source={{ uri: profileData.profile_pic }}
+                                    resizeMode="cover"
+                                    style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhiteRock]} />
                             </View>
-                        </TouchableOpacity>
-                    </View>
+                            {/* profile edit button */}
+                            <View style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite,Styles.position, Styles.bottom0, Styles.right0, Styles.center]}>
+                                <View style={[Styles.backgroundColorWhiteSmoke, Styles.heightWidth24, Styles.borderRadius100, Styles.center]}>
+                                    <Icon name={'edit'}
+                                        size={CONSTANTS.Width16}
+                                        color={COLORS.BLACK} />
+                                </View>
+                            </View>
+                        </View>
+                    </TouchableOpacity>
 
 
                     {/* user name */}

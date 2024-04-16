@@ -149,21 +149,6 @@ function Tabs() {
                     paddingBottom: CONSTANTS.Width8,
                 }
             }}>
-                
-            {/* <Stack.Screen name="update" component={Update}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} /> */}
-
-            {/* <Tab.Screen name='update'
-                component={Update}
-                options={({ route }) => ({
-                    tabBarIcon: ({ tintColor, focused }) => (
-                        <TabElement index={0} isFocused={focused} />
-                    )
-                })} /> */}
 
             <Tab.Screen name='home'
                 component={Home}
@@ -180,7 +165,6 @@ function Tabs() {
                         <TabElement index={1} isFocused={focused} />
                     )
                 })} />
-
 
             <Tab.Screen name='learn'
                 component={Learn}
@@ -472,14 +456,6 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name="account-verification"
-                component={AccountVerification}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-
             <Stack.Screen name="webviews"
                 component={WebViews}
                 options={{
@@ -494,6 +470,24 @@ function SignIn() {
         </Stack.Navigator>
     )
 }
+
+
+// login function 
+function Verification() {
+    return (
+        <Stack.Navigator headerShown='none'>
+            <Stack.Screen name="account-verification"
+                component={AccountVerification}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+        </Stack.Navigator>
+    )
+}
+
 
 export default function App() {
 
@@ -541,6 +535,7 @@ export default function App() {
                         isLoading: false,
                         userToken: null,
                         isSignup: false,
+                        isVerify: true,
                     };
                 case 'SIGN_IN':
                     return {
@@ -548,6 +543,7 @@ export default function App() {
                         isLoading: false,
                         userToken: action.token,
                         isSignup: true,
+                        isVerify: true,
                     };
                 case 'SIGN_OUT':
                     return {
@@ -555,6 +551,15 @@ export default function App() {
                         isLoading: false,
                         userToken: null,
                         isSignup: false,
+                        isVerify: true,
+                    };
+                case 'VERIFICATION':
+                    return {
+                        ...prevState,
+                        isLoading: false,
+                        userToken: action.token,
+                        isSignup: false,
+                        isVerify: false,
                     };
             }
         },
@@ -562,6 +567,7 @@ export default function App() {
             isLoading: true,
             userToken: null,
             isSignup: false,
+            isVerify: true,
         }
     );
 
@@ -570,8 +576,12 @@ export default function App() {
             let user_token = null;
             try {
                 user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+                console.log('user_token::=>', user_token);
+                verification_status = false;
                 if (user_token == null) {
                     dispatch({ type: 'LOGIN', token: null });
+                } else if (user_token != null && verification_status) {
+                    dispatch({ type: 'VERIFICATION', token: user_token });
                 } else {
                     Store.dispatch({ type: 'SIGN_IN', payload: user_token });
                     dispatch({ type: 'SIGN_IN', token: user_token });
@@ -611,7 +621,10 @@ export default function App() {
                                     // <SignIn />
                                     <LoginStack />
                                     :
-                                    <SignIn />
+                                    (state.isVerify) ?
+                                        <SignIn />
+                                        :
+                                        <Verification />
                             )
                         }
                     </NavigationContainer>

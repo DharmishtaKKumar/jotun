@@ -6,22 +6,57 @@
 */
 
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, ImageBackground, Image, Linking, TouchableOpacity, ScrollView } from "react-native";
 
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import SplashScreen from 'react-native-splash-screen';
 
-import { COLORS, Styles, CONSTANTS } from "../../../Theme";
+
+import { Styles, CONSTANTS } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
 
-export default function AccountVerification() {
+export default function AccountVerification(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+    // useState variables
+    const [image, setImage] = useState('');
+    const [title, setTitle] = useState('');
+    const [subTitle, setSubTitle] = useState('');
+
+  
+
+
+    // initial hide splash screen
+    useEffect(() => {
+        SplashScreen.hide();
+    }, [])
+
+    // initial set data
+    useEffect(() => {
+        switch (1) {
+            case 1:
+                setImage(require('../../../Assets/images/sand-timer.png'));
+                setTitle('Pending approval');
+                setSubTitle('Your approval is pending from admin usually it will take upto 2 days.')
+                break;
+            default:
+                setImage(require('../../../Assets/images/calender.png'));
+                setTitle('Account on hold');
+                setSubTitle('Your account is on hold from admin')
+                break;
+        }
+
+    }, [props.type]);
+
+    // Function - handle connection
     function _handleConnect() {
-        Linking.openURL('mailto:jotunconnects@gmail.com')
+        Linking.openURL('mailto:jotunconnects@gmail.com');
     }
+
+
     return (
         <SafeAreaView style={[Styles.flexOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>
 
@@ -49,7 +84,7 @@ export default function AccountVerification() {
 
                         <View style={[Styles.alignSelfCenter, Styles.paddingTop40, Styles.paddingBottom12]}>
                             <Text style={[Styles.fontSize16, Styles.lineHeight28, Styles.playfairDisplaySemiBold, Styles.colorWhite]}>
-                                Pending approval
+                                {title}
                             </Text>
                         </View>
 
@@ -59,13 +94,13 @@ export default function AccountVerification() {
 
                     <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.justifyCenter, Styles.paddingTop24]}>
 
-                        <Image source={require("../../../Assets/images/sand-timer.png")}
+                        <Image source={image}
                             style={[Styles.heightWidth72, Styles.alignSelfCenter]}
                             resizeMode="contain" />
 
                         <View style={[Styles.paddingTop16, Styles.paddingHorizontal50, Styles.alignSelfCenter,]}>
                             <Text style={[Styles.fontSize14, Styles.lineHeight18, Styles.playfairDisplaySemiBold, Styles.colorBlack, Styles.textAlignCenter]}>
-                                Your approval is pending from admin usually it will take upto 2 days.
+                                {subTitle}
                             </Text>
 
                             <View style={[Styles.paddingTop32]}>

@@ -80,7 +80,7 @@ export default function Settings(props) {
     const _togglePlayPause = () => {
         setIsPaused(!isPaused);
     }
-    
+
     const _toggleFullScreen = () => {
         if (isFullScreen) {
             Orientation.lockToPortrait();
@@ -162,7 +162,7 @@ export default function Settings(props) {
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
-                                    Reset password
+                                    Change password
                                 </Text>
                             </View>
 

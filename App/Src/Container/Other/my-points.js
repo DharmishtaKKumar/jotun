@@ -19,6 +19,7 @@ import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { EmptyList } from "../../Components/Cards";
+import { collapseTextChangeRangesAcrossMultipleVersions } from "typescript";
 
 // point earn data
 const POINT_EARN = [
@@ -92,6 +93,7 @@ export default function MyPoints() {
     const [screenLoading, setScreenLoading] = useState(true);
     const [earnPointData, setEarnPointData] = useState([]);
     const [breakPointData, setBreakPointData] = useState([]);
+    const [lastItem, setLastItem] = useState([]);
 
     useEffect(() => {
         _getMyPoints();
@@ -112,11 +114,12 @@ export default function MyPoints() {
             console.log(api, 'api response ::=>', JSON.stringify(response));
             if (response.status_code == 200) {
                 setEarnPointData(response.data.data);
-                // setBreakPointData(response.data.data.points_breakdown);
                 const break_points = response.data.data.points_breakdown;
-                // Convert the object values to an array
                 const break_points_array = Object.values(break_points);
                 setBreakPointData(break_points_array);
+
+                const non_zero_values = break_points_array.filter(value => value !== 0);
+                setLastItem(non_zero_values.length);
                 setScreenLoading(false);
 
             } else {
@@ -299,7 +302,7 @@ export default function MyPoints() {
                                                 POINT_EARN.map((item, index) => {
                                                     return (
                                                         (breakPointData[index] != 0) && (
-                                                            <View key={index} style={[Styles.fullHeight, (index == 0) && [Styles.borderBottomLeftRadius4, Styles.borderTopLeftRadius4], (index == breakPointData.length) && [Styles.borderBottomRightRadius4, Styles.borderTopRightRadius4], { backgroundColor: item.color, width: breakPointData[index] + '%' }]} />
+                                                            <View key={index} style={[Styles.fullHeight, (index == 0) && [Styles.borderBottomLeftRadius4, Styles.borderTopLeftRadius4], (index + 1 == lastItem) && [Styles.borderBottomRightRadius4, Styles.borderTopRightRadius4], { backgroundColor: item.color, width: breakPointData[index] + '%' }]} />
                                                         )
                                                     )
 

@@ -19,16 +19,20 @@ function ResourcesCard(props) {
     // useState variables
     const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
+    const [active, setActive] = useState(props.favoriteDisable);
 
-    // initial set data
+     // initial set data
     useEffect(() => {
         setData(props.data);
         setType(props.type);
+        console.log('course card data ::=>', props.data);
     }, [props.data]);
 
+
     // Function - handling favorite
-    const _handleFavorite = () => {
-        props.onPressFavorite();
+    const _handleFavorite = (data) => {
+        setActive(false);
+        props.onPressFavorite(1, data, props.id);
     }
 
     return (
@@ -46,13 +50,16 @@ function ResourcesCard(props) {
                     isDisabled={true} />
 
                 <View style={[Styles.backgroundColorBlur, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => _handleFavorite(data)}
-                    style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
-                    <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'favorites'}
-                        size={CONSTANTS.Width16}
-                        color={(data.is_favourite == true || type == 2) ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
-                </TouchableOpacity>
+
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        disabled= {active}
+                        onPress={() => _handleFavorite(data)}
+                        style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
+                        <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'favorites'}
+                            size={CONSTANTS.Width16}
+                            color={(data.is_favourite == true || type == 2) ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
+                    </TouchableOpacity>
+
             </ImageBackground>
 
             <View style={[Styles.marginTop16, Styles.marginBottom8, Styles.height32]}>

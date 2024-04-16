@@ -15,6 +15,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import NetInfo from '@react-native-community/netinfo';
+import { SwiperFlatList } from 'react-native-swiper-flatlist';
 import { useSelector } from 'react-redux';
 
 // manual imports
@@ -28,6 +29,7 @@ import { Service } from "../../../Service";
 import { AuthContext } from "../../../Navigator/router";
 import { OneSignal } from "react-native-onesignal";
 import { Store } from "../../../Store";
+import { MarketingBanner } from "../../Components/Banners";
 
 export default function Home() {
 
@@ -54,10 +56,6 @@ export default function Home() {
     const [pointsProgress, setPointsProgress] = useState(0);
     const [alarmData, setAlarmData] = useState([]);
     const [showAlarm, setShowAlarm] = useState(false);
-    // const [flashQuizStatus, setFlashQuizStatus] = useState(Store.getState().Reducer.FLASH_QUIZ_STATUS);
-    // const [alarmStatus, setAlarmStatus] = useSelector((state) => state.Reducer.ALARM_STATUS);
-
-
 
     const ALARM_STATUS = useSelector((state) => state.Reducer.ALARM_STATUS);
     const FLASH_QUIZ_STATUS = useSelector((state) => state.Reducer.FLASH_QUIZ_STATUS);
@@ -188,32 +186,31 @@ export default function Home() {
             }
             let response = await Service(get, api, params);
             initialLoadRef.current = false;             // updating the initial loader to false in order to not to show the loader on second time and onwards
-            console.log(api, 'response |', JSON.stringify(response));
-            console.log('upskill ::=>', response.data.upskill.length)
-
             if (response.status_code == 200) {
-                setHomeData(response.data);
-                let progress = response.data.progress;
-
-                if (progress.max_point != 0) {
-                    let progress_percentage = (progress.achieved / progress.max_point);
-                    setPointsProgress(progress_percentage);
-                }
-
-
-                //  showing  flash quiz or alarm
-                if (response.data.is_flash_quiz == true && flashQuizRef.current == true && FLASH_QUIZ_STATUS == false) {
-                    _getFlashQuizData();
+                if (response.data.approval_status == "PENDING") {
+                    navigation.replace("account-verification", { type: 1 });
+                } else if (response.data.approval_status == "REJECTED") {
+                    navigation.replace("account-verification", { type: 2 });
                 } else {
-                    console.log('alarm status ::=>', ALARM_STATUS);
-                    if (response.data.alarm_available && ALARM_STATUS == false) {
-                        setAlarmData(response.data.alarm_data);
-                        setShowAlarm(true);
+                    setHomeData(response.data);
+                    let progress = response.data.progress;
+                    if (progress.max_point != 0) {
+                        let progress_percentage = (progress.achieved / progress.max_point);
+                        setPointsProgress(progress_percentage);
                     }
+                    //  showing  flash quiz or alarm
+                    if (response.data.is_flash_quiz == true && flashQuizRef.current == true && FLASH_QUIZ_STATUS == false) {
+                        _getFlashQuizData();
+                    } else {
+                        // console.log('alarm status ::=>', ALARM_STATUS);
+                        if (response.data.alarm_available && ALARM_STATUS == false) {
+                            setAlarmData(response.data.alarm_data);
+                            setShowAlarm(true);
+                        }
+                    }
+                    setPageLoading(false);
                 }
-
             }
-            setPageLoading(false);
         } catch (err) {
             console.log(api, 'catch error |', err);
         }
@@ -238,18 +235,34 @@ export default function Home() {
         }
     }
 
-    const _handleAccountVeriffication = () => {
+    // API - get flash quiz data
+    const _saveNotificationId = async (id) => {
+        let get = false;
+        let api = "notification/save-id";
+        let params = {
+            player_id: id
+        };
+        try {
+            let response = await Service(get, api, params);
+            // console.log(api, 'response |', JSON.stringify(response));
+            if (response.status_code == 200) {
+                // console.log(api, 'response ::=>', response);
+            }
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
+    }
+
+    const _handleAccountVerification = () => {
         navigation.navigate('account-verification');
     }
 
     // Player Id from One signal
     const _getNotificationId = async () => {
-        console.log('OneSignal', OneSignal);
         let permission = OneSignal.Notifications.hasPermission();
         let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
-        console.log('device_id', device_id);
         if (permission === true) {
-            console.log('permission true');
+            _saveNotificationId(device_id);
         };
     };
 
@@ -264,7 +277,6 @@ export default function Home() {
                     // page loader
                     <ActivityIndicators />
                     :
-
                     <View style={[Styles.flexOne]}>
                         <ScrollView showsVerticalScrollIndicator={false}
                             bounces={false}
@@ -316,7 +328,7 @@ export default function Home() {
                                         {homeData.customer_name}
                                     </Text>
                                     {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => _handleAccountVeriffication()}>
+                                        onPress={() => ()}>
                                         <Text
                                             style={[Styles.fullWidth, Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite, Styles.textAlignCenter, { letterSpacing: 0.2 }]}>
                                             click
@@ -411,8 +423,30 @@ export default function Home() {
                             <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                                 {/* home banner data */}
-                                <HomeBanner data={homeData.banner}
+                                {/* <HomeBanner
                                     onSelect={_handleBannerNavigation} />
+ */}
+                                <View>
+                                    <SwiperFlatList
+                                        index={2}
+                                        showPagination={true}
+                                        autoplay={true}
+                                        autoplayDelay={2}
+                                        autoplayLoop={true}
+                                        autoplayLoopKeepAnimation={true}
+                                        contentContainerStyle={[Styles.paddingVertical16, Styles.paddingBottom16]}
+                                        paginationStyle={[Styles.paddingTop32]}
+                                        paginationStyleItem={[Styles.heightWidth4, Styles.backgroundColorLogoYellow]}
+                                        paginationStyleItemActive={[Styles.width12, Styles.backgroundColorDeepSaphire]}
+                                        data={homeData.banner}
+                                        renderItem={({ item }) => (
+                                            <View style={[Styles.width, Styles.paddingHorizontal16]}>
+                                                <MarketingBanner data={item}
+                                                    onPress={(data) => { _handleBannerNavigation(data) }} />
+                                            </View>
+                                        )}
+                                    />
+                                </View>
 
                                 {/* sales performance */}
                                 <View style={[Styles.padding16, Styles.marginBottom8, Styles.marginTop8]}>

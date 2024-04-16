@@ -353,21 +353,21 @@ export default function QuizQuestionary(props) {
                                             key={index}
                                             disabled={timer == 0 || isAnswered || answerLoading}
                                             onPress={() => _handleAnswer(item.id)}
-                                            style={[Styles.height40, Styles.center, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth3, index != 4 && Styles.marginBottom8, Styles.borderColorMercury,
+                                            style={[Styles.row, Styles.spaceBetween, Styles.center, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth3, index != 4 && Styles.marginBottom8, Styles.borderColorMercury,
                                             is_wrong_answer && [Styles.borderColorLogoRed, { backgroundColor: '#F9D4D5' }],
                                             is_right_answer && [Styles.borderColorLogoYellow, Styles.backgroundColorEggSour]
                                             ]}>
-                                            {
-                                                (is_wrong_answer || is_right_answer) && (
-                                                    <Icon name={is_wrong_answer ? 'close' : 'tick'}
-                                                        size={CONSTANTS.Width24}
-                                                        color={is_wrong_answer ? COLORS.LOGO_RED : COLORS.LOGO_YELLOW}
-                                                        style={[Styles.position, Styles.left16]} />
-                                                )
-                                            }
+                                            <View>
+                                                {
+                                                    (is_wrong_answer || is_right_answer) && (
+                                                        <Icon name={is_wrong_answer ? 'close' : 'tick'}
+                                                            size={CONSTANTS.Width24}
+                                                            color={is_wrong_answer ? COLORS.LOGO_RED : COLORS.LOGO_YELLOW} />
+                                                    )
+                                                }
+                                            </View>
 
-                                            <Text numberOfLines={1}
-                                                ellipsizeMode={'tail'}
+                                            <Text
                                                 style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter,
                                                 isAnswered && (
                                                     (!is_wrong_answer && !is_right_answer) && [Styles.colorDavyGrey]

@@ -49,6 +49,8 @@ export default function Favourites() {
     const [screenLoading, setScreenLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState(0);
     const [favoriteData, setFavoriteData] = useState([]);
+    const [favoriteLoading, setFavoriteLoading] = useState(false);
+
 
     // initial get data
     useEffect(() => {
@@ -93,15 +95,18 @@ export default function Favourites() {
     }
 
     // API Function - remove favorite courses 
-    async function _handleFavorite(type, index, id) {
-        let favourite_data = await _favorite(id, (type == 1) ? "COURSE" : "VIDEO");
+    async function _handleFavorite(type, data, index) {
+        setFavoriteLoading(true);
+        let favourite_data = await _favorite((type == 1) ? data.course_id : data.video_id, (type == 1) ? "COURSE" : "VIDEO");
         if (favourite_data.status_code == 200) {
-            Toast.show({ type: 'success', text1: favourite_data.data.message });
+            Toast.show({ type: 'success', text1: (type == 1) ? 'Course removed from favorites' : 'Video removed from favorites' });
             let arr = [...favoriteData];
             arr.splice(index, 1);
             setFavoriteData(arr);
+            setFavoriteLoading(false);
         } else {
-            Toast.show({ type: 'failure', text1: favourite_data.message});
+            Toast.show({ type: 'failure', text1: favourite_data.message });
+            setFavoriteLoading(false);
         }
     }
 
@@ -163,8 +168,10 @@ export default function Favourites() {
                                         return (
                                             <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
                                                 <ResourcesCard data={item}
+                                                    id={index}
                                                     type={2}
-                                                    onPressFavorite={() => _handleFavorite(1, index, item.course_id)}
+                                                    favoriteDisable={favoriteLoading}
+                                                    onPressFavorite={_handleFavorite}
                                                     onPress={_handleResourceCard} />
                                             </View>
                                         )
@@ -184,8 +191,10 @@ export default function Favourites() {
                                         return (
                                             <View style={[Styles.marginBottom16]}>
                                                 <VideoCard data={item}
+                                                    id={index}
                                                     type={2}
-                                                    onPressFavorite={() => _handleFavorite(2, index, item.video_id)}
+                                                    favoriteDisable={favoriteLoading}
+                                                    onPressFavorite={_handleFavorite}
                                                     onPress={_handleVideoCard} />
                                             </View>
                                         )

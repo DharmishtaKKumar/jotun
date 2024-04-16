@@ -86,6 +86,8 @@ export default function CourseDetails(props) {
     const [update, setUpdate] = useState(new Date());
     const [viewSeconds, setViewSeconds] = useState(0);
     const [quizData, setQuizData] = useState([]);
+    const [favoriteLoading, setFavoriteLoading] = useState(false);
+
 
     // notes section useState variables
     const [notesValue, setNotesValue] = useState('');
@@ -182,6 +184,7 @@ export default function CourseDetails(props) {
 
     // Function - handling video
     const _handleVideo = (index) => {
+        _enrollCourse();
         setModuleIndex(index);
         module_ref.current = index;
         // videoPlayerRef.current.seekTo(0);
@@ -192,6 +195,7 @@ export default function CourseDetails(props) {
 
     // Function - handle doc
     const _handleDoc = (data) => {
+        _enrollCourse();
         navigation.navigate('webviews', { url: data.resource_url });
         _viewResource(data.resource_id)
     }
@@ -262,7 +266,6 @@ export default function CourseDetails(props) {
 
     // Function - handling play now
     const _handlePlay = (id) => {
-        console.log('quizData ::=>', quizData.is_completed);
         if (quizData.is_completed == true) {
             navigation.navigate('quiz', {
                 id: id,
@@ -348,7 +351,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, ' response|', { params }, JSON.stringify(response));
+            // console.log(api, ' response|', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
 
                 let temp_data = courseDetailData;
@@ -375,12 +378,11 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response.data));
+            // console.log(api, 'response |', { params }, JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
                 setCourseDetailData(data);
                 setNoteData(data.notes);
-                console.log('notes data ::=>', data.notes.length);
                 setQuizData(data.quiz);
 
                 if (data.modules.length > 0) {
@@ -448,7 +450,6 @@ export default function CourseDetails(props) {
             setModuleIndex(next_index);
             module_ref.current = next_index;
 
-            console.log('Data :: ', modules_list[next_index], next_index, module_ref.current)
             if (modules_list[next_index].resource_type == 'VIDEO') {
                 setTimeout(() => {
                     _handleSeek(0);
@@ -457,7 +458,6 @@ export default function CourseDetails(props) {
             }
         } else {
             // for pause last video
-            console.log('last video ::=>', modules_list.length - 1, module_ref.current);
             module_ref.current = 0;
             if (modules_list[0].resource_type == 'VIDEO') {
                 setIsPaused(true);
@@ -525,7 +525,6 @@ export default function CourseDetails(props) {
                     // setCourseDetailData({ ...selected_course_data });
                     _getNextItem(response.data);
                 } else {
-                    console.log('isPaused $$$$$ ::=>', isPaused);
                     setIsPaused(true);
                 }
             }
@@ -536,14 +535,23 @@ export default function CourseDetails(props) {
 
 
     // API - handling favourite
-    async function _handleFavourite() {
+    async function _handleFavorite() {
+        setFavoriteLoading(true);
         let favourite_data = await _favorite(courseId, "COURSE");
         if (favourite_data.status_code == 200) {
+            if (isFavourite) {
+                Toast.show({ type: 'success', text1: 'Course removed from favorites' });
+            } else {
+                Toast.show({ type: 'success', text1: 'Course added to favorites' });
+            }
             setIsFavourite(!isFavourite);
-            Toast.show({ type: 'success', text1: favourite_data.data.message });
+            setFavoriteLoading(false);
+
         } else {
             Toast.show({ type: 'failure', text1: favourite_data.message });
+            setFavoriteLoading(false);
         }
+
     }
 
     // API - handle download resource
@@ -608,7 +616,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', params, response.status_code);
+            // console.log(api, 'response |', params, response.status_code);
             if (response.status_code == 200) {
                 _getCourseDetail(props.route.params.id);
             };
@@ -617,6 +625,29 @@ export default function CourseDetails(props) {
         }
 
     }
+
+
+
+    // API - update progress of a resource (PPT or DOC)
+    async function _enrollCourse() {
+        let get = false;
+        let api = "training/course/enroll";
+        let params = {
+            course_id: courseId
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', params, response);
+            if (response.status_code == 200) {
+                
+            };
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
+
+
     // INLINE COMPONENT - accordion header
     const RenderHeader = React.useCallback((section, index, is_active, type) => {
         return (
@@ -697,7 +728,8 @@ export default function CourseDetails(props) {
                                                 </Text>
 
                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={() => _handleFavourite()}>
+                                                    disabled={favoriteLoading}
+                                                    onPress={() => _handleFavorite()}>
                                                     <Icon name={isFavourite == true ? 'favorites-fill' : 'favorites'}
                                                         size={CONSTANTS.Width16}
                                                         color={isFavourite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
@@ -749,8 +781,6 @@ export default function CourseDetails(props) {
                                 {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
 
                                 <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
-
-                                    {console.log('modules[module_ref.current].resource_type ::=>', modules[module_ref.current].resource_url)}
                                     {
                                         (modules[module_ref.current].resource_type == 'DOC') ?
                                             <Image source={{ uri: modules[module_ref.current].thumbnail_url }}

@@ -264,7 +264,6 @@ export default class VideoPlayer extends Component {
    * @param {object} data The video meta data
    */
   _onSeek(data = {}) {
-    console.log('tada', this.state)
     let state = this.state;
     if (state.scrubbing) {
 
