@@ -139,6 +139,7 @@ export default function Home() {
 
     // Function - handle banner navigation
     const _handleBannerNavigation = async (data) => {
+        console.log('data banner :;=>',data);
         if (data.type == "GENERAL") {
             // Checking if the link is supported for links with custom URL scheme.
             const supported = await Linking.canOpenURL(data.redirection_url);
@@ -185,31 +186,27 @@ export default function Home() {
                 setPageLoading(true);
             }
             let response = await Service(get, api, params);
+            console.log('home response ::=>',JSON.stringify(response));
             initialLoadRef.current = false;             // updating the initial loader to false in order to not to show the loader on second time and onwards
             if (response.status_code == 200) {
-                if (response.data.approval_status == "PENDING") {
-                    navigation.replace("account-verification", { type: 1 });
-                } else if (response.data.approval_status == "REJECTED") {
-                    navigation.replace("account-verification", { type: 2 });
-                } else {
-                    setHomeData(response.data);
-                    let progress = response.data.progress;
-                    if (progress.max_point != 0) {
-                        let progress_percentage = (progress.achieved / progress.max_point);
-                        setPointsProgress(progress_percentage);
-                    }
-                    //  showing  flash quiz or alarm
-                    if (response.data.is_flash_quiz == true && flashQuizRef.current == true && FLASH_QUIZ_STATUS == false) {
-                        _getFlashQuizData();
-                    } else {
-                        // console.log('alarm status ::=>', ALARM_STATUS);
-                        if (response.data.alarm_available && ALARM_STATUS == false) {
-                            setAlarmData(response.data.alarm_data);
-                            setShowAlarm(true);
-                        }
-                    }
-                    setPageLoading(false);
+                setHomeData(response.data);
+                let progress = response.data.progress;
+                if (progress.max_point != 0) {
+                    let progress_percentage = (progress.achieved / progress.max_point);
+                    setPointsProgress(progress_percentage);
                 }
+                //  showing  flash quiz or alarm
+                if (response.data.is_flash_quiz == true && flashQuizRef.current == true && FLASH_QUIZ_STATUS == false) {
+                    _getFlashQuizData();
+                } else {
+                    // console.log('alarm status ::=>', ALARM_STATUS);
+                    if (response.data.alarm_available && ALARM_STATUS == false) {
+                        setAlarmData(response.data.alarm_data);
+                        setShowAlarm(true);
+                    }
+                }
+                setPageLoading(false);
+
             }
         } catch (err) {
             console.log(api, 'catch error |', err);
@@ -235,7 +232,7 @@ export default function Home() {
         }
     }
 
-    // API - get flash quiz data
+    // API - save notification id
     const _saveNotificationId = async (id) => {
         let get = false;
         let api = "notification/save-id";

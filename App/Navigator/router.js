@@ -32,6 +32,8 @@ import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail, ConnectivityError, WebViews } from "../Src/Container/Other";
 import { Profile, LearningStatus, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus } from "../Src/Container/Profile";
+import { Service } from "../Service";
+import { _profile } from "../Helper/api";
 
 
 // import icomoon
@@ -509,8 +511,11 @@ export default function App() {
         },
         signIn: async data => {
             let auth_token = await Store.getState().Reducer.USER_TOKEN;
-            console.log('auth_token ::=>', auth_token);
             dispatch({ type: 'SIGN_IN', token: auth_token });
+        },
+        verifyAccount: async data => {
+            let auth_token = await Store.getState().Reducer.USER_TOKEN;
+            dispatch({ type: 'VERIFICATION', token: auth_token });
         },
         signOut: async () => {
             dispatch({ type: 'SIGN_OUT', token: null });
@@ -545,14 +550,6 @@ export default function App() {
                         isSignup: true,
                         isVerify: true,
                     };
-                case 'SIGN_OUT':
-                    return {
-                        ...prevState,
-                        isLoading: false,
-                        userToken: null,
-                        isSignup: false,
-                        isVerify: true,
-                    };
                 case 'VERIFICATION':
                     return {
                         ...prevState,
@@ -561,6 +558,15 @@ export default function App() {
                         isSignup: false,
                         isVerify: false,
                     };
+                case 'SIGN_OUT':
+                    return {
+                        ...prevState,
+                        isLoading: false,
+                        userToken: null,
+                        isSignup: false,
+                        isVerify: true,
+                    };
+
             }
         },
         {
@@ -576,17 +582,21 @@ export default function App() {
             let user_token = null;
             try {
                 user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
-                console.log('user_token::=>', user_token);
-                verification_status = false;
                 if (user_token == null) {
                     dispatch({ type: 'LOGIN', token: null });
-                } else if (user_token != null && verification_status) {
-                    dispatch({ type: 'VERIFICATION', token: user_token });
                 } else {
-                    Store.dispatch({ type: 'SIGN_IN', payload: user_token });
-                    dispatch({ type: 'SIGN_IN', token: user_token });
+                    _getProfile(user_token);
                 }
+
+
+                //         else if (user_token != null && account_status != null && account_status != "APPROVED") {
+                //     dispatch({ type: 'VERIFICATION', token: user_token });
+                // } else {
+                //     Store.dispatch({ type: 'SIGN_IN', payload: user_token });
+                //     dispatch({ type: 'SIGN_IN', token: user_token });
+                // }
             } catch (error) {
+                dispatch({ type: 'LOGIN', token: null });
                 console.log('Encrypted Storage Error :: ', error)
             }
         };
@@ -608,6 +618,24 @@ export default function App() {
             minimumBackgroundDuration: 1 * 60 // 30 minutes
         })
     }
+
+
+    // API Function - get profile data
+    async function _getProfile(user_token) {
+        let profile_data = await _profile(user_token);
+        if (profile_data.status_code == 200) {
+            if (profile_data.data.approval_status == "APPROVED") {
+                Store.dispatch({ type: 'SIGN_IN', payload: user_token });
+                dispatch({ type: 'SIGN_IN', token: user_token }); // user account approve by admin
+            } else {
+                dispatch({ type: 'VERIFICATION', token: user_token }); // user not account not verify by admin
+            }
+        } else {
+            console.log('this is api error', profile_data);
+        }
+    }
+
+
 
     return (
         <SafeAreaProvider>

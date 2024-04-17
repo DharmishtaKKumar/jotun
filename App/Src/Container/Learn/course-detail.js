@@ -30,6 +30,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
 import { EmptyList, ProductCard, QuizCard } from "../../Components/Cards";
 import { _favorite } from "../../../Helper";
+import { HtmlParsers } from "../Other";
 
 // section data
 const SECTION_DATA = [
@@ -56,6 +57,7 @@ export default function CourseDetails(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+    const isFocused = useIsFocused();
 
     // reference declarations
     const module_ref = useRef(0);
@@ -93,18 +95,17 @@ export default function CourseDetails(props) {
     const [notesValue, setNotesValue] = useState('');
     const [noteError, setNoteError] = useState('');
 
-    // initial get data
-    useEffect(() => {
-        _getCourseDetail(props.route.params.id);
-        setCourseId(props.route.params.id);
-    }, []);
 
-    const isFocused = useIsFocused();
+
 
     useEffect(() => {
         if (!isFocused) {
             _handleVideoProgress(false);
+        } else {
+            _getCourseDetail(props.route.params.id);
+            setCourseId(props.route.params.id);
         }
+        // console.log("isFocused :;=>", isFocused);
     }, [isFocused]);
 
     useEffect(() => {
@@ -378,7 +379,7 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', { params }, JSON.stringify(response.data));
+            console.log(api, 'response |', { params }, JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
                 setCourseDetailData(data);
@@ -640,7 +641,7 @@ export default function CourseDetails(props) {
             let response = await Service(get, api, params);
             console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
-                
+
             };
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -781,6 +782,8 @@ export default function CourseDetails(props) {
                                 {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
 
                                 <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
+
+
                                     {
                                         (modules[module_ref.current].resource_type == 'DOC') ?
                                             <Image source={{ uri: modules[module_ref.current].thumbnail_url }}
@@ -816,7 +819,6 @@ export default function CourseDetails(props) {
                                                     }} />
                                             </Fragment>
                                     }
-
 
 
                                     {/* quiz card */}
@@ -877,6 +879,7 @@ export default function CourseDetails(props) {
                                                 )} />
                                         )
                                     }
+                                    
                                     {/* course section */}
                                     {
                                         !fullScreenEnabled && (

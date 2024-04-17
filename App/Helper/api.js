@@ -11,29 +11,31 @@
 import { Service } from "../Service";
 import { Store } from "../Store";
 
-export async function _profile(params) {
+
+// API Function - Profile
+export async function _profile(access_token) {
     return new Promise(async (resolve) => {
+
+        console.log('Profile API')
         let get = true;
         let api = "profile/get";
         let params = null;
-
         try {
-            let response = await Service(is_get, api, params);
+            let response = await Service(get, api, params, access_token);
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'PROFILE', payload: response.data });
                 resolve(response);
             } else {
                 resolve(response);
             }
-
         } catch (error) {
-            console.log('api error');
+            console.log('api error from profile');
         }
 
     })
 };
 
-
+// API Function - favorite
 export async function _favorite(courseId, type) {
     return new Promise(async (resolve) => {
         let get = false;
@@ -50,12 +52,14 @@ export async function _favorite(courseId, type) {
             } else {
                 resolve(response);
             };
-
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
 
     })
 };
+
+
+
 
 

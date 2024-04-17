@@ -33,7 +33,7 @@ export default function Login() {
     const insets = useSafeAreaInsets();
 
     // useContext variable
-    const { signIn } = useContext(AuthContext);
+    const { signIn, verifyAccount } = useContext(AuthContext);
 
     // navigation declaration
     const navigation = useNavigation();
@@ -166,7 +166,7 @@ export default function Login() {
                 let access_token = response.data.access_token;
                 Store.dispatch({ type: 'SIGN_IN', payload: access_token });
                 await EncryptedStorage.setItem('@ACCESS_TOKEN', access_token);
-                signIn();
+                _profile();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -174,6 +174,30 @@ export default function Login() {
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
+        }
+    }
+
+    // API Function - get profile data
+    async function _profile() {
+        let get = true;
+        let api = "profile/get";
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', JSON.stringify(response));
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'PROFILE', payload: response.data });
+                await EncryptedStorage.setItem('@ACCOUNT_STATUS', response.data.approval_status);
+                if (response.data.approval_status == "APPROVED") {
+                    signIn();  // user account approve by admin
+                } else {
+                    verifyAccount();  // user not account not verify by admin
+                }
+            } else {
+                console.log('this is api error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
         }
     }
 

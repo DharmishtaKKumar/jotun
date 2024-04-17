@@ -37,10 +37,7 @@ export default function DrawerContent({ navigation }) {
     // useState variable
     const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
 
-    useEffect(() => {
-        // initial get profile data
-        _profile();
-    }, []);
+
 
     // scroll to top
     useEffect(() => {
@@ -72,26 +69,6 @@ export default function DrawerContent({ navigation }) {
             }
         }
         _closeDrawer();
-    }
-
-    // API Function - get profile data
-    async function _profile() {
-        let get = true;
-        let api = "profile/get";
-        let params = null;
-        try {
-            let response = await Service(get, api, params);
-            console.log(api, 'response |', JSON.stringify(response));
-
-            if (response.status_code == 200) {
-                setProfileData(response.data);
-                Store.dispatch({ type: 'PROFILE', payload: response.data });
-            } else {
-                console.log('this is api error');
-            };
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-        }
     }
 
     // Function - handle profile navigation 

@@ -19,9 +19,10 @@ import MyPoints from "./my-points";
 import ConnectivityError from "./connectivity-error";
 import AccountVerification from "./account-verification";
 import WebViews from "./webviews";
+import HtmlParsers from "./html-parser";
 
 export {
     DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail, MyPoints,
-    ConnectivityError, AccountVerification,WebViews
+    ConnectivityError, AccountVerification, WebViews, HtmlParsers
 };
 

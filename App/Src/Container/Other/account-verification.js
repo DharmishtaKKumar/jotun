@@ -1,20 +1,21 @@
 /* File : account-verification.js
  * Description : internet connection file
  *  Author URI : https://evoqins.com
- * Integrations : react-native-safe-area-context
+ * Integrations : react-native-safe-area-context,react-native-splash-screen
  * Version : v1.1
 */
 
 
 import React, { useEffect, useState } from "react";
 import { View, Text, ImageBackground, Image, Linking, TouchableOpacity, ScrollView } from "react-native";
-
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import SplashScreen from 'react-native-splash-screen';
 
 
+// manual import
 import { Styles, CONSTANTS } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
+import { Store } from "../../../Store";
 
 export default function AccountVerification(props) {
 
@@ -22,22 +23,28 @@ export default function AccountVerification(props) {
     const insets = useSafeAreaInsets();
 
     // useState variables
+
+    const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
     const [image, setImage] = useState('');
     const [title, setTitle] = useState('');
     const [subTitle, setSubTitle] = useState('');
-
-  
-
+    const [userStatus, setUserStatus] = useState('');
 
     // initial hide splash screen
     useEffect(() => {
         SplashScreen.hide();
+        let user_data = Store.getState().Reducer.USER_DATA;
+        console.log('profileData ::=>', profileData);
+        console.log('user data ::=>', user_data.approval_status);
+        setUserStatus(user_data.approval_status);
+
+
     }, [])
 
     // initial set data
     useEffect(() => {
-        switch (1) {
-            case 1:
+        switch (userStatus) {
+            case "PENDING":
                 setImage(require('../../../Assets/images/sand-timer.png'));
                 setTitle('Pending approval');
                 setSubTitle('Your approval is pending from admin usually it will take upto 2 days.')
@@ -48,8 +55,8 @@ export default function AccountVerification(props) {
                 setSubTitle('Your account is on hold from admin')
                 break;
         }
-
-    }, [props.type]);
+        console.log('user status ::=>', userStatus);
+    }, [userStatus]);
 
     // Function - handle connection
     function _handleConnect() {

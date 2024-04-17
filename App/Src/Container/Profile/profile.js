@@ -217,7 +217,7 @@ export default function Profile(props) {
                                     style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhiteRock]} />
                             </View>
                             {/* profile edit button */}
-                            <View style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite,Styles.position, Styles.bottom0, Styles.right0, Styles.center]}>
+                            <View style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite, Styles.position, Styles.bottom0, Styles.right0, Styles.center]}>
                                 <View style={[Styles.backgroundColorWhiteSmoke, Styles.heightWidth24, Styles.borderRadius100, Styles.center]}>
                                     <Icon name={'edit'}
                                         size={CONSTANTS.Width16}

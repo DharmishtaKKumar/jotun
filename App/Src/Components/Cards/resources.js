@@ -25,7 +25,6 @@ function ResourcesCard(props) {
     useEffect(() => {
         setData(props.data);
         setType(props.type);
-        console.log('course card data ::=>', props.data);
     }, [props.data]);
 
 
