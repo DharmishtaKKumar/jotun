@@ -168,7 +168,7 @@ export default function FAQ(props) {
 
                     <View style={[Styles.height56]} />
                 </View>
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32,  Styles.paddingVertical24]}>
 
                     <View style={[Styles.marginBottom24]}>
                         <FlatList data={FAQ_TYPES}
@@ -182,6 +182,7 @@ export default function FAQ(props) {
                                     <Tab type={1}
                                         item={item.title}
                                         isActive={item.id == selectedType}
+                                        chipStyle={[(index == 0) && Styles.marginLeft16, (index == FAQ_TYPES.length - 1) && Styles.marginRight16]}
                                         onPress={() => _handleFAQTypeChange(item.id)} />
                                 )
                             }} />
@@ -193,6 +194,7 @@ export default function FAQ(props) {
                         keyboardShouldPersistTaps={'always'}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, index) => `key_${index}`}
+                        contentContainerStyle={[Styles.paddingHorizontal16]}
                         ItemSeparatorComponent={() => <View style={[Styles.marginBottom8]} />}
                         renderItem={({ item, index }) => {
                             return (

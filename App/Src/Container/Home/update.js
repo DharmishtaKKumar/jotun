@@ -1,19 +1,17 @@
-/* File : U.js
+/* File : Update.js
  * Description : update file
  *  Author URI : https://evoqins.com
  * Integrations :react-native-community/netinfo
  * Version : v1.1
 */
 
-import React, { useState, useEffect, useContext } from "react";
-import { View, Text, TouchableOpacity, ActivityIndicator, Image, BackHandler } from "react-native";
-import NetInfo from "@react-native-community/netinfo";
+import React, { useState, } from "react";
+import { View, Text, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual import
-import { AuthContext } from "../../../Navigator/router";
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/StatusBar";
 import SplashScreen from 'react-native-splash-screen';
@@ -33,7 +31,6 @@ export default function Update(props) {
     const _update = () => {
 
     }
-
 
     return (
 
@@ -60,11 +57,9 @@ export default function Update(props) {
                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDavyGrey, Styles.marginTop24, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
                         Please update our application for an improved experience! We have added new features to improve your experience and ensure a smoother process.
                     </Text>
-
-
                 </View>
 
-                <View style={[Styles.paddingHorizontal16,Styles.paddingTop35]}>
+                <View style={[Styles.paddingHorizontal16, Styles.paddingTop35]}>
                     <PrimaryButton type={1}
                         label={"Update app"}
                         disabled={false}

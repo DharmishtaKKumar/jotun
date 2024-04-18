@@ -32,7 +32,6 @@ import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail, ConnectivityError, WebViews } from "../Src/Container/Other";
 import { Profile, LearningStatus, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus } from "../Src/Container/Profile";
-import { Service } from "../Service";
 import { _profile } from "../Helper/api";
 
 
@@ -267,13 +266,6 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name="update" component={Update}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-
             <Stack.Screen name="connectivity-error" component={ConnectivityError}
                 options={{
                     headerShown: false,
@@ -474,7 +466,7 @@ function SignIn() {
 }
 
 
-// login function 
+// Function - account verification 
 function Verification() {
     return (
         <Stack.Navigator headerShown='none'>
@@ -489,6 +481,22 @@ function Verification() {
         </Stack.Navigator>
     )
 }
+
+// Function - app update
+function Updation() {
+    return (
+        <Stack.Navigator headerShown='none'>
+            <Stack.Screen name="update"
+                component={Update}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+        </Stack.Navigator>
+    )
+}
+
 
 
 export default function App() {
@@ -541,6 +549,7 @@ export default function App() {
                         userToken: null,
                         isSignup: false,
                         isVerify: true,
+                        isUpdation: false,
                     };
                 case 'SIGN_IN':
                     return {
@@ -549,6 +558,7 @@ export default function App() {
                         userToken: action.token,
                         isSignup: true,
                         isVerify: true,
+                        isUpdation: false,
                     };
                 case 'VERIFICATION':
                     return {
@@ -557,6 +567,7 @@ export default function App() {
                         userToken: action.token,
                         isSignup: false,
                         isVerify: false,
+                        isUpdation: false,
                     };
                 case 'SIGN_OUT':
                     return {
@@ -565,6 +576,16 @@ export default function App() {
                         userToken: null,
                         isSignup: false,
                         isVerify: true,
+                        isUpdation: false,
+                    };
+                case 'UPDATION':
+                    return {
+                        ...prevState,
+                        isLoading: false,
+                        userToken: null,
+                        isSignup: false,
+                        isVerify: true,
+                        isUpdation: true,
                     };
 
             }
@@ -574,6 +595,7 @@ export default function App() {
             userToken: null,
             isSignup: false,
             isVerify: true,
+            isUpdation: false,
         }
     );
 
@@ -587,14 +609,6 @@ export default function App() {
                 } else {
                     _getProfile(user_token);
                 }
-
-
-                //         else if (user_token != null && account_status != null && account_status != "APPROVED") {
-                //     dispatch({ type: 'VERIFICATION', token: user_token });
-                // } else {
-                //     Store.dispatch({ type: 'SIGN_IN', payload: user_token });
-                //     dispatch({ type: 'SIGN_IN', token: user_token });
-                // }
             } catch (error) {
                 dispatch({ type: 'LOGIN', token: null });
                 console.log('Encrypted Storage Error :: ', error)
@@ -610,7 +624,6 @@ export default function App() {
 
     // Function handle code push
     function _codePush() {
-        // console.log('code push ');
         CodePush.sync({
             updateDialog: false,
             // installMode: codePush.installMod
@@ -628,7 +641,7 @@ export default function App() {
                 Store.dispatch({ type: 'SIGN_IN', payload: user_token });
                 dispatch({ type: 'SIGN_IN', token: user_token }); // user account approve by admin
             } else {
-                dispatch({ type: 'VERIFICATION', token: user_token }); // user not account not verify by admin
+                dispatch({ type: 'VERIFICATION', token: user_token }); // user account not verify by admin
             }
         } else {
             console.log('this is api error', profile_data);
@@ -645,14 +658,17 @@ export default function App() {
                         {
                             (state.isLoading == false) &&
                             (
-                                (state.userToken == null) ?
-                                    // <SignIn />
-                                    <LoginStack />
+                                (state.isUpdation) ?
+                                    <Updation />
                                     :
-                                    (state.isVerify) ?
-                                        <SignIn />
+                                    (state.userToken == null) ?
+
+                                        <LoginStack />
                                         :
-                                        <Verification />
+                                        (state.isVerify) ?
+                                            <SignIn />
+                                            :
+                                            <Verification />
                             )
                         }
                     </NavigationContainer>

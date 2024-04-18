@@ -8,7 +8,7 @@
  */
 
 import React, { useEffect, useState, Fragment } from "react";
-import { View, ScrollView, FlatList } from "react-native";
+import { View, ScrollView, FlatList, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -19,41 +19,12 @@ import { NotificationCard, EmptyList } from "../../Components/Cards";
 import { SearchInput } from "../../Components/FormElements";
 import { CustomNavigation, ActivityIndicators, Tab } from "../../Components/Other";
 import { Service } from "../../../Service";
-// profile tab data
-const NOTIFICATION_TAB_DATA = ['All ', 'Jotun news', 'Product promotions', 'Competition'];
-
-// notification card data
-const NOTIFICATION_DATA = [
-    {
-        id: 1,
-        title: `🎉 Exciting News! Don't Miss Out on Our Exclusive Campaign! 🎁`,
-        description: 'Dear Valued Customers,We are thrilled to announce our latest marketing campaign designed exclusively for you!',
-        image: null
-    },
-    {
-        id: 2,
-        title: `Exclusive Limited-Time Offers!`,
-        description: `Keep an eye out for special deals available only during this campaign. Act fast to grab these before they're gone!`,
-        image: require('../../../Assets/images/notification.png')
-    },
-    {
-        id: 3,
-        title: `🏆 Exciting Daily Competition Alert! 🎉`,
-        description: `Join today's challenge for a chance to win big! Act fast—competition ends soon.Explore our amazing products, contribute to sales targets, and earn bonus reward points.Don't miss out! 🚀 #CompetitionTime #WinBig`,
-        image: null
-    },
-    {
-        id: 4,
-        title: `🎉 Exciting News! Don't Miss Out on Our Exclusive Campaign! 🎁`,
-        description: 'Dear Valued Customers,We are thrilled to announce our latest marketing campaign designed exclusively for you!',
-        image: null
-    },
-]
 
 export default function Notification() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+    
 
     // navigation declaration
     const navigation = useNavigation();
@@ -67,7 +38,9 @@ export default function Notification() {
     const [notificationData, setNotificationData] = useState([]);
     const [tabData, setTabData] = useState([]);
     const [pageNum, setPageNum] = useState(1);
+    const [searchActive, setSearchActive] = useState(false);
 
+  
 
     // initial get data
     useEffect(() => {
@@ -87,9 +60,19 @@ export default function Notification() {
 
     // function handle search
     function _handleSearch() {
-        _searchNotification();
-        console.log('handle search data ::=>',);
+        if (searchActive) {
+            setSearchValue('');
+        } else {
+            _searchNotification();
+            console.log('call api');
+        }
+        setSearchActive(!searchActive);
+    }
 
+    // Function - clearing search states
+    const _clearSearch = () => {
+        setSearchActive(false);
+        setSearchValue('');
     }
 
     // function handle notification
@@ -204,11 +187,15 @@ export default function Notification() {
                             placeholder={'Search by title'}
                             value={searchValue}
                             focusId={focusId}
+                            active={searchActive}
                             onFocus={() => _onFocusAnimation('search')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={_handleSearch}
-                            onChangeText={value => {
+                            onChangeText={(value) => {
                                 setSearchValue(value);
+                                if (value.length == 0) {
+                                    _clearSearch();
+                                }
                             }} />
                     </View>
 
@@ -227,7 +214,7 @@ export default function Notification() {
                             <Fragment>
 
                                 {/* notification tab */}
-                                <View style={[Styles.marginVertical16]}>
+                                <View style={[Styles.marginVertical8]}>
                                     <FlatList data={tabData}
                                         bounces={false}
                                         overScrollMode={'never'}
@@ -239,6 +226,7 @@ export default function Notification() {
                                                 <Tab type={1}
                                                     item={item.label}
                                                     isActive={item.value == selectedTab}
+                                                    chipStyle={[(index == 0) && Styles.marginLeft16, (index == tabData.length - 1) && Styles.marginRight16]}
                                                     onPress={() => _handleSelectedTab(item.value)} />
                                             )
                                         }} />

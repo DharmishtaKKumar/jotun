@@ -16,6 +16,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
+import { Service } from "../../../Service";
 
 const source = {
     html: `
@@ -90,33 +91,6 @@ const renderersProps = {
     }
 }
 
-const RELATED_NEWS = [
-    {
-        image: require('../../../Assets/images/news-image1.png'),
-        type_id: 1,
-        type: 'Product launch',
-        title: 'Jotun leads the industry with innovative products and sustainable solutions.'
-    },
-    {
-        image: require('../../../Assets/images/news-image2.png'),
-        type_id: 2,
-        type: 'Company updates',
-        title: 'Revolutionizing colors: New paint line sparks creativity in home design.'
-    },
-    {
-        image: require('../../../Assets/images/news-image2.png'),
-        type_id: 1,
-        type: 'Product launch',
-        title: 'Jotun"s recent product launch features a new eco-friendly paint technology.'
-    },
-    {
-        image: require('../../../Assets/images/news-image1.png'),
-        type_id: 3,
-        type: 'Product launch',
-        title: 'New paint formula hits market, redefining colors and durability.'
-    },
-];
-
 export default function NewsDetail(props) {
 
     // useSafeAreaInsets variable
@@ -126,11 +100,38 @@ export default function NewsDetail(props) {
     const navigation = useNavigation();
 
     // useState variables
-    const [newsId, setNewsId] = useState(props.route.params.id);
+    const [apiLoading, setApiLoading] = useState(true);
+    const [newsData, setNewsData] = useState([]);
+
+    // initial get data
+    useEffect(() => {
+        _getNewsDetail(props.route.params.id);
+    }, []);
 
     // Function - handling related news
     const _handleRelatedNews = (id) => {
-        navigation.push('news-detail', { id });
+        _getNewsDetail(id);
+    }
+
+    // API - handle search
+    async function _getNewsDetail(id) {
+        let get = false;
+        let api = 'news/detail';
+        let params = {
+            id: id
+        };
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', { params }, JSON.stringify(response));
+            if (response.status_code == 200) {
+                setNewsData(response.data);
+            } else {
+                console.log('api response error ')
+            }
+            setApiLoading(false);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
     }
 
     return (
@@ -181,7 +182,7 @@ export default function NewsDetail(props) {
                         </Text>
                     </View>
 
-                    <FlatList data={RELATED_NEWS}
+                    <FlatList data={newsData.related_news}
                         bounces={false}
                         overScrollMode={'never'}
                         keyboardShouldPersistTaps={'always'}
@@ -192,9 +193,9 @@ export default function NewsDetail(props) {
                         renderItem={({ item, index }) => {
                             return (
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => _handleRelatedNews(item.id)}
-                                    style={[Styles.width192, Styles.marginBottom16, index != RELATED_NEWS.length - 1 && Styles.marginRight16]}>
-                                    <Image source={item.image}
+                                    onPress={() => _handleRelatedNews(item.news_category)}
+                                    style={[Styles.width192, Styles.marginBottom16, index != newsData.related_news.length - 1 && Styles.marginRight16]}>
+                                    <Image source={{uri:item.thumbnail_url}}
                                         resizeMode={'cover'}
                                         style={[Styles.fullWidth, Styles.height100, Styles.borderRadius8]} />
 
@@ -207,7 +208,7 @@ export default function NewsDetail(props) {
                                     </View>
 
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorLogoRed]}>
-                                        {item.type}
+                                        {item.news_category}
                                     </Text>
                                 </TouchableOpacity>
                             )

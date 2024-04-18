@@ -19,8 +19,9 @@ import { Service, AwsService } from "../../../Service";
 
 // manual import 
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
-import { CustomNavigation, Tab } from "../../Components/Other";
+import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
 import { Statusbar } from "../../Components/StatusBar";
+
 
 export default function Profile(props) {
 
@@ -33,6 +34,9 @@ export default function Profile(props) {
 
     // useState variables
     const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
+    const [fileLoading, setFileLoading] = useState(false);
+    const [fileName, setFileName] = useState(true);
+
 
 
     // Function - handle navigation
@@ -72,14 +76,53 @@ export default function Profile(props) {
             if (document.assets[0].fileSize > 5000000) {
                 Toast.show({ type: 'failure', text1: 'Image should not be greater than 5mb.' });
             } else {
-                console.log('file name ::=>', file);
-                _uploadFile(file);
+                setFileLoading(true);
+                _fileUpload(file);
+                // awsservice
+                // _uploadFile()
             }
         } catch (error) {
             console.log('error filePicker || catch ||', error);
-            // props.onToastError('failed');
+            setFileLoading(true);
         }
 
+    }
+
+
+    // API - api to upload the file to server
+    const _fileUpload = async (file) => {
+        let is_get = false;
+        let api = 'general/file-upload';
+        let params = {
+            file: file.uri,
+            is_public: true
+        }
+        try {
+            // setFileLoading(true);
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                let aws_fields = response.data.upload_info.fields;
+                let aws_url = response.data.upload_info.url;
+                try {
+                    let awsResponse = await await AwsService(aws_fields, file, aws_url);
+                    if (awsResponse.status == 'ok') {
+                        _uploadFile(response.data.view_info);
+                    } else {
+                        Toast.show({ type: 'failure', text1: awsResponse.message });
+                        setFileLoading(false);
+                    }
+                } catch (error) {
+                    Toast.show({ type: 'failure', text1: error });
+                    setFileLoading(false);
+                }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setFileLoading(false);
+            }
+        } catch (error) {
+            console.log(api + ' error |', error);
+            setFileLoading(false);
+        }
     }
 
 
@@ -88,36 +131,19 @@ export default function Profile(props) {
         let api = 'profile/image';
         let isGet = false;
         let params = {
-            file_path: file.uri
+            file_path: file
         }
         try {
-            // setFileLoading(true);
             let response = await Service(isGet, api, params);
             if (response.status_code == 200) {
                 _profile();
-                // let aws_fields = response.data.upload_info.fields;
-                // let aws_url = response.data.upload_info.url;
-                // try {
-                //     let awsResponse = await await AwsService(aws_fields, file, aws_url);
-                //     console.log('awsResponse  ::=>', awsResponse);
-                //     // if (awsResponse.status == 'ok') {
-                //     //     setFileName(file.name);
-                //     //     setFileLoading(false);
-                //     //     props.onSelect(response.data.view_info, type);
-                //     // } else {
-                //     //     props.onToastError(awsResponse.message);
-                //     //     setFileLoading(false);
-                //     // }
-                // } catch (error) {
-                //     // props.onToastError(error);
-                //     // setFileLoading(false);
-                // }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
+            setFileLoading(false);
         } catch (error) {
             console.log(api + ' error |', error);
-            // setFileLoading(false);
+            setFileLoading(false);
         }
     }
 
@@ -130,15 +156,17 @@ export default function Profile(props) {
         try {
             let response = await Service(get, api, params);
             console.log(api, 'response |', JSON.stringify(response));
-
             if (response.status_code == 200) {
                 setProfileData(response.data);
                 Store.dispatch({ type: 'PROFILE', payload: response.data });
+                setFileLoading(false);
             } else {
                 console.log('this is api error');
+                setFileLoading(false);
             };
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
+            setFileLoading(false);
         }
     }
 
@@ -210,20 +238,27 @@ export default function Profile(props) {
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => { _handleFileSelection() }}>
                         <View style={[Styles.heightWidth108]}>
-                            <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
-                                {/* user profile image */}
-                                <Image source={{ uri: profileData.profile_pic }}
-                                    resizeMode="cover"
-                                    style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhiteRock]} />
-                            </View>
-                            {/* profile edit button */}
-                            <View style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite, Styles.position, Styles.bottom0, Styles.right0, Styles.center]}>
-                                <View style={[Styles.backgroundColorWhiteSmoke, Styles.heightWidth24, Styles.borderRadius100, Styles.center]}>
-                                    <Icon name={'edit'}
-                                        size={CONSTANTS.Width16}
-                                        color={COLORS.BLACK} />
-                                </View>
-                            </View>
+                            {
+                                (fileLoading) ?
+                                    <ActivityIndicators /> 
+                                    :
+                                    <View>
+                                        <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
+                                            {/* user profile image */}
+                                            <Image source={{ uri: profileData.profile_pic }}
+                                                resizeMode="cover"
+                                                style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhiteRock]} />
+                                        </View>
+                                        {/* profile edit button */}
+                                        <View style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite, Styles.position, Styles.bottom0, Styles.right0, Styles.center]}>
+                                            <View style={[Styles.backgroundColorWhiteSmoke, Styles.heightWidth24, Styles.borderRadius100, Styles.center]}>
+                                                <Icon name={'edit'}
+                                                    size={CONSTANTS.Width16}
+                                                    color={COLORS.BLACK} />
+                                            </View>
+                                        </View>
+                                    </View>
+                            }
                         </View>
                     </TouchableOpacity>
 

@@ -189,7 +189,7 @@ function SearchStore(props) {
                             :
                             // empty screen
                             <View style={[Styles.padding32]}>
-                                <EmptyList />
+                                <EmptyList description={'No store found.'} />
                             </View>
 
 

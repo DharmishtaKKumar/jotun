@@ -97,7 +97,7 @@ export default function CourseDetails(props) {
 
 
 
-
+    // initial get course data
     useEffect(() => {
         if (!isFocused) {
             _handleVideoProgress(false);
@@ -879,7 +879,7 @@ export default function CourseDetails(props) {
                                                 )} />
                                         )
                                     }
-                                    
+
                                     {/* course section */}
                                     {
                                         !fullScreenEnabled && (
@@ -1041,7 +1041,7 @@ export default function CourseDetails(props) {
                                                                 showsVerticalScrollIndicator={false}
                                                                 key={'-'}
                                                                 keyExtractor={(item, index) => `key_${index}`}
-                                                                ListEmptyComponent={() => <EmptyList />}
+                                                                ListEmptyComponent={() => <EmptyList description={'No downloads available'} />}
                                                                 renderItem={({ item, index }) => {
                                                                     return (
                                                                         <View style={[Styles.marginBottom12, Styles.paddingVertical4, Styles.flexOne]}>

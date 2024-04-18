@@ -10,7 +10,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, Image } from 'react-native';
 
 // manual imports
-import { CONSTANTS, COLORS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 
 export default function EmptyList(props) {
 
@@ -65,7 +65,7 @@ export default function EmptyList(props) {
             default:
                 setImage(require('../../../Assets/images/no-sales.png'));
                 setTitle('No data found');
-                setDescription((props.description) ? props.description : 'No store found.');
+                setDescription((props.description) ? props.description : 'No data found.');
                 break;
         }
 

@@ -54,6 +54,7 @@ export default function WebViews(props) {
                 </View>
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
                     <WebView source={{ uri: props.route.params.url}} style={{ flex: 1 }} />
+                    {/* for ppt check url ::=>  "https://docs.google.com/presentation/d/14HOC-3x97Jj2C7KSAVXnG_tCC3lOMz_j/edit?usp=drive_link&ouid=112631978530473603592&rtpof=true&sd=true" */}
                 </View>
             </ScrollView>
         </SafeAreaView>

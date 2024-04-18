@@ -8,14 +8,15 @@
  */
 
 import React, { useState, useEffect, useContext, useRef } from "react";
-import { View, Text, ScrollView, ImageBackground, Image, TouchableOpacity, FlatList, Platform, ActivityIndicator } from "react-native";
+import { View, Text, ScrollView, ImageBackground, Image, TouchableOpacity, FlatList } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import NetInfo from '@react-native-community/netinfo';
-import { SwiperFlatList } from 'react-native-swiper-flatlist';
+import SwiperFlatList from '../../Plugins/SwiperFlatlist';
+
 import { useSelector } from 'react-redux';
 
 // manual imports
@@ -24,7 +25,6 @@ import Statusbar from "../../Components/StatusBar/status-bar";
 import { EmptyList, PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
 import { QuizModal, JotunAlert } from "../../Components/Modal";
 import { ProgressBar, SectionTitle, ActivityIndicators } from "../../Components/Other";
-import { HomeBanner } from "../../Components/Banners";
 import { Service } from "../../../Service";
 import { AuthContext } from "../../../Navigator/router";
 import { OneSignal } from "react-native-onesignal";
@@ -89,11 +89,6 @@ export default function Home() {
         navigation.openDrawer();
     }
 
-    // Function - handling banner press
-    const _handleBannerPress = (id) => {
-        //
-    }
-
     // Function - handling see all of up skill
     const _handleSeeAllUpSkill = (id) => {
         navigation.navigate('learn', { tab: 0 });
@@ -109,7 +104,6 @@ export default function Home() {
         setQuizModalVisible(status);
         setRefreshCounter(refreshCounter + 1);
     }
-
 
     // handle notification 
     function _handleNotification() {
@@ -139,7 +133,7 @@ export default function Home() {
 
     // Function - handle banner navigation
     const _handleBannerNavigation = async (data) => {
-        console.log('data banner :;=>',data);
+        console.log('data banner :;=>', data);
         if (data.type == "GENERAL") {
             // Checking if the link is supported for links with custom URL scheme.
             const supported = await Linking.canOpenURL(data.redirection_url);
@@ -168,7 +162,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', JSON.stringify(response));
+            // console.log(api, 'response |', JSON.stringify(response));
             Store.dispatch({ type: 'FLASH_STATUS', payload: true });
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -186,7 +180,7 @@ export default function Home() {
                 setPageLoading(true);
             }
             let response = await Service(get, api, params);
-            console.log('home response ::=>',JSON.stringify(response));
+            // console.log('home response ::=>', JSON.stringify(response));
             initialLoadRef.current = false;             // updating the initial loader to false in order to not to show the loader on second time and onwards
             if (response.status_code == 200) {
                 setHomeData(response.data);
@@ -221,7 +215,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', JSON.stringify(response));
+            // console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 flashQuizRef.current = false;
                 setFlashQuizSummary(response.data);
@@ -244,6 +238,8 @@ export default function Home() {
             // console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 // console.log(api, 'response ::=>', response);
+            } else {
+                console.log('api response error');
             }
         } catch (err) {
             console.log(api, 'catch error |', err);
@@ -324,13 +320,6 @@ export default function Home() {
                                         style={[Styles.fullWidth, Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite, Styles.textAlignCenter, { letterSpacing: 0.2 }]}>
                                         {homeData.customer_name}
                                     </Text>
-                                    {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => ()}>
-                                        <Text
-                                            style={[Styles.fullWidth, Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite, Styles.textAlignCenter, { letterSpacing: 0.2 }]}>
-                                            click
-                                        </Text>
-                                    </TouchableOpacity> */}
                                 </View>
 
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
@@ -348,28 +337,6 @@ export default function Home() {
                                         unSelectedColor={COLORS.MID_NIGHT} />
 
                                     <View style={[Styles.marginTop8, Styles.paddingHorizontal14, Styles.paddingVertical6, Styles.borderRadius8, Styles.backgroundColorBlueZodiac, Styles.row, Styles.alignItemsCenter, Styles.spaceAround]}>
-
-                                        {/* quiz completed */}
-                                        {/* <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                            <Icon name={'cup'}
-                                                size={CONSTANTS.Width24}
-                                                color={COLORS.LOGO_YELLOW} />
-
-                                            <View style={[Styles.marginLeft4]}>
-                                                <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                    <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorLogoYellow]}>
-                                                        {homeData.total_completion?.quiz}
-                                                    </Text>
-                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorWhite]}>
-                                                        {' '}Quiz
-                                                    </Text>
-                                                </View>
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
-                                                    completed
-                                                </Text>
-                                            </View>
-                                        </View> */}
-
                                         {/* courses completed */}
                                         <View style={[Styles.row, Styles.alignItemsCenter]}>
                                             <Icon name={'book'}
@@ -419,10 +386,6 @@ export default function Home() {
 
                             <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
-                                {/* home banner data */}
-                                {/* <HomeBanner
-                                    onSelect={_handleBannerNavigation} />
- */}
                                 <View>
                                     <SwiperFlatList
                                         index={2}
@@ -475,7 +438,6 @@ export default function Home() {
                                                 onPress={_navigateToCourseDetails} />
                                         )
                                     }} />
-
                                 <View style={[Styles.height32]} />
                             </View>
                         </ScrollView>

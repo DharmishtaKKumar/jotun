@@ -18,6 +18,7 @@ import { Statusbar } from "../../Components/StatusBar";
 import { SearchInput } from "../../Components/FormElements";
 import { ActivityIndicators, Chip, CustomNavigation } from "../../Components/Other";
 import { Service } from "../../../Service";
+import { EmptyList } from "../../Components/Cards";
 
 export default function Search() {
 
@@ -304,10 +305,8 @@ export default function Search() {
                                                 )
                                             })
                                         ) : searchActive && (
-                                            <View style={[Styles.marginVertical16]}>
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                    No Data Found...
-                                                </Text>
+                                            <View style={[Styles.flexOne, Styles.center]}>
+                                                <EmptyList description={'No search found.'} />
                                             </View>
                                         )
                                     }

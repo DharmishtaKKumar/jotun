@@ -100,7 +100,6 @@ export default function CompleteProfile(props) {
 
     // handle on select item
     function _handleOnSelection(store_id, id) {
-        console.log('store_id, id ::=>', store_id, id);
         setSelectedStore(id);
         setStoreId(store_id);
     }
@@ -122,11 +121,6 @@ export default function CompleteProfile(props) {
         setDateOfBirthError('');
         setDateOfBirth(date.string);
         let age = _getAge(date.date);  // checking minor status
-        // if (age < 18) {
-        //     setMinorStatus(true);
-        // } else {
-        //     setMinorStatus(false);
-        // }
     }
 
     // validate 

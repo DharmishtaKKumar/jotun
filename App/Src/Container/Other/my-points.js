@@ -93,7 +93,8 @@ export default function MyPoints() {
     const [screenLoading, setScreenLoading] = useState(true);
     const [earnPointData, setEarnPointData] = useState([]);
     const [breakPointData, setBreakPointData] = useState([]);
-    const [lastItem, setLastItem] = useState([]);
+    const [firstItem, setFirstItem] = useState(null);
+    const [lastItem, setLastItem] = useState(null);
 
     useEffect(() => {
         _getMyPoints();
@@ -111,17 +112,27 @@ export default function MyPoints() {
         let params = null;
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'api response ::=>', JSON.stringify(response));
             if (response.status_code == 200) {
                 setEarnPointData(response.data.data);
-                const break_points = response.data.data.points_breakdown;
-                const break_points_array = Object.values(break_points);
-                setBreakPointData(break_points_array);
+                const breakdown_point = response.data.data.points_breakdown;
+                
+                Object.values(breakdown_point).forEach((value, index) => {
+                    POINT_EARN[index].percentage = value;
+                });
 
-                const non_zero_values = break_points_array.filter(value => value !== 0);
-                setLastItem(non_zero_values.length);
+                let firstIndex = null;
+                let lastIndex = null;
+                for (let i = 0; i < POINT_EARN.length; i++) {
+                    if (POINT_EARN[i].percentage > 0) {
+                        if (firstIndex === null) {
+                            firstIndex = i;
+                            setFirstItem(i);
+                        }
+                        lastIndex = i;
+                        setLastItem(i);
+                    }
+                }
                 setScreenLoading(false);
-
             } else {
                 console.log('reward-tracking ::=>', error);
             };
@@ -301,9 +312,7 @@ export default function MyPoints() {
                                             {
                                                 POINT_EARN.map((item, index) => {
                                                     return (
-                                                        (breakPointData[index] != 0) && (
-                                                            <View key={index} style={[Styles.fullHeight, (index == 0) && [Styles.borderBottomLeftRadius4, Styles.borderTopLeftRadius4], (index + 1 == lastItem) && [Styles.borderBottomRightRadius4, Styles.borderTopRightRadius4], { backgroundColor: item.color, width: breakPointData[index] + '%' }]} />
-                                                        )
+                                                        <View key={index} style={[Styles.fullHeight, (index == firstItem) && [Styles.borderBottomLeftRadius4, Styles.borderTopLeftRadius4], (index == lastItem) && [Styles.borderBottomRightRadius4, Styles.borderTopRightRadius4], { backgroundColor: item.color, width: item.percentage + '%' }]} />
                                                     )
 
                                                 })
@@ -329,7 +338,7 @@ export default function MyPoints() {
                                                             </Text>
                                                             {/* percentage */}
                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
-                                                                {breakPointData[index]}%
+                                                                {item.percentage}%
                                                             </Text>
                                                         </View>
                                                     );
