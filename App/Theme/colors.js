@@ -75,7 +75,7 @@ var COLOUR = {
 	'TOAST_GREEN': '#0BA070',
 	'TOAST_RED': '#EA5151',
 	'BLUE_BELL': '#8BA0DA',
-
+	'NEON_BLUE':'#19D5F5',
 	'BLUR': 'rgba(0,0,0,0.5)',
 	'TRANSPARENT': 'rgba(255, 255, 255,0.7)'
 }

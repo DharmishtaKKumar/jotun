@@ -267,6 +267,7 @@ export default function CourseDetails(props) {
 
     // Function - handling play now
     const _handlePlay = (id) => {
+        // navigation.navigate('quiz-summary', { id: id });
         if (quizData.is_completed == true) {
             navigation.navigate('quiz', {
                 id: id,
@@ -275,9 +276,6 @@ export default function CourseDetails(props) {
         } else {
             navigation.navigate('quiz-summary', { id: id });
         }
-
-
-
     }
     // Function - downloading docs
     const _downloadDocs = async (index, type) => {
@@ -379,7 +377,8 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response.data));
+            console.log(api, 'response |', { params }, JSON.stringify(response.data.quiz));
+            console.log('quiz data ::=>', JSON.stringify(response.data.quiz));
             if (response.status_code == 200) {
                 let data = response.data;
                 setCourseDetailData(data);
@@ -450,12 +449,16 @@ export default function CourseDetails(props) {
             // });
             setModuleIndex(next_index);
             module_ref.current = next_index;
+            
+            console.log('modules_list[next_index].resource_type ', modules_list[next_index].resource_type);
 
             if (modules_list[next_index].resource_type == 'VIDEO') {
                 setTimeout(() => {
                     _handleSeek(0);
                     setIsPaused(false);
                 }, 10);
+            } else {
+                setFullScreenEnabled(false);
             }
         } else {
             // for pause last video
@@ -464,7 +467,6 @@ export default function CourseDetails(props) {
                 setIsPaused(true);
                 _handleSeek(0);
             } else {
-
             }
 
 

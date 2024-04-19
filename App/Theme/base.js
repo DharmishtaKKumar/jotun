@@ -713,6 +713,9 @@ export default StyleSheet.create({
 	backgroundColorTransparent: {
 		backgroundColor: COLOURS.TRANSPARENT
 	},
+	backgroundColorNeonBlue: {
+		backgroundColor: COLOURS.NEON_BLUE
+	},
 	
 
 

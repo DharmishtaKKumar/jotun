@@ -704,6 +704,9 @@ export default StyleSheet.create({
 	backgroundColorTransparent:{
 		...BASE.backgroundColorTransparent
 	},
+	backgroundColorNeonBlue:{
+		...BASE.backgroundColorNeonBlue
+	},
 
 	//margin
 	margin2: {

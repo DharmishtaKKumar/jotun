@@ -396,7 +396,7 @@ export default function QuizQuestionary(props) {
                         </View>
 
                         {
-                            props.type == 2 && (
+                            (props.type == 2) && (
                                 questionIndex != questionary.length - 1 ? (
                                     <View style={[Styles.marginTop16]}>
                                         <PrimaryButton type={1}

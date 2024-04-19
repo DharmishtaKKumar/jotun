@@ -1296,13 +1296,14 @@ export default class VideoPlayer extends Component {
             onLoad={this.events.onLoad}
             onEnd={this.events.onEnd}
             onSeek={this.events.onSeek}
-            style={[styles.player.video1, this.styles.videoStyle, {
+            style={[styles.player.video, this.styles.videoStyle, {
               width: this.props.fullScreen == true ? CONSTANTS.Height : '100%',
               height: this.props.fullScreen == true ? CONSTANTS.Width : '100%',
               // marginHorizontal: this.props.fullScreen == true ? 50 : 0,
               position: 'absolute', alignItems: 'center', justifyContent: 'center'
             }]}
             source={this.props.source}
+           
           />
           {/* {this.renderError()} */}
           {this.renderLoader()}

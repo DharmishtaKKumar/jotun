@@ -76,7 +76,6 @@ export default function Search() {
             } else if (obj.resource_type_id == 3) {
                 navigation.navigate('flash-video', { id: obj.resource_id });
             }
-
             // _addSearchedResource(obj);
         }
     }

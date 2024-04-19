@@ -98,6 +98,7 @@ export default function Learn(props) {
 
             // tracking data
             if ((selectedTypeIndex == 0 && selectedCourseSubType == 2) || (selectedTypeIndex == 1 && selectedVideoSubType == 2)) {
+                console.log('training data getting');
                 _trainingTracking();
             }
 
@@ -289,30 +290,7 @@ export default function Learn(props) {
             console.log(api, 'catch error |', err);
         }
     }
-
-    // API - get quiz data
-    // async function _getQuizData() {
-    //     let get = false;
-    //     let api = "training/quiz";
-    //     let params = {
-    //         type: selectedQuizSubType == 0 ? 1 : 2,      // type == 1 for products and 2 for skills,
-    //         filter_type: selectedQuizFilterId,
-    //         category_id: selectedQuizCategoryId
-    //     };
-
-    //     try {
-    //         setScreenLoading(true);
-    //         let response = await Service(get, api, params);
-    //         console.log(api, 'response |', { params }, JSON.stringify(response));
-    //         if (response.status_code == 200) {
-    //             setQuizData(response.data);
-    //         }
-    //         setScreenLoading(false);
-    //     } catch (err) {
-    //         console.log(api, 'catch error |', err);
-    //     }
-    // }
-
+    
     // API - get videos data
     async function _getVideosData() {
         let get = false;
@@ -381,7 +359,7 @@ export default function Learn(props) {
         return (
             <View>
                 {
-                    (trainingData.completed_course != 0 && trainingData.ongoing_course != 0 && trainingData.video_watched != 0 && trainingData.flash_quiz != 0) ?
+                    (trainingData.completed_course != 0 || trainingData.ongoing_course != 0 || trainingData.video_watched != 0 || trainingData.flash_quiz != 0) ?
                         <Fragment>
                             {/* complete course */}
                             <TrainingTracking icon={'book'}
@@ -396,6 +374,13 @@ export default function Learn(props) {
                                 count={trainingData.ongoing_course}
                                 status={(trainingData.ongoing_course <= 1) ? 'course in progress' : 'courses in progress'}
                                 navigation={'on-going-course-status'} />
+
+                            {/* quiz complete */}
+                            <TrainingTracking icon={'cup'}
+                                title={'Quiz completed'}
+                                count={trainingData.completed_quiz}
+                                status={(trainingData.completed_quiz <= 1) ? 'quiz played' : 'quizzes played'}
+                                navigation={'quiz-status'} />
 
                             {/* videos watched */}
                             <TrainingTracking icon={'video-watch'}

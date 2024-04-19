@@ -69,7 +69,7 @@ export default function SearchInput(props) {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => onSubmitEditing(true)}>
                             <Icon name={(active) ? 'close' : 'arrow-left'}
-                                size={(active) ? CONSTANTS.Width24 : CONSTANTS.Width16}
+                                size={(active) ? CONSTANTS.Width20 : CONSTANTS.Width16}
                                 color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.PRIMARY_COLOR}
                                 style={[Styles.transForm180]} />
                         </TouchableOpacity>

@@ -29,8 +29,6 @@ function QuizCard(props) {
         <ImageBackground source={require('../../../Assets/images/quiz-bg.png')}
             style={[Styles.fullWidth]}      // TODO: remove the background-color and tint-color once we get the background image properly from the api
             imageStyle={[Styles.borderRadius16, { backgroundColor: COLORS.FLORAL_WHITE, tintColor: COLORS.BLEACH_WHITE }]}>
-
-
             {
                 (props.progressStatus) &&
                 <View style={[Styles.backgroundColorTransparent, Styles.center, Styles.position, Styles.zeroZindex1, Styles.fullWidth, Styles.fullHeight, Styles.borderRadius16]}>
@@ -46,9 +44,9 @@ function QuizCard(props) {
             }
             <View style={[Styles.padding16]}>
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom20]}>
-                    <Chip type={5}
+                    {/* <Chip type={5}
                         item={data.quiz_type}
-                        isDisabled={true} />
+                        isDisabled={true} /> */}
 
                     <View style={[Styles.row, Styles.alignItemsCenter]}>
                         <Image source={require('../../../Assets/images/lit.png')}
@@ -60,7 +58,6 @@ function QuizCard(props) {
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
                             {(data.points == 1) ? 'point' : 'points'}
                         </Text>
-
                         <Icon name={'timer'}
                             size={CONSTANTS.Width16}
                             color={COLORS.DARK_JUNGLE_GREEN}
@@ -69,6 +66,7 @@ function QuizCard(props) {
                             {' '}{data.duration_text}
                         </Text>
                     </View>
+
                 </View>
 
                 {/* heading */}
