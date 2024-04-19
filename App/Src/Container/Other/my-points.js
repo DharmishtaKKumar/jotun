@@ -44,21 +44,21 @@ const POINT_EARN = [
     },
     {
         id: 4,
-        name: 'Courses',
+        name: 'Course',
         percentage: 15,
         color: '##718AD1',
         'key': 'resources'
     },
     {
         id: 5,
-        name: 'Sales',
+        name: 'Sale',
         percentage: 15,
         color: '#4A6AC5',
         'key': 'sales'
     },
     {
         id: 6,
-        name: 'video',
+        name: 'Video',
         percentage: 15,
         color: '#324D99',
         'key': 'video'

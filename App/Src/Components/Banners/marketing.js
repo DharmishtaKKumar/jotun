@@ -22,10 +22,16 @@ function MarketingBanner(props) {
         setData(props.data);
     }, [props.data]);
 
+    // handle banner onPress
+    function _handleOnPress(data) {
+        props.onPress(data);
+    }
+
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             style={[Styles.width328, Styles.height138]}
-            disabled={data.type == 2}>
+            disabled={data.type == 2}
+            onPress={() => { _handleOnPress(data) }}>
             <Image source={{ uri: data.banner_img }}
                 resizeMode={'contain'}
                 style={[Styles.width328, Styles.fullHeight]} />

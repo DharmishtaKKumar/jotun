@@ -17,6 +17,10 @@ import NewsListing from "./news-listing";
 import NewsDetail from "./news-detail";
 import MyPoints from "./my-points";
 import ConnectivityError from "./connectivity-error";
+import AccountVerification from "./account-verification";
 
-export { DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail, MyPoints, ConnectivityError };
+export {
+    DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail, MyPoints,
+    ConnectivityError, AccountVerification
+};
 

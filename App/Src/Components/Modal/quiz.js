@@ -30,11 +30,13 @@ export default function QuizModal(props) {
         // var today_data = new Date().toLocaleDateString();
         // await EncryptedStorage.setItem('@QUIZ_MODAL_STATUS', 'true');
         // await EncryptedStorage.setItem('@QUIZ_MODAL_DATE', today_data);
+        console.log('props.summary ::=>',props.summary);
 
+  
         let get = false;
         let api = "training/quiz/list-questionnaire";
         let params = {
-            quiz_id: 1
+            quiz_id: quizSummary.id
         };
 
         try {
@@ -55,6 +57,7 @@ export default function QuizModal(props) {
             }
         } catch (err) {
             console.log(api, 'catch error |', err);
+            setApiLoading(false);
         }
     }
 

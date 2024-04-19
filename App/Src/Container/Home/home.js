@@ -7,8 +7,8 @@
  * Version:1.1
  */
 
-import React, { useState, useEffect, useContext, useRef} from "react";
-import { View, Text, ScrollView, ImageBackground,  Image, TouchableOpacity, FlatList, Platform, ActivityIndicator } from "react-native";
+import React, { useState, useEffect, useContext, useRef } from "react";
+import { View, Text, ScrollView, ImageBackground, Image, TouchableOpacity, FlatList, Platform, ActivityIndicator } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -25,6 +25,7 @@ import { ProgressBar, SectionTitle, ActivityIndicators } from "../../Components/
 import { HomeBanner } from "../../Components/Banners";
 import { Service } from "../../../Service";
 import { AuthContext } from "../../../Navigator/router";
+import { OneSignal } from "react-native-onesignal";
 
 export default function Home() {
 
@@ -57,6 +58,7 @@ export default function Home() {
     useEffect(() => {
         if (isFocused) {
             _getHomeData();
+            _getNotificationId();
             SplashScreen.hide();
         }
     }, [isFocused, refreshCounter]);
@@ -125,6 +127,25 @@ export default function Home() {
         }
     }
 
+    // Function - handle banner navigation
+    const _handleBannerNavigation = async (data) => {
+        if (data.type == "GENERAL") {
+            // Checking if the link is supported for links with custom URL scheme.
+            const supported = await Linking.canOpenURL(data.redirection_url);
+            console.log(supported);
+            if (supported) {
+                // Opening the link with some app, if the URL scheme is "http" the web link should be opened
+                // by some browser in the mobile
+                await Linking.openURL(data.redirection_url);
+            } else {
+                console.log(`Don't know how to open this URL: ${data.redirection_url}`);
+            }
+
+        } else {
+            navigation.navigate('course-details', { id: data.navigation_id });
+        }
+    }
+
     // API - skip the flash quiz
     const _handleSkipQuiz = async () => {
         setQuizModalVisible(false);
@@ -163,7 +184,7 @@ export default function Home() {
                     let progress_percentage = (progress.achieved / progress.max_point);
                     setPointsProgress(progress_percentage);
                 }
-  
+
                 if (response.data.is_flash_quiz == true && flashQuizRef.current == true) {
                     _getFlashQuizData();
                 }
@@ -192,6 +213,21 @@ export default function Home() {
             console.log(api, 'catch error |', err);
         }
     }
+
+    const _handleAccountVeriffication = () => {
+        navigation.navigate('account-verification');
+    }
+
+    // Player Id from One signal
+    const _getNotificationId = async () => {
+        console.log('OneSignal', OneSignal);
+        let permission = OneSignal.Notifications.hasPermission();
+        let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
+        console.log('device_id', device_id);
+        if (permission === true) {
+            console.log('permission true');
+        };
+    };
 
     return (
         <SafeAreaView style={[Styles.flexOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>
@@ -255,6 +291,13 @@ export default function Home() {
                                         style={[Styles.fullWidth, Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite, Styles.textAlignCenter, { letterSpacing: 0.2 }]}>
                                         {homeData.customer_name}
                                     </Text>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _handleAccountVeriffication()}>
+                                        <Text
+                                            style={[Styles.fullWidth, Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight21, Styles.colorWhite, Styles.textAlignCenter, { letterSpacing: 0.2 }]}>
+                                            click
+                                        </Text>
+                                    </TouchableOpacity>
                                 </View>
 
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
@@ -344,7 +387,8 @@ export default function Home() {
                             <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                                 {/* home banner data */}
-                                <HomeBanner data={homeData.banner} />
+                                <HomeBanner data={homeData.banner}
+                                    onSelect={_handleBannerNavigation} />
 
                                 {/* sales performance */}
                                 <View style={[Styles.padding16, Styles.marginBottom8, Styles.marginTop8]}>

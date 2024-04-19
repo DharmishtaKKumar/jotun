@@ -1210,6 +1210,9 @@ export default StyleSheet.create({
 	paddingBottom9: {
 		...BASE.paddingBottom9
 	},
+	paddingBottom12: {
+		...BASE.paddingBottom12
+	},
 	paddingBottom14: {
 		...BASE.paddingBottom14
 	},
@@ -1301,6 +1304,9 @@ export default StyleSheet.create({
 	},
 	paddingTop46: {
 		...BASE.paddingTop46
+	},
+	paddingTop48: {
+		...BASE.paddingTop48
 	},
 	paddingTop52: {
 		...BASE.paddingTop52
@@ -1434,6 +1440,9 @@ export default StyleSheet.create({
 	},
 	heightWidth88: {
 		...BASE.heightWidth88
+	},
+	heightWidth94: {
+		...BASE.heightWidth94
 	},
 	heightWidth102: {
 		...BASE.heightWidth102
