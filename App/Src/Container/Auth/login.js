@@ -16,7 +16,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import Toast from 'react-native-toast-message';
 import NetInfo from '@react-native-community/netinfo';
 import Config from 'react-native-config';
-import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
+// import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -54,12 +54,12 @@ export default function Login() {
 
     // initial configure google sign in
     useEffect(() => {
-        GoogleSignin.configure({
-            offlineAccess: true,
-            webClientId: '459200506069-j4im21ass5j6ei1lbmt1b94talv1ttch.apps.googleusercontent.com', // TODO  we need to change in production 
-            androidClientId: '459200506069-orn13mso57gcj5ct2me430oq5reremve.apps.googleusercontent.com', // TODO  we need to change in production
-            scopes: ['profile', 'email']
-        });
+        // GoogleSignin.configure({
+        //     offlineAccess: true,
+        //     webClientId: '459200506069-j4im21ass5j6ei1lbmt1b94talv1ttch.apps.googleusercontent.com', // TODO  we need to change in production 
+        //     androidClientId: '459200506069-orn13mso57gcj5ct2me430oq5reremve.apps.googleusercontent.com', // TODO  we need to change in production
+        //     scopes: ['profile', 'email']
+        // });
     }, []);
 
     // initial set screen position
@@ -158,29 +158,29 @@ export default function Login() {
     // Function - handle gmail login
     async function _handleGmailLogin() {
 
-        try {
-            await GoogleSignin.hasPlayServices();
-            const userInfo = await GoogleSignin.signIn();
-            console.log('userInfo ::=>', userInfo);
-            if (userInfo) {
-                console.log('user navigation according to requirement');
-            }
-        } catch (error) {
-            if (error.code === statusCodes.SIGN_IN_CANCELLED) {
-                console.log('user cancelled sign in');
-                // user cancelled the login flow
-            } else if (error.code === statusCodes.IN_PROGRESS) {
-                console.log('user  in progress ')
-                // operation (f.e. sign in) is in progress already
-            } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-                // play services not available or outdated
-                console.log('paly store not available');
-            } else {
-                console.log('internal error', error)
-                // some other error happened
-            }
+        // try {
+        //     await GoogleSignin.hasPlayServices();
+        //     const userInfo = await GoogleSignin.signIn();
+        //     console.log('userInfo ::=>', userInfo);
+        //     if (userInfo) {
+        //         console.log('user navigation according to requirement');
+        //     }
+        // } catch (error) {
+        //     if (error.code === statusCodes.SIGN_IN_CANCELLED) {
+        //         console.log('user cancelled sign in');
+        //         // user cancelled the login flow
+        //     } else if (error.code === statusCodes.IN_PROGRESS) {
+        //         console.log('user  in progress ')
+        //         // operation (f.e. sign in) is in progress already
+        //     } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+        //         // play services not available or outdated
+        //         console.log('paly store not available');
+        //     } else {
+        //         console.log('internal error', error)
+        //         // some other error happened
+        //     }
 
-        };
+        // };
 
 
     }
