@@ -120,7 +120,7 @@ export default function Favourites() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Favorite courses'} />
+            <CustomNavigation title={'Favorites'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

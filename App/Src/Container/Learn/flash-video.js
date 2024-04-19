@@ -276,8 +276,8 @@ export default function FlashVideo(props) {
                                             ItemSeparatorComponent={() => <View style={[Styles.width20]} />}
                                             renderItem={({ item, index }) => {
 
-                                                let duration_width = (item.progress / item.duration) * 100;      // progress in percentage
-                                                let formatted_duration = _formatDuration(item.duration);        // formatted duration to min:sec format
+                                                // let duration_width = (item.progress / item.duration) * 100;      // progress in percentage
+                                                // let formatted_duration = _formatDuration(item.duration);        // formatted duration to min:sec format
 
                                                 return (
                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -292,7 +292,7 @@ export default function FlashVideo(props) {
                                                                 {/* time */}
                                                                 <View style={[Styles.marginBottom3, Styles.marginRight6, Styles.center, Styles.borderRadius4, Styles.height20, Styles.alignSelfFlexEnd, Styles.paddingHorizontal6, { backgroundColor: '#0F0F0FCC' }]}>
                                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
-                                                                        {formatted_duration}
+                                                                        {item.duration_text}
                                                                     </Text>
                                                                 </View>
 
