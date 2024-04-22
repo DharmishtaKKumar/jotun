@@ -7,61 +7,46 @@
  * Version:1.1
  */
 
-import React, { useState } from "react";
-import { View, StatusBar, ScrollView } from "react-native";
+import React, { useEffect, useState, Fragment } from "react";
+import { View, ScrollView, FlatList, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { NotificationCard } from "../../Components/Cards";
+import { NotificationCard, EmptyList } from "../../Components/Cards";
 import { SearchInput } from "../../Components/FormElements";
-import { CustomNavigation, Tab } from "../../Components/Other";
-
-// profile tab data
-const NOTIFICATION_TAB_DATA = ['All ', 'Jotun news', 'Product promotions', 'Competition'];
-
-// notification card data
-const NOTIFICATION_DATA = [
-    {
-        id: 1,
-        title: `🎉 Exciting News! Don't Miss Out on Our Exclusive Campaign! 🎁`,
-        description: 'Dear Valued Customers,We are thrilled to announce our latest marketing campaign designed exclusively for you!',
-        image: null
-    },
-    {
-        id: 2,
-        title: `Exclusive Limited-Time Offers!`,
-        description: `Keep an eye out for special deals available only during this campaign. Act fast to grab these before they're gone!`,
-        image: require('../../../Assets/images/notification.png')
-    },
-    {
-        id: 3,
-        title: `🏆 Exciting Daily Competition Alert! 🎉`,
-        description: `Join today's challenge for a chance to win big! Act fast—competition ends soon.Explore our amazing products, contribute to sales targets, and earn bonus reward points.Don't miss out! 🚀 #CompetitionTime #WinBig`,
-        image: null
-    },
-    {
-        id: 4,
-        title: `🎉 Exciting News! Don't Miss Out on Our Exclusive Campaign! 🎁`,
-        description: 'Dear Valued Customers,We are thrilled to announce our latest marketing campaign designed exclusively for you!',
-        image: null
-    },
-]
+import { CustomNavigation, ActivityIndicators, Tab } from "../../Components/Other";
+import { Service } from "../../../Service";
 
 export default function Notification() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+    
 
     // navigation declaration
     const navigation = useNavigation();
 
     // useState variables
+    const [screenLoading, setScreenLoading] = useState(true);
+    const [apiLoading, setApiLoading] = useState(true);
     const [searchValue, setSearchValue] = useState('');
     const [focusId, setFocusId] = useState('');
-    const [selectedTab, setSelectedTab] = useState(0);
+    const [selectedTab, setSelectedTab] = useState(null);
+    const [notificationData, setNotificationData] = useState([]);
+    const [tabData, setTabData] = useState([]);
+    const [pageNum, setPageNum] = useState(1);
+    const [searchActive, setSearchActive] = useState(false);
+
+  
+
+    // initial get data
+    useEffect(() => {
+        _getNotificationList();
+        _getNotificationFilterData();
+    }, []);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -75,7 +60,19 @@ export default function Notification() {
 
     // function handle search
     function _handleSearch() {
+        if (searchActive) {
+            setSearchValue('');
+        } else {
+            _searchNotification();
+            console.log('call api');
+        }
+        setSearchActive(!searchActive);
+    }
 
+    // Function - clearing search states
+    const _clearSearch = () => {
+        setSearchActive(false);
+        setSearchValue('');
     }
 
     // function handle notification
@@ -87,9 +84,79 @@ export default function Notification() {
 
     // Function - handle selected tab
     function _handleSelectedTab(id) {
-        console.log('selectd id ::=>', id);
+        console.log('selected id :;=>', id);
         setSelectedTab(id);
+        setApiLoading(true);
+        _getNotificationList(id);
     }
+
+
+
+    // Function - handling the pagination
+    const _handlePagination = () => {
+        console.log('no end reach');
+        setPageNum(pageNum + 1);
+    }
+
+    // API Function- get notification list data
+    const _getNotificationList = async (id) => {
+        let get = false;
+        let api = "notification/list";
+        let params = {
+            page_num: 1,
+            category_id: id
+        };
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', JSON.stringify(response));
+            if (response.status_code == 200) {
+                setNotificationData(response.data);
+                setApiLoading(false);
+            } else {
+                console.log('api response error');
+            }
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
+    }
+
+
+    // API Function  - get notification filter data
+    const _getNotificationFilterData = async () => {
+        let get = true;
+        let api = "notification/filter-data";
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', response.data);
+            if (response.status_code == 200) {
+                setTabData(response.data);
+                setScreenLoading(false);
+            }
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
+    }
+
+
+    // API Function  - get notification filter data
+    const _searchNotification = async () => {
+        let get = false;
+        let api = "notification/search";
+        let params = {
+            query: searchValue
+        };
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', response.data, params);
+            if (response.status_code == 200) {
+                setScreenLoading(false);
+            }
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
+    }
+
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
@@ -120,11 +187,15 @@ export default function Notification() {
                             placeholder={'Search by title'}
                             value={searchValue}
                             focusId={focusId}
+                            active={searchActive}
                             onFocus={() => _onFocusAnimation('search')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={_handleSearch}
-                            onChangeText={value => {
+                            onChangeText={(value) => {
                                 setSearchValue(value);
+                                if (value.length == 0) {
+                                    _clearSearch();
+                                }
                             }} />
                     </View>
 
@@ -134,30 +205,60 @@ export default function Notification() {
 
                 {/* notification data */}
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop16, Styles.marginTopMinus32]}>
-                    <ScrollView horizontal={true}
-                        bounces={false}
-                        overScrollMode={'never'}
-                        showsHorizontalScrollIndicator={false}>
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12, Styles.paddingLeft16]}>
-                            {
-                                NOTIFICATION_TAB_DATA.map((item, index) => {
-                                    return (
-                                        <Tab key={index}
-                                            type={1}
-                                            item={item}
-                                            isActive={index == selectedTab}
-                                            onPress={() => _handleSelectedTab(index)} />
-                                    )
-                                })
-                            }
-                        </View>
-                    </ScrollView>
 
-                    {/* notification card */}
-                    <NotificationCard
-                        data={NOTIFICATION_DATA}
-                        onSelect={_handleNotification} />
+                    {
+                        (screenLoading) ?
+                            // page loader
+                            <ActivityIndicators />
+                            :
+                            <Fragment>
 
+                                {/* notification tab */}
+                                <View style={[Styles.marginVertical8]}>
+                                    <FlatList data={tabData}
+                                        bounces={false}
+                                        overScrollMode={'never'}
+                                        horizontal={true}
+                                        showsHorizontalScrollIndicator={false}
+                                        keyExtractor={(item, index) => `key_${index}`}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <Tab type={1}
+                                                    item={item.label}
+                                                    isActive={item.value == selectedTab}
+                                                    chipStyle={[(index == 0) && Styles.marginLeft16, (index == tabData.length - 1) && Styles.marginRight16]}
+                                                    onPress={() => _handleSelectedTab(item.value)} />
+                                            )
+                                        }} />
+                                </View>
+
+                                <View style={[Styles.flexOne]}>
+                                    {
+                                        (apiLoading) ?
+                                            <ActivityIndicators />
+                                            :
+                                            <Fragment>
+                                                <FlatList data={notificationData}
+                                                    vertical={true}
+                                                    showsVerticalScrollIndicator={false}
+                                                    keyExtractor={(item, i) => `key-${i}`}
+                                                    ListEmptyComponent={() => <EmptyList type={8} />}
+                                                    onEndReached={() => {
+                                                        _handlePagination();
+                                                    }}
+                                                    renderItem={({ item, index }) => {
+                                                        return (
+                                                            <NotificationCard data={item}
+                                                                lastItem={index == notificationData - 1}
+                                                                onSelect={_handleNotification} />
+                                                        )
+                                                    }} />
+                                            </Fragment>
+                                    }
+
+                                </View>
+                            </Fragment>
+                    }
                 </View>
             </ScrollView>
         </SafeAreaView>

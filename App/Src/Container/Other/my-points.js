@@ -7,7 +7,7 @@
  */
 
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Fragment } from "react";
 import { Text, View, ScrollView, FlatList, ImageBackground, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -18,43 +18,45 @@ import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
+import { EmptyList } from "../../Components/Cards";
+import { collapseTextChangeRangesAcrossMultipleVersions } from "typescript";
 
 // point earn data
 const POINT_EARN = [
     {
         id: 1,
-        name: 'Birthday',
-        percentage: 15,
+        name: 'Quiz ',
+        percentage: 0,
         color: '#718AD1'
     },
     {
         id: 2,
-        name: 'Painter visit',
-        percentage: 15,
+        name: 'Course ',
+        percentage: 0,
         color: '#4A6AC5'
     },
     {
         id: 3,
-        name: 'Quiz',
-        percentage: 15,
+        name: 'Video ',
+        percentage: 0,
         color: '#718AD1'
     },
     {
         id: 4,
-        name: 'Course',
-        percentage: 15,
+        name: 'Sale ',
+        percentage: 0,
         color: '#4A6AC5'
     },
     {
         id: 5,
-        name: 'Sale',
-        percentage: 15,
+        name: 'Birthday',
+        percentage: 0,
         color: '#718AD1'
     },
     {
         id: 6,
-        name: 'Video',
-        percentage: 15,
+        name: 'Painter visit',
+        percentage: 0,
         color: '#4A6AC5'
     },
 ];
@@ -91,6 +93,8 @@ export default function MyPoints() {
     const [screenLoading, setScreenLoading] = useState(true);
     const [earnPointData, setEarnPointData] = useState([]);
     const [breakPointData, setBreakPointData] = useState([]);
+    const [firstItem, setFirstItem] = useState(null);
+    const [lastItem, setLastItem] = useState(null);
 
     useEffect(() => {
         _getMyPoints();
@@ -108,17 +112,28 @@ export default function MyPoints() {
         let params = null;
         try {
             let response = await Service(get, api, params);
-            console.log(api, ':::=>', response);
+            // console.log('response ::',response.data.data.points_breakdown)
             if (response.status_code == 200) {
                 setEarnPointData(response.data.data);
-                // setBreakPointData(response.data.data.points_breakdown);
-                const break_points = response.data.data.points_breakdown;
-                console.log('break points data ::=>', break_points);
-                // Convert the object values to an array
-                const break_points_array = Object.values(break_points);
-                setBreakPointData(break_points_array);
-                setScreenLoading(false);
+                const breakdown_point = response.data.data.points_breakdown;
+                
+                Object.values(breakdown_point).forEach((value, index) => {
+                    POINT_EARN[index].percentage = value;
+                });
 
+                let firstIndex = null;
+                let lastIndex = null;
+                for (let i = 0; i < POINT_EARN.length; i++) {
+                    if (POINT_EARN[i].percentage > 0) {
+                        if (firstIndex === null) {
+                            firstIndex = i;
+                            setFirstItem(i);
+                        }
+                        lastIndex = i;
+                        setLastItem(i);
+                    }
+                }
+                setScreenLoading(false);
             } else {
                 console.log('reward-tracking ::=>', error);
             };
@@ -272,65 +287,66 @@ export default function MyPoints() {
                                     </View>
 
                                     {/* redeem button */}
-                                    <PrimaryButton
-                                        type={1}
-                                        label={'Redeem points'}
-                                        loading={false}
-                                        isDisabled={earnPointData.total_points == 0}
-                                        buttonStyle={[Styles.height40]}
-                                        buttonTextStyle={[Styles.fontSize16, Styles.lineHeight16]}
-                                        onPress={_handleRedeem} />
+                                    {
+                                        (earnPointData.total_points != 0) &&
+                                        <PrimaryButton
+                                            type={1}
+                                            label={'Redeem points'}
+                                            loading={false}
+                                            buttonStyle={[Styles.height40]}
+                                            buttonTextStyle={[Styles.fontSize16, Styles.lineHeight16]}
+                                            onPress={_handleRedeem} />
+                                    }
                                 </ImageBackground>
 
                                 {
-                                    (earnPointData.total_points != 0) && (
-                                        //  point break down
-                                        < View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.padding16, Styles.marginTop16]}>
-                                            <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack]}>
-                                                Points earned breakdown
-                                            </Text>
+                                    (earnPointData.total_points != 0) &&
 
-                                            {/* points earned bar */}
-                                            <View style={[Styles.row, Styles.fullWidth, Styles.height24, Styles.marginTop16, Styles.borderRadius16]}>
-                                                {
-                                                    POINT_EARN.map((item, index) => {
-                                                        return (
-                                                            <View key={index} style={[Styles.fullHeight, Styles.borderRadius4, { backgroundColor: item.color, zIndex: -index, marginLeft: (index != 0) && -6, width: (index == 0) ? breakPointData[index] + '%' : 2 + breakPointData[index] + '%' }]} />
-                                                        )
-                                                    })
-                                                }
-                                            </View>
+                                    //  point break down 
+                                    <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.padding16, Styles.marginTop16]}>
+                                        <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack]}>
+                                            Points earned breakdown
+                                        </Text>
 
-                                            {/* point break list */}
-                                            <View style={[Styles.marginTop16]}>
-                                                <FlatList data={POINT_EARN}
-                                                    bounces={false}
-                                                    horizontal={false}
-                                                    overScrollMode={'never'}
-                                                    showsHorizontalScrollIndicator={false}
-                                                    keyExtractor={(item, index) => `key_${index}`}
-                                                    renderItem={({ item, index }) => {
-                                                        return (
-                                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12]}>
-                                                                {/* color */}
-                                                                <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color }]} />
-                                                                {/* name */}
-                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDavyGrey, Styles.paddingLeft4]}>
-                                                                    {item.name}
-                                                                </Text>
-                                                                {/* percentage */}
-                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
-                                                                    {breakPointData[index]}%
-                                                                </Text>
-                                                            </View>
-                                                        );
-                                                    }} />
-                                            </View>
+                                        {/* points earned bar */}
+                                        <View style={[Styles.row, Styles.fullWidth, Styles.height24, Styles.marginTop16, Styles.borderRadius16]}>
+                                            {
+                                                POINT_EARN.map((item, index) => {
+                                                    return (
+                                                        <View key={index} style={[Styles.fullHeight, (index == firstItem) && [Styles.borderBottomLeftRadius4, Styles.borderTopLeftRadius4], (index == lastItem) && [Styles.borderBottomRightRadius4, Styles.borderTopRightRadius4], { backgroundColor: item.color, width: item.percentage + '%' }]} />
+                                                    )
+
+                                                })
+                                            }
                                         </View>
-                                    )
 
+                                        {/* point break list */}
+                                        <View style={[Styles.marginTop16]}>
+                                            <FlatList data={POINT_EARN}
+                                                bounces={false}
+                                                horizontal={false}
+                                                overScrollMode={'never'}
+                                                showsHorizontalScrollIndicator={false}
+                                                keyExtractor={(item, index) => `key_${index}`}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12]}>
+                                                            {/* color */}
+                                                            <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color }]} />
+                                                            {/* name */}
+                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDavyGrey, Styles.paddingLeft4]}>
+                                                                {item.name}
+                                                            </Text>
+                                                            {/* percentage */}
+                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
+                                                                {item.percentage}%
+                                                            </Text>
+                                                        </View>
+                                                    );
+                                                }} />
+                                        </View>
+                                    </View>
                                 }
-
                             </View>
                     }
                 </View>

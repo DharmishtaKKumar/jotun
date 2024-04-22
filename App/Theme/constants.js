@@ -195,6 +195,7 @@ export default {
     'Width198': width * (198 / 360),
     'Width200': width * (200 / 360),
     'Width203': width * (203 / 360),
+    'Width204': width * (204 / 360),
     'Width206': width * (206 / 360),
     'Width207': width * (207 / 360),
     'Width208': width * (208 / 360),

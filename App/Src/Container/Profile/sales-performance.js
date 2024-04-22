@@ -104,7 +104,7 @@ export default function SalesPerformance(props) {
                                             </Text>
                                         </View>
                                     )}
-                                    ListEmptyComponent={() => <EmptyList />}
+                                    ListEmptyComponent={() => <EmptyList type={5} />}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>

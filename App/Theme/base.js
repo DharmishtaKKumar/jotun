@@ -713,6 +713,9 @@ export default StyleSheet.create({
 	backgroundColorTransparent: {
 		backgroundColor: COLOURS.TRANSPARENT
 	},
+	backgroundColorNeonBlue: {
+		backgroundColor: COLOURS.NEON_BLUE
+	},
 	
 
 
@@ -1188,6 +1191,9 @@ export default StyleSheet.create({
 	paddingBottom9: {
 		paddingBottom: CONSTANTS.Width9
 	},
+	paddingBottom12: {
+		paddingBottom: CONSTANTS.Width12
+	},
 	paddingBottom14: {
 		paddingBottom: CONSTANTS.Width14
 	},
@@ -1300,6 +1306,9 @@ export default StyleSheet.create({
 	},
 	paddingTop46: {
 		paddingTop: CONSTANTS.Width46
+	},
+	paddingTop48: {
+		paddingTop: CONSTANTS.Width48
 	},
 	paddingTop52: {
 		paddingTop: CONSTANTS.Width52
@@ -1482,6 +1491,10 @@ export default StyleSheet.create({
 	heightWidth192: {
 		width: CONSTANTS.Width192,
 		height: CONSTANTS.Width198,
+	},
+	heightWidth204: {
+		width: CONSTANTS.Width204,
+		height: CONSTANTS.Width204,
 	},
 	heightWidth290: {
 		width: CONSTANTS.Width290,
@@ -1984,6 +1997,9 @@ export default StyleSheet.create({
 	},
 	height90: {
 		height: CONSTANTS.Width90
+	},
+	height93: {
+		height: CONSTANTS.Width93
 	},
 	height95: {
 		height: CONSTANTS.Width95

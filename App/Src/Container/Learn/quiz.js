@@ -18,6 +18,7 @@ import { CustomNavigation } from "../../Components/Other";
 import QuizQuestionary from "../../Components/Cards/quiz-questionary";
 import ActivityIndicators from "../../Components/Other/activity-indicator";
 import { Service } from "../../../Service";
+import Toast from 'react-native-toast-message';
 
 export default function Quiz(props) {
 
@@ -62,12 +63,15 @@ export default function Quiz(props) {
             if (response.status_code == 200) {
                 let data = response.data.questionnaire;
                 setQuestionaryData(data);
-                
+
                 let non_attempted_index = data.findIndex((item) => item.is_completed == false);
                 if (non_attempted_index != -1) {
                     setQuestionIndex(non_attempted_index);
                 }
                 setScreenLoading(false);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                // setScreenLoading(false);
             }
         } catch (error) {
             console.log(api, 'error |', error);

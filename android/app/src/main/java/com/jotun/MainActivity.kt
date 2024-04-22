@@ -9,6 +9,14 @@ import com.facebook.react.defaults.DefaultReactActivityDelegate
 import android.content.Intent
 import android.content.res.Configuration
 
+import android.app.Application
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
+import com.onesignal.OneSignal
+import com.onesignal.debug.LogLevel
+
 // react-native-splash-screen >= 0.3.1
 import org.devio.rn.splashscreen.SplashScreen; // here
 
@@ -27,8 +35,21 @@ class MainActivity : ReactActivity() {
  override fun onCreate(savedInstanceState: Bundle?) {
     SplashScreen.show(this,true); // here
     super.onCreate(null)
+
+    // Verbose Logging set to help debug issues, remove before releasing your app.
+    OneSignal.Debug.logLevel = LogLevel.VERBOSE
+
+    // OneSignal Initialization
+    OneSignal.initWithContext(this, "2bcb3099-97ad-4e8d-9b9e-1265be9c43d1")
+
+    // requestPermission will show the native Android notification permission prompt.
+    // NOTE: It's recommended to use a OneSignal In-App Message to prompt instead.
+    CoroutineScope(Dispatchers.IO).launch {
+       OneSignal.Notifications.requestPermission(true)
+    }
   }
 
+  
  
   /**
    * Returns the name of the main component registered from JavaScript. This is used to schedule
