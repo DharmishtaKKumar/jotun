@@ -929,7 +929,6 @@ export default function CourseDetails(props) {
                                                                     )
                                                                 )}
                                                                 renderItem={({ item, index }) => {
-                                                                    // console.log('item :: ',item)
                                                                     return (
                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                             style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}

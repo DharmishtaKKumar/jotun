@@ -112,6 +112,7 @@ export default function MyPoints() {
         let params = null;
         try {
             let response = await Service(get, api, params);
+            // console.log('response ::',response.data.data.points_breakdown)
             if (response.status_code == 200) {
                 setEarnPointData(response.data.data);
                 const breakdown_point = response.data.data.points_breakdown;
