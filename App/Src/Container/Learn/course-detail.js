@@ -29,6 +29,8 @@ import { ProgressBar, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomVideoPlayer } from "../../Components/Video";
 import { EmptyList, ProductCard, QuizCard } from "../../Components/Cards";
+import { _favorite } from "../../../Helper";
+import { HtmlParsers } from "../Other";
 
 // section data
 const SECTION_DATA = [
@@ -55,6 +57,7 @@ export default function CourseDetails(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+    const isFocused = useIsFocused();
 
     // reference declarations
     const module_ref = useRef(0);
@@ -85,23 +88,24 @@ export default function CourseDetails(props) {
     const [update, setUpdate] = useState(new Date());
     const [viewSeconds, setViewSeconds] = useState(0);
     const [quizData, setQuizData] = useState([]);
+    const [favoriteLoading, setFavoriteLoading] = useState(false);
+
 
     // notes section useState variables
     const [notesValue, setNotesValue] = useState('');
     const [noteError, setNoteError] = useState('');
 
-    // initial get data
-    useEffect(() => {
-        _getCourseDetail(props.route.params.id);
-        setCourseId(props.route.params.id);
-    }, []);
 
-    const isFocused = useIsFocused();
 
+    // initial get course data
     useEffect(() => {
         if (!isFocused) {
             _handleVideoProgress(false);
+        } else {
+            _getCourseDetail(props.route.params.id);
+            setCourseId(props.route.params.id);
         }
+        // console.log("isFocused :;=>", isFocused);
     }, [isFocused]);
 
     useEffect(() => {
@@ -181,6 +185,7 @@ export default function CourseDetails(props) {
 
     // Function - handling video
     const _handleVideo = (index) => {
+        _enrollCourse();
         setModuleIndex(index);
         module_ref.current = index;
         // videoPlayerRef.current.seekTo(0);
@@ -190,20 +195,10 @@ export default function CourseDetails(props) {
 
 
     // Function - handle doc
-    const _handleDoc = async (url, resource_id) => {
-        url = 'https://google.com'
-        _viewResource(resource_id);
-        console.log('URL :: ', url)
-        // Checking if the link is supported for links with custom URL scheme.
-        const supported = await Linking.canOpenURL(url);
-        console.log(supported);
-        if (supported) {
-            // Opening the link with some app, if the URL scheme is "http" the web link should be opened
-            // by some browser in the mobile
-            await Linking.openURL(url);
-        } else {
-            console.log(`Don't know how to open this URL: ${url}`);
-        }
+    const _handleDoc = (data) => {
+        _enrollCourse();
+        navigation.navigate('webviews', { url: data.resource_url });
+        _viewResource(data.resource_id)
     }
 
     // Function - permission check
@@ -272,7 +267,15 @@ export default function CourseDetails(props) {
 
     // Function - handling play now
     const _handlePlay = (id) => {
-        navigation.navigate('quiz-summary', { id: id });
+        // navigation.navigate('quiz-summary', { id: id });
+        if (quizData.is_completed == true) {
+            navigation.navigate('quiz', {
+                id: id,
+                total_points: quizData.points
+            });
+        } else {
+            navigation.navigate('quiz-summary', { id: id });
+        }
     }
     // Function - downloading docs
     const _downloadDocs = async (index, type) => {
@@ -347,7 +350,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, ' response|', { params }, JSON.stringify(response));
+            // console.log(api, ' response|', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
 
                 let temp_data = courseDetailData;
@@ -374,7 +377,8 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response.data));
+            console.log(api, 'response |', { params }, JSON.stringify(response.data.quiz));
+            console.log('quiz data ::=>', JSON.stringify(response.data.quiz));
             if (response.status_code == 200) {
                 let data = response.data;
                 setCourseDetailData(data);
@@ -389,7 +393,7 @@ export default function CourseDetails(props) {
 
                     // if (data.progress.remaining_modules != 0) {
                     module_index = modules_list.findIndex((item) => item.is_watched == false);
-                    console.log('module_index ::=>', module_index);
+
                     // }
                     if (module_index != -1) {
                         setModuleIndex(module_index);
@@ -445,23 +449,24 @@ export default function CourseDetails(props) {
             // });
             setModuleIndex(next_index);
             module_ref.current = next_index;
+            
+            console.log('modules_list[next_index].resource_type ', modules_list[next_index].resource_type);
 
-            console.log('Data :: ', modules_list[next_index], next_index, module_ref.current)
             if (modules_list[next_index].resource_type == 'VIDEO') {
                 setTimeout(() => {
                     _handleSeek(0);
                     setIsPaused(false);
                 }, 10);
+            } else {
+                setFullScreenEnabled(false);
             }
         } else {
             // for pause last video
-            console.log('last video ::=>', modules_list.length - 1, module_ref.current);
             module_ref.current = 0;
             if (modules_list[0].resource_type == 'VIDEO') {
                 setIsPaused(true);
                 _handleSeek(0);
             } else {
-
             }
 
 
@@ -523,7 +528,6 @@ export default function CourseDetails(props) {
                     // setCourseDetailData({ ...selected_course_data });
                     _getNextItem(response.data);
                 } else {
-                    console.log('isPaused $$$$$ ::=>', isPaused);
                     setIsPaused(true);
                 }
             }
@@ -534,26 +538,23 @@ export default function CourseDetails(props) {
 
 
     // API - handling favourite
-    async function _handleFavourite() {
-        setIsFavourite(!isFavourite);
-        let get = false;
-        let api = "favourite/resource";
-        let params = {
-            id: courseId,
-            type: "COURSE"
-        };
-        try {
-            let response = await Service(get, api, params);
-            if (response.status_code == 200) {
-                console.log('api response ::=>', response.data);
+    async function _handleFavorite() {
+        setFavoriteLoading(true);
+        let favourite_data = await _favorite(courseId, "COURSE");
+        if (favourite_data.status_code == 200) {
+            if (isFavourite) {
+                Toast.show({ type: 'success', text1: 'Course removed from favorites' });
             } else {
-                setIsFavourite(!isFavourite);
-                Toast.show({ type: 'failure', text1: response.message });
-            };
+                Toast.show({ type: 'success', text1: 'Course added to favorites' });
+            }
+            setIsFavourite(!isFavourite);
+            setFavoriteLoading(false);
 
-        } catch (error) {
-            console.log(api, 'catch error |', error);
+        } else {
+            Toast.show({ type: 'failure', text1: favourite_data.message });
+            setFavoriteLoading(false);
         }
+
     }
 
     // API - handle download resource
@@ -570,7 +571,7 @@ export default function CourseDetails(props) {
             // console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 _getCourseDetail(props.route.params.id); // for getting course note data
-                Toast.show({ type: 'success', text1: `You're note saved successfully` });
+                Toast.show({ type: 'success', text1: `Note save successfully` });
                 setNotesValue('');
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -598,7 +599,7 @@ export default function CourseDetails(props) {
                 let arr = [...noteData];
                 arr.splice(index, 1);
                 setNoteData(arr);
-                Toast.show({ type: 'success', text1: `You're note was removed successfully` });
+                Toast.show({ type: 'success', text1: `Note remove successfully` });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -618,19 +619,38 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', params, response.status_code);
+            // console.log(api, 'response |', params, response.status_code);
             if (response.status_code == 200) {
-                // //     console.log('Success')
-                _getNextItem(response.data);
-                // } else {
-                // //     // Toast.show({ type: 'failure', text1: response.message });
-                // //     console.log('Failure')
+                _getCourseDetail(props.route.params.id);
             };
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
 
     }
+
+
+
+    // API - update progress of a resource (PPT or DOC)
+    async function _enrollCourse() {
+        let get = false;
+        let api = "training/course/enroll";
+        let params = {
+            course_id: courseId
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', params, response);
+            if (response.status_code == 200) {
+
+            };
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
+
+
     // INLINE COMPONENT - accordion header
     const RenderHeader = React.useCallback((section, index, is_active, type) => {
         return (
@@ -711,7 +731,8 @@ export default function CourseDetails(props) {
                                                 </Text>
 
                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={() => _handleFavourite()}>
+                                                    disabled={favoriteLoading}
+                                                    onPress={() => _handleFavorite()}>
                                                     <Icon name={isFavourite == true ? 'favorites-fill' : 'favorites'}
                                                         size={CONSTANTS.Width16}
                                                         color={isFavourite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
@@ -764,7 +785,7 @@ export default function CourseDetails(props) {
 
                                 <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
 
-                                    {console.log('modules[module_ref.current].resource_type ::=>', module_ref.current)}
+
                                     {
                                         (modules[module_ref.current].resource_type == 'DOC') ?
                                             <Image source={{ uri: modules[module_ref.current].thumbnail_url }}
@@ -800,7 +821,6 @@ export default function CourseDetails(props) {
                                                     }} />
                                             </Fragment>
                                     }
-
 
 
                                     {/* quiz card */}
@@ -861,6 +881,7 @@ export default function CourseDetails(props) {
                                                 )} />
                                         )
                                     }
+
                                     {/* course section */}
                                     {
                                         !fullScreenEnabled && (
@@ -911,7 +932,7 @@ export default function CourseDetails(props) {
                                                                     return (
                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                             style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
-                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item.resource_url, item.resource_id)}>
+                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item)}>
                                                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
 
@@ -977,9 +998,8 @@ export default function CourseDetails(props) {
                                                                                 {
                                                                                     (item.resource_type == 'DOC' || item.resource_type == 'PPT') && (
                                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                                        // style={[Styles.marginLeft4]}
-                                                                                        // onPress={() => _downloadDocs(index, 1)}
-                                                                                        >
+                                                                                            // style={[Styles.marginLeft4]}
+                                                                                            onPress={() => _handleDoc(item)}>
                                                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.flexOne, Styles.paddingTop8]}>
                                                                                                 Click to open
                                                                                             </Text>
@@ -1022,7 +1042,7 @@ export default function CourseDetails(props) {
                                                                 showsVerticalScrollIndicator={false}
                                                                 key={'-'}
                                                                 keyExtractor={(item, index) => `key_${index}`}
-                                                                ListEmptyComponent={() => <EmptyList />}
+                                                                ListEmptyComponent={() => <EmptyList description={'No downloads available'} />}
                                                                 renderItem={({ item, index }) => {
                                                                     return (
                                                                         <View style={[Styles.marginBottom12, Styles.paddingVertical4, Styles.flexOne]}>
@@ -1130,7 +1150,7 @@ export default function CourseDetails(props) {
                                                                             </TouchableOpacity>
                                                                         </View>
                                                                         {/* input error */}
-                                                                        <View style={[Styles.height16, Styles.marginTop4, Styles.marginBottom4]}>
+                                                                        <View style={[Styles.height16, Styles.marginTop4, (noteData.length != 0) && Styles.marginBottom4]}>
                                                                             {
                                                                                 (noteError) &&
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
@@ -1148,37 +1168,41 @@ export default function CourseDetails(props) {
                                                                             }
                                                                         </View>
 
-                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                                            Saved notes
-                                                                        </Text>
-                                                                        {/* notes list */}
-                                                                        <FlatList data={noteData}
-                                                                            bounces={false}
-                                                                            overScrollMode={'never'}
-                                                                            keyboardShouldPersistTaps={'always'}
-                                                                            showsVerticalScrollIndicator={false}
-                                                                            key={'-'}
-                                                                            keyExtractor={(item, index) => `key_${index}`}
-                                                                            ListEmptyComponent={() => <EmptyList />}
-                                                                            renderItem={({ item, index }) => {
-                                                                                return (
-                                                                                    <View style={[Styles.backgroundColorRoseWhite, Styles.borderRadius8, Styles.padding16, Styles.marginTop16]}>
-                                                                                        <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, Styles.fontSize12]}>
-                                                                                            {item.note}
-                                                                                        </Text>
+                                                                        {
+                                                                            (noteData.length != 0) &&
+                                                                            <Fragment>
+                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                                                                    Saved notes
+                                                                                </Text>
+                                                                                {/* notes list */}
+                                                                                <FlatList data={noteData}
+                                                                                    bounces={false}
+                                                                                    overScrollMode={'never'}
+                                                                                    keyboardShouldPersistTaps={'always'}
+                                                                                    showsVerticalScrollIndicator={false}
+                                                                                    key={'-'}
+                                                                                    keyExtractor={(item, index) => `key_${index}`}
+                                                                                    ListEmptyComponent={() => <EmptyList />}
+                                                                                    renderItem={({ item, index }) => {
+                                                                                        return (
+                                                                                            <View style={[Styles.backgroundColorRoseWhite, Styles.borderRadius8, Styles.padding16, Styles.marginTop16]}>
+                                                                                                <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, Styles.fontSize12]}>
+                                                                                                    {item.note}
+                                                                                                </Text>
 
-                                                                                        {/* delete button  */}
-                                                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                                            style={[Styles.paddingTop16]}
-                                                                                            onPress={() => _removeSaveNote(index, item.note_id)}>
-                                                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLogoBlue]}>
-                                                                                                Delete
-                                                                                            </Text>
-                                                                                        </TouchableOpacity>
-                                                                                    </View>
-                                                                                )
-                                                                            }} />
-
+                                                                                                {/* delete button  */}
+                                                                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                                    style={[Styles.paddingTop16]}
+                                                                                                    onPress={() => _removeSaveNote(index, item.note_id)}>
+                                                                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
+                                                                                                        Delete
+                                                                                                    </Text>
+                                                                                                </TouchableOpacity>
+                                                                                            </View>
+                                                                                        )
+                                                                                    }} />
+                                                                            </Fragment>
+                                                                        }
                                                                     </View>
                                                                 ) : (
                                                                     <AnnouncementsSection />

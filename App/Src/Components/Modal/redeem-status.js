@@ -54,7 +54,7 @@ export default function RedeemStatusModal(props) {
                             resizeMode="contain"
                             style={[Styles.heightWidth24]} />
                         <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.colorCarminePink]}>
-                            100
+                            {props.redeemPoints}
                         </Text>
                     </View>
 

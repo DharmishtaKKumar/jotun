@@ -24,15 +24,15 @@ export default function NewsCard(props) {
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            onPress={() => props.onPress(data.id)}
+            onPress={() => props.onPress(data.news_id)}
             style={[Styles.flexOne, Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius8, Styles.padding4, Styles.paddingBottom8]}>
-            <Image source={data.image}
+            <Image source={{ uri: data.thumbnail_url }}
                 resizeMode={'contain'}
                 style={[Styles.fullWidth, Styles.height90, Styles.borderRadius4]} />
 
             <View style={[Styles.alignSelfFlexStart, Styles.marginTop6, Styles.marginBottom4]}>
                 <Chip type={4}
-                    item={data.type}
+                    item={data.news_category}
                     isDisabled={true} />
             </View>
 

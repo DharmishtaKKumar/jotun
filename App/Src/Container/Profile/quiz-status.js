@@ -112,7 +112,7 @@ export default function QuizStatus() {
                     {/* course status */}
                     <View style={[Styles.flexOne, Styles.padding16]}>
                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                            {completedQuiz.completed_quiz} quizzes completed
+                            {completedQuiz.completed_quiz} {(completedQuiz.completed_quiz == 1) ? 'Quiz completed' : 'Quizzes completed'} 
                         </Text>
 
                         {/* learning status list */}

@@ -9,5 +9,6 @@
 
 // manual import 
 import Service from './service';
+import AwsService from './aws';
 
-export { Service }
+export { Service, AwsService }

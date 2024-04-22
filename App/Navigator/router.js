@@ -27,11 +27,12 @@ import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoi
 import { Styles, CONSTANTS, COLORS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
-import { Home } from "../Src/Container/Home";
+import { Home, Update } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
-import { Notification, NotificationDetail, ConnectivityError } from "../Src/Container/Other";
+import { Notification, NotificationDetail, ConnectivityError, WebViews } from "../Src/Container/Other";
 import { Profile, LearningStatus, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus } from "../Src/Container/Profile";
+import { _profile } from "../Helper/api";
 
 
 // import icomoon
@@ -75,9 +76,9 @@ export const toastConfig = {
         </View>
     ),
     failure: (props) => (
-        <View style={[Styles.row, Styles.margin8, Styles.marginHorizontal16, Styles.borderRadius8, { minHeight: CONSTANTS.Width48 }]}>
+        <View style={[Styles.row, Styles.backgroundColorToastRed, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16]}>
             <BaseToast {...props}
-                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
+                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed, Styles.backgroundColorToastRed]}
                 contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
                 text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.notoSansMedium, Styles.fontWeight500]}
                 text1NumberOfLines={10}
@@ -166,7 +167,6 @@ function Tabs() {
                     )
                 })} />
 
-
             <Tab.Screen name='learn'
                 component={Learn}
                 options={({ route }) => ({
@@ -250,6 +250,8 @@ function SignIn() {
     return (
         <Stack.Navigator headerShown='none'
             initialRouteName="drawer-screen">
+
+
             <Stack.Screen name="drawer-screen" component={DrawerScreen}
                 options={{
                     headerShown: false,
@@ -448,6 +450,26 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+            <Stack.Screen name="webviews"
+                component={WebViews}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+
+
+
+        </Stack.Navigator>
+    )
+}
+
+
+// Function - account verification 
+function Verification() {
+    return (
+        <Stack.Navigator headerShown='none'>
             <Stack.Screen name="account-verification"
                 component={AccountVerification}
                 options={{
@@ -459,6 +481,23 @@ function SignIn() {
         </Stack.Navigator>
     )
 }
+
+// Function - app update
+function Updation() {
+    return (
+        <Stack.Navigator headerShown='none'>
+            <Stack.Screen name="update"
+                component={Update}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+        </Stack.Navigator>
+    )
+}
+
+
 
 export default function App() {
 
@@ -480,8 +519,11 @@ export default function App() {
         },
         signIn: async data => {
             let auth_token = await Store.getState().Reducer.USER_TOKEN;
-            console.log('auth_token ::=>', auth_token);
             dispatch({ type: 'SIGN_IN', token: auth_token });
+        },
+        verifyAccount: async data => {
+            let auth_token = await Store.getState().Reducer.USER_TOKEN;
+            dispatch({ type: 'VERIFICATION', token: auth_token });
         },
         signOut: async () => {
             dispatch({ type: 'SIGN_OUT', token: null });
@@ -506,6 +548,8 @@ export default function App() {
                         isLoading: false,
                         userToken: null,
                         isSignup: false,
+                        isVerify: true,
+                        isUpdation: false,
                     };
                 case 'SIGN_IN':
                     return {
@@ -513,6 +557,17 @@ export default function App() {
                         isLoading: false,
                         userToken: action.token,
                         isSignup: true,
+                        isVerify: true,
+                        isUpdation: false,
+                    };
+                case 'VERIFICATION':
+                    return {
+                        ...prevState,
+                        isLoading: false,
+                        userToken: action.token,
+                        isSignup: false,
+                        isVerify: false,
+                        isUpdation: false,
                     };
                 case 'SIGN_OUT':
                     return {
@@ -520,13 +575,27 @@ export default function App() {
                         isLoading: false,
                         userToken: null,
                         isSignup: false,
+                        isVerify: true,
+                        isUpdation: false,
                     };
+                case 'UPDATION':
+                    return {
+                        ...prevState,
+                        isLoading: false,
+                        userToken: null,
+                        isSignup: false,
+                        isVerify: true,
+                        isUpdation: true,
+                    };
+
             }
         },
         {
             isLoading: true,
             userToken: null,
             isSignup: false,
+            isVerify: true,
+            isUpdation: false,
         }
     );
 
@@ -538,10 +607,10 @@ export default function App() {
                 if (user_token == null) {
                     dispatch({ type: 'LOGIN', token: null });
                 } else {
-                    Store.dispatch({ type: 'SIGN_IN', payload: user_token });
-                    dispatch({ type: 'SIGN_IN', token: user_token });
+                    _getProfile(user_token);
                 }
             } catch (error) {
+                dispatch({ type: 'LOGIN', token: null });
                 console.log('Encrypted Storage Error :: ', error)
             }
         };
@@ -555,7 +624,6 @@ export default function App() {
 
     // Function handle code push
     function _codePush() {
-        // console.log('code push ');
         CodePush.sync({
             updateDialog: false,
             // installMode: codePush.installMod
@@ -563,6 +631,24 @@ export default function App() {
             minimumBackgroundDuration: 1 * 60 // 30 minutes
         })
     }
+
+
+    // API Function - get profile data
+    async function _getProfile(user_token) {
+        let profile_data = await _profile(user_token);
+        if (profile_data.status_code == 200) {
+            if (profile_data.data.approval_status == "APPROVED") {
+                Store.dispatch({ type: 'SIGN_IN', payload: user_token });
+                dispatch({ type: 'SIGN_IN', token: user_token }); // user account approve by admin
+            } else {
+                dispatch({ type: 'VERIFICATION', token: user_token }); // user account not verify by admin
+            }
+        } else {
+            console.log('this is api error', profile_data);
+        }
+    }
+
+
 
     return (
         <SafeAreaProvider>
@@ -572,11 +658,17 @@ export default function App() {
                         {
                             (state.isLoading == false) &&
                             (
-                                (state.userToken == null) ?
-                                    // <SignIn />
-                                    <LoginStack />
+                                (state.isUpdation) ?
+                                    <Updation />
                                     :
-                                    <SignIn />
+                                    (state.userToken == null) ?
+
+                                        <LoginStack />
+                                        :
+                                        (state.isVerify) ?
+                                            <SignIn />
+                                            :
+                                            <Verification />
                             )
                         }
                     </NavigationContainer>
@@ -584,6 +676,7 @@ export default function App() {
                         bottomOffset={20}
                         config={toastConfig}
                         autoHide={true}
+                        swipeable={false}
                         onPress={() => {
                             console.log('toast modal close');
                             Toast.hide();

@@ -8,5 +8,6 @@
 
 // manual import
 import { _formatDate, _getAge, _formatDuration } from "./converter";
+import { _favorite } from "./api";
 
-export { _formatDate, _getAge, _formatDuration }
+export { _formatDate, _getAge, _formatDuration, _favorite }

@@ -19,9 +19,8 @@ function QuizCard(props) {
     // useState variables
     const [data, setData] = useState(props.data);
 
-
     useEffect(() => {
-        console.log('data  :;=>', data);
+        console.log('quiz data  new ::=>', data);
         setData(props.data);
     }, [props.data]);
 
@@ -30,8 +29,6 @@ function QuizCard(props) {
         <ImageBackground source={require('../../../Assets/images/quiz-bg.png')}
             style={[Styles.fullWidth]}      // TODO: remove the background-color and tint-color once we get the background image properly from the api
             imageStyle={[Styles.borderRadius16, { backgroundColor: COLORS.FLORAL_WHITE, tintColor: COLORS.BLEACH_WHITE }]}>
-
-
             {
                 (props.progressStatus) &&
                 <View style={[Styles.backgroundColorTransparent, Styles.center, Styles.position, Styles.zeroZindex1, Styles.fullWidth, Styles.fullHeight, Styles.borderRadius16]}>
@@ -47,21 +44,20 @@ function QuizCard(props) {
             }
             <View style={[Styles.padding16]}>
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom20]}>
-                    <Chip type={5}
+                    {/* <Chip type={5}
                         item={data.quiz_type}
-                        isDisabled={true} />
+                        isDisabled={true} /> */}
 
                     <View style={[Styles.row, Styles.alignItemsCenter]}>
                         <Image source={require('../../../Assets/images/lit.png')}
                             style={[Styles.heightWidth16]}
                             resizeMode={'contain'} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                            {data.points_per_answer}{' '}
+                            {data.points}{' '}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(data.points_per_answer == 1) ? 'point' : 'points'}
+                            {(data.points == 1) ? 'point' : 'points'}
                         </Text>
-
                         <Icon name={'timer'}
                             size={CONSTANTS.Width16}
                             color={COLORS.DARK_JUNGLE_GREEN}
@@ -70,6 +66,7 @@ function QuizCard(props) {
                             {' '}{data.duration_text}
                         </Text>
                     </View>
+
                 </View>
 
                 {/* heading */}
@@ -85,7 +82,7 @@ function QuizCard(props) {
                 </View>
 
                 <PrimaryButton type={2}
-                    label={'Play now'}
+                    label={(data.is_completed != true) ? 'Play now' : 'View Quiz'}
                     loading={false}
                     onPress={() => props.onPlay(data.id)} />
             </View>

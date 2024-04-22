@@ -26,10 +26,11 @@ export default function SearchInput(props) {
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             disabled={editable}
             onPress={() => props.onPress()}
-            style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderColorMercury, Styles.paddingHorizontal16, (type == 1) ? [Styles.borderRadius8] : [Styles.borderRadius32], focusId == id && [Styles.borderColorSilverSand]]} >
+            style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderColorMercury, Styles.overFlow, (type == 1) ? [Styles.borderRadius8] : [Styles.borderRadius32], focusId == id && [Styles.borderColorSilverSand]]} >
             {/* search input icon */}
             <Icon name={'search-normal'}
                 size={CONSTANTS.Width16}
+                style={[Styles.paddingLeft16]}
                 color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.WHITE} />
 
             <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.paddingLeft16, Styles.alignItemsCenter, Styles.height40, (type == 1) ? [Styles.fontSize14, Styles.colorDarkJungleGreen] : [Styles.fontSize12, Styles.colorWhite]]}
@@ -56,19 +57,27 @@ export default function SearchInput(props) {
 
             {/* search icon */}
             {
+
                 loading == true ? (
-                    <ActivityIndicator size={'small'} color={COLORS.WHITE} />
+                    <View style={[Styles.backgroundColorWhite, Styles.height40, Styles.paddingHorizontal16, Styles.center, Styles.zeroZindex1]}>
+                        <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
+                    </View>
+
                 ) : (
                     (value.length > 0) &&
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => onSubmitEditing(true)}>
-                        <Icon name={(active) ? 'close' : 'arrow'}
-                            size={(active) ? CONSTANTS.Width24 : CONSTANTS.Width16}
-                            color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.WHITE}
-                            style={[Styles.transForm180]} />
-                    </TouchableOpacity>
+                    <View style={[Styles.backgroundColorWhite, Styles.height40, Styles.paddingHorizontal16, Styles.center, Styles.zeroZindex1]}>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => onSubmitEditing(true)}>
+                            <Icon name={(active) ? 'close' : 'arrow-left'}
+                                size={(active) ? CONSTANTS.Width20 : CONSTANTS.Width16}
+                                color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.PRIMARY_COLOR}
+                                style={[Styles.transForm180]} />
+                        </TouchableOpacity>
+                    </View>
                 )
+
             }
+
         </TouchableOpacity >
 
     )

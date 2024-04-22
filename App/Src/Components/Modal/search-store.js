@@ -37,11 +37,14 @@ function SearchStore(props) {
     useEffect(() => {
         setModalVisible(props.show);
         setData(props.data);
+
+        console.log('store data ::=>', props.data);
     }, [setModalVisible]);
 
     // initial select id
     useEffect(() => {
         setSelectedId(props.selectedId);
+        console.log('props.selectedId ::=>', props.selectedId);
     }, [props.selectedId]);
 
     //close modal
@@ -50,8 +53,9 @@ function SearchStore(props) {
     }
 
     // handle select item
-    function _handleSelect(id) {
-        props.onSelect(id);
+    function _handleSelect(store_id, id) {
+        console.log('store id ::=>', id);
+        props.onSelect(store_id, id);
         props.onClose();
     }
 
@@ -103,14 +107,13 @@ function SearchStore(props) {
             </TouchableWithoutFeedback>
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.alignItemsCenter, Styles.backgroundColorBlur]}
-                keyboardShouldPersistTaps={'always'}>
+                style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
 
                 <View style={[Styles.fullWidth, Styles.paddingHorizontal24, Styles.paddingBottom24, Styles.paddingTop16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.backgroundColorWhite, { maxHeight: '70%' }]}>
 
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom16]}>
                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorOnyx]}>
-                            Filter
+                            Select store
                         </Text>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -125,7 +128,7 @@ function SearchStore(props) {
                     {/* search input */}
                     <SearchInput type={1}
                         id={'search'}
-                        placeholder={'Search by store'}
+                        placeholder={'Search store'}
                         value={searchValue}
                         focusId={focusId}
                         active={searchActive}
@@ -155,6 +158,7 @@ function SearchStore(props) {
                                 {/* store list */}
                                 <FlatList data={data}
                                     vertical={true}
+                                    keyboardShouldPersistTaps={"always"}
                                     showsVerticalScrollIndicator={false}
                                     keyExtractor={(item, i) => `key-${i}`}
                                     contentContainerStyle={[Styles.marginTop8]}
@@ -163,10 +167,10 @@ function SearchStore(props) {
                                             <View>
                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                     style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingBottom8]}
-                                                    onPress={() => _handleSelect(item.store_id)}>
-                                                    <View style={[Styles.flexOne, Styles.borderRadius4, Styles.padding8, Styles.marginRight8, (selectedId - 1 == index) && Styles.backgroundColorCyanBlue]}>
+                                                    onPress={() => _handleSelect(item.store_id, index)}>
+                                                    <View style={[Styles.flexOne, Styles.borderRadius4, Styles.padding8, Styles.marginRight8, (selectedId == index) && Styles.backgroundColorCyanBlue]}>
                                                         {/* Store  name */}
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, (selectedId - 1 == index) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}>
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, (selectedId == index) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}>
                                                             {item.store_name}
                                                         </Text>
                                                     </View>
@@ -185,7 +189,7 @@ function SearchStore(props) {
                             :
                             // empty screen
                             <View style={[Styles.padding32]}>
-                                <EmptyList />
+                                <EmptyList description={'No store found.'} />
                             </View>
 
 

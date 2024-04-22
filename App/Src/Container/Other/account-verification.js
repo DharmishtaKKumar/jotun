@@ -1,27 +1,69 @@
 /* File : account-verification.js
  * Description : internet connection file
  *  Author URI : https://evoqins.com
- * Integrations : react-native-safe-area-context
+ * Integrations : react-native-safe-area-context,react-native-splash-screen
  * Version : v1.1
 */
 
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, ImageBackground, Image, Linking, TouchableOpacity, ScrollView } from "react-native";
-
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import SplashScreen from 'react-native-splash-screen';
 
-import { COLORS, Styles, CONSTANTS } from "../../../Theme";
+
+// manual import
+import { Styles, CONSTANTS } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
+import { Store } from "../../../Store";
 
-export default function AccountVerification() {
+export default function AccountVerification(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+    // useState variables
+
+    const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
+    const [image, setImage] = useState('');
+    const [title, setTitle] = useState('');
+    const [subTitle, setSubTitle] = useState('');
+    const [userStatus, setUserStatus] = useState('');
+
+    // initial hide splash screen
+    useEffect(() => {
+        SplashScreen.hide();
+        let user_data = Store.getState().Reducer.USER_DATA;
+        console.log('profileData ::=>', profileData);
+        console.log('user data ::=>', user_data.approval_status);
+        setUserStatus(user_data.approval_status);
+
+
+    }, [])
+
+    // initial set data
+    useEffect(() => {
+        switch (userStatus) {
+            case "PENDING":
+                setImage(require('../../../Assets/images/sand-timer.png'));
+                setTitle('Pending approval');
+                setSubTitle('Your approval is pending from admin usually it will take upto 2 days.')
+                break;
+            default:
+                setImage(require('../../../Assets/images/calender.png'));
+                setTitle('Account on hold');
+                setSubTitle('Your account is on hold from admin')
+                break;
+        }
+        console.log('user status ::=>', userStatus);
+    }, [userStatus]);
+
+    // Function - handle connection
     function _handleConnect() {
-        Linking.openURL('mailto:jotunconnects@gmail.com')
+        Linking.openURL('mailto:jotunconnects@gmail.com');
     }
+
+
     return (
         <SafeAreaView style={[Styles.flexOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>
 
@@ -49,7 +91,7 @@ export default function AccountVerification() {
 
                         <View style={[Styles.alignSelfCenter, Styles.paddingTop40, Styles.paddingBottom12]}>
                             <Text style={[Styles.fontSize16, Styles.lineHeight28, Styles.playfairDisplaySemiBold, Styles.colorWhite]}>
-                                Pending approval
+                                {title}
                             </Text>
                         </View>
 
@@ -59,13 +101,13 @@ export default function AccountVerification() {
 
                     <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.justifyCenter, Styles.paddingTop24]}>
 
-                        <Image source={require("../../../Assets/images/sand-timer.png")}
+                        <Image source={image}
                             style={[Styles.heightWidth72, Styles.alignSelfCenter]}
                             resizeMode="contain" />
 
                         <View style={[Styles.paddingTop16, Styles.paddingHorizontal50, Styles.alignSelfCenter,]}>
                             <Text style={[Styles.fontSize14, Styles.lineHeight18, Styles.playfairDisplaySemiBold, Styles.colorBlack, Styles.textAlignCenter]}>
-                                Your approval is pending from admin usually it will take upto 2 days.
+                                {subTitle}
                             </Text>
 
                             <View style={[Styles.paddingTop32]}>
