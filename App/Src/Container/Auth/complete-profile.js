@@ -166,28 +166,6 @@ export default function CompleteProfile(props) {
         let api = 'auth/register';
         let token = null;
         let params = {
-<<<<<<< HEAD
-            name: name.replace(/\s+/g, ''),
-            store_id: selectedStore,
-            date_of_birth: date,
-            temp_token: tempToken
-        };
-
-        console.log('_saveUserInfo :;=>', params);
-        // try {
-        //     let response = await Service(get, api, params, token);
-        //     if (response.status_code == 200) {
-        //         let temp_token = response.data.temp_token;
-        //         navigation.navigate('setPassword', { flow_type: 'SIGNUP', temp_token: temp_token });
-        //     } else {
-        //         Toast.show({ type: 'failure', text1: response.message });
-        //     };
-        //     setApiLoading(false);
-        // } catch (err) {
-        //     console.log('Something went wrong while fetching data. ', err);
-        //     setApiLoading(false);
-        // }
-=======
             name: name.replace(/\s+/g, ' '),
             store_id: storeId,
             date_of_birth: date,
@@ -206,7 +184,6 @@ export default function CompleteProfile(props) {
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
->>>>>>> origin/main
     }
 
     return (

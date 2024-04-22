@@ -6,7 +6,7 @@
  * Version: 1.1
  */
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Fragment } from "react";
 import { View, Text, StatusBar, ScrollView, Image, FlatList, TouchableOpacity, Linking } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import RenderHtml, { defaultSystemFonts } from 'react-native-render-html';
@@ -15,7 +15,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { CustomNavigation } from "../../Components/Other";
+import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
 
 const source = {
@@ -110,6 +110,7 @@ export default function NewsDetail(props) {
 
     // Function - handling related news
     const _handleRelatedNews = (id) => {
+        setApiLoading(true);
         _getNewsDetail(id);
     }
 
@@ -160,59 +161,68 @@ export default function NewsDetail(props) {
 
                     <View style={[Styles.height56]} />
                 </View>
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
+                    {
+                        (apiLoading) ?
 
-                    {/* news image */}
-                    <Image source={require('../../../Assets/images/news-image1.png')}
-                        resizeMode={'contain'}
-                        style={[Styles.fullWidth, Styles.height220, Styles.borderRadius8]} />
+                            <View style={[Styles.flexOne]}>
+                                <ActivityIndicators />
+                            </View>
+                            :
+                            <Fragment>
+                                {/* news image */}
+                                <Image source={require('../../../Assets/images/news-image1.png')}
+                                    resizeMode={'contain'}
+                                    style={[Styles.fullWidth, Styles.height220, Styles.borderRadius8]} />
 
-                    <RenderHtml contentWidth={CONSTANTS.Width}
-                        defaultTextProps={{
-                            extBreakStrategy: 'simple'
-                        }}
-                        renderersProps={renderersProps}
-                        systemFonts={systemFonts}
-                        source={source}
-                        tagsStyles={tagsStyles} />
+                                <RenderHtml contentWidth={CONSTANTS.Width}
+                                    defaultTextProps={{
+                                        extBreakStrategy: 'simple'
+                                    }}
+                                    renderersProps={renderersProps}
+                                    systemFonts={systemFonts}
+                                    source={source}
+                                    tagsStyles={tagsStyles} />
 
-                    <View style={[Styles.marginVertical16]}>
-                        <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack]}>
-                            More related news
-                        </Text>
-                    </View>
-
-                    <FlatList data={newsData.related_news}
-                        bounces={false}
-                        overScrollMode={'never'}
-                        keyboardShouldPersistTaps={'always'}
-                        showsHorizontalScrollIndicator={false}
-                        horizontal={true}
-                        key={'_'}
-                        keyExtractor={(item, index) => `key_${index}`}
-                        renderItem={({ item, index }) => {
-                            return (
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => _handleRelatedNews(item.news_category)}
-                                    style={[Styles.width192, Styles.marginBottom16, index != newsData.related_news.length - 1 && Styles.marginRight16]}>
-                                    <Image source={{uri:item.thumbnail_url}}
-                                        resizeMode={'cover'}
-                                        style={[Styles.fullWidth, Styles.height100, Styles.borderRadius8]} />
-
-                                    <View style={[Styles.marginTop11, Styles.marginBottom5]}>
-                                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}
-                                            numberOfLines={3}
-                                            ellipsizeMode={'tail'}>
-                                            {item.title}
-                                        </Text>
-                                    </View>
-
-                                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorLogoRed]}>
-                                        {item.news_category}
+                                <View style={[Styles.marginVertical16]}>
+                                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack]}>
+                                        More related news
                                     </Text>
-                                </TouchableOpacity>
-                            )
-                        }} />
+                                </View>
+
+                                <FlatList data={newsData.related_news}
+                                    bounces={false}
+                                    overScrollMode={'never'}
+                                    keyboardShouldPersistTaps={'always'}
+                                    showsHorizontalScrollIndicator={false}
+                                    horizontal={true}
+                                    key={'_'}
+                                    keyExtractor={(item, index) => `key_${index}`}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => _handleRelatedNews(item.news_category)}
+                                                style={[Styles.width192, Styles.marginBottom16, index != newsData.related_news.length - 1 && Styles.marginRight16]}>
+                                                <Image source={{ uri: item.thumbnail_url }}
+                                                    resizeMode={'cover'}
+                                                    style={[Styles.fullWidth, Styles.height100, Styles.borderRadius8]} />
+
+                                                <View style={[Styles.marginTop11, Styles.marginBottom5]}>
+                                                    <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}
+                                                        numberOfLines={3}
+                                                        ellipsizeMode={'tail'}>
+                                                        {item.title}
+                                                    </Text>
+                                                </View>
+
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorLogoRed]}>
+                                                    {item.news_category}
+                                                </Text>
+                                            </TouchableOpacity>
+                                        )
+                                    }} />
+                            </Fragment>
+                    }
                 </View>
             </ScrollView>
         </SafeAreaView>

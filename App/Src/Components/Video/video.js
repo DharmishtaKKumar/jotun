@@ -53,7 +53,8 @@ export default function CustomVideoPlayer(props) {
             ]}>
                 {
                     (isAndroid.current) ? (
-                        <VideoPlayer source={{ uri: convertToProxyURL(props.video) }}
+                        // time add in video url to update the video cache
+                        <VideoPlayer source={{ uri: convertToProxyURL(props.video + `?` + new Date()) }}
                             poster={props.poster}
                             ref={props.videoPlayerRef}
                             // currentPlaybackTime={20}
@@ -88,8 +89,7 @@ export default function CustomVideoPlayer(props) {
                             onChangeSeekLayout={(width) => {
                                 console.log('seek width ::=>', width);
                                 setSeekLayoutWidth(width);
-                            }}
-                            tapAnywhereToPause={false} />
+                            }}/>
                     ) : (
                         <VideoPlayerIos video={{ uri: convertToProxyURL(props.video) }}
                             videoWidth={CONSTANTS.Width}

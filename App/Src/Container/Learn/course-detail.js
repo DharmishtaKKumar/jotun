@@ -377,8 +377,7 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response.data.quiz));
-            console.log('quiz data ::=>', JSON.stringify(response.data.quiz));
+            console.log(api, 'response |', { params }, JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
                 setCourseDetailData(data);
@@ -449,7 +448,7 @@ export default function CourseDetails(props) {
             // });
             setModuleIndex(next_index);
             module_ref.current = next_index;
-            
+
             console.log('modules_list[next_index].resource_type ', modules_list[next_index].resource_type);
 
             if (modules_list[next_index].resource_type == 'VIDEO') {

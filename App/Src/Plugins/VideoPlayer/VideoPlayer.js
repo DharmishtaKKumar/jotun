@@ -828,32 +828,35 @@ export default class VideoPlayer extends Component {
       /**
        * When panning, update the seekbar position, duh.
        */
-      onPanResponderMove: (evt, gestureState) => {
-        const position = this.state.seekerOffset + gestureState.dx;
-        this.setSeekerPosition(position);
-        let state = this.state;
 
-        if (
-          this.player.scrubbingTimeStep > 0 &&
-          !state.loading &&
-          !state.scrubbing
-        ) {
-          const time = this.calculateTimeFromSeekerPosition();
-          const timeDifference = Math.abs(state.currentTime - time) * 1000;
+      // ### commant this function to avoid reverse and forward the video  ###
+       
+      // onPanResponderMove: (evt, gestureState) => {
+      //   const position = this.state.seekerOffset + gestureState.dx;
+      //   this.setSeekerPosition(position);
+      //   let state = this.state;
 
-          if (
-            time < state.duration &&
-            timeDifference >= this.player.scrubbingTimeStep
-          ) {
-            state.scrubbing = true;
+      //   if (
+      //     this.player.scrubbingTimeStep > 0 &&
+      //     !state.loading &&
+      //     !state.scrubbing
+      //   ) {
+      //     const time = this.calculateTimeFromSeekerPosition();
+      //     const timeDifference = Math.abs(state.currentTime - time) * 1000;
 
-            this.setState(state);
-            setTimeout(() => {
-              this.player.ref.seek(time, this.player.scrubbingTimeStep);
-            }, 1);
-          }
-        }
-      },
+      //     if (
+      //       time < state.duration &&
+      //       timeDifference >= this.player.scrubbingTimeStep
+      //     ) {
+      //       state.scrubbing = true;
+
+      //       this.setState(state);
+      //       setTimeout(() => {
+      //         this.player.ref.seek(time, this.player.scrubbingTimeStep);
+      //       }, 1);
+      //     }
+      //   }
+      // },
 
       /**
        * On release we update the time and seek to it in the video.
@@ -895,21 +898,21 @@ export default class VideoPlayer extends Component {
        * If we go to 0 then turn on the mute prop
        * to avoid that weird static-y sound.
        */
-      onPanResponderMove: (evt, gestureState) => {
-        let state = this.state;
-        const position = this.state.volumeOffset + gestureState.dx;
+      // onPanResponderMove: (evt, gestureState) => {
+      //   let state = this.state;
+      //   const position = this.state.volumeOffset + gestureState.dx;
 
-        this.setVolumePosition(position);
-        state.volume = this.calculateVolumeFromVolumePosition();
+      //   this.setVolumePosition(position);
+      //   state.volume = this.calculateVolumeFromVolumePosition();
 
-        if (state.volume <= 0) {
-          state.muted = true;
-        } else {
-          state.muted = false;
-        }
+      //   if (state.volume <= 0) {
+      //     state.muted = true;
+      //   } else {
+      //     state.muted = false;
+      //   }
 
-        this.setState(state);
-      },
+      //   this.setState(state);
+      // },
 
       /**
        * Update the offset...

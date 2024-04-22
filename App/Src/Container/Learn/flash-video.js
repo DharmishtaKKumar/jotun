@@ -22,33 +22,6 @@ import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 import { _formatDuration } from "../../../Helper";
 
-const SNIPPET_VIDEOS = [
-    {
-        id: 1,
-        image: require('../../../Assets/images/snippet-1.png'),
-        title: 'What is mixer?',
-        description: 'Lorem ipsum'
-    },
-    {
-        id: 2,
-        image: require('../../../Assets/images/snippet-2.png'),
-        title: 'What is sales?',
-        description: 'Lorem ipsum'
-    },
-    {
-        id: 3,
-        image: require('../../../Assets/images/snippet-1.png'),
-        title: 'What is mixer?',
-        description: 'Lorem ipsum'
-    },
-    {
-        id: 4,
-        image: require('../../../Assets/images/snippet-2.png'),
-        title: 'What is sales?',
-        description: 'Lorem ipsum'
-    },
-];
-
 export default function FlashVideo(props) {
 
     // useSafeAreaInsets variable
@@ -197,12 +170,13 @@ export default function FlashVideo(props) {
                 ) : (
                     (isVideoCompleted == false) ? (
                         <View style={[Styles.flexOne]}>
-                            <VideoPlayer source={{ uri: convertToProxyURL(videoData.video_url) }}
+                            {/* time add in video url to update the video cache */}
+                            <VideoPlayer source={{ uri: convertToProxyURL(videoData.video_url + `?` + new Date()) }}
                                 ref={videoPlayerRef}
                                 disableBack={true}
                                 disableVolume={true}
                                 fullscreenAutorotate={false}
-                                showSeekBar={false}
+                                tapAnywhereToPause={false}
                                 fullScreen={false}
                                 resizeMode={'cover'}
                                 paused={isPaused}
@@ -210,9 +184,12 @@ export default function FlashVideo(props) {
                                 style={[{ ...StyleSheet.absoluteFill, }]}
                                 videoStyle={[Styles.fullWidth, Styles.fullHeight]}
                                 videoContent={() => <VideoContent />}
-                                tapAnywhereToPause={false}
+                                toggleResizeModeOnFullscreen={false} // toggle resize mode on fullscreen
                                 onProgress={(progress) => videoProgressRef.current = progress.currentTime}
                                 onPause={() => _updateVideoProgress(false)}
+                                onLoadStart={() => {
+                                    console.log('this is video loading')
+                                }}
                                 onEnd={() => _updateVideoProgress(true)} />
                         </View>
                     ) : (
@@ -276,8 +253,8 @@ export default function FlashVideo(props) {
                                             ItemSeparatorComponent={() => <View style={[Styles.width20]} />}
                                             renderItem={({ item, index }) => {
 
-                                                // let duration_width = (item.progress / item.duration) * 100;      // progress in percentage
-                                                // let formatted_duration = _formatDuration(item.duration);        // formatted duration to min:sec format
+                                                let duration_width = (item.progress / item.duration) * 100;      // progress in percentage
+                                                let formatted_duration = _formatDuration(item.duration);        // formatted duration to min:sec format
 
                                                 return (
                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -292,7 +269,9 @@ export default function FlashVideo(props) {
                                                                 {/* time */}
                                                                 <View style={[Styles.marginBottom3, Styles.marginRight6, Styles.center, Styles.borderRadius4, Styles.height20, Styles.alignSelfFlexEnd, Styles.paddingHorizontal6, { backgroundColor: '#0F0F0FCC' }]}>
                                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
+                                                                        {/* {formatted_duration} */}
                                                                         {item.duration_text}
+
                                                                     </Text>
                                                                 </View>
 

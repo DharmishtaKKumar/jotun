@@ -71,7 +71,7 @@ export default function OnGoingCourseStatus(props) {
                             {props.data.course_name}
                         </Text>
                         {/* course start date */}
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop6]}>
                             Course started on: {props.data.started_on}
                         </Text>
 
