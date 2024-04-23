@@ -54,7 +54,7 @@ export default function CustomVideoPlayer(props) {
                 {
                     (isAndroid.current) ? (
                         // time add in video url to update the video cache
-                        <VideoPlayer source={{ uri: convertToProxyURL(props.video + `?` + new Date()) }}
+                        <VideoPlayer source={{ uri: convertToProxyURL(props.video) }}
                             poster={props.poster}
                             ref={props.videoPlayerRef}
                             // currentPlaybackTime={20}
@@ -77,6 +77,9 @@ export default function CustomVideoPlayer(props) {
                                 console.log('seek duration ::=>', duration.duration);
                                 setDuration(duration.duration);
                             }}
+                            onBuffer={()=>{
+                                console.log('on buffer call back function')
+                            }}  
                             onEnd={() => props.onEnd()}
                             onPause={() => props.onPause()}
                             onPlay={() => props.onPlay()}
@@ -85,6 +88,7 @@ export default function CustomVideoPlayer(props) {
                                 console.log('enter in full screen');
                                 props.onFullScreen(true);
                             }}
+                            
                             onExitFullscreen={() => props.onFullScreen(false)}
                             onChangeSeekLayout={(width) => {
                                 console.log('seek width ::=>', width);

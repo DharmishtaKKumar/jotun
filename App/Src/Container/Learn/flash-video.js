@@ -130,6 +130,7 @@ export default function FlashVideo(props) {
             <View style={[Styles.padding16]}>
                 <View style={[Styles.rowCenter, Styles.flexWrap, Styles.marginBottom8]}>
                     {
+                        (videoData.tags != null) &&
                         videoData.tags.map((item, index) => (
                             <Chip key={index}
                                 type={1}
@@ -137,6 +138,7 @@ export default function FlashVideo(props) {
                                 isDisabled={true}
                                 chipStyle={[Styles.backgroundColorWhite]} />
                         ))
+
                     }
                 </View>
 
@@ -171,7 +173,7 @@ export default function FlashVideo(props) {
                     (isVideoCompleted == false) ? (
                         <View style={[Styles.flexOne]}>
                             {/* time add in video url to update the video cache */}
-                            <VideoPlayer source={{ uri: convertToProxyURL(videoData.video_url + `?` + new Date()) }}
+                            <VideoPlayer source={{ uri: convertToProxyURL(videoData.video_url) }}
                                 ref={videoPlayerRef}
                                 disableBack={true}
                                 disableVolume={true}

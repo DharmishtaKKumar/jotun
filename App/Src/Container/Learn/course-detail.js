@@ -813,6 +813,7 @@ export default function CourseDetails(props) {
                                                     }}
                                                     onEnd={() => {
                                                         _handleVideoProgress(true);
+                                                        console.log('video is end :::=====>')
                                                     }}
                                                     onFullScreen={(status) => {
                                                         setFullScreenEnabled(status);

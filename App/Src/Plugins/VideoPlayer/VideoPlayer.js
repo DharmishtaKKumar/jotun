@@ -362,6 +362,15 @@ export default class VideoPlayer extends Component {
   }
 
   /**
+   * Reset the seeker position on end of the video
+   */
+  resetSeeker() {
+    console.log('set seek bar new ');
+    this.setSeekerPosition(0);
+  }
+
+
+  /**
    * Reset the timer completely
    */
   resetControlTimeout() {
@@ -829,34 +838,34 @@ export default class VideoPlayer extends Component {
        * When panning, update the seekbar position, duh.
        */
 
-      // ### commant this function to avoid reverse and forward the video  ###
-       
-      // onPanResponderMove: (evt, gestureState) => {
-      //   const position = this.state.seekerOffset + gestureState.dx;
-      //   this.setSeekerPosition(position);
-      //   let state = this.state;
 
-      //   if (
-      //     this.player.scrubbingTimeStep > 0 &&
-      //     !state.loading &&
-      //     !state.scrubbing
-      //   ) {
-      //     const time = this.calculateTimeFromSeekerPosition();
-      //     const timeDifference = Math.abs(state.currentTime - time) * 1000;
 
-      //     if (
-      //       time < state.duration &&
-      //       timeDifference >= this.player.scrubbingTimeStep
-      //     ) {
-      //       state.scrubbing = true;
+      onPanResponderMove: (evt, gestureState) => {
+        const position = this.state.seekerOffset + gestureState.dx;
+        this.setSeekerPosition(position);
+        let state = this.state;
 
-      //       this.setState(state);
-      //       setTimeout(() => {
-      //         this.player.ref.seek(time, this.player.scrubbingTimeStep);
-      //       }, 1);
-      //     }
-      //   }
-      // },
+        if (
+          this.player.scrubbingTimeStep > 0 &&
+          !state.loading &&
+          !state.scrubbing
+        ) {
+          const time = this.calculateTimeFromSeekerPosition();
+          const timeDifference = Math.abs(state.currentTime - time) * 1000;
+
+          if (
+            time < state.duration &&
+            timeDifference >= this.player.scrubbingTimeStep
+          ) {
+            state.scrubbing = true;
+
+            this.setState(state);
+            setTimeout(() => {
+              this.player.ref.seek(time, this.player.scrubbingTimeStep);
+            }, 1);
+          }
+        }
+      },
 
       /**
        * On release we update the time and seek to it in the video.
@@ -898,21 +907,21 @@ export default class VideoPlayer extends Component {
        * If we go to 0 then turn on the mute prop
        * to avoid that weird static-y sound.
        */
-      // onPanResponderMove: (evt, gestureState) => {
-      //   let state = this.state;
-      //   const position = this.state.volumeOffset + gestureState.dx;
+      onPanResponderMove: (evt, gestureState) => {
+        let state = this.state;
+        const position = this.state.volumeOffset + gestureState.dx;
 
-      //   this.setVolumePosition(position);
-      //   state.volume = this.calculateVolumeFromVolumePosition();
+        this.setVolumePosition(position);
+        state.volume = this.calculateVolumeFromVolumePosition();
 
-      //   if (state.volume <= 0) {
-      //     state.muted = true;
-      //   } else {
-      //     state.muted = false;
-      //   }
+        if (state.volume <= 0) {
+          state.muted = true;
+        } else {
+          state.muted = false;
+        }
 
-      //   this.setState(state);
-      // },
+        this.setState(state);
+      },
 
       /**
        * Update the offset...
@@ -1110,7 +1119,9 @@ export default class VideoPlayer extends Component {
         <View
           style={styles.seekbar.container}
           collapsable={false}
-          {...this.player.seekPanResponder.panHandlers}>
+        // {...this.player.seekPanResponder.panHandlers}
+        // comment this to disable forward and reverse the video
+        >
           <View
             style={styles.seekbar.track}
             onLayout={event => {
@@ -1297,7 +1308,10 @@ export default class VideoPlayer extends Component {
             onProgress={this.events.onProgress}
             onError={this.events.onError}
             onLoad={this.events.onLoad}
-            onEnd={this.events.onEnd}
+            onEnd={() => {
+              this.resetSeeker(); // this.setSeekerPosition(0)
+              this.events.onEnd();
+            }} 
             onSeek={this.events.onSeek}
             style={[styles.player.video, this.styles.videoStyle, {
               width: this.props.fullScreen == true ? CONSTANTS.Height : '100%',
@@ -1306,7 +1320,6 @@ export default class VideoPlayer extends Component {
               position: 'absolute', alignItems: 'center', justifyContent: 'center'
             }]}
             source={this.props.source}
-           
           />
           {/* {this.renderError()} */}
           {this.renderLoader()}
