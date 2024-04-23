@@ -1289,6 +1289,7 @@ export default class VideoPlayer extends Component {
    * Provide all of our options and render the whole component.
    */
   render() {
+    console.log('this.props.source ::=>',this.props.source);
     return (
       <TouchableWithoutFeedback
         onPress={this.events.onScreenTouch}
@@ -1320,6 +1321,10 @@ export default class VideoPlayer extends Component {
               position: 'absolute', alignItems: 'center', justifyContent: 'center'
             }]}
             source={this.props.source}
+            onBuffer={()=>{
+              state.loading = true;
+              console.log('on buffer call back function first call')
+          }}  
           />
           {/* {this.renderError()} */}
           {this.renderLoader()}

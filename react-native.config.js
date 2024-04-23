@@ -1,7 +1,16 @@
 module.exports = {
-    project: {
-    ios:{},
-    android:{}
+  dependencies: {
+    'react-native-video': {
+      platforms: {
+        android: {
+          sourceDir: '../node_modules/react-native-video/android-exoplayer',
+        },
       },
-    assets:['./android/app/src/main/assets'],
+    },
+  },
+  project: {
+    ios: {},
+    android: {}
+  },
+  assets: ['./android/app/src/main/assets'],
 }
