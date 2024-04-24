@@ -54,7 +54,7 @@ export default function CustomVideoPlayer(props) {
                 {
                     (isAndroid.current) ? (
                         // time add in video url to update the video cache
-                        <VideoPlayer source={{ uri: convertToProxyURL(props.video) }}
+                        <VideoPlayer source={{ uri: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4"}}
                             poster={props.poster}
                             ref={props.videoPlayerRef}
                             // currentPlaybackTime={20}
@@ -77,9 +77,6 @@ export default function CustomVideoPlayer(props) {
                                 console.log('seek duration ::=>', duration.duration);
                                 setDuration(duration.duration);
                             }}
-                            onBuffer={()=>{
-                                console.log('on buffer call back function')
-                            }}  
                             onEnd={() => props.onEnd()}
                             onPause={() => props.onPause()}
                             onPlay={() => props.onPlay()}

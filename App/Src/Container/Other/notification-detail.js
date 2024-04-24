@@ -17,7 +17,7 @@ import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
 
 export default function NotificationDetail() {
-
+    
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 

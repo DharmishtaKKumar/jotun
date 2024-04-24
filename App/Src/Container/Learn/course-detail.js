@@ -46,6 +46,7 @@ const SECTION_DATA = [
 
 // course info sub type data
 const COURSE_INFO_SUB_TYPES = ['Modules', 'Products', 'Downloads', 'More'];
+const COURSE_TAB = ['Products', 'Downloads', 'More'];
 
 // video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
 // video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4'
@@ -354,12 +355,17 @@ export default function CourseDetails(props) {
             if (response.status_code == 200) {
 
                 let temp_data = courseDetailData;
+
                 if (type == 1) {        // updating the download status in the modules tab
                     temp_data.modules[index].is_downloaded = true;
                 } else {                // updating the download status in the downloads tab
                     temp_data.downloads[index].is_downloaded = true;
                 }
+
+
+
                 setCourseDetailData(temp_data);
+
             } else {
                 Toast.show({ type: 'error', text1: response.message });
             }
@@ -383,6 +389,10 @@ export default function CourseDetails(props) {
                 setCourseDetailData(data);
                 setNoteData(data.notes);
                 setQuizData(data.quiz);
+
+                if (data.course_content_type_id == 2) {
+                    setCourseInfoSubTypeIndex(1);
+                }
 
                 if (data.modules.length > 0) {
                     let modules_list = data.modules;
@@ -786,40 +796,55 @@ export default function CourseDetails(props) {
 
 
                                     {
-                                        (modules[module_ref.current].resource_type == 'DOC') ?
-                                            <Image source={{ uri: modules[module_ref.current].thumbnail_url }}
-                                                resizeMode={'cover'}
-                                                style={[Styles.width328, Styles.height210, Styles.backgroundColorBlack, Styles.borderRadius8, Styles.marginBottom8]} />
-                                            :
-                                            <Fragment>
-                                                {
-                                                    !fullScreenEnabled && (
-                                                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                                                            {modules[module_ref.current].name}
-                                                        </Text>
-                                                    )
-                                                }
 
-                                                <CustomVideoPlayer video={modules[module_ref.current].resource_url}
-                                                    poster={modules[module_ref.current].thumbnail_url}
-                                                    videoPlayerRef={videoPlayerRef}
-                                                    isPaused={isPaused}
-                                                    fullScreenEnabled={fullScreenEnabled}
-                                                    onPause={() => { _handleVideoProgress(false) }}
-                                                    onPlay={() => { setIsPaused(false); }}
-                                                    fillWidth={viewSeconds}
-                                                    onProgress={(timer) => {
-                                                        videoTimerRef.current = timer.currentTime;
-                                                    }}
-                                                    onEnd={() => {
-                                                        _handleVideoProgress(true);
-                                                        console.log('video is end :::=====>')
-                                                    }}
-                                                    onFullScreen={(status) => {
-                                                        setFullScreenEnabled(status);
-                                                        setIsPaused(false);
-                                                    }} />
-                                            </Fragment>
+                                        (courseDetailData.course_content_type_id == 2) ?
+                                            <View style={[Styles.marginBottom16, Styles.height210]}>
+                                                <ScrollView showsVerticalScrollIndicator={false}
+                                                    nestedScrollEnabled={true}
+                                                    bounces={false}
+                                                    keyboardShouldPersistTaps={'always'}
+                                                    style={[]}
+                                                    contentContainerStyle={[]}
+                                                    overScrollMode={'never'}
+                                                    scrollEnabled={true}>
+                                                    <HtmlParsers data={courseDetailData.modules} />
+                                                </ScrollView>
+                                            </View>
+                                            :
+                                            (modules[module_ref.current].resource_type == 'DOC') ?
+                                                <Image source={{ uri: modules[module_ref.current].thumbnail_url }}
+                                                    resizeMode={'cover'}
+                                                    style={[Styles.width328, Styles.height210, Styles.backgroundColorBlack, Styles.borderRadius8, Styles.marginBottom8]} />
+                                                :
+                                                <Fragment>
+                                                    {
+                                                        !fullScreenEnabled && (
+                                                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                                                                {modules[module_ref.current].name}
+                                                            </Text>
+                                                        )
+                                                    }
+
+                                                    <CustomVideoPlayer video={modules[module_ref.current].resource_url}
+                                                        poster={modules[module_ref.current].thumbnail_url}
+                                                        videoPlayerRef={videoPlayerRef}
+                                                        isPaused={isPaused}
+                                                        fullScreenEnabled={fullScreenEnabled}
+                                                        onPause={() => { _handleVideoProgress(false) }}
+                                                        onPlay={() => { setIsPaused(false); }}
+                                                        fillWidth={viewSeconds}
+                                                        onProgress={(timer) => {
+                                                            videoTimerRef.current = timer.currentTime;
+                                                        }}
+                                                        onEnd={() => {
+                                                            _handleVideoProgress(true);
+                                                            console.log('video is end :::=====>')
+                                                        }}
+                                                        onFullScreen={(status) => {
+                                                            setFullScreenEnabled(status);
+                                                            setIsPaused(false);
+                                                        }} />
+                                                </Fragment>
                                     }
 
 
@@ -889,6 +914,7 @@ export default function CourseDetails(props) {
                                                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16, Styles.flexWrap]}>
                                                     {
                                                         COURSE_INFO_SUB_TYPES.map((item, index) => {
+                                                            if (index == 0 && courseDetailData.course_content_type_id == 2) return;
                                                             return (
                                                                 <Tab key={index}
                                                                     type={3}
@@ -901,7 +927,7 @@ export default function CourseDetails(props) {
                                                 </View>
 
                                                 {
-                                                    (courseInfoSubTypeIndex == 0) ? (           // modules tab
+                                                    (courseInfoSubTypeIndex == 0 && courseDetailData.course_content_type_id != 2) ? (           // modules tab
                                                         <Fragment>
                                                             <View style={[Styles.marginBottom16]}>
                                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>

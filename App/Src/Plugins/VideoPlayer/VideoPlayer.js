@@ -369,6 +369,14 @@ export default class VideoPlayer extends Component {
     this.setSeekerPosition(0);
   }
 
+  /**
+  * handle buffer
+  */
+  handleBuffer() {
+    this.state.loading = !this.state.loading;
+    console.log('buffer is working ');
+  }
+
 
   /**
    * Reset the timer completely
@@ -1111,59 +1119,50 @@ export default class VideoPlayer extends Component {
    * Render the seekbar and attach its handlers
    */
   renderSeekbar() {
-    return (
-      <View style={styles.seekbar.preContainer}>
-        {this.renderPlayPause()}
-        <Text style={{ fontSize: 10, fontFamily: 'NotoSans-Regular', color: '#FFFFFF' }}>{this.formatTime(this.state.currentTime)}</Text>
-        {/* <Text style={{ color: '#fff' }}>{this.formatTime(this.state.currentTime)} / {this.formatTime(this.state.duration)}</Text> */}
-        <View
-          style={styles.seekbar.container}
-          collapsable={false}
-        // {...this.player.seekPanResponder.panHandlers}
-        // comment this to disable forward and reverse the video
-        >
+    if (!this.state.loading) {
+      return (
+        <View style={styles.seekbar.preContainer}>
+          {this.renderPlayPause()}
+          <Text style={{ fontSize: 10, fontFamily: 'NotoSans-Regular', color: '#FFFFFF' }}>{this.formatTime(this.state.currentTime)}</Text>
+          {/* <Text style={{ color: '#fff' }}>{this.formatTime(this.state.currentTime)} / {this.formatTime(this.state.duration)}</Text> */}
           <View
-            style={styles.seekbar.track}
-            onLayout={event => {
-              if (this.player.seekerWidth == 0) {
-                this.props.onChangeSeekLayout(event.nativeEvent.layout.width);
+            style={styles.seekbar.container}
+            collapsable={false}
+            {...this.player.seekPanResponder.panHandlers}
+          // comment this to disable forward and reverse the video
+          >
+            <View
+              style={styles.seekbar.track}
+              onLayout={event => {
+                if (this.player.seekerWidth == 0) {
+                  this.props.onChangeSeekLayout(event.nativeEvent.layout.width);
+                }
+                return (
+                  // !this.props.fullScreen && (this.setSeekerPosition(event.nativeEvent.layout.width)),
+                  (this.player.seekerWidth = event.nativeEvent.layout.width)
+
+                );
+
               }
-
-              return (
-                // !this.props.fullScreen && (this.setSeekerPosition(event.nativeEvent.layout.width)),
-                (this.player.seekerWidth = event.nativeEvent.layout.width)
-
-              );
-
-            }
-            }
-            pointerEvents={'none'}>
-            <View
-              style={[
-                styles.seekbar.fill,
-                {
-                  width: this.state.seekerFillWidth,
-                  backgroundColor: this.props.seekColor || '#E02126',
-                },
-              ]}
-              pointerEvents={'none'}
-            />
+              }
+              pointerEvents={'none'}>
+              <View
+                style={[
+                  styles.seekbar.fill,
+                  {
+                    width: this.state.seekerFillWidth,
+                    backgroundColor: this.props.seekColor || '#E02126',
+                  },
+                ]}
+                pointerEvents={'none'}
+              />
+            </View>
           </View>
-          {/* <View
-            style={[styles.seekbar.handle, { left: this.state.seekerPosition }]}
-            pointerEvents={'none'}>
-            <View
-              style={[
-                styles.seekbar.circle,
-                { backgroundColor: this.props.seekColor || '#E02126' },
-              ]}
-              pointerEvents={'none'}
-            />
-          </View> */}
-        </View>
-        {this.renderFullscreen()}
-      </View >
-    );
+          {this.renderFullscreen()}
+        </View >
+      );
+    }
+
   }
 
   /**
@@ -1245,6 +1244,7 @@ export default class VideoPlayer extends Component {
    * Show loading icon
    */
   renderLoader() {
+    console.log('this.state.loading new :;=>', this.state.loading);
     if (this.state.loading) {
       return (
         <View style={styles.loader.container}>
@@ -1285,11 +1285,19 @@ export default class VideoPlayer extends Component {
     return null;
   }
 
+
+  /**
+  * handle on buffer
+  */
+  onBuffer = ({ isBuffering }) => {
+    this.state.loading = isBuffering;
+    console.log('isBuffering ::=>', isBuffering);
+  }
+
   /**
    * Provide all of our options and render the whole component.
    */
   render() {
-    console.log('this.props.source ::=>',this.props.source);
     return (
       <TouchableWithoutFeedback
         onPress={this.events.onScreenTouch}
@@ -1312,7 +1320,7 @@ export default class VideoPlayer extends Component {
             onEnd={() => {
               this.resetSeeker(); // this.setSeekerPosition(0)
               this.events.onEnd();
-            }} 
+            }}
             onSeek={this.events.onSeek}
             style={[styles.player.video, this.styles.videoStyle, {
               width: this.props.fullScreen == true ? CONSTANTS.Height : '100%',
@@ -1321,10 +1329,9 @@ export default class VideoPlayer extends Component {
               position: 'absolute', alignItems: 'center', justifyContent: 'center'
             }]}
             source={this.props.source}
-            onBuffer={()=>{
-              state.loading = true;
-              console.log('on buffer call back function first call')
-          }}  
+            onBuffer={this.onBuffer}
+            bufferForPlaybackMs={5000}
+
           />
           {/* {this.renderError()} */}
           {this.renderLoader()}

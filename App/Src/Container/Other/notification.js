@@ -33,8 +33,10 @@ export default function Notification() {
     const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(true);
     const [searchValue, setSearchValue] = useState('');
+    const [selectedTab, setSelectedTab] = useState(null);
     const [focusId, setFocusId] = useState('');
     const [notificationData, setNotificationData] = useState([]);
+    const [tabData, setTabData] = useState([]);
     const [pageNum, setPageNum] = useState(1);
     const [searchActive, setSearchActive] = useState(false);
 
@@ -42,7 +44,8 @@ export default function Notification() {
 
     // initial get data
     useEffect(() => {
-        _getNotificationList();
+        _getNotificationList(null);
+        _getNotificationFilterData();
     }, []);
 
     // text input functions for blur
@@ -60,6 +63,7 @@ export default function Notification() {
         if (searchActive) {
             _clearSearch();
         } else {
+            setApiLoading(true);
             _searchNotification();
         }
         setSearchActive(!searchActive);
@@ -68,7 +72,7 @@ export default function Notification() {
     // Function - clearing search states
     const _clearSearch = () => {
         setApiLoading(true);
-        _getNotificationList();
+        _getNotificationList(null);
         setSearchActive(false);
         setSearchValue('');
 
@@ -81,6 +85,15 @@ export default function Notification() {
 
     }
 
+    // Function - handle selected tab
+    function _handleSelectedTab(id) {
+        console.log('selected id :;=>', id);
+        setSelectedTab(id);
+        setApiLoading(true);
+        _getNotificationList(id);
+    }
+
+
     // Function - handling the pagination
     const _handlePagination = () => {
         console.log('no end reach');
@@ -88,26 +101,26 @@ export default function Notification() {
     }
 
     // API Function- get notification list data
-    const _getNotificationList = async () => {
+    const _getNotificationList = async (id) => {
         let get = false;
         let api = "notification/list";
         let params = {
             page_num: 1,
-            category_id: null
+            category_id: id
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', JSON.stringify(response));
+            console.log(api, 'response |', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setNotificationData(response.data);
                 setApiLoading(false);
             } else {
                 console.log('api response error');
             }
-            setScreenLoading(false);
+            setApiLoading(false);
         } catch (err) {
             console.log(api, 'catch error |', err);
-            setScreenLoading(false);
+            setApiLoading(false);
         }
     }
 
@@ -123,14 +136,34 @@ export default function Notification() {
             console.log(api, 'response |', response.data, params);
             if (response.status_code == 200) {
                 setNotificationData(response.data);
-                setScreenLoading(false);
             } else {
                 console.log('api response error');
+            }
+            setApiLoading(false);
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+            setApiLoading(false);
+
+        }
+    }
+
+    // API Function  - get notification filter data
+    const _getNotificationFilterData = async () => {
+        let get = true;
+        let api = "notification/filter-data";
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', response.data);
+            if (response.status_code == 200) {
+                setTabData(response.data);
+                setScreenLoading(false);
             }
         } catch (err) {
             console.log(api, 'catch error |', err);
         }
     }
+
 
 
     return (
@@ -187,6 +220,27 @@ export default function Notification() {
                             :
                             <Fragment>
                                 <View style={[Styles.flexOne]}>
+                                    {/* notification tab */}
+                                    {(!searchActive) &&
+
+                                        <View style={[Styles.marginVertical8]}>
+                                            <FlatList data={tabData}
+                                                bounces={false}
+                                                overScrollMode={'never'}
+                                                horizontal={true}
+                                                showsHorizontalScrollIndicator={false}
+                                                keyExtractor={(item, index) => `key_${index}`}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        <Tab type={1}
+                                                            item={item.label}
+                                                            isActive={item.value == selectedTab}
+                                                            chipStyle={[(index == 0) && Styles.marginLeft16, (index == tabData.length - 1) && Styles.marginRight16]}
+                                                            onPress={() => _handleSelectedTab(item.value)} />
+                                                    )
+                                                }} />
+                                        </View>
+                                    }
                                     {
                                         (apiLoading) ?
                                             <ActivityIndicators />
@@ -212,7 +266,7 @@ export default function Notification() {
                                                         <Fragment>
                                                             {
                                                                 (searchActive) ?
-                                                                    <EmptyList description={'No search found.'} />
+                                                                    <EmptyList description={`We couldn’t find notification contains ${searchValue}.`} />
                                                                     :
                                                                     <EmptyList type={8} />
                                                             }
