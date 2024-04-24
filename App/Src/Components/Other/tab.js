@@ -20,11 +20,6 @@ export default function Tab(props) {
             props.onPress && props.onPress();
         }
     }
-
-    useEffect(() => {
-        console.log('props.item :;=>',props.item);
-
-    }, [props.item]);
     
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

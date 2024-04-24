@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, memo } from "react";
 import { View, Dimensions, Platform, StyleSheet } from "react-native";
 import convertToProxyURL from 'react-native-video-cache';
 import VideoPlayerIos from 'react-native-video-player';
@@ -16,8 +16,8 @@ import { Styles, CONSTANTS } from "../../../Theme";
 import VideoPlayer from '../../Plugins/VideoPlayer';
 
 
-
-export default function CustomVideoPlayer(props) {
+export default memo(CustomVideoPlayer);
+function CustomVideoPlayer(props) {
 
     // reference variables
     const isAndroid = useRef(Platform.OS == 'android');
@@ -29,16 +29,12 @@ export default function CustomVideoPlayer(props) {
     const [seekFill, setSeekFill] = useState(1);
     const [seekBarShow, setSeekBarShow] = useState(false);
 
-    useEffect(() => {
-        // console.log('video url :;=>', props.video);
-    }, [props.video]);
 
     useEffect(() => {
         setFullScreenEnabled(props.fullScreenEnabled);
     }, [props.fullScreenEnabled]);
 
     useEffect(() => {
-        console.log('duration  ::=>', duration);
         if (duration > 1) {
             let calculateSeekWidth = (props.fillWidth / duration) * seekLayoutWidth;
             setSeekFill(calculateSeekWidth);
@@ -55,12 +51,13 @@ export default function CustomVideoPlayer(props) {
                 {
                     (isAndroid.current) ? (
                         // time add in video url to update the video cache
-                        <VideoPlayer source={{ uri: props.video }}
+                        <VideoPlayer source={{ uri: convertToProxyURL(props.video) }}
+                            // source={{ uri: 'https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' }}
                             poster={props.poster}
                             ref={props.videoPlayerRef}
                             // currentPlaybackTime={20}
                             disableBack={true}
-                            disableVolume={true}
+                            disableVolume={false}
                             fullscreenAutorotate={true}
                             fullscreenOrientation="landscape"
                             fullScreen={fullScreenEnabled}
@@ -68,9 +65,8 @@ export default function CustomVideoPlayer(props) {
                             resizeMode={"contain"}
                             showSeekBar={seekBarShow}
                             fillWidth={seekFill}
-
                             seekTo={props.fillWidth}
-                            // endWithThumbnail={true}
+                            endWithThumbnail={true}
                             paused={props.isPaused}
                             style={{ ...StyleSheet.absoluteFill, }}
                             videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
@@ -78,20 +74,21 @@ export default function CustomVideoPlayer(props) {
                                 console.log('seek duration ::=>', duration.duration);
                                 setDuration(duration.duration);
                             }}
+                            onBuffer={()=>{
+                                console.log('on buffer call back function')
+                            }}  
                             onEnd={() => props.onEnd()}
                             onPause={() => props.onPause()}
                             onPlay={() => props.onPlay()}
                             onProgress={(value) => props.onProgress(value)}
                             onEnterFullscreen={() => {
-                                console.log('enter in full screen');
                                 props.onFullScreen(true);
                             }}
-
                             onExitFullscreen={() => props.onFullScreen(false)}
                             onChangeSeekLayout={(width) => {
                                 console.log('seek width ::=>', width);
                                 setSeekLayoutWidth(width);
-                            }} />
+                            }}/>
                     ) : (
                         <VideoPlayerIos video={{ uri: convertToProxyURL(props.video) }}
                             videoWidth={CONSTANTS.Width}

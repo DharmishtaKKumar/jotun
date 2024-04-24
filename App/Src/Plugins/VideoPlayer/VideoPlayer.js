@@ -517,23 +517,27 @@ export default class VideoPlayer extends Component {
    * isFullscreen state.
    */
   _toggleFullscreen() {
+    
+    this.hideControlAnimation(); 
     let state = this.state;
-
     state.isFullscreen = !state.isFullscreen;
-
     if (this.props.toggleResizeModeOnFullscreen) {
+      
       state.resizeMode = state.isFullscreen === true ? 'contain' : 'contain';
     }
 
     if (state.isFullscreen) {
+      // console.log('here we goooo')
       typeof this.events.onEnterFullscreen === 'function' &&
         this.events.onEnterFullscreen();
+        
     } else {
       typeof this.events.onExitFullscreen === 'function' &&
         this.events.onExitFullscreen();
     }
 
     this.setState(state);
+    this.player.tapActionTimeout = 0;
   }
 
   /**
@@ -1018,7 +1022,7 @@ export default class VideoPlayer extends Component {
           <SafeAreaView style={styles.controls.topControlGroup}>
             {backControl}
             <View style={styles.controls.pullRight}>
-              {volumeControl}
+              {/* {volumeControl} */}
               {/* {fullscreenControl} */}
             </View>
           </SafeAreaView>
@@ -1084,15 +1088,15 @@ export default class VideoPlayer extends Component {
    * Render bottom control group and wrap it in a holder
    */
   renderBottomControls() {
-    const timerControl = this.props.disableTimer
-      ? this.renderNullControl()
-      : this.renderTimer();
+    // const timerControl = this.props.disableTimer
+    //   ? this.renderNullControl()
+    //   : this.renderTimer();
     const seekbarControl = this.props.disableSeekbar
       ? this.renderNullControl()
       : this.renderSeekbar();
-    const playPauseControl = this.props.disablePlayPause
-      ? this.renderNullControl()
-      : this.renderPlayPause();
+    // const playPauseControl = this.props.disablePlayPause
+    //   ? this.renderNullControl()
+    //   : this.renderPlayPause();
 
     return (
       <Animated.View
@@ -1107,13 +1111,8 @@ export default class VideoPlayer extends Component {
           source={require('./assets/img/bottom-vignette.png')}
           style={[styles.controls.column]}
           imageStyle={[styles.controls.vignette]}>
-          {this.props.showSeekBar == true && seekbarControl}
-          <SafeAreaView
-            style={[styles.controls.row, styles.controls.bottomControlGroup]}>
-            {/* {playPauseControl} */}
-            {/* {this.renderTitle()} */}
-            {/* {timerControl} */}
-          </SafeAreaView>
+          {/* {this.props.disableSeekbar == true && seekbarControl} */}
+          {seekbarControl}
         </ImageBackground>
       </Animated.View>
     );
@@ -1144,7 +1143,6 @@ export default class VideoPlayer extends Component {
                 return (
                   // !this.props.fullScreen && (this.setSeekerPosition(event.nativeEvent.layout.width)),
                   (this.player.seekerWidth = event.nativeEvent.layout.width)
-
                 );
 
               }
@@ -1192,7 +1190,7 @@ export default class VideoPlayer extends Component {
       this.state.paused === true
         ? require('./assets/img/play.png')
         : require('./assets/img/pause.png');
-    if (!this.state.loading) {
+    if (this.state.loading == false && this.state.isBuffer == false) {
       return (
         <Animated.View
           style={[
@@ -1249,7 +1247,7 @@ export default class VideoPlayer extends Component {
    */
   renderLoader() {
     // console.log('this.state.loading new :;=>', this.state.loading new :;=>);
-    if (this.state.loading) {
+    if (this.state.loading == true ||  this.state.isBuffer == true) {
       return (
         <View style={styles.loader.container}>
           <Animated.Image
@@ -1294,9 +1292,17 @@ export default class VideoPlayer extends Component {
   * handle on buffer
   */
   onBuffer = ({ isBuffering }) => {
-    console.log('isBuffering :;=>', isBuffering);
-    this.state.isBuffer = isBuffering;
-    this.state.loading = isBuffering;
+    this.setState({
+      isBuffer: isBuffering
+    });
+
+    if (isBuffering == false) {
+      this.setState({paused: false, loading:  false});
+    } else {
+      this.state.loading = true;
+      this.loadAnimation();
+      this.setState({paused: true, loading:  true});
+    }
   }
 
   /**
@@ -1305,6 +1311,7 @@ export default class VideoPlayer extends Component {
   render() {
     return (
       <TouchableWithoutFeedback
+        disabled= {this.state.loading || this.state.isBuffer}
         onPress={this.events.onScreenTouch}
         style={[styles.player.container, this.styles.containerStyle]}>
         <View style={[styles.player.container, this.styles.containerStyle]}>
@@ -1330,7 +1337,6 @@ export default class VideoPlayer extends Component {
             style={[styles.player.video, this.styles.videoStyle, {
               width: this.props.fullScreen == true ? CONSTANTS.Height : '100%',
               height: this.props.fullScreen == true ? CONSTANTS.Width : '100%',
-              // marginHorizontal: this.props.fullScreen == true ? 50 : 0,
               position: 'absolute', alignItems: 'center', justifyContent: 'center'
             }]}
             source={this.props.source}
@@ -1344,9 +1350,7 @@ export default class VideoPlayer extends Component {
 
           />
           {/* {this.renderError()} */}
-
           {this.renderLoader()}
-          {/* {this.renderTopControls()} */}
           {this.renderCenterPlayPause()}
           {this.renderBottomControls()}
           {

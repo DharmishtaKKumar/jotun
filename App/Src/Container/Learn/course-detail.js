@@ -487,9 +487,8 @@ export default function CourseDetails(props) {
         setCourseDetailData({ ...selected_course_data });
     }
 
-    // Function - handling favorite
+    // API - Update video progress
     async function _handleVideoProgress(status) {
-        // console.log('video_id api call |', moduleIndex, modules[moduleIndex].resource_id, module_ref.current, modules[module_ref.current].resource_id);
         let get = false;
         let api = "training/course/update-progress";
         let params = {
@@ -502,39 +501,9 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', params, JSON.stringify(response));
+            
             if (response.status_code == 200) {
                 if (status == true) {
-                    // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
-                    // let modules_list = response.data.modules;
-                    // if (modules_list.length - 1 != module_ref.current) {       // play next video if the video is not the last one
-                    //     let next_index = module_ref.current;
-                    //     next_index = next_index + 1;
-
-                    //     // for auto play video
-                    //     modules_list.map((item, index) => {
-                    //         if (item.resource_type == 'DOC') {
-                    //             if (next_index == index) {
-                    //                 next_index = next_index + 1;
-                    //             }
-                    //         }
-                    //     });
-                    //     setModuleIndex(next_index);
-                    //     module_ref.current = next_index;
-                    //     setTimeout(() => {
-                    //         _handleSeek(0);
-                    //         setIsPaused(false);
-                    //     }, 10);
-                    // } else {
-                    //     // for pause last video
-                    //     console.log('last video ::=>', modules_list.length - 1, module_ref.current);
-                    //     setIsPaused(true);
-                    // }
-
-                    // setModules(modules_list);
-                    // let selected_course_data = { ...courseDetailData };
-                    // selected_course_data.progress = response.data.progress;
-                    // setCourseDetailData({ ...selected_course_data });
                     _getNextItem(response.data);
                 } else {
                     setIsPaused(true);
@@ -544,7 +513,6 @@ export default function CourseDetails(props) {
             console.log(api, 'catch error |', error);
         }
     }
-
 
     // API - handling favourite
     async function _handleFavorite() {
@@ -577,10 +545,10 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', params, response);
+            
             if (response.status_code == 200) {
                 _getCourseDetail(props.route.params.id); // for getting course note data
-                Toast.show({ type: 'success', text1: `Note save successfully` });
+                Toast.show({ type: 'success', text1: `Note saved successfully` });
                 setNotesValue('');
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -608,7 +576,7 @@ export default function CourseDetails(props) {
                 let arr = [...noteData];
                 arr.splice(index, 1);
                 setNoteData(arr);
-                Toast.show({ type: 'success', text1: `Note remove successfully` });
+                Toast.show({ type: 'success', text1: `Note removed successfully` });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -635,10 +603,7 @@ export default function CourseDetails(props) {
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
-
     }
-
-
 
     // API - update progress of a resource (PPT or DOC)
     async function _enrollCourse() {
@@ -650,7 +615,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', params, response);
+            
             if (response.status_code == 200) {
 
             };
