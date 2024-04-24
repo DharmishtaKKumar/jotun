@@ -38,6 +38,7 @@ export default function CustomVideoPlayer(props) {
     }, [props.fullScreenEnabled]);
 
     useEffect(() => {
+        console.log('duration  ::=>', duration);
         if (duration > 1) {
             let calculateSeekWidth = (props.fillWidth / duration) * seekLayoutWidth;
             setSeekFill(calculateSeekWidth);
@@ -54,7 +55,7 @@ export default function CustomVideoPlayer(props) {
                 {
                     (isAndroid.current) ? (
                         // time add in video url to update the video cache
-                        <VideoPlayer source={{ uri: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4"}}
+                        <VideoPlayer source={{ uri: props.video }}
                             poster={props.poster}
                             ref={props.videoPlayerRef}
                             // currentPlaybackTime={20}
@@ -85,12 +86,12 @@ export default function CustomVideoPlayer(props) {
                                 console.log('enter in full screen');
                                 props.onFullScreen(true);
                             }}
-                            
+
                             onExitFullscreen={() => props.onFullScreen(false)}
                             onChangeSeekLayout={(width) => {
                                 console.log('seek width ::=>', width);
                                 setSeekLayoutWidth(width);
-                            }}/>
+                            }} />
                     ) : (
                         <VideoPlayerIos video={{ uri: convertToProxyURL(props.video) }}
                             videoWidth={CONSTANTS.Width}

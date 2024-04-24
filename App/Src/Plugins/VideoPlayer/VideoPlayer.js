@@ -56,6 +56,7 @@ export default class VideoPlayer extends Component {
       seeking: false,
       originallyPaused: false,
       scrubbing: false,
+      isBuffer: false,
       loading: false,
       currentTime: 0,
       error: false,
@@ -201,6 +202,7 @@ export default class VideoPlayer extends Component {
    * and show the controls.
    */
   _onLoadStart() {
+    console.log('video start loading');
     let state = this.state;
     state.loading = true;
     this.loadAnimation();
@@ -219,18 +221,20 @@ export default class VideoPlayer extends Component {
    * @param {object} data The video meta data
    */
   _onLoad(data = {}) {
-    let state = this.state;
+    if (!this.state.isBuffer) {
+      console.log('this is loading');
+      let state = this.state;
+      state.duration = data.duration;
+      state.loading = false;
+      this.setState(state);
 
-    state.duration = data.duration;
-    state.loading = false;
-    this.setState(state);
+      if (state.showControls) {
+        this.setControlTimeout();
+      }
 
-    if (state.showControls) {
-      this.setControlTimeout();
-    }
-
-    if (typeof this.props.onLoad === 'function') {
-      this.props.onLoad(...arguments);
+      if (typeof this.props.onLoad === 'function') {
+        this.props.onLoad(...arguments);
+      }
     }
   }
 
@@ -1119,7 +1123,7 @@ export default class VideoPlayer extends Component {
    * Render the seekbar and attach its handlers
    */
   renderSeekbar() {
-    if (!this.state.loading) {
+    if (!this.state.isBuffer) {
       return (
         <View style={styles.seekbar.preContainer}>
           {this.renderPlayPause()}
@@ -1244,7 +1248,7 @@ export default class VideoPlayer extends Component {
    * Show loading icon
    */
   renderLoader() {
-    console.log('this.state.loading new :;=>', this.state.loading);
+    // console.log('this.state.loading new :;=>', this.state.loading new :;=>);
     if (this.state.loading) {
       return (
         <View style={styles.loader.container}>
@@ -1290,8 +1294,9 @@ export default class VideoPlayer extends Component {
   * handle on buffer
   */
   onBuffer = ({ isBuffering }) => {
+    console.log('isBuffering :;=>', isBuffering);
+    this.state.isBuffer = isBuffering;
     this.state.loading = isBuffering;
-    console.log('isBuffering ::=>', isBuffering);
   }
 
   /**
@@ -1330,10 +1335,16 @@ export default class VideoPlayer extends Component {
             }]}
             source={this.props.source}
             onBuffer={this.onBuffer}
-            bufferForPlaybackMs={5000}
+            bufferConfig={{
+              minBufferMs: 50000,
+              maxBufferMs: 500000,
+              bufferForPlaybackMs: 25000,
+              bufferForPlaybackAfterRebufferMs: 50000,
+            }}
 
           />
           {/* {this.renderError()} */}
+
           {this.renderLoader()}
           {/* {this.renderTopControls()} */}
           {this.renderCenterPlayPause()}
