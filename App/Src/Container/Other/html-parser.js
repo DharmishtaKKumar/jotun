@@ -20,7 +20,7 @@ export default function HtmlParsers(props) {
     // useRef variable
     const scrollRef = useRef();
 
-    console.log('props data ::=>',props.data);
+    console.log('props data ::=>', props.data);
 
 
     const source = {
@@ -43,7 +43,7 @@ export default function HtmlParsers(props) {
     // <p style="margin: 0px">
     //     ${props.data.description}  
     // </p>
-    // <a href="https://evoqins.com" style="margin: 10px 0px">A link!</a>
+    
 
     const systemFonts = ['NotoSans-Regular', 'NotoSans-Bold', 'NotoSans-SemiBold', 'NotoSans-Bold', 'PlayfairDisplay-Bold', 'PlayfairDisplay-SemiBold', 'PlayfairDisplay-Medium', 'PlayfairDisplay-Regular'];
 
@@ -87,19 +87,27 @@ export default function HtmlParsers(props) {
             fontFamily: 'NotoSans-Regular',
             fontSize: CONSTANTS.Width14,
             lineHeight: CONSTANTS.Width22,
+            
+        },
+        span:{
+            fontFamily: 'NotoSans-Regular',
+            fontSize: CONSTANTS.Width14,
+            lineHeight: CONSTANTS.Width22,
             color: COLORS.DARK_JUNGLE_GREEN,
-            textDecorationLine: 'none'
+        },
+        strong:{
+            fontFamily: 'PlayfairDisplay-Bold',
+            fontSize: CONSTANTS.Width14,
+            fontWeight: 'normal',
+        },
+        em:{
+            fontFamily: 'NotoSans-Regular',
+            fontSize: CONSTANTS.Width14,
+            lineHeight: CONSTANTS.Width22,
+            color: COLORS.DARK_JUNGLE_GREEN,
+           
         }
     };
-
-    const renderersProps = {
-        a: {
-            onPress(event, url, htmlAttribs, target) {
-                console.log('url |', url);
-            }
-        }
-    }
-
 
     return (
         <View style={[Styles.flexOne]}>
@@ -108,7 +116,6 @@ export default function HtmlParsers(props) {
                 defaultTextProps={{
                     extBreakStrategy: 'simple'
                 }}
-                renderersProps={renderersProps}
                 systemFonts={systemFonts}
                 source={source}
                 tagsStyles={tagsStyles} />

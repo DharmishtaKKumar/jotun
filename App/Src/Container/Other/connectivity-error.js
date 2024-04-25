@@ -10,6 +10,7 @@ import { View, Text, TouchableOpacity, ActivityIndicator, Image, BackHandler } f
 import NetInfo from "@react-native-community/netinfo";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import Orientation from 'react-native-orientation-locker';
 
 // manual import
 import { AuthContext } from "../../../Navigator/router";
@@ -50,6 +51,7 @@ export default function ConnectivityError(props) {
     }, [isNetwork]);
 
     useEffect(() => {
+        Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
             return true;
         });

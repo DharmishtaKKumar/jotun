@@ -192,7 +192,9 @@ export default function Search() {
                             }}
                             onChangeText={value => {
                                 setSearchValue(value);
-                                if (value.length == 0) {
+                                if (value.length > 0 || searchActive) {
+                                    setSearchActive(false);
+                                }  else {
                                     _clearSearch();
                                 }
                             }} />

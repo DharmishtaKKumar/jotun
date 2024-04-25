@@ -46,7 +46,6 @@ const SECTION_DATA = [
 
 // course info sub type data
 const COURSE_INFO_SUB_TYPES = ['Modules', 'Products', 'Downloads', 'More'];
-const COURSE_TAB = ['Products', 'Downloads', 'More'];
 
 // video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
 // video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4'
@@ -390,7 +389,7 @@ export default function CourseDetails(props) {
                 setNoteData(data.notes);
                 setQuizData(data.quiz);
 
-                if (data.course_content_type_id == 2) {
+                if (data.course_type_id == 2) {
                     setCourseInfoSubTypeIndex(1);
                 }
 
@@ -501,7 +500,9 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            
+
+            console.log(' response  training/course/update-progress ::=> ', JSON.stringify(response));
+
             if (response.status_code == 200) {
                 if (status == true) {
                     _getNextItem(response.data);
@@ -545,7 +546,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            
+
             if (response.status_code == 200) {
                 _getCourseDetail(props.route.params.id); // for getting course note data
                 Toast.show({ type: 'success', text1: `Note saved successfully` });
@@ -615,7 +616,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            
+
             if (response.status_code == 200) {
 
             };
@@ -762,22 +763,13 @@ export default function CourseDetails(props) {
 
                                     {
 
-                                        (courseDetailData.course_content_type_id == 2) ?
-                                            <View style={[Styles.marginBottom16, Styles.height210]}>
-                                                <ScrollView showsVerticalScrollIndicator={false}
-                                                    nestedScrollEnabled={true}
-                                                    bounces={false}
-                                                    keyboardShouldPersistTaps={'always'}
-                                                    style={[]}
-                                                    contentContainerStyle={[]}
-                                                    overScrollMode={'never'}
-                                                    scrollEnabled={true}>
-                                                    <HtmlParsers data={courseDetailData.modules} />
-                                                </ScrollView>
+                                        (courseDetailData.course_type_id == 2) ?
+                                            <View style={[Styles.marginBottom16]}>
+                                                <HtmlParsers data={courseDetailData.modules} />
                                             </View>
                                             :
-                                            (modules[module_ref.current].resource_type == 'DOC') ?
-                                                <Image source={{ uri: modules[module_ref.current].thumbnail_url }}
+                                            (modules[module_ref.current].resource_type == 'DOC' || modules[module_ref.current].resource_type == 'PDF' || modules[module_ref.current].resource_type == 'PPT') ?
+                                                <Image source={{ uri: courseDetailData.thumbnail_url}}
                                                     resizeMode={'cover'}
                                                     style={[Styles.width328, Styles.height210, Styles.backgroundColorBlack, Styles.borderRadius8, Styles.marginBottom8]} />
                                                 :
@@ -800,6 +792,7 @@ export default function CourseDetails(props) {
                                                         fillWidth={viewSeconds}
                                                         onProgress={(timer) => {
                                                             videoTimerRef.current = timer.currentTime;
+                                                            setIsPaused(false);
                                                         }}
                                                         onEnd={() => {
                                                             _handleVideoProgress(true);
@@ -879,7 +872,7 @@ export default function CourseDetails(props) {
                                                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16, Styles.flexWrap]}>
                                                     {
                                                         COURSE_INFO_SUB_TYPES.map((item, index) => {
-                                                            if (index == 0 && courseDetailData.course_content_type_id == 2) return;
+                                                            if (index == 0 && courseDetailData.course_type_id == 2) return;
                                                             return (
                                                                 <Tab key={index}
                                                                     type={3}
@@ -892,7 +885,7 @@ export default function CourseDetails(props) {
                                                 </View>
 
                                                 {
-                                                    (courseInfoSubTypeIndex == 0 && courseDetailData.course_content_type_id != 2) ? (           // modules tab
+                                                    (courseInfoSubTypeIndex == 0 && courseDetailData.course_type_id != 2) ? (           // modules tab
                                                         <Fragment>
                                                             <View style={[Styles.marginBottom16]}>
                                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>
@@ -928,7 +921,7 @@ export default function CourseDetails(props) {
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
 
                                                                                     {/* TODO:- icons for docs is pending */}
-                                                                                    <Icon name={(item.resource_type == 'DOC') ? 'Doc' : (item.resource_type == 'PPT') ? 'PPT' : (index == moduleIndex && !isPaused) ? 'pause-circle' : 'play-circle'}
+                                                                                    <Icon name={(item.resource_type == 'DOC') ? 'doc' : (item.resource_type == 'PDF') ? 'pdf' : (item.resource_type == 'PPT') ? 'ppt' : (index == moduleIndex && !isPaused) ? 'pause-circle' : 'play-circle'}
                                                                                         size={CONSTANTS.Width24}
                                                                                         color={(item.is_watched == true) ? COLORS.CARIBBEAN_GREEN : (index == moduleIndex && courseDetailData.progress.remaining_modules != 0 ? COLORS.LOGO_YELLOW : COLORS.LOGO_RED)} // define orange in colours 
                                                                                         style={[Styles.marginRight8]} />

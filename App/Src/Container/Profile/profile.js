@@ -67,7 +67,7 @@ export default function Profile(props) {
         // image upload
         try {
             let document = await launchImageLibrary(options);
-            // console.log('document ::=>', document);
+            console.log('document ::=>', document);
             let file = {
                 name: document.assets[0].fileName,
                 uri: document.assets[0].uri,
@@ -76,14 +76,15 @@ export default function Profile(props) {
             if (document.assets[0].fileSize > 5000000) {
                 Toast.show({ type: 'failure', text1: 'Image should not be greater than 5mb.' });
             } else {
-                setFileLoading(true);
-                _fileUpload(file);
+                if(!document.didCancel){
+                    setFileLoading(true);
+                    _fileUpload(file);
+                }
                 // awsservice
                 // _uploadFile()
             }
         } catch (error) {
             console.log('error filePicker || catch ||', error);
-            setFileLoading(true);
         }
 
     }

@@ -22,6 +22,8 @@ export default class VideoPlayer extends Component {
     volume: 1,
     title: '',
     rate: 1,
+    toggle: false
+
   };
 
   constructor(props) {
@@ -61,6 +63,7 @@ export default class VideoPlayer extends Component {
       currentTime: 0,
       error: false,
       duration: 0,
+      toggle: false
     };
 
     /**
@@ -316,7 +319,7 @@ export default class VideoPlayer extends Component {
     if (this.player.tapActionTimeout) {
       clearTimeout(this.player.tapActionTimeout);
       this.player.tapActionTimeout = 0;
-      this.methods.toggleFullscreen();
+      // this.methods.toggleFullscreen();   // disable double toggles fullscreen mode
       const state = this.state;
       if (state.showControls) {
         this.resetControlTimeout();
@@ -517,27 +520,30 @@ export default class VideoPlayer extends Component {
    * isFullscreen state.
    */
   _toggleFullscreen() {
-    
-    this.hideControlAnimation(); 
-    let state = this.state;
-    state.isFullscreen = !state.isFullscreen;
-    if (this.props.toggleResizeModeOnFullscreen) {
-      
-      state.resizeMode = state.isFullscreen === true ? 'contain' : 'contain';
+    console.log('toggle function is working  ::::=>>>>=>>>', this.state.toggle);
+    // this.hideControlAnimation(); 
+    if (!this.state.toggle) {
+      this.state.toggle = true;
+      let state = this.state;
+      state.isFullscreen = !state.isFullscreen;
+      if (this.props.toggleResizeModeOnFullscreen) {
+
+        state.resizeMode = state.isFullscreen === true ? 'contain' : 'contain';
+      }
+      if (state.isFullscreen) {
+        console.log('here we goooo   ::::=>>>>>')
+        typeof this.events.onEnterFullscreen === 'function' &&
+          this.events.onEnterFullscreen();
+      } else {
+        console.log('exit full screen  :::::===>>>>>');
+        typeof this.events.onExitFullscreen === 'function' &&
+          this.events.onExitFullscreen();
+      }
+      this.setState(state);
+      setTimeout(() => { this.state.toggle = false; }, 1000);
     }
 
-    if (state.isFullscreen) {
-      // console.log('here we goooo')
-      typeof this.events.onEnterFullscreen === 'function' &&
-        this.events.onEnterFullscreen();
-        
-    } else {
-      typeof this.events.onExitFullscreen === 'function' &&
-        this.events.onExitFullscreen();
-    }
-
-    this.setState(state);
-    this.player.tapActionTimeout = 0;
+    // this.player.tapActionTimeout = 0;
   }
 
   /**
@@ -1138,7 +1144,7 @@ export default class VideoPlayer extends Component {
               style={styles.seekbar.track}
               onLayout={event => {
                 if (this.player.seekerWidth == 0) {
-                  this.props.onChangeSeekLayout(event.nativeEvent.layout.width);
+                  this.props?.onChangeSeekLayout(event.nativeEvent.layout.width);
                 }
                 return (
                   // !this.props.fullScreen && (this.setSeekerPosition(event.nativeEvent.layout.width)),
@@ -1247,7 +1253,7 @@ export default class VideoPlayer extends Component {
    */
   renderLoader() {
     // console.log('this.state.loading new :;=>', this.state.loading new :;=>);
-    if (this.state.loading == true ||  this.state.isBuffer == true) {
+    if (this.state.loading == true || this.state.isBuffer == true) {
       return (
         <View style={styles.loader.container}>
           <Animated.Image
@@ -1297,11 +1303,11 @@ export default class VideoPlayer extends Component {
     });
 
     if (isBuffering == false) {
-      this.setState({paused: false, loading:  false});
+      this.setState({ paused: false, loading: false });
     } else {
       this.state.loading = true;
       this.loadAnimation();
-      this.setState({paused: true, loading:  true});
+      this.setState({ paused: true, loading: true });
     }
   }
 
@@ -1311,7 +1317,7 @@ export default class VideoPlayer extends Component {
   render() {
     return (
       <TouchableWithoutFeedback
-        disabled= {this.state.loading || this.state.isBuffer}
+        disabled={this.state.loading || this.state.isBuffer}
         onPress={this.events.onScreenTouch}
         style={[styles.player.container, this.styles.containerStyle]}>
         <View style={[styles.player.container, this.styles.containerStyle]}>

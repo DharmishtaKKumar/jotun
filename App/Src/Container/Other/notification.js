@@ -44,9 +44,13 @@ export default function Notification() {
 
     // initial get data
     useEffect(() => {
-        _getNotificationList(null);
+        _getNotificationList();
         _getNotificationFilterData();
     }, []);
+
+    useEffect(() => {
+        _getNotificationList();
+    }, [selectedTab]);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -72,10 +76,10 @@ export default function Notification() {
     // Function - clearing search states
     const _clearSearch = () => {
         setApiLoading(true);
-        _getNotificationList(null);
+        _getNotificationList();
+        setPageNum(1);
         setSearchActive(false);
         setSearchValue('');
-
     }
 
     // function handle notification
@@ -87,10 +91,11 @@ export default function Notification() {
 
     // Function - handle selected tab
     function _handleSelectedTab(id) {
+        setPageNum(1);
         console.log('selected id :;=>', id);
         setSelectedTab(id);
         setApiLoading(true);
-        _getNotificationList(id);
+        _getNotificationList();
     }
 
 
@@ -101,12 +106,12 @@ export default function Notification() {
     }
 
     // API Function- get notification list data
-    const _getNotificationList = async (id) => {
+    const _getNotificationList = async () => {
         let get = false;
         let api = "notification/list";
         let params = {
-            page_num: 1,
-            category_id: id
+            page_num: pageNum,
+            category_id: selectedTab
         };
         try {
             let response = await Service(get, api, params);
@@ -201,12 +206,14 @@ export default function Notification() {
                             onSubmitEditing={_handleSearch}
                             onChangeText={(value) => {
                                 setSearchValue(value);
-                                if (value.length == 0) {
+                                if (value.length > 0 || searchActive) {
+                                    setSearchActive(false);
+                                    _getNotificationList();
+                                } else {
                                     _clearSearch();
                                 }
                             }} />
                     </View>
-
                     <View style={[Styles.height64]} />
                 </View>
 

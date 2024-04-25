@@ -73,15 +73,15 @@ export default function Home() {
     }, [isFocused, refreshCounter]);
 
     // Callback  - check_network_status
-    // useEffect(() => {
-    //     Orientation.lockToPortrait();   // lock App orientation to portrait mode 
-    //     const unsubscribe = NetInfo.addEventListener(state => {
-    //         if (!state.isInternetReachable) {
-    //             navigation.navigate('connectivity-error');
-    //         }
-    //     });
-    //     return unsubscribe;
-    // }, []);
+    useEffect(() => {
+        Orientation.lockToPortrait();   // lock App orientation to portrait mode 
+        const unsubscribe = NetInfo.addEventListener(state => {
+            if (!state.isInternetReachable) {
+                navigation.navigate('connectivity-error');
+            }
+        });
+        return unsubscribe;
+    }, []);
 
 
     // Function - handle open drawer

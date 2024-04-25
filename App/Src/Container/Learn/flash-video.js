@@ -192,7 +192,10 @@ export default function FlashVideo(props) {
                                 onLoadStart={() => {
                                     console.log('this is video loading')
                                 }}
-                                onEnd={() => _updateVideoProgress(true)} />
+                                onEnd={() => _updateVideoProgress(true)}
+                                onChangeSeekLayout={(width) => {
+                                    console.log('seek width ::=>', width);
+                                }} />
                         </View>
                     ) : (
                         <ScrollView showsVerticalScrollIndicator={false}
