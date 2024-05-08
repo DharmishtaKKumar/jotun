@@ -20,9 +20,10 @@ import ConnectivityError from "./connectivity-error";
 import AccountVerification from "./account-verification";
 import WebViews from "./webviews";
 import HtmlParsers from "./html-parser";
+import CompetitionList from "./competition-list";
 
 export {
     DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail, MyPoints,
-    ConnectivityError, AccountVerification, WebViews, HtmlParsers
+    ConnectivityError, AccountVerification, WebViews, HtmlParsers, CompetitionList
 };
 

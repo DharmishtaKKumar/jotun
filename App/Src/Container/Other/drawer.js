@@ -45,7 +45,7 @@ export default function DrawerContent({ navigation }) {
             scrollRef.current.scrollTo({
                 x: 0,
                 y: 0, // Required
-                animated: true    
+                animated: true
             });
             setProfileData(Store.getState().Reducer.USER_DATA);
         }
@@ -189,6 +189,10 @@ export default function DrawerContent({ navigation }) {
                             <DrawerItem label={'News'}
                                 navigationId={'news-listing'}
                                 icon={'jotun-news'} />
+
+                            <DrawerItem label={'Competition'}
+                                navigationId={'competition-list'}
+                                icon={'competitions'} />
 
                             {/* Rewards  */}
                             <DrawerItem label={'Rewards'}

@@ -555,7 +555,7 @@ export default StyleSheet.create({
 	colorDune: {
 		...BASE.colorDune
 	},
-	colorMirage:{
+	colorMirage: {
 		...BASE.colorMirage
 	},
 
@@ -701,11 +701,20 @@ export default StyleSheet.create({
 	backgroundColorCaribbeanGreen: {
 		...BASE.backgroundColorCaribbeanGreen
 	},
-	backgroundColorTransparent:{
+	backgroundColorTransparent: {
 		...BASE.backgroundColorTransparent
 	},
-	backgroundColorNeonBlue:{
+	backgroundColorNeonBlue: {
 		...BASE.backgroundColorNeonBlue
+	},
+	backgroundColorFloralWhite: {
+		...BASE.backgroundColorFloralWhite
+	},
+	backgroundColorDairyGreen: {
+		...BASE.backgroundColorDairyGreen
+	},
+	backgroundColorEggShell: {
+		...BASE.backgroundColorEggShell
 	},
 
 	//margin
@@ -1462,7 +1471,7 @@ export default StyleSheet.create({
 	heightWidth192: {
 		...BASE.heightWidth192
 	},
-	heightWidth204:{
+	heightWidth204: {
 		...BASE.heightWidth204
 	},
 	heightWidth290: {
@@ -1686,6 +1695,9 @@ export default StyleSheet.create({
 	},
 	width173: {
 		...BASE.width173
+	},
+	width177: {
+		...BASE.width177
 	},
 	width180: {
 		...BASE.width180
@@ -1971,6 +1983,9 @@ export default StyleSheet.create({
 	},
 	height100: {
 		...BASE.height100
+	},
+	height104: {
+		...BASE.height104
 	},
 	height107: {
 		...BASE.height107

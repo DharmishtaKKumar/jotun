@@ -17,5 +17,6 @@ import RedemptionHistoryCard from "./redemption-history";
 import NewsCard from "./news";
 import ProductCard from "./product-card";
 import EmptyList from "./empty-list";
+import CompetitionCard from "./ competition";
 
-export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, VideoCard, NotificationCard, CouponCard, RedemptionHistoryCard, NewsCard,ProductCard, EmptyList };
+export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, VideoCard, NotificationCard, CouponCard, RedemptionHistoryCard, NewsCard, ProductCard, EmptyList, CompetitionCard };

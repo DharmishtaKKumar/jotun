@@ -1,5 +1,5 @@
 import React, { Component, createRef } from 'react';
-import Video from 'react-native-video';
+// import Video from 'react-native-video';
 import { TouchableWithoutFeedback, TouchableHighlight, ImageBackground, PanResponder, StyleSheet, Animated, SafeAreaView, Easing, Image, View, Text, Dimensions, TouchableOpacity } from 'react-native';
 import padStart from 'lodash/padStart';
 import { CONSTANTS } from '../../../Theme';
@@ -1322,39 +1322,7 @@ export default class VideoPlayer extends Component {
         style={[styles.player.container, this.styles.containerStyle]}>
         <View style={[styles.player.container, this.styles.containerStyle]}>
 
-          <Video
-            {...this.props}
-            // poster={require("../../../Assets/images/gmail.png")}
-            ref={videoPlayer => (this.player.ref = videoPlayer)}
-            resizeMode={this.state.resizeMode}
-            volume={this.state.volume}
-            paused={this.state.paused}
-            muted={this.state.muted}
-            rate={this.state.rate}
-            onLoadStart={this.events.onLoadStart}
-            onProgress={this.events.onProgress}
-            onError={this.events.onError}
-            onLoad={this.events.onLoad}
-            onEnd={() => {
-              this.resetSeeker(); // this.setSeekerPosition(0)
-              this.events.onEnd();
-            }}
-            onSeek={this.events.onSeek}
-            style={[styles.player.video, this.styles.videoStyle, {
-              width: this.props.fullScreen == true ? CONSTANTS.Height : '100%',
-              height: this.props.fullScreen == true ? CONSTANTS.Width : '100%',
-              position: 'absolute', alignItems: 'center', justifyContent: 'center'
-            }]}
-            source={this.props.source}
-            onBuffer={this.onBuffer}
-            bufferConfig={{
-              minBufferMs: 50000,
-              maxBufferMs: 500000,
-              bufferForPlaybackMs: 25000,
-              bufferForPlaybackAfterRebufferMs: 50000,
-            }}
-
-          />
+         
           {/* {this.renderError()} */}
           {this.renderLoader()}
           {this.renderCenterPlayPause()}

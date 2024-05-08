@@ -474,7 +474,9 @@ export default StyleSheet.create({
 	borderColorBlueViolet: {
 		borderColor: COLOURS.BLUE_VIOLET
 	},
+
 	
+
 
 	// letter spacing
 	letterSpacingNormal: {
@@ -716,9 +718,16 @@ export default StyleSheet.create({
 	backgroundColorNeonBlue: {
 		backgroundColor: COLOURS.NEON_BLUE
 	},
+	backgroundColorFloralWhite: {
+		backgroundColor: COLOURS.FLORAL_WHITE
+	},
+	backgroundColorDairyGreen:{
+		backgroundColor:COLOURS.DAIRY_GREEN
+	},
+	backgroundColorEggShell:{
+		backgroundColor:COLOURS.EGG_SHELL
+	},
 	
-
-
 	//margin 
 	margin2: {
 		margin: CONSTANTS.Width2
@@ -1739,6 +1748,9 @@ export default StyleSheet.create({
 	width173: {
 		width: CONSTANTS.Width173
 	},
+	width177: {
+		width: CONSTANTS.Width177
+	},
 	width193: {
 		width: CONSTANTS.Width193
 	},
@@ -2009,6 +2021,9 @@ export default StyleSheet.create({
 	},
 	height100: {
 		height: CONSTANTS.Width100
+	},
+	height104: {
+		height: CONSTANTS.Width104
 	},
 	height107: {
 		height: CONSTANTS.Width107
