@@ -29,24 +29,31 @@ export default function CompetitionList() {
     const [competitionData, setCompetitionData] = useState([]);
     const [confirmModalVisible, setConfirmModalVisible] = useState(false);
     const [confirmationStatus, setConfirmationStatus] = useState(false);
+    const [enrollId, setEnrollId] = useState(null);
 
     // initial get data
     useEffect(() => {
         _getCompetitionsData();
     }, []);
 
+    // useEffect(() => {
+    //     console.log('enrollId ::=>', enrollId);
+    //     if (enrollId != null) {
+    //         setConfirmModalVisible(true);
+    //     } else {
+    //         setConfirmModalVisible(false);
+    //     }
+    // }, [enrollId]);
 
-    // function handle enroll
-    function _handleEnroll() {
+    // function handle confirmation modal
+    function _handleModal(data) {
+        setEnrollId(data.competition_id);
         setConfirmModalVisible(true);
     }
 
     // function handle confirm
     function _handleConfirm() {
-        setConfirmationStatus(true);
-        setTimeout(() => {
-            setConfirmModalVisible(true);
-        }, 1500);
+        _handleEnroll();
     }
 
     // function handle back
@@ -76,6 +83,30 @@ export default function CompetitionList() {
         }
     }
 
+
+    // API Function- get notification list data
+    const _handleEnroll = async () => {
+        let get = false;
+        let api = "competition/enroll";
+        let params = {
+            competition_id: enrollId
+        };
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                setConfirmationStatus(true);
+                setConfirmModalVisible(true);
+                _getCompetitionsData();
+                setApiLoading(true);
+            } else {
+                console.log('api response error');
+            }
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
@@ -101,38 +132,31 @@ export default function CompetitionList() {
 
                 {/* notification data */}
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop16, Styles.marginTopMinus32]}>
-
                     {
                         (apiLoading) ?
                             // page loader
                             <ActivityIndicators />
                             :
-                            <Fragment>
-                                <View style={[Styles.flexOne]}>
-                                    {
-                                        (competitionData.length != 0) ?
-                                            <FlatList data={competitionData}
-                                                vertical={true}
-                                                showsVerticalScrollIndicator={false}
-                                                keyExtractor={(item, i) => `key-${i}`}
-                                                renderItem={({ item, index }) => {
-                                                    return (
-                                                        <CompetitionCard data={item}
-                                                            onSelect={_handleEnroll} />
-                                                    )
-                                                }} />
-                                            :
-                                            <EmptyList description={`no data found`} />
-                                    }
-                                </View>
-                            </Fragment>
+                            <View style={[Styles.flexOne]}>
+                                <FlatList data={[]}
+                                    vertical={true}
+                                    showsVerticalScrollIndicator={false}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    ListEmptyComponent={() => (<EmptyList description={`No competitions data found`} />)}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <CompetitionCard data={item}
+                                                onSelect={() => { _handleModal(item) }} />
+                                        )
+                                    }} />
+                            </View>
                     }
                 </View>
             </ScrollView>
 
             {/* confirmation modal */}
             {
-                confirmModalVisible == true && (
+                (confirmModalVisible == true) && (
                     <CompetitionConfirmation show={confirmModalVisible}
                         type={(!confirmationStatus ? 1 : 2)}
                         onConfirm={_handleConfirm}

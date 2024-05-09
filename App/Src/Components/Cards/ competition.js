@@ -2,12 +2,13 @@
  * File : competition.js
  * Description: competition card
  * Author URI : https://evoqins.com
- * Integrations: NA
+ * Integrations: react-native-linear-gradient
  * Version:1.1
 */
 
-import React, { Fragment, useState, useEffect, memo, Component } from 'react';
+import React, { Fragment, useState, useEffect, memo } from 'react';
 import { View, Text, Image, FlatList } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
@@ -18,12 +19,12 @@ export default memo(CompetitionCard);
 function CompetitionCard(props) {
 
     // useState variable 
-    const [data, setData] = useState([props.data]);
+    const [data, setData] = useState(props.data);
 
     useEffect(() => {
         setData(props.data);
-    }, []);
-     
+    }, [props.data]);
+
     // inline Component
     function Title(props) {
         return (
@@ -59,7 +60,7 @@ function CompetitionCard(props) {
     return (
         <Fragment>
             {
-                (!props.data.is_enrolled) ?
+                (data.is_enrolled) ?
                     <View style={[Styles.padding16, Styles.marginHorizontal16, Styles.borderRadius16, Styles.backgroundColorFloralWhite, Styles.marginBottom16]}>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                             <Chip type={5}
@@ -70,31 +71,31 @@ function CompetitionCard(props) {
                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
                                 Competition ends in {''}
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize12, Styles.lineHeight18]}>
-                                    7 days
+                                    {data.enrolled_data.remaining_days}
                                 </Text>
                             </Text>
                         </View>
 
                         {/* title */}
                         <Text style={[Styles.playfairDisplayBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.marginTop8]}>
-                            Color splash challenge
+                            {data.title}
                         </Text>
 
                         {/* description */}
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.marginTop4, Styles.marginBottom4]}>
-                            Discover the colors of creativity test your wall paint knowledge
+                            {data.description}
                         </Text>
 
                         {/* target */}
                         <Title type={1}
                             title={'Target Product'}
-                            value={'Juta shield'} />
+                            value={data.product_name} />
 
                         {/* reward points */}
                         <Title type={2}
                             title={'Reward point'}
-                            value={'500'}
-                            unit={'points'} />
+                            value={data.point}
+                            unit={(data.point > 1) ? 'points' : 'point'} />
 
                         <View style={[Styles.fullWidth, Styles.height2, Styles.backgroundColorEggShell, Styles.marginTop16]} />
 
@@ -104,24 +105,26 @@ function CompetitionCard(props) {
                         </Text>
 
                         <View style={[Styles.fullWidth, Styles.height8, Styles.borderRadius8, Styles.marginTop16, { backgroundColor: '#EFE5CF' }]}>
-                            <View style={[Styles.backgroundColorLogoYellow, Styles.height8, Styles.borderRadius8, { width: '30%' }]}>
+                            <LinearGradient colors={[COLORS.CUSTARD,COLORS.DARK_ORANGE]} 
+                            start={{ x: 0, y: 1.5 }} end={{ x: 0, y: 0}}
+                            style={[Styles.backgroundColorLogoYellow, Styles.height8, Styles.borderRadius8, { width: `${data.enrolled_data.current_unit / data.enrolled_data.max_unit * 100}%` }]}>
                                 <Image source={require('../../../Assets/images/knob.png')}
                                     resizeMode="contain"
                                     style={[Styles.heightWidth24, Styles.position, { left: '95%', bottom: -7 }]} />
-                            </View>
+                            </LinearGradient>
                         </View>
 
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop4]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8]}>
                             <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                                 0{' '}
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize8, Styles.lineHeight14, Styles.colorDavyGrey]}>
-                                    Units
+                                    Unit
                                 </Text>
                             </Text>
                             <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                100{' '}
+                                {data.enrolled_data.max_unit}{' '}
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize8, Styles.lineHeight14, Styles.colorDavyGrey]}>
-                                    Units
+                                    {data.enrolled_data.max_unit > 1 ? 'Units' : 'Unit'}
                                 </Text>
                             </Text>
                         </View>
@@ -131,14 +134,14 @@ function CompetitionCard(props) {
                             {/* sales completed */}
                             <Title type={1}
                                 title={'Sales completed'}
-                                value={'25'}
-                                unit={'units'} />
+                                value={data.enrolled_data.sales_completed}
+                                unit={(data.enrolled_data.sales_completed > 1) ? 'units' : 'unit'} />
 
                             {/* pending sales */}
                             <Title type={1}
                                 title={'Pending sales'}
-                                value={'75'}
-                                unit={'units'} />
+                                value={data.enrolled_data.pending_sale}
+                                unit={(data.enrolled_data.pending_sale > 1) ? 'units' : 'unit'} />
                         </View>
 
                     </View>
@@ -166,7 +169,7 @@ function CompetitionCard(props) {
                             <Title type={1}
                                 title={'Sale target'}
                                 value={data.target}
-                                unit={'units'} />
+                                unit={(data.target > 1) ? 'units' : 'unit'} />
 
                             {/* competition date */}
                             <View style={[Styles.row]}>
@@ -188,7 +191,7 @@ function CompetitionCard(props) {
                             <Title type={2}
                                 title={'Reward point'}
                                 value={data.point}
-                                unit={'points'} />
+                                unit={(data.point > 1) ? 'points' : 'point'} />
 
                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
                                 <Icon name={'rule'}
@@ -198,7 +201,7 @@ function CompetitionCard(props) {
                                     Rules
                                 </Text>
                             </View>
-                            <FlatList data={props.data.rules}
+                            <FlatList data={data.rules}
                                 vertical={true}
                                 showsVerticalScrollIndicator={false}
                                 keyExtractor={(item, i) => `key-${i}`}
@@ -217,6 +220,7 @@ function CompetitionCard(props) {
                                     )
                                 }} />
 
+                            {/* enroll button */}
                             <PrimaryButton type={2}
                                 label={'Enroll now'}
                                 loading={false}

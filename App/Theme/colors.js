@@ -79,7 +79,9 @@ var COLOUR = {
 	'BLUR': 'rgba(0,0,0,0.5)',
 	'TRANSPARENT': 'rgba(255, 255, 255,0.7)',
 	'DAIRY_GREEN':'#F4E5C6',
-	'EGG_SHELL':'#F0E8D8'
+	'EGG_SHELL':'#F0E8D8',
+	'DARK_ORANGE':'#FF8B00',
+	'CUSTARD':'#FFFF'
 }
 
 module.exports = COLOUR

@@ -6,12 +6,14 @@
  *   Version : v1.1
  */
 
+import React, { memo } from 'react';
 import { View, Text, Modal, TouchableOpacity, Image } from 'react-native';
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
 
-export default function CompetitionConfirmation(props) {
+export default memo(CompetitionConfirmation);
+function CompetitionConfirmation(props) {
 
     // Function - handling close modal
     const _handleConfirm = () => {
