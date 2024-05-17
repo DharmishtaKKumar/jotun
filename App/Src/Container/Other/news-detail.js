@@ -17,79 +17,8 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
+import { HtmlParsers } from "../Other";
 
-const source = {
-    html: `
-        <html>
-            <body>
-                <h5 style="color: ${COLORS.LOGO_RED}; margin: 10px 0px;">
-                    General news
-                </h5>
-                <p style="margin: 0px">
-                    In a vibrant stride towards industry leadership, Jotun, a renowned player in the paint industry, has emerged as a trailblazer, setting new standards with its innovative products and unwavering commitment to sustainability. Jotun's latest offerings showcase a spectrum of colors that not only inspire creativity but also redefine the painting experience for consumers. From cutting-edge formulations to trendsetting hues, Jotun's commitment to quality and aesthetics positions it at the forefront of the competitive paint market.
-                    What truly distinguishes Jotun is its commitment to sustainability, as proven by a line of environmentally friendly products. Jotun not only contributes to a greener globe by incorporating sustainable practices into its manufacturing processes and product compositions, but it also resonates with environmentally aware consumers. While Jotun's vivid success story continues to lead the paint industry, the company's innovative approach and commitment to sustainability serve as a beacon for the entire sector, ushering in a new era of responsible and aesthetically beautiful home design.
-                </p>
-                
-                <a href="https://evoqins.com" style="margin: 10px 0px">A link!</a>
-            </body>
-        </html>
-    `
-};
-
-const systemFonts = ['NotoSans-Regular', 'NotoSans-Bold', 'NotoSans-SemiBold', 'NotoSans-Bold', 'PlayfairDisplay-Bold', 'PlayfairDisplay-SemiBold', 'PlayfairDisplay-Medium', 'PlayfairDisplay-Regular', ...defaultSystemFonts];
-
-const tagsStyles = {
-    body: {
-        whiteSpace: 'normal',
-    },
-    h1: {
-        fontFamily: 'PlayfairDisplay-Bold',
-        fontSize: CONSTANTS.Width20,
-        fontWeight: 'normal',
-    },
-    h2: {
-        fontFamily: 'PlayfairDisplay-Bold',
-        fontSize: CONSTANTS.Width18,
-        fontWeight: 'normal',
-    },
-    h3: {
-        fontFamily: 'PlayfairDisplay-SemiBold',
-        fontSize: CONSTANTS.Width16,
-        fontWeight: 'normal',
-    },
-    h4: {
-        fontFamily: 'PlayfairDisplay-SemiBold',
-        fontSize: CONSTANTS.Width14,
-        fontWeight: 'normal',
-    },
-    h5: {
-        fontFamily: 'PlayfairDisplay-SemiBold',
-        fontSize: CONSTANTS.Width12,
-        lineHeight: CONSTANTS.Width16,
-        fontWeight: 'normal',
-    },
-    p: {
-        fontFamily: 'NotoSans-Regular',
-        fontSize: CONSTANTS.Width14,
-        lineHeight: CONSTANTS.Width22,
-        color: COLORS.DARK_JUNGLE_GREEN,
-    },
-    a: {
-        fontFamily: 'NotoSans-Regular',
-        fontSize: CONSTANTS.Width14,
-        lineHeight: CONSTANTS.Width22,
-        color: COLORS.DARK_JUNGLE_GREEN,
-        textDecorationLine: 'none'
-    }
-};
-
-const renderersProps = {
-    a: {
-        onPress(event, url, htmlAttribs, target) {
-            console.log('url |', url);
-        }
-    }
-}
 
 export default function NewsDetail(props) {
 
@@ -156,7 +85,7 @@ export default function NewsDetail(props) {
 
                 <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
                     <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite]}>
-                        Vibrant Success: Jotun leads the paint industry with innovative products and sustainable solutions
+                        {newsData.title}
                     </Text>
 
                     <View style={[Styles.height56]} />
@@ -171,18 +100,13 @@ export default function NewsDetail(props) {
                             :
                             <Fragment>
                                 {/* news image */}
-                                <Image source={require('../../../Assets/images/news-image1.png')}
+                                <Image source={{ uri: newsData.thumbnail_url }}
                                     resizeMode={'contain'}
                                     style={[Styles.fullWidth, Styles.height220, Styles.borderRadius8]} />
 
-                                <RenderHtml contentWidth={CONSTANTS.Width}
-                                    defaultTextProps={{
-                                        extBreakStrategy: 'simple'
-                                    }}
-                                    renderersProps={renderersProps}
-                                    systemFonts={systemFonts}
-                                    source={source}
-                                    tagsStyles={tagsStyles} />
+                                <HtmlParsers
+                                    type={2}
+                                    data={newsData.description} />
 
                                 <View style={[Styles.marginVertical16]}>
                                     <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack]}>
@@ -201,7 +125,7 @@ export default function NewsDetail(props) {
                                     renderItem={({ item, index }) => {
                                         return (
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={() => _handleRelatedNews(item.news_category)}
+                                                onPress={() => _handleRelatedNews(item.news_id)}
                                                 style={[Styles.width192, Styles.marginBottom16, index != newsData.related_news.length - 1 && Styles.marginRight16]}>
                                                 <Image source={{ uri: item.thumbnail_url }}
                                                     resizeMode={'cover'}

@@ -76,7 +76,7 @@ var Service = async function (isGet, api, params, auth_token = null) {
 
                 }).catch(function (error) {
                     // console.log('API_URL, params ::=>',API_URL, params,auth_token);
-                    // console.log('auth_token >>', error);
+                    console.log('auth_token >>', error);
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {
@@ -91,14 +91,15 @@ var Service = async function (isGet, api, params, auth_token = null) {
                         return {
                             'status': 'error',
                             'message': 'We are facing issues with our third-party service providers. Please try again later.',
-                            'data': null
+                            // 'data': null
+                            'data': {'status_code' : 504},
                         };
                     } else if (error.response.status === 500) {
                         // internal server error
                         return {
                             'status': 'error',
                             'message': 'We are facing issues with our third-party service providers. Please try again later.',
-                            'data': null
+                            'data': error.response
                         }
                     } else {
                         // request not found
@@ -106,7 +107,7 @@ var Service = async function (isGet, api, params, auth_token = null) {
                         return {
                             'status': 'error',
                             'message': 'Unable to connect with server now',
-                            'data': null
+                            'data':  error.response
                         }
                     }
                 });
@@ -114,6 +115,7 @@ var Service = async function (isGet, api, params, auth_token = null) {
     } catch (err) {
         console.log('Error in api outer catch ', err)
         return {
+            'data': {'status_code' : 504},
             status: false,
             message: 'Unable to connect with server now. Please check your internet connection.'
         }

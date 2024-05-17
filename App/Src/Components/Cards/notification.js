@@ -26,6 +26,7 @@ export default function NotificationCard(props) {
 
     // function handle selection 
     function _handleSelect(data) {
+        console.log('news data :::=>', data);
         props.onSelect(data);
         //notification card navigation
     }
@@ -55,8 +56,8 @@ export default function NotificationCard(props) {
                     </Text>
                     {
                         (data.image) &&
-                        <Image source={data.image}
-                            resizeMode={'contain'}
+                        <Image source={{ uri: data.image }}
+                            resizeMode={'cover'}
                             style={[Styles.heightWidth36]} />
                     }
                 </View>
@@ -64,9 +65,9 @@ export default function NotificationCard(props) {
 
             {/* last data */}
             {
-                (props.lastItem) &&
+                (!props.lastItem) &&
                 // card bottom border
-                <View style={[Styles.fullWidth, Styles.height2, Styles.backgroundColorLinkWater, Styles.marginTop4]} />
+                <View style={[Styles.fullWidth, Styles.height1, Styles.backgroundColorLinkWater, Styles.marginTop4]} />
             }
         </Fragment>
 

@@ -83,9 +83,9 @@ export default function Notification() {
     }
 
     // function handle notification
-    function _handleNotification() {
-        console.log('notification detail ');
-        navigation.navigate('notificationDetail');
+    function _handleNotification(data) {
+        console.log('notification detail    ::=> ',data);
+        navigation.navigate('notificationDetail', { data: data });
 
     }
 
@@ -265,7 +265,7 @@ export default function Notification() {
                                                             renderItem={({ item, index }) => {
                                                                 return (
                                                                     <NotificationCard data={item}
-                                                                        lastItem={index == notificationData - 1}
+                                                                        lastItem={index == notificationData.length - 1}
                                                                         onSelect={_handleNotification} />
                                                                 )
                                                             }} />

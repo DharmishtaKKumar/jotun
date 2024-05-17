@@ -6,7 +6,7 @@
  * Version: 1.1
  */
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { View, ScrollView } from "react-native";
 import RenderHtml from 'react-native-render-html';
 
@@ -20,30 +20,20 @@ export default function HtmlParsers(props) {
     // useRef variable
     const scrollRef = useRef();
 
-    console.log('props data ::=>', props.data);
+    useEffect(() => {
+
+    }, [props.type])
 
 
     const source = {
         html: `
             <html>
                 <body>
-                   ${props.data.content}
+                   ${(props.type == 1) ? props.data.content : props.data}
                 </body>
-            </html>
-        `
+            </html>`
     };
 
-
-    //     <h5 style="color: ${COLORS.LOGO_RED}; margin: 10px 0px;">
-    //     ${props.data.name}
-    // </h5>
-    // <div>
-    // <img src= ${props.data.product_image} alt="product image" width: 100% height="100">
-    // <div>
-    // <p style="margin: 0px">
-    //     ${props.data.description}  
-    // </p>
-    
 
     const systemFonts = ['NotoSans-Regular', 'NotoSans-Bold', 'NotoSans-SemiBold', 'NotoSans-Bold', 'PlayfairDisplay-Bold', 'PlayfairDisplay-SemiBold', 'PlayfairDisplay-Medium', 'PlayfairDisplay-Regular'];
 
@@ -87,25 +77,25 @@ export default function HtmlParsers(props) {
             fontFamily: 'NotoSans-Regular',
             fontSize: CONSTANTS.Width14,
             lineHeight: CONSTANTS.Width22,
-            
+
         },
-        span:{
+        span: {
             fontFamily: 'NotoSans-Regular',
             fontSize: CONSTANTS.Width14,
             lineHeight: CONSTANTS.Width22,
             color: COLORS.DARK_JUNGLE_GREEN,
         },
-        strong:{
+        strong: {
             fontFamily: 'PlayfairDisplay-Bold',
             fontSize: CONSTANTS.Width14,
             fontWeight: 'normal',
         },
-        em:{
+        em: {
             fontFamily: 'NotoSans-Regular',
             fontSize: CONSTANTS.Width14,
             lineHeight: CONSTANTS.Width22,
             color: COLORS.DARK_JUNGLE_GREEN,
-           
+
         }
     };
 

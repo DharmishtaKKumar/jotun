@@ -185,7 +185,6 @@ export default function CourseDetails(props) {
 
     // Function - handling video
     const _handleVideo = (index) => {
-        _enrollCourse();
         setModuleIndex(index);
         module_ref.current = index;
         // videoPlayerRef.current.seekTo(0);
@@ -616,9 +615,8 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-
             if (response.status_code == 200) {
-
+                _getCourseDetail(props.route.params.id);
             };
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -765,11 +763,13 @@ export default function CourseDetails(props) {
 
                                         (courseDetailData.course_type_id == 2) ?
                                             <View style={[Styles.marginBottom16]}>
-                                                <HtmlParsers data={courseDetailData.modules} />
+                                                <HtmlParsers
+                                                    type={1}
+                                                    data={courseDetailData.modules} />
                                             </View>
                                             :
                                             (modules[module_ref.current].resource_type == 'DOC' || modules[module_ref.current].resource_type == 'PDF' || modules[module_ref.current].resource_type == 'PPT') ?
-                                                <Image source={{ uri: courseDetailData.thumbnail_url}}
+                                                <Image source={{ uri: courseDetailData.thumbnail_url }}
                                                     resizeMode={'cover'}
                                                     style={[Styles.width328, Styles.height210, Styles.backgroundColorBlack, Styles.borderRadius8, Styles.marginBottom8]} />
                                                 :
@@ -796,7 +796,6 @@ export default function CourseDetails(props) {
                                                         }}
                                                         onEnd={() => {
                                                             _handleVideoProgress(true);
-                                                            console.log('video is end :::=====>')
                                                         }}
                                                         onFullScreen={(status) => {
                                                             setFullScreenEnabled(status);

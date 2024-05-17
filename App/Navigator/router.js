@@ -649,7 +649,10 @@ export default function App() {
                 dispatch({ type: 'VERIFICATION', token: user_token }); // user account not verify by admin
             }
         } else {
+            dispatch({ type: 'LOGIN', token: null });
+            // handle - if 404 need to clear local storage 
             console.log('this is api error', profile_data);
+
         }
     }
 
