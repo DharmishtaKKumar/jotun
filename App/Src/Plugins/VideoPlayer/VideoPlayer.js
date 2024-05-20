@@ -50,6 +50,7 @@ export default class VideoPlayer extends Component {
       volumeTrackWidth: 0,
       volumeFillWidth: 0,
       seekerFillWidth: this.props.fillWidth,
+      lastVideo: this.props.lastVideo,
       showControls: this.props.showOnStart,
       volumePosition: 0,
       seekerPosition: 0,
@@ -1298,16 +1299,22 @@ export default class VideoPlayer extends Component {
   * handle on buffer
   */
   onBuffer = ({ isBuffering }) => {
+    console.log('this.state.lastVideo lastVideo ::=>', this.state.lastVideo.current);
+    console.log('isBuffering testing ::=>', isBuffering);
     this.setState({
       isBuffer: isBuffering
     });
-
-    if (isBuffering == false) {
-      this.setState({ paused: false, loading: false });
-    } else {
-      this.state.loading = true;
-      this.loadAnimation();
-      this.setState({ paused: true, loading: true });
+    if (this.state.lastVideo.current == false) {
+      console.log('buffering working');
+      if (isBuffering == false) {
+        this.setState({ paused: false, loading: false });
+        this.props.onBuffer(isBuffering);
+      } else {
+        // this.state.loading = true;
+        this.loadAnimation();
+        this.setState({ paused: true, loading: true });
+        this.props.onBuffer(isBuffering);
+      }
     }
   }
 

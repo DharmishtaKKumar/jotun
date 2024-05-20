@@ -67,14 +67,15 @@ export default function CourseDetails(props) {
     const scrollRef = useRef();
     const notesRef = useRef();
     const videoTimerRef = useRef(0);
+    const enrollIdRef = useRef(null);
+    const lastVideoRef = useRef(false);
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
-    const [removeNoteLoading, setRemoveNoteLoading] = useState(false);
     const [isFavourite, setIsFavourite] = useState(false);
     const [fullScreenEnabled, setFullScreenEnabled] = useState(false);
-    const [isPaused, setIsPaused] = useState(true);
+    const [isPaused, setIsPaused] = useState(false);
     const [activeSection, setActiveSection] = useState([]);
     const [showCourseInfo, setShowCourseInfo] = useState([]);
     const [courseDetailData, setCourseDetailData] = useState({});
@@ -89,6 +90,7 @@ export default function CourseDetails(props) {
     const [viewSeconds, setViewSeconds] = useState(0);
     const [quizData, setQuizData] = useState([]);
     const [favoriteLoading, setFavoriteLoading] = useState(false);
+    const [lastVideo, setLastVideo] = useState(false);
 
 
     // notes section useState variables
@@ -330,7 +332,6 @@ export default function CourseDetails(props) {
 
     // Function - to seek to the progress
     const _handleSeek = (progress) => {
-        console.log('progress ::=>', progress);
         if (progress != undefined && modules[module_ref.current]?.resource_type != 'DOC' && modules[module_ref.current]?.resource_type != undefined) {
             videoPlayerRef.current.seekTo(progress);
         }
@@ -342,7 +343,7 @@ export default function CourseDetails(props) {
         let get = false;
         let api = "training/course/download-resource";
         let params = {
-            enrolled_id: courseDetailData.enrolled_id,
+            enrolled_id: enrollIdRef.current,
             resource_id: resource_id,
             is_general: type == 1 ? false : true,
         };
@@ -387,7 +388,7 @@ export default function CourseDetails(props) {
                 setCourseDetailData(data);
                 setNoteData(data.notes);
                 setQuizData(data.quiz);
-
+                enrollIdRef.current = data.enrolled_id;
                 if (data.course_type_id == 2) {
                     setCourseInfoSubTypeIndex(1);
                 }
@@ -443,6 +444,7 @@ export default function CourseDetails(props) {
         setViewSeconds(0); // make next video timer 0
         // let modules_list = response.data.modules.filter((item) => item.resource_type == 'VIDEO');
         if (modules_list.length - 1 != module_ref.current) {
+            lastVideoRef.current = false;
             let next_index = module_ref.current;
             next_index = next_index + 1;
 
@@ -463,6 +465,7 @@ export default function CourseDetails(props) {
                 setTimeout(() => {
                     _handleSeek(0);
                     setIsPaused(false);
+                    console.log('this is  setIsPaused  2');
                 }, 10);
             } else {
                 setFullScreenEnabled(false);
@@ -471,12 +474,12 @@ export default function CourseDetails(props) {
             // for pause last video
             module_ref.current = 0;
             if (modules_list[0].resource_type == 'VIDEO') {
-                setIsPaused(true);
+                lastVideoRef.current = true;
                 _handleSeek(0);
+                setIsPaused(true);
+                setLastVideo(true);
             } else {
             }
-
-
         }
 
         setModules(modules_list);
@@ -491,17 +494,14 @@ export default function CourseDetails(props) {
         let api = "training/course/update-progress";
         let params = {
             course_id: courseDetailData.course_id,
-            enrolled_id: courseDetailData.enrolled_id,
+            enrolled_id: enrollIdRef.current,
             video_id: modules[module_ref.current].resource_id,
             progress: Math.round(videoTimerRef.current),
             is_completed: status
         };
-
         try {
             let response = await Service(get, api, params);
-
             console.log(' response  training/course/update-progress ::=> ', JSON.stringify(response));
-
             if (response.status_code == 200) {
                 if (status == true) {
                     _getNextItem(response.data);
@@ -539,7 +539,7 @@ export default function CourseDetails(props) {
         let get = false;
         let api = "training/course/save-notes";
         let params = {
-            enrolled_id: courseDetailData.enrolled_id,
+            enrolled_id: enrollIdRef.current,
             note: notesValue
         }
 
@@ -565,10 +565,9 @@ export default function CourseDetails(props) {
         let get = false;
         let api = "training/course/remove-notes";
         let params = {
-            enrolled_id: courseDetailData.enrolled_id,
+            enrolled_id: enrollIdRef.current,
             note_id: id
         }
-
         try {
             let response = await Service(get, api, params);
             // console.log(api, 'response |', params, response);
@@ -590,7 +589,7 @@ export default function CourseDetails(props) {
         let get = false;
         let api = "training/course/view-resource";
         let params = {
-            enrollment_id: courseDetailData.enrolled_id,
+            enrollment_id: enrollIdRef.current,
             resource_id: resource_id
         };
 
@@ -616,7 +615,7 @@ export default function CourseDetails(props) {
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
-                _getCourseDetail(props.route.params.id);
+                enrollIdRef.current = response.data.enroll_id;
             };
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -757,8 +756,6 @@ export default function CourseDetails(props) {
                                 {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
 
                                 <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
-
-
                                     {
 
                                         (courseDetailData.course_type_id == 2) ?
@@ -785,25 +782,42 @@ export default function CourseDetails(props) {
                                                     <CustomVideoPlayer video={modules[module_ref.current].resource_url}
                                                         poster={modules[module_ref.current].thumbnail_url}
                                                         videoPlayerRef={videoPlayerRef}
+                                                        lastVideo={lastVideoRef}
                                                         isPaused={isPaused}
                                                         fullScreenEnabled={fullScreenEnabled}
                                                         onPause={() => { _handleVideoProgress(false) }}
-                                                        onPlay={() => { setIsPaused(false); }}
+                                                        onPlay={() => {
+                                                            setIsPaused(false);
+                                                        }}
                                                         fillWidth={viewSeconds}
                                                         onProgress={(timer) => {
                                                             videoTimerRef.current = timer.currentTime;
                                                             setIsPaused(false);
+                                                            console.log('this is progress')
+                                                            lastVideoRef.current = false;
+                                                            if (enrollIdRef.current == null) {
+                                                                _enrollCourse();
+                                                            }
                                                         }}
                                                         onEnd={() => {
                                                             _handleVideoProgress(true);
                                                         }}
+                                                        onBuffer={(e) => {
+                                                            // console.log('lastVideo && e ::=>', lastVideoRef.current, e);
+                                                            // if (lastVideoRef.current && e == false) {
+                                                            //     setIsPaused(true);
+                                                            // }
+                                                            // console.log('Buffer event parent :: ', e, videoPlayerRef.current.state);
+                                                        }}
+
                                                         onFullScreen={(status) => {
                                                             setFullScreenEnabled(status);
+                                                            console.log('this is  setIsPaused  4');
                                                             setIsPaused(false);
                                                         }} />
+
                                                 </Fragment>
                                     }
-
 
                                     {/* quiz card */}
                                     {
@@ -906,6 +920,7 @@ export default function CourseDetails(props) {
                                                                             label={'Resume course'}
                                                                             loading={false}
                                                                             onPress={() => {
+                                                                                console.log('this is  setIsPaused  5');
                                                                                 setIsPaused(false);
                                                                                 _scrollToVideoPlayer();
                                                                             }} />

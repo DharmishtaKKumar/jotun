@@ -62,6 +62,7 @@ function CustomVideoPlayer(props) {
                             fullscreenAutorotate={true}
                             fullscreenOrientation="landscape"
                             fullScreen={fullScreenEnabled}
+                            lastVideo={props.lastVideo}
                             posterResizeMode={"cover"}
                             resizeMode={"contain"}
                             showSeekBar={seekBarShow}
@@ -72,11 +73,7 @@ function CustomVideoPlayer(props) {
                             style={{ ...StyleSheet.absoluteFill, }}
                             videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
                             onLoad={(duration) => {
-                                console.log('seek duration ::=>', duration.duration);
                                 setDuration(duration.duration);
-                            }}
-                            onBuffer={() => {
-                                console.log('on buffer call back function')
                             }}
                             onEnd={() => props.onEnd()}
                             onPause={() => props.onPause()}
@@ -85,10 +82,13 @@ function CustomVideoPlayer(props) {
                             onEnterFullscreen={() => {
                                 props.onFullScreen(true);
                             }}
+                            onBuffer={(e) => {
+                                console.log('Buffer event child :: ', e);
+                                props.onBuffer(e);
+                            }}
                             toggleResizeModeOnFullscreen={false} // toggle resize mode on fullscreen
                             onExitFullscreen={() => props.onFullScreen(false)}
                             onChangeSeekLayout={(width) => {
-                                console.log('seek width ::=>', width);
                                 setSeekLayoutWidth(width);
                             }} />
                     ) : (
