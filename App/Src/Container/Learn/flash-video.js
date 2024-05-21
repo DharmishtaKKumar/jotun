@@ -173,7 +173,9 @@ export default function FlashVideo(props) {
                     (isVideoCompleted == false) ? (
                         <View style={[Styles.flexOne]}>
                             {/* time add in video url to update the video cache */}
-                            <VideoPlayer source={{ uri: convertToProxyURL(videoData.video_url) }}
+                            <VideoPlayer
+                                type={2}
+                                source={{ uri: convertToProxyURL(videoData.video_url) }}
                                 ref={videoPlayerRef}
                                 disableBack={true}
                                 disableVolume={true}
@@ -190,8 +192,9 @@ export default function FlashVideo(props) {
                                 onProgress={(progress) => videoProgressRef.current = progress.currentTime}
                                 onPause={() => _updateVideoProgress(false)}
                                 onLoadStart={() => {
-                                    console.log('this is video loading')
+                                    console.log('this is video loading');
                                 }}
+                                lastVideo={false}
                                 onEnd={() => _updateVideoProgress(true)}
                                 onChangeSeekLayout={(width) => {
                                     console.log('seek width ::=>', width);

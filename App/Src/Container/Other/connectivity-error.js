@@ -6,7 +6,7 @@
 */
 
 import React, { useState, useEffect, useContext } from "react";
-import { View, Text, TouchableOpacity, ActivityIndicator, Image, BackHandler } from "react-native";
+import { View, Text, Image, BackHandler } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -15,7 +15,6 @@ import Orientation from 'react-native-orientation-locker';
 // manual import
 import { AuthContext } from "../../../Navigator/router";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/StatusBar";
 
 export default function ConnectivityError(props) {

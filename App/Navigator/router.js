@@ -620,10 +620,11 @@ export default function App() {
             }
         };
         bootstrapAsync();
-        _codePush();
+      
 
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
             _initializeOneSignal();
+            _codePush();
         }
     }, []);
 

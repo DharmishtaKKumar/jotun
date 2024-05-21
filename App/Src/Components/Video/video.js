@@ -52,6 +52,7 @@ function CustomVideoPlayer(props) {
                     (isAndroid.current) ? (
                         // time add in video url to update the video cache
                         <VideoPlayer
+                            type={props.type}
                             source={{ uri: convertToProxyURL(props.video) }}
                             // source={{ uri: convertToProxyURL('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4') }}
                             poster={props.poster}
@@ -83,7 +84,6 @@ function CustomVideoPlayer(props) {
                                 props.onFullScreen(true);
                             }}
                             onBuffer={(e) => {
-                                console.log('Buffer event child :: ', e);
                                 props.onBuffer(e);
                             }}
                             toggleResizeModeOnFullscreen={false} // toggle resize mode on fullscreen
@@ -93,6 +93,7 @@ function CustomVideoPlayer(props) {
                             }} />
                     ) : (
                         <VideoPlayerIos video={{ uri: convertToProxyURL(props.video) }}
+                            thumbnail={props.poster}
                             videoWidth={CONSTANTS.Width}
                             videoHeight={CONSTANTS.Height}
                             disableFullscreen={false}

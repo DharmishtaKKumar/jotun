@@ -10,6 +10,7 @@ import React, { useEffect, useState } from "react";
 import { View, Text, ImageBackground, Image, Linking, TouchableOpacity, ScrollView } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import SplashScreen from 'react-native-splash-screen';
+import { useIsFocused,useNavigation } from '@react-navigation/native';
 
 
 // manual import
@@ -22,8 +23,13 @@ export default function AccountVerification(props) {
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
-    // useState variables
+    // navigation variable
+    const navigation = useNavigation();
 
+    // useIsFocused variable
+    const isFocused = useIsFocused();
+
+    // useState variables
     const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
     const [image, setImage] = useState('');
     const [title, setTitle] = useState('');
@@ -34,12 +40,8 @@ export default function AccountVerification(props) {
     useEffect(() => {
         SplashScreen.hide();
         let user_data = Store.getState().Reducer.USER_DATA;
-        console.log('profileData ::=>', profileData);
-        console.log('user data ::=>', user_data.approval_status);
         setUserStatus(user_data.approval_status);
-
-
-    }, [])
+    }, []);
 
     // initial set data
     useEffect(() => {
@@ -63,6 +65,10 @@ export default function AccountVerification(props) {
         Linking.openURL('mailto:jotunconnects@gmail.com');
     }
 
+    // initial get course data
+    useEffect(() => {
+        console.log('isFocused status ::=>', isFocused);
+    }, [isFocused]);
 
     return (
         <SafeAreaView style={[Styles.flexOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>

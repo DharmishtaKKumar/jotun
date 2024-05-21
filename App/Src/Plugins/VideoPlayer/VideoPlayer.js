@@ -51,6 +51,7 @@ export default class VideoPlayer extends Component {
       volumeFillWidth: 0,
       seekerFillWidth: this.props.fillWidth,
       lastVideo: this.props.lastVideo,
+      type: this.props.type,
       showControls: this.props.showOnStart,
       volumePosition: 0,
       seekerPosition: 0,
@@ -1129,7 +1130,7 @@ export default class VideoPlayer extends Component {
    * Render the seekbar and attach its handlers
    */
   renderSeekbar() {
-    if (!this.state.isBuffer) {
+    if (!this.state.isBuffer && this.state.type == 1) {
       return (
         <View style={styles.seekbar.preContainer}>
           {this.renderPlayPause()}
@@ -1299,8 +1300,6 @@ export default class VideoPlayer extends Component {
   * handle on buffer
   */
   onBuffer = ({ isBuffering }) => {
-    console.log('this.state.lastVideo lastVideo ::=>', this.state.lastVideo.current);
-    console.log('isBuffering testing ::=>', isBuffering);
     this.setState({
       isBuffer: isBuffering
     });
@@ -1361,8 +1360,6 @@ export default class VideoPlayer extends Component {
               bufferForPlaybackAfterRebufferMs: 50000,
             }}
           />
-
-
           {/* {this.renderError()} */}
           {this.renderLoader()}
           {this.renderCenterPlayPause()}

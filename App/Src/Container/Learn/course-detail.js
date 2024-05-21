@@ -97,11 +97,9 @@ export default function CourseDetails(props) {
     const [notesValue, setNotesValue] = useState('');
     const [noteError, setNoteError] = useState('');
 
-
-
     // initial get course data
     useEffect(() => {
-        if (!isFocused) {
+        if (!isFocused && modules[module_ref.current].resource_type == 'VIDEO') {
             _handleVideoProgress(false);
         } else {
             _getCourseDetail(props.route.params.id);
@@ -199,7 +197,7 @@ export default function CourseDetails(props) {
     const _handleDoc = (data) => {
         _enrollCourse();
         navigation.navigate('webviews', { url: data.resource_url });
-        _viewResource(data.resource_id)
+        _viewResource(data.resource_id);
     }
 
     // Function - permission check
@@ -391,6 +389,9 @@ export default function CourseDetails(props) {
                 enrollIdRef.current = data.enrolled_id;
                 if (data.course_type_id == 2) {
                     setCourseInfoSubTypeIndex(1);
+                    if (data.is_completed == false) {
+                        _enrollCourse(data);
+                    }
                 }
 
                 if (data.modules.length > 0) {
@@ -407,7 +408,7 @@ export default function CourseDetails(props) {
                         setModuleIndex(module_index);
                         module_ref.current = module_index;
                         // if (item.resource_type == 'DOC') {
-                        if (modules_list[module_index].resource_type != 'DOC') {
+                        if (modules_list[next_index].resource_type == 'VIDEO') {
                             setTimeout(() => {
                                 if (modules_list[module_index].is_watched == false) {
                                     _handleSeek(modules_list[module_index].progress_in_seconds);
@@ -595,7 +596,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', params, response.status_code);
+            console.log(api, 'response |', params, response.status_code);
             if (response.status_code == 200) {
                 _getCourseDetail(props.route.params.id);
             };
@@ -605,18 +606,20 @@ export default function CourseDetails(props) {
     }
 
     // API - update progress of a resource (PPT or DOC)
-    async function _enrollCourse() {
+    async function _enrollCourse(course_data = null) {
         let get = false;
         let api = "training/course/enroll";
         let params = {
             course_id: courseId
         };
-
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 enrollIdRef.current = response.data.enroll_id;
-            };
+                if (course_data != null && course_data.course_type_id == 2) {
+                    _viewResource(course_data.modules.resource_id);
+                }
+            }
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
@@ -690,7 +693,7 @@ export default function CourseDetails(props) {
                                 ref={scrollRef}
                                 scrollEnabled={!fullScreenEnabled}
                                 keyboardShouldPersistTaps={'always'}
-                                style={[Styles.fullHeight]}
+                                style={[Styles.flexOne]}
                                 contentContainerStyle={[Styles.flexGrowOne]}
                                 overScrollMode={'never'}>
 
@@ -780,6 +783,7 @@ export default function CourseDetails(props) {
                                                     }
 
                                                     <CustomVideoPlayer video={modules[module_ref.current].resource_url}
+                                                        type={1}
                                                         poster={modules[module_ref.current].thumbnail_url}
                                                         videoPlayerRef={videoPlayerRef}
                                                         lastVideo={lastVideoRef}
@@ -793,7 +797,6 @@ export default function CourseDetails(props) {
                                                         onProgress={(timer) => {
                                                             videoTimerRef.current = timer.currentTime;
                                                             setIsPaused(false);
-                                                            console.log('this is progress')
                                                             lastVideoRef.current = false;
                                                             if (enrollIdRef.current == null) {
                                                                 _enrollCourse();
