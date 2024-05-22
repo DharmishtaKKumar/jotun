@@ -138,7 +138,7 @@ export default function NewsListing() {
                 <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
 
                     {/* search input */}
-                    <SearchInput type={2}
+                    {/* <SearchInput type={2}
                         id={'search'}
                         placeholder={'Search by news category'}
                         value={searchValue}
@@ -147,7 +147,7 @@ export default function NewsListing() {
                         onFocus={() => _onFocusAnimation('search')}
                         onEndEditing={() => _onFocusAnimation('')}
                         onSubmitEditing={_handleSearch}
-                        onChangeText={value => setSearchValue(value)} />
+                        onChangeText={value => setSearchValue(value)} /> */}
 
                     <View style={[Styles.height56]} />
                 </View>

@@ -374,7 +374,7 @@ export default class VideoPlayer extends Component {
    * Reset the seeker position on end of the video
    */
   resetSeeker() {
-    console.log('set seek bar new ');
+    // console.log('set seek bar new ');
     this.setSeekerPosition(0);
   }
 
@@ -1341,6 +1341,7 @@ export default class VideoPlayer extends Component {
             onProgress={this.events.onProgress}
             onError={this.events.onError}
             onLoad={this.events.onLoad}
+            autoplay={false}
             onEnd={() => {
               this.resetSeeker(); // this.setSeekerPosition(0)
               this.events.onEnd();

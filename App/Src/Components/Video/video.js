@@ -28,6 +28,13 @@ function CustomVideoPlayer(props) {
     const [duration, setDuration] = useState(1);
     const [seekFill, setSeekFill] = useState(1);
     const [seekBarShow, setSeekBarShow] = useState(false);
+    const [lastVideo, setLastVideo] = useState(props.lastVideo);
+
+
+    useEffect(() => {
+        setLastVideo(props.lastVideo);
+        console.log('props.lastVideo ::=>', props.lastVideo);
+    }, [props.lastVideo]);
 
 
     useEffect(() => {
@@ -43,65 +50,53 @@ function CustomVideoPlayer(props) {
     }, [seekLayoutWidth, duration]);
 
     return (
-        <View style={[Styles.flexOne]}>
-            <View style={[isAndroid.current ?
-                fullScreenEnabled ? [{ width: '100%', height: '100%' }] : [Styles.marginVertical16, Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow] :
-                [Styles.marginVertical16, Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]
+        <View style={[Styles.flexOne, Styles.center]}>
+            <View style={[
+                fullScreenEnabled ? [{ width: '100%', height: '100%' }] : [Styles.marginVertical16, Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]
             ]}>
-                {
-                    (isAndroid.current) ? (
-                        // time add in video url to update the video cache
-                        <VideoPlayer
-                            type={props.type}
-                            source={{ uri: convertToProxyURL(props.video) }}
-                            // source={{ uri: convertToProxyURL('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4') }}
-                            poster={props.poster}
-                            ref={props.videoPlayerRef}
-                            // currentPlaybackTime={20}
-                            disableBack={true}
-                            disableVolume={false}
-                            fullscreenAutorotate={true}
-                            fullscreenOrientation="landscape"
-                            fullScreen={fullScreenEnabled}
-                            lastVideo={props.lastVideo}
-                            posterResizeMode={"cover"}
-                            resizeMode={"contain"}
-                            showSeekBar={seekBarShow}
-                            fillWidth={seekFill}
-                            seekTo={props.fillWidth}
-                            endWithThumbnail={true}
-                            paused={props.isPaused}
-                            style={{ ...StyleSheet.absoluteFill, }}
-                            videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
-                            onLoad={(duration) => {
-                                setDuration(duration.duration);
-                            }}
-                            onEnd={() => props.onEnd()}
-                            onPause={() => props.onPause()}
-                            onPlay={() => props.onPlay()}
-                            onProgress={(value) => props.onProgress(value)}
-                            onEnterFullscreen={() => {
-                                props.onFullScreen(true);
-                            }}
-                            onBuffer={(e) => {
-                                props.onBuffer(e);
-                            }}
-                            toggleResizeModeOnFullscreen={false} // toggle resize mode on fullscreen
-                            onExitFullscreen={() => props.onFullScreen(false)}
-                            onChangeSeekLayout={(width) => {
-                                setSeekLayoutWidth(width);
-                            }} />
-                    ) : (
-                        <VideoPlayerIos video={{ uri: convertToProxyURL(props.video) }}
-                            thumbnail={props.poster}
-                            videoWidth={CONSTANTS.Width}
-                            videoHeight={CONSTANTS.Height}
-                            disableFullscreen={false}
-                            hideControlsOnStart={true}
-                            resizeMode={'cover'}
-                            style={[Styles.borderRadius16, Styles.fullHeight, Styles.fullWidth]} />
-                    )
-                }
+                <VideoPlayer
+                    type={props.type}
+                    source={{ uri: convertToProxyURL(props.video) }}
+                    // source={{ uri: convertToProxyURL('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4') }}
+                    poster={props.poster}
+                    ref={props.videoPlayerRef}
+                    // currentPlaybackTime={20}
+                    videoWidth={CONSTANTS.Width}
+                    videoHeight={CONSTANTS.Height}
+                    resizeMode={''}
+                    disableBack={true}
+                    disableVolume={false}
+                    fullscreenAutorotate={true}
+                    fullscreenOrientation="landscape"
+                    fullScreen={fullScreenEnabled}
+                    lastVideo={lastVideo}
+                    posterResizeMode={"cover"}
+                    showSeekBar={seekBarShow}
+                    fillWidth={seekFill}
+                    seekTo={props.fillWidth}
+                    endWithThumbnail={true}
+                    paused={props.isPaused}
+                    style={{ ...StyleSheet.absoluteFill }}
+                    videoStyle={(fullScreenEnabled && [Styles.backgroundColorBlack, Styles.alignSelfCenter])}
+                    onLoad={(duration) => {
+                        setDuration(duration.duration);
+                    }}
+                    onEnd={() => props.onEnd()}
+                    onPause={() => props.onPause()}
+                    onPlay={() => props.onPlay()}
+                    onProgress={(value) => props.onProgress(value)}
+                    onEnterFullscreen={() => {
+                        props.onFullScreen(true);
+                    }}
+                    onBuffer={(e) => {
+                        props.onBuffer(e);
+                    }}
+                    toggleResizeModeOnFullscreen={false} // toggle resize mode on fullscreen
+                    onExitFullscreen={() => props.onFullScreen(false)}
+                    onChangeSeekLayout={(width) => {
+                        setSeekLayoutWidth(width);
+                    }} />
+
             </View>
         </View>
     )

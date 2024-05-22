@@ -55,31 +55,12 @@ const POINT_EARN = [
     },
     {
         id: 6,
-        name: 'Painter visit',
+        name: 'Other',
         percentage: 0,
         color: '#4A6AC5'
     },
 ];
 
-
-// achievements data
-const ACHIEVEMENTS_DATA = [
-    {
-        id: 1,
-        name: 'Completed courses',
-        score: '150'
-    },
-    {
-        id: 2,
-        name: 'Videos watched',
-        score: '150'
-    },
-    {
-        id: 3,
-        name: 'Completed quiz',
-        score: '150'
-    },
-]
 
 export default function MyPoints() {
 
@@ -92,7 +73,6 @@ export default function MyPoints() {
     // useSate variable
     const [screenLoading, setScreenLoading] = useState(true);
     const [earnPointData, setEarnPointData] = useState([]);
-    const [breakPointData, setBreakPointData] = useState([]);
     const [firstItem, setFirstItem] = useState(null);
     const [lastItem, setLastItem] = useState(null);
 
@@ -241,7 +221,7 @@ export default function MyPoints() {
                                         </View>
                                     </View>
 
-                                    <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal14, Styles.paddingBottom16]}>
+                                    <View style={[Styles.flexOne, Styles.row,Styles.alignItemsFlexStart,Styles.spaceBetween, Styles.paddingHorizontal14, Styles.paddingBottom16]}>
 
                                         <View style={[Styles.center]}>
                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
@@ -277,11 +257,12 @@ export default function MyPoints() {
                                                     resizeMode="contain"
                                                     style={[Styles.heightWidth16]} />
                                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                    {earnPointData.painter_visit}
+                                                    {earnPointData.other}
                                                 </Text>
                                             </View>
+                                            {console.log(earnPointData)}
                                             <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width64]}>
-                                                Milestone Painter visit
+                                                Other
                                             </Text>
                                         </View>
                                     </View>

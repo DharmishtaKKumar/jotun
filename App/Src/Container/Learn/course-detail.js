@@ -68,7 +68,7 @@ export default function CourseDetails(props) {
     const notesRef = useRef();
     const videoTimerRef = useRef(0);
     const enrollIdRef = useRef(null);
-    const lastVideoRef = useRef(false);
+    const lastVideoRef = useRef(true);
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
@@ -109,21 +109,20 @@ export default function CourseDetails(props) {
     }, [isFocused]);
 
     useEffect(() => {
-        if (isAndroid.current) {
-            SystemNavigationBar.navigationShow();
-            if (fullScreenEnabled == true) {
-                Orientation.lockToLandscape();
-                SystemNavigationBar.navigationHide();
-            } else {
-                if (videoPlayerRef.current != null && videoPlayerRef.current != undefined) {
-                    videoPlayerRef.current.state.isFullscreen = false;
 
-                }
-                Orientation.lockToPortrait();
-                SystemNavigationBar.navigationShow();
+        SystemNavigationBar.navigationShow();
+        if (fullScreenEnabled == true) {
+            Orientation.lockToLandscape();
+            SystemNavigationBar.navigationHide();
+        } else {
+            if (videoPlayerRef.current != null && videoPlayerRef.current != undefined) {
+                videoPlayerRef.current.state.isFullscreen = false;
+
             }
-
+            Orientation.lockToPortrait();
+            SystemNavigationBar.navigationShow();
         }
+
     }, [fullScreenEnabled]);
 
     useEffect(() => {
@@ -335,6 +334,12 @@ export default function CourseDetails(props) {
         }
     }
 
+    // Function - handle video back
+    const _handleVideoBack = () => {
+        setFullScreenEnabled(false);
+        setIsPaused(false);
+    }
+
     // API - update the download status of a resource
     const _updateDownloadStatus = async (index, type) => {
         let resource_id = type == 1 ? modules[index].resource_id : courseDetailData.downloads[index].download_id
@@ -408,7 +413,7 @@ export default function CourseDetails(props) {
                         setModuleIndex(module_index);
                         module_ref.current = module_index;
                         // if (item.resource_type == 'DOC') {
-                        if (modules_list[next_index].resource_type == 'VIDEO') {
+                        if (modules_list[module_index].resource_type == 'VIDEO') {
                             setTimeout(() => {
                                 if (modules_list[module_index].is_watched == false) {
                                     _handleSeek(modules_list[module_index].progress_in_seconds);
@@ -473,6 +478,7 @@ export default function CourseDetails(props) {
             }
         } else {
             // for pause last video
+            console.log('this is last video ::=>');
             module_ref.current = 0;
             if (modules_list[0].resource_type == 'VIDEO') {
                 lastVideoRef.current = true;
@@ -504,6 +510,7 @@ export default function CourseDetails(props) {
             let response = await Service(get, api, params);
             console.log(' response  training/course/update-progress ::=> ', JSON.stringify(response));
             if (response.status_code == 200) {
+                setIsPaused(true);
                 if (status == true) {
                     _getNextItem(response.data);
                 } else {
@@ -625,7 +632,6 @@ export default function CourseDetails(props) {
         }
     }
 
-
     // INLINE COMPONENT - accordion header
     const RenderHeader = React.useCallback((section, index, is_active, type) => {
         return (
@@ -680,10 +686,8 @@ export default function CourseDetails(props) {
                     :
                     <View style={[Styles.flexOne]}>
                         {   // hide the ui above the video player when full screen is enabled
-                            isAndroid.current ? !fullScreenEnabled &&
-                                <CustomNavigation title={''} />
-                                :
-                                <CustomNavigation title={'Course details'} />
+                            !fullScreenEnabled &&
+                            <CustomNavigation title={'Course details'} />
                         }
 
                         <KeyboardAvoidingView behavior={Platform.OS == 'ios' ? 'padding' : null}
@@ -758,7 +762,7 @@ export default function CourseDetails(props) {
 
                                 {!fullScreenEnabled && <View style={[Styles.height56, Styles.backgroundColorPrimary]} />}
 
-                                <View style={[fullScreenEnabled ? [Styles.flexOne] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
+                                <View style={[fullScreenEnabled ? [Styles.flexOne, Styles.backgroundColorBlack] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
                                     {
 
                                         (courseDetailData.course_type_id == 2) ?
@@ -781,43 +785,51 @@ export default function CourseDetails(props) {
                                                             </Text>
                                                         )
                                                     }
+                                                    <View style={[Styles.flexOne]}>
+                                                        {
+                                                            (fullScreenEnabled) &&
+                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                style={[Styles.heightWidth32, Styles.center, Styles.borderRadius24, Styles.position, Styles.zeroZindex1, Styles.margin16, Styles.backgroundColorWhite]}
+                                                                onPress={() => _handleVideoBack()}>
+                                                                <Icon name={'arrow-left'}
+                                                                    size={CONSTANTS.Width20}
+                                                                    color={COLORS.BLACK} />
+                                                            </TouchableOpacity>
+                                                        }
 
-                                                    <CustomVideoPlayer video={modules[module_ref.current].resource_url}
-                                                        type={1}
-                                                        poster={modules[module_ref.current].thumbnail_url}
-                                                        videoPlayerRef={videoPlayerRef}
-                                                        lastVideo={lastVideoRef}
-                                                        isPaused={isPaused}
-                                                        fullScreenEnabled={fullScreenEnabled}
-                                                        onPause={() => { _handleVideoProgress(false) }}
-                                                        onPlay={() => {
-                                                            setIsPaused(false);
-                                                        }}
-                                                        fillWidth={viewSeconds}
-                                                        onProgress={(timer) => {
-                                                            videoTimerRef.current = timer.currentTime;
-                                                            setIsPaused(false);
-                                                            lastVideoRef.current = false;
-                                                            if (enrollIdRef.current == null) {
-                                                                _enrollCourse();
-                                                            }
-                                                        }}
-                                                        onEnd={() => {
-                                                            _handleVideoProgress(true);
-                                                        }}
-                                                        onBuffer={(e) => {
-                                                            // console.log('lastVideo && e ::=>', lastVideoRef.current, e);
-                                                            // if (lastVideoRef.current && e == false) {
-                                                            //     setIsPaused(true);
-                                                            // }
-                                                            // console.log('Buffer event parent :: ', e, videoPlayerRef.current.state);
-                                                        }}
+                                                        <CustomVideoPlayer video={modules[module_ref.current].resource_url}
+                                                            type={1}
+                                                            poster={modules[module_ref.current].thumbnail_url}
+                                                            videoPlayerRef={videoPlayerRef}
+                                                            lastVideo={lastVideoRef.current}
+                                                            isPaused={isPaused}
+                                                            fullScreenEnabled={fullScreenEnabled}
+                                                            onPause={() => { _handleVideoProgress(false) }}
+                                                            onPlay={() => {
+                                                                setIsPaused(false);
+                                                            }}
+                                                            fillWidth={viewSeconds}
+                                                            onProgress={(timer) => {
+                                                                videoTimerRef.current = timer.currentTime;
+                                                                setIsPaused(false);
+                                                                lastVideoRef.current = false;
+                                                                if (enrollIdRef.current == null) {
+                                                                    _enrollCourse();
+                                                                }
+                                                            }}
+                                                            onEnd={() => {
+                                                                _handleVideoProgress(true);
+                                                            }}
+                                                            onBuffer={(e) => {
+                                                                console.log('this is buffering ::=>', e);
+                                                            }}
 
-                                                        onFullScreen={(status) => {
-                                                            setFullScreenEnabled(status);
-                                                            console.log('this is  setIsPaused  4');
-                                                            setIsPaused(false);
-                                                        }} />
+                                                            onFullScreen={(status) => {
+                                                                setFullScreenEnabled(status);
+                                                                console.log('this is  setIsPaused  4');
+                                                                setIsPaused(false);
+                                                            }} />
+                                                    </View>
 
                                                 </Fragment>
                                     }
