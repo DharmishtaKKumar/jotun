@@ -101,7 +101,7 @@ export default function DrawerContent({ navigation }) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary,{ paddingBottom: -insets.bottom }]}>
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />

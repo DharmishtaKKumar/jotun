@@ -2,7 +2,7 @@
  * File : settings.js
  * Description: settings screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native,react-native-safe-area-context
+ * Integrations: @react-navigation/native,react-native-safe-area-context,react-native-onesignal
  * Version: 1.1
  */
 
@@ -10,7 +10,7 @@ import React, { useState, useRef, useEffect, Fragment } from "react";
 import { View, Text, ScrollView, TouchableOpacity, Image, PanResponder, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import Video from 'react-native-video';
+import { OneSignal } from 'react-native-onesignal';
 import Orientation from 'react-native-orientation-locker';
 
 // manual imports
@@ -27,78 +27,30 @@ export default function Settings(props) {
     // navigation variable
     const navigation = useNavigation();
 
-    const videoPlayerRef = useRef();
-    const seekerMaxWidthRef = useRef(0);
-    const durationRef = useRef(0);
-    const timerRef = useRef(0);
-
     // useState variables
-    const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+    const [notification, setNotification] = useState(false);
 
-    // video player useStates
-    const [isPaused, setIsPaused] = useState(true);
-    const [seekerWidth, setSeekerWidth] = useState(0);
-    const [isVideoLoading, setIsVideoLoading] = useState(true);
-    const [isFullScreen, setIsFullScreen] = useState(false);
-    const [update, setUpdate] = useState(new Date());
 
     useEffect(() => {
-        if (!isVideoLoading) {
-            // timerRef.current = 30;
-            // videoPlayerRef.current.seek(30);
-            // setIsPaused(false);
-        }
-    }, [isVideoLoading]);
+        _getNotificationStatus();
+    }, []);
 
-    // seek bar responder
-    const panResponder = React.useRef(
-        PanResponder.create({
-            onStartShouldSetPanResponder: (evt, gestureState) => true,
-            onMoveShouldSetPanResponder: (evt, gestureState) => true,
-            onPanResponderGrant: (evt, gestureState) => {
-                setSeekerWidth(evt.nativeEvent.locationX);
-            },
-            onPanResponderMove: (evt, gestureState) => {
-                if (evt.nativeEvent.locationX > seekerMaxWidthRef.current) {
-                    setSeekerWidth(seekerMaxWidthRef.current);
-                } else {
-                    setSeekerWidth(evt.nativeEvent.locationX);
-                }
-            },
-            onPanResponderRelease: (evt, gestureState) => {
-                if (evt.nativeEvent.locationX >= seekerMaxWidthRef.current) {
-                    videoPlayerRef.current.seek(durationRef.current);
-                } else {
-                    let seek_p = evt.nativeEvent.locationX / seekerMaxWidthRef.current;
-                    let seek_time = seek_p * durationRef.current;
-                    videoPlayerRef.current.seek(seek_time);
-                }
-            }
-        })
-    ).current;
-
-    const _togglePlayPause = () => {
-        setIsPaused(!isPaused);
+    async function _getNotificationStatus() {
+        let permission = await OneSignal.User.pushSubscription.getOptedInAsync();
+        console.log('permission ::=>', permission);
+        setNotification(permission);
     }
 
-    const _toggleFullScreen = () => {
-        if (isFullScreen) {
-            Orientation.lockToPortrait();
-            videoPlayerRef.current.dismissFullscreenPlayer();
-        } else {
-            Orientation.lockToLandscape();
-            videoPlayerRef.current.presentFullscreenPlayer();
-        }
-        setIsFullScreen(!isFullScreen);
-    }
-
-    const increaseTime = () => {
-        videoPlayerRef.current.seek(50);
-    }
 
     // Function - handling notifications switch
     const _handleNotifications = () => {
-        setNotificationsEnabled(!notificationsEnabled);
+        if (notification == true) {
+            OneSignal.User.pushSubscription.optOut();
+            setNotification(false);
+        } else {
+            OneSignal.User.pushSubscription.optIn();
+            setNotification(true);
+        }
     }
 
     // Function - handling navigation
@@ -145,8 +97,8 @@ export default function Settings(props) {
                             </View>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handleNotifications()}>
-                                <Image source={notificationsEnabled == true ? require('../../../Assets/images/switch-on.png') : require('../../../Assets/images/switch-off.png')}
+                                onPress={() => _handleNotifications(notification)}>
+                                <Image source={notification == true ? require('../../../Assets/images/switch-on.png') : require('../../../Assets/images/switch-off.png')}
                                     style={[Styles.height24, Styles.Width36]}
                                     resizeMode={'contain'} />
                             </TouchableOpacity>
@@ -172,76 +124,6 @@ export default function Settings(props) {
                                 style={[Styles.transForm180]} />
                         </TouchableOpacity>
                     </View>
-
-                    {/* <View style={[Styles.marginVertical24, Styles.height220, Styles.fullWidth, Styles.borderRadius16, Styles.backgroundTransparent, Styles.overFlow]}>
-                        <Video source={{ uri: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4' }}
-                            ref={videoPlayerRef}
-                            // poster={require('../../../Assets/images/banner-bg2.png')}
-                            paused={isPaused}
-                            fullscreen={isFullScreen}
-                            onLoadStart={() => setIsVideoLoading(true)}
-                            onLoad={(data) => {
-                                durationRef.current = data.duration;
-                                setIsVideoLoading(false);
-                                setIsPaused(false);
-                            }}
-                            onProgress={(data) => {
-                                timerRef.current = Math.round(data.currentTime);
-                                let width_p = data.currentTime / data.seekableDuration;
-                                setSeekerWidth(width_p * seekerMaxWidthRef.current);
-                            }}
-                            onEnd={() => {
-                                setIsPaused(true);
-                                videoPlayerRef.current.seek(0);
-                            }}
-
-                            onError={(err) => console.log('error |', err)}
-                            style={[Styles.backgroundColorBlack, Styles.fullWidth, Styles.fullHeight]} />
-
-                        {
-                            isVideoLoading == true ? (
-                                <ActivityIndicator color={COLORS.WHITE} size={40} style={[Styles.position, Styles.alignSelfCenter, { top: CONSTANTS.Width90 }]} />
-                            ) : (
-                                <Fragment>
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => _togglePlayPause()}
-                                        style={[Styles.position, Styles.alignSelfCenter, Styles.center, Styles.heightWidth44, Styles.backgroundColorWhite, Styles.borderRadius32, { top: CONSTANTS.Width88 }]}>
-                                        <Icon name={isPaused ? 'play-circle' : 'pause-circle'}
-                                            size={CONSTANTS.Width20}
-                                            color={COLORS.LOGO_RED} />
-                                    </TouchableOpacity>
-
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => _toggleFullScreen()}
-                                        style={[Styles.position, Styles.right16, Styles.top16]}>
-                                            <Text>full screen</Text>
-                                    </TouchableOpacity>
-                                </Fragment>
-                            )
-                        }
-
-                        {
-                            isVideoLoading == false && (
-                                <View style={[Styles.position, Styles.alignSelfCenter, Styles.bottom15, Styles.fullWidth85, Styles.height10, Styles.backgroundColorWhite]}
-                                    collapsable={false}
-                                    {...panResponder.panHandlers}
-                                    onLayout={(event) => seekerMaxWidthRef.current = event.nativeEvent.layout.width}>
-
-                                    <View style={[Styles.height10, Styles.backgroundColorLogoRed, { width: seekerWidth, maxWidth: seekerMaxWidthRef.current }]} />
-                                </View>
-                            )
-                        }
-                    </View>
-
-                    <View style={[Styles.padding16]}>
-                        <Text>
-                            {timerRef.current}/{Math.round(durationRef.current)}
-                        </Text>
-                    </View>
-
-                    <PrimaryButton loading={false}
-                        label={'update'}
-                        onPress={() => increaseTime()} /> */}
                 </View>
             </ScrollView>
         </SafeAreaView>
