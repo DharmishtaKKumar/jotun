@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { useState, useRef, useEffect, Fragment } from "react";
+import React, { useState, useRef, useEffect, useContext, Fragment } from "react";
 import { View, Text, StatusBar, ScrollView, TouchableOpacity, StyleSheet, Image, FlatList, ImageBackground, Platform } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import convertToProxyURL from 'react-native-video-cache';
@@ -21,11 +21,15 @@ import { ActivityIndicators, Chip } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 import { _formatDuration } from "../../../Helper";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function FlashVideo(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // navigation variables
     const navigation = useNavigation();
@@ -72,7 +76,6 @@ export default function FlashVideo(props) {
 
     // API - update video progress
     const _updateVideoProgress = async (is_video_completed) => {
-
         if (is_video_completed) {
             setIsVideoCompleted(true);
             setScreenLoading(true);
@@ -94,6 +97,10 @@ export default function FlashVideo(props) {
                     setPointsEarned(response.data.points);
                     setOtherVideos(response.data.other_videos);
                 }
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (err) {
@@ -117,6 +124,10 @@ export default function FlashVideo(props) {
                 setVideoData(response.data);
                 var initial_progress = response.data.progress_in_seconds;
                 videoProgressRef.current = initial_progress;
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (err) {

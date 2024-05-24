@@ -7,7 +7,7 @@
  * Version:1.1
  */
 
-import React, { useEffect, useState, Fragment } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { View, ScrollView, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -18,11 +18,15 @@ import { CompetitionCard, EmptyList } from "../../Components/Cards";
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { CompetitionConfirmation } from "../../Components/Modal";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function CompetitionList() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(true);
@@ -36,21 +40,12 @@ export default function CompetitionList() {
         _getCompetitionsData();
     }, []);
 
-    // useEffect(() => {
-    //     console.log('enrollId ::=>', enrollId);
-    //     if (enrollId != null) {
-    //         setConfirmModalVisible(true);
-    //     } else {
-    //         setConfirmModalVisible(false);
-    //     }
-    // }, [enrollId]);
-
     // function handle confirmation modal
     function _handleModal(data) {
         setEnrollId(data.competition_id);
         setConfirmModalVisible(true);
     }
-
+    
     // function handle confirm
     function _handleConfirm() {
         _handleEnroll();
@@ -73,9 +68,11 @@ export default function CompetitionList() {
             if (response.status_code == 200) {
                 setCompetitionData(response.data);
                 setApiLoading(false);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
                 console.log('api response error');
-            }
+            };
             setApiLoading(false);
         } catch (err) {
             console.log(api, 'catch error |', err);
@@ -99,9 +96,11 @@ export default function CompetitionList() {
                 setConfirmModalVisible(true);
                 _getCompetitionsData();
                 setApiLoading(true);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
                 console.log('api response error');
-            }
+            };
         } catch (err) {
             console.log(api, 'catch error |', err);
         }
@@ -138,7 +137,7 @@ export default function CompetitionList() {
                             <ActivityIndicators />
                             :
                             <View style={[Styles.flexOne]}>
-                                <FlatList data={[]}
+                                <FlatList data={[competitionData]}
                                     vertical={true}
                                     showsVerticalScrollIndicator={false}
                                     keyExtractor={(item, i) => `key-${i}`}

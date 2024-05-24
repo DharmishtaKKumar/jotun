@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect, useContext, Fragment } from "react";
 import { View, ScrollView, Image, Text, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
@@ -18,13 +18,16 @@ import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 import { EmptyList } from "../../Components/Cards";
-
+import { AuthContext } from "../../../Navigator/router";
 
 export default function OnGoingCourseStatus(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
     const navigation = useNavigation();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // useState variable
     const [screenLoading, setScreenLoading] = useState(true);
@@ -51,9 +54,12 @@ export default function OnGoingCourseStatus(props) {
             if (response.status_code == 200) {
                 setCourseData(response.data);
                 setScreenLoading(false);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
-                console.log('api error');
-            };
+                console.log('api response error');
+            }
+            setScreenLoading(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
         }

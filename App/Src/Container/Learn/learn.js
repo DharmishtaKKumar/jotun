@@ -16,24 +16,23 @@
 // 1 => skills & services section
 // 2 => tracking section
 
-import React, { useState, useEffect, Fragment, useMemo } from "react";
-import { View, Text, StatusBar, ScrollView, FlatList, TouchableOpacity } from "react-native";
+import React, { useState, useEffect, Fragment, useMemo, useContext } from "react";
+import { View, Text, ScrollView, FlatList, TouchableOpacity } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { QuizCard, ResourcesCard, VideoCard, EmptyList } from "../../Components/Cards";
+import { ResourcesCard, VideoCard, EmptyList } from "../../Components/Cards";
 import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
 import { Dropdown } from "../../Components/DropDown";
 import { LearnFilterModal } from "../../Components/Modal";
 import { SearchInput } from "../../Components/FormElements";
 import { Service } from "../../../Service";
 import { _favorite } from "../../../Helper";
+import { AuthContext } from "../../../Navigator/router";
 import Toast from 'react-native-toast-message';
-
-
 
 // upskill type data
 // const UP_SKILL_TYPES = ['Courses', 'Quiz', 'Videos'];
@@ -47,6 +46,9 @@ export default function Learn(props) {
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
+
     // navigation variables
     const navigation = useNavigation();
     const isFocused = useIsFocused();
@@ -55,7 +57,6 @@ export default function Learn(props) {
     const [screenLoading, setScreenLoading] = useState(true);
     const [resourceTypeVisible, setResourceTypeVisible] = useState(false);
     const [selectedTypeIndex, setSelectedTypeIndex] = useState(0);
-    const [quizData, setQuizData] = useState([]);
     const [videosData, setVideosData] = useState([]);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
     const [trainingData, setTrainingData] = useState([]);
@@ -75,7 +76,6 @@ export default function Learn(props) {
     // quiz sub-types, filter and categories
     const [selectedQuizFilterId, setSelectedQuizFilterId] = useState(null);
     const [selectedQuizCategoryId, setSelectedQuizCategoryId] = useState(null);
-    const [selectedQuizSubType, setSelectedQuizSubType] = useState(0);
 
     // videos sub-types, filter and categories
     const [selectedVideoFilterId, setSelectedVideoFilterId] = useState(null);
@@ -98,7 +98,6 @@ export default function Learn(props) {
 
             // tracking data
             if ((selectedTypeIndex == 0 && selectedCourseSubType == 2) || (selectedTypeIndex == 1 && selectedVideoSubType == 2)) {
-                console.log('training data getting');
                 _trainingTracking();
             }
 
@@ -177,11 +176,6 @@ export default function Learn(props) {
         navigation.navigate('flash-video', { id: id });
     }
 
-    // Function - handling play now
-    const _handlePlay = (id) => {
-        navigation.navigate('quiz-summary', { id: id });
-    }
-
     // Function - handle search
     function _handleSearch() {
         navigation.navigate('search')
@@ -195,45 +189,6 @@ export default function Learn(props) {
     // Function - handle 
     function _handleMyPoints() {
         navigation.navigate('my-points');
-    }
-
-    // API Function - get filter data
-    async function _getFilterData() {
-        let get = true;
-        let api = "training/filter-data";
-        let params = null;
-
-        try {
-            let response = await Service(get, api, params);
-            // console.log(api, 'response |', { params }, JSON.stringify(response));
-            if (response.status_code == 200) {
-                setFilterData(response.data);
-            }
-        } catch (err) {
-            console.log(api, 'catch error |', err);
-        }
-    }
-
-    // API Function - get training tracking data
-    async function _trainingTracking() {
-        let get = true;
-        let api = "training/tracking";
-        let params = null;
-
-        try {
-            setScreenLoading(true);
-            let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response));
-            console.log(api, 'response |', { params }, JSON.stringify(response.data));
-
-
-            if (response.status_code == 200) {
-                setTrainingData(response.data);
-            }
-            setScreenLoading(false);
-        } catch (err) {
-            console.log(api, 'catch error |', err);
-        }
     }
 
     // API Function - toggle favorite courses 
@@ -268,6 +223,49 @@ export default function Learn(props) {
         }
     }
 
+    // API Function - get filter data
+    async function _getFilterData() {
+        let get = true;
+        let api = "training/filter-data";
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                setFilterData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
+            }
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
+    }
+
+    // API Function - get training tracking data
+    async function _trainingTracking() {
+        let get = true;
+        let api = "training/tracking";
+        let params = null;
+
+        try {
+            setScreenLoading(true);
+            let response = await Service(get, api, params);
+
+            if (response.status_code == 200) {
+                setTrainingData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
+            }
+            setScreenLoading(false);
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
+    }
+
     // API Function - get course data
     async function _getCourseData() {
         let get = false;
@@ -284,13 +282,17 @@ export default function Learn(props) {
             console.log(api, 'response |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setCourseData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (err) {
             console.log(api, 'catch error |', err);
         }
     }
-    
+
     // API - get videos data
     async function _getVideosData() {
         let get = false;
@@ -307,6 +309,10 @@ export default function Learn(props) {
             console.log(api, 'response training videos |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setVideosData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (err) {

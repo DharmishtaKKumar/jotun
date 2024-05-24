@@ -27,12 +27,6 @@ export default function QuizModal(props) {
 
     // handling play now
     const _handlePlayNow = async () => {
-        // var today_data = new Date().toLocaleDateString();
-        // await EncryptedStorage.setItem('@QUIZ_MODAL_STATUS', 'true');
-        // await EncryptedStorage.setItem('@QUIZ_MODAL_DATE', today_data);
-        console.log('props.summary ::=>',props.summary);
-
-  
         let get = false;
         let api = "training/quiz/list-questionnaire";
         let params = {
@@ -46,12 +40,12 @@ export default function QuizModal(props) {
             if (response.status_code == 200) {
                 let data = response.data.questionnaire;
                 setQuestionaryData(data);
-                
+
                 let non_attempted_index = data.findIndex((item) => item.is_completed == false);
                 if (non_attempted_index != -1) {
                     setQuestionIndex(non_attempted_index);
                 }
-                
+
                 setIsSummary(false);
                 setApiLoading(false);
             }

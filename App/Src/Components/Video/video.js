@@ -9,7 +9,7 @@
 import React, { useRef, useState, useEffect, memo } from "react";
 import { View, Dimensions, Platform, StyleSheet } from "react-native";
 import convertToProxyURL from 'react-native-video-cache';
-import VideoPlayerIos from 'react-native-video-player';
+// import VideoPlayerIos from 'react-native-video-player';
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -57,10 +57,8 @@ function CustomVideoPlayer(props) {
                 <VideoPlayer
                     type={props.type}
                     source={{ uri: convertToProxyURL(props.video) }}
-                    // source={{ uri: convertToProxyURL('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4') }}
                     poster={props.poster}
                     ref={props.videoPlayerRef}
-                    // currentPlaybackTime={20}
                     videoWidth={CONSTANTS.Width}
                     videoHeight={CONSTANTS.Height}
                     resizeMode={''}

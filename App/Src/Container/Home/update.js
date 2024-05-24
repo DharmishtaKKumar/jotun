@@ -16,11 +16,9 @@ import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/StatusBar";
 import SplashScreen from 'react-native-splash-screen';
 
-
 export default function Update(props) {
 
-    // navigation variable
-    const navigation = useNavigation();
+    // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
     useState(() => {
@@ -59,6 +57,7 @@ export default function Update(props) {
                     </Text>
                 </View>
 
+                {/* update button  */}
                 <View style={[Styles.paddingHorizontal16, Styles.paddingTop35]}>
                     <PrimaryButton type={1}
                         label={"Update app"}

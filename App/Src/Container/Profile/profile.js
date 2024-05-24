@@ -2,42 +2,39 @@
  * File :profile.js
  * Description: profile screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native,react-native-safe-area-context
+ * Integrations: @react-navigation/native,react-native-safe-area-context,react-native-image-picker,react-native-toast-message
  * Version:1.1
  */
 
-import React, { Fragment, useState, useMemo, useEffect } from "react";
-import { View, Text, ScrollView, TouchableOpacity, StatusBar, Image, FlatList, ImageBackground } from "react-native";
+import React, { useState, useMemo, useContext } from "react";
+import { View, Text, ScrollView, TouchableOpacity, Image, FlatList } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import { Store } from '../../../Store';
 import { launchImageLibrary } from 'react-native-image-picker';
 import Toast from 'react-native-toast-message';
-import { Service, AwsService } from "../../../Service";
-
-
 
 // manual import 
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
 import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
 import { Statusbar } from "../../Components/StatusBar";
-
+import { Store } from '../../../Store';
+import { Service, AwsService } from "../../../Service";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function Profile(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
+
     // navigation declaration
     const navigation = useNavigation();
-    const isFocused = useIsFocused();
 
     // useState variables
     const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
     const [fileLoading, setFileLoading] = useState(false);
-    const [fileName, setFileName] = useState(true);
-
-
 
     // Function - handle navigation
     function _handleNavigation(data) {
@@ -48,13 +45,6 @@ export default function Profile(props) {
     const TrainingTracking = (tt_props) = useMemo(() => {
         return MemoizedTrainingTracking;
     }, []);
-
-    // API - Function handle upload profile image
-    const _handleUploadProfile = () => {
-        console.log('upload image');
-
-    }
-
 
     // handle file selection 
     async function _handleFileSelection() {
@@ -67,7 +57,6 @@ export default function Profile(props) {
         // image upload
         try {
             let document = await launchImageLibrary(options);
-            console.log('document ::=>', document);
             let file = {
                 name: document.assets[0].fileName,
                 uri: document.assets[0].uri,
@@ -76,19 +65,16 @@ export default function Profile(props) {
             if (document.assets[0].fileSize > 5000000) {
                 Toast.show({ type: 'failure', text1: 'Image should not be greater than 5mb.' });
             } else {
-                if(!document.didCancel){
+                if (!document.didCancel) {
                     setFileLoading(true);
                     _fileUpload(file);
                 }
-                // awsservice
-                // _uploadFile()
             }
         } catch (error) {
             console.log('error filePicker || catch ||', error);
         }
 
     }
-
 
     // API - api to upload the file to server
     const _fileUpload = async (file) => {
@@ -99,7 +85,6 @@ export default function Profile(props) {
             is_public: true
         }
         try {
-            // setFileLoading(true);
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
                 let aws_fields = response.data.upload_info.fields;
@@ -126,7 +111,6 @@ export default function Profile(props) {
         }
     }
 
-
     // API - api to upload the file to server
     const _uploadFile = async (file) => {
         let api = 'profile/image';
@@ -148,7 +132,6 @@ export default function Profile(props) {
         }
     }
 
-
     // API Function - get profile data
     async function _profile() {
         let get = true;
@@ -160,17 +143,17 @@ export default function Profile(props) {
             if (response.status_code == 200) {
                 setProfileData(response.data);
                 Store.dispatch({ type: 'PROFILE', payload: response.data });
-                setFileLoading(false);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
-                console.log('this is api error');
-                setFileLoading(false);
-            };
+                console.log('api response error');
+            }
+            setFileLoading(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
             setFileLoading(false);
         }
     }
-
 
     // INLINE COMPONENT - TRAINING TRACKING
     function MemoizedTrainingTracking(tt_props) {
@@ -211,7 +194,6 @@ export default function Profile(props) {
                     );
                 }
                 } />
-
         )
     }
 
@@ -241,7 +223,7 @@ export default function Profile(props) {
                         <View style={[Styles.heightWidth108]}>
                             {
                                 (fileLoading) ?
-                                    <ActivityIndicators /> 
+                                    <ActivityIndicators />
                                     :
                                     <View>
                                         <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
@@ -282,10 +264,6 @@ export default function Profile(props) {
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
                                 {profileData.mobile}
                             </Text>
-                            {/* <Icon name={'edit'}
-                                size={CONSTANTS.Width16}
-                                color={COLORS.DARK_JUNGLE_GREEN}
-                                style={[Styles.marginLeft4]} /> */}
                         </View>
                     </View>
 

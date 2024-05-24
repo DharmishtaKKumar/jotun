@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { useEffect, useState, Fragment } from "react";
+import React, { useEffect, useState, useContext, Fragment } from "react";
 import { View, ScrollView, Image, Text, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -16,12 +16,16 @@ import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
 import { Service } from "../../../Service";
+import { AuthContext } from "../../../Navigator/router";
 
 
 export default function QuizStatus() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // useState variable
     const [completedQuiz, setCompletedQuiz] = useState([]);
@@ -40,9 +44,11 @@ export default function QuizStatus() {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 setCompletedQuiz(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
-                console.log('api error');
-            };
+                console.log('api response error');
+            }
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
         }
@@ -77,11 +83,8 @@ export default function QuizStatus() {
                     </View>
                 </View >
             </Fragment>
-
         )
-
     }
-
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
@@ -112,7 +115,7 @@ export default function QuizStatus() {
                     {/* course status */}
                     <View style={[Styles.flexOne, Styles.padding16]}>
                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                            {completedQuiz.completed_quiz} {(completedQuiz.completed_quiz == 1) ? 'Quiz completed' : 'Quizzes completed'} 
+                            {completedQuiz.completed_quiz} {(completedQuiz.completed_quiz == 1) ? 'Quiz completed' : 'Quizzes completed'}
                         </Text>
 
                         {/* learning status list */}

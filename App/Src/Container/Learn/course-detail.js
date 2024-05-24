@@ -7,8 +7,8 @@
  * Version:1.1
  */
 
-import React, { useState, useEffect, useRef, Fragment } from "react";
-import { View, Text, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, TextInput, KeyboardAvoidingView, Keyboard, Image, Linking } from "react-native";
+import React, { useState, useEffect, useRef, useContext, Fragment } from "react";
+import { View, Text, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, TextInput, KeyboardAvoidingView, Keyboard, Image } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -20,7 +20,6 @@ import { Service } from "../../../Service";
 import Toast from 'react-native-toast-message';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 
-
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
@@ -31,6 +30,7 @@ import { CustomVideoPlayer } from "../../Components/Video";
 import { EmptyList, ProductCard, QuizCard } from "../../Components/Cards";
 import { _favorite } from "../../../Helper";
 import { HtmlParsers } from "../Other";
+import { AuthContext } from "../../../Navigator/router";
 
 // section data
 const SECTION_DATA = [
@@ -47,13 +47,13 @@ const SECTION_DATA = [
 // course info sub type data
 const COURSE_INFO_SUB_TYPES = ['Modules', 'Products', 'Downloads', 'More'];
 
-// video: 'https://player.vimeo.com/external/473881588.sd.mp4?s=f6f68af86fd0dd0bd645c489c926dc2ca01f5193&profile_id=165&oauth2_token_id=57447761',
-// video: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4'
-
 export default function CourseDetails(props) {
 
     // navigation variable
     const navigation = useNavigation();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
@@ -62,7 +62,6 @@ export default function CourseDetails(props) {
     // reference declarations
     const module_ref = useRef(0);
     const videoPlayerRef = useRef(null);
-    const isAndroid = useRef(Platform.OS == 'android');
     const circularProgressBarAnimationRef = useRef();
     const scrollRef = useRef();
     const notesRef = useRef();
@@ -198,9 +197,6 @@ export default function CourseDetails(props) {
             _viewResource(data.resource_id);
         }
         navigation.navigate('webviews', { url: data.resource_url });
-
-
-
     }
 
     // Function - permission check
@@ -246,7 +242,6 @@ export default function CourseDetails(props) {
             notesRef.current.blur();
             _saveNotes();
         };
-
     }
 
     //  Function - validate input field
@@ -265,8 +260,6 @@ export default function CourseDetails(props) {
         setCourseInfoSubTypeIndex(id);
     }
 
-
-
     // Function - handling play now
     const _handlePlay = (id) => {
         // navigation.navigate('quiz-summary', { id: id });
@@ -279,6 +272,7 @@ export default function CourseDetails(props) {
             navigation.navigate('quiz-summary', { id: id });
         }
     }
+    
     // Function - downloading docs
     const _downloadDocs = async (index, type) => {
         // type = 1 :- for downloads of resource tab
@@ -443,6 +437,10 @@ export default function CourseDetails(props) {
                 } else {
                     setIsFavourite(false);
                 }
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (error) {
@@ -459,14 +457,6 @@ export default function CourseDetails(props) {
             let next_index = module_ref.current;
             next_index = next_index + 1;
 
-            // for auto play video
-            // modules_list.map((item, index) => {
-            //     if (item.resource_type == 'DOC') {
-            //         if (next_index == index) {
-            //             next_index = next_index + 1;
-            //         }
-            //     }
-            // });
             setModuleIndex(next_index);
             module_ref.current = next_index;
 
@@ -491,7 +481,6 @@ export default function CourseDetails(props) {
             } else {
             }
         }
-
         setModules(modules_list);
         let selected_course_data = { ...courseDetailData };
         selected_course_data.progress = updated_data.progress;
@@ -519,6 +508,10 @@ export default function CourseDetails(props) {
                 } else {
                     setIsPaused(true);
                 }
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -537,7 +530,6 @@ export default function CourseDetails(props) {
             }
             setIsFavourite(!isFavourite);
             setFavoriteLoading(false);
-
         } else {
             Toast.show({ type: 'failure', text1: favourite_data.message });
             setFavoriteLoading(false);
@@ -556,11 +548,12 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-
             if (response.status_code == 200) {
                 _getCourseDetail(props.route.params.id); // for getting course note data
                 Toast.show({ type: 'success', text1: `Note saved successfully` });
                 setNotesValue('');
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -587,6 +580,8 @@ export default function CourseDetails(props) {
                 arr.splice(index, 1);
                 setNoteData(arr);
                 Toast.show({ type: 'success', text1: `Note removed successfully` });
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -609,7 +604,11 @@ export default function CourseDetails(props) {
             console.log(api, 'response |', params, response.status_code);
             if (response.status_code == 200) {
                 _getCourseDetail(props.route.params.id);
-            };
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
+            }
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
@@ -631,6 +630,10 @@ export default function CourseDetails(props) {
                 } else if (course_data != null) {
                     _viewResource(course_data.resource_id);
                 }
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
         } catch (error) {
             console.log(api, 'catch error |', error);

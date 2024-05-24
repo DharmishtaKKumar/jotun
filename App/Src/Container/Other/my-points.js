@@ -6,8 +6,7 @@
  * Version:1.1
  */
 
-
-import React, { useEffect, useState, Fragment } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { Text, View, ScrollView, FlatList, ImageBackground, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -18,8 +17,7 @@ import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
-import { EmptyList } from "../../Components/Cards";
-import { collapseTextChangeRangesAcrossMultipleVersions } from "typescript";
+import { AuthContext } from "../../../Navigator/router";
 
 // point earn data
 const POINT_EARN = [
@@ -61,11 +59,13 @@ const POINT_EARN = [
     },
 ];
 
-
 export default function MyPoints() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // navigation declaration
     const navigation = useNavigation();
@@ -92,11 +92,10 @@ export default function MyPoints() {
         let params = null;
         try {
             let response = await Service(get, api, params);
-            // console.log('response ::',response.data.data.points_breakdown)
             if (response.status_code == 200) {
                 setEarnPointData(response.data.data);
                 const breakdown_point = response.data.data.points_breakdown;
-                
+
                 Object.values(breakdown_point).forEach((value, index) => {
                     POINT_EARN[index].percentage = value;
                 });
@@ -114,9 +113,12 @@ export default function MyPoints() {
                     }
                 }
                 setScreenLoading(false);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
-                console.log('reward-tracking ::=>', error);
-            };
+                console.log('api response error');
+                setScreenLoading(false);
+            }
 
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -172,7 +174,6 @@ export default function MyPoints() {
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginTop14]}>
                                             Achievements
                                         </Text>
-
                                     </View>
 
                                     {/* achievements  */}
@@ -221,7 +222,7 @@ export default function MyPoints() {
                                         </View>
                                     </View>
 
-                                    <View style={[Styles.flexOne, Styles.row,Styles.alignItemsFlexStart,Styles.spaceBetween, Styles.paddingHorizontal14, Styles.paddingBottom16]}>
+                                    <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.paddingHorizontal14, Styles.paddingBottom16]}>
 
                                         <View style={[Styles.center]}>
                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>

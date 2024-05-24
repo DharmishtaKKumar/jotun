@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, Image, TouchableOpacity, ScrollView, StatusBar } from 'react-native';
+import { View, Text, Image, TouchableOpacity, ScrollView } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 
@@ -17,8 +17,6 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../../Src/Components/StatusBar';
 import { AuthContext } from "../../../Navigator/router";
 import { Store } from '../../../Store';
-import { Service } from '../../../Service';
-import { useSelector } from 'react-redux';
 
 export default function DrawerContent({ navigation }) {
 
@@ -36,8 +34,6 @@ export default function DrawerContent({ navigation }) {
 
     // useState variable
     const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
-
-
 
     // scroll to top
     useEffect(() => {
@@ -101,7 +97,7 @@ export default function DrawerContent({ navigation }) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary,{ paddingBottom: -insets.bottom }]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}>
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
@@ -150,7 +146,6 @@ export default function DrawerContent({ navigation }) {
                     overScrollMode={'never'}
                     showsVerticalScrollIndicator={false}
                     style={[Styles.flexOne, Styles.backgroundColorWhite]}
-                    // contentContainerStyle={[Styles.flexOne]}
                     ref={scrollRef}>
 
                     <View style={[Styles.flexOne, Styles.column, Styles.spaceBetween, Styles.marginTop16]}>
@@ -174,11 +169,6 @@ export default function DrawerContent({ navigation }) {
                             <DrawerItem label={'My points'}
                                 navigationId={'my-points'}
                                 icon={'cup'} />
-
-                            {/* Favourites */}
-                            {/* <DrawerItem label={'Favourites '}
-                                navigationId={'favorites'}
-                                icon={'favorites'} /> */}
 
                             {/* Sales performance */}
                             <DrawerItem label={'Sales performance '}
@@ -204,10 +194,6 @@ export default function DrawerContent({ navigation }) {
                                 navigationId={'settings'}
                                 icon={'setting'} />
 
-                            {/* Support  */}
-                            {/* <DrawerItem label={'Support'}
-                                navigationId={'support'}
-                                icon={'support'} /> */}
                         </View>
 
                         <View style={[Styles.marginTop32]}>

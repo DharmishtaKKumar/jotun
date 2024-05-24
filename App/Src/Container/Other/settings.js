@@ -6,18 +6,16 @@
  * Version: 1.1
  */
 
-import React, { useState, useRef, useEffect, Fragment } from "react";
-import { View, Text, ScrollView, TouchableOpacity, Image, PanResponder, ActivityIndicator } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Text, ScrollView, TouchableOpacity, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { OneSignal } from 'react-native-onesignal';
-import Orientation from 'react-native-orientation-locker';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
-import { PrimaryButton } from "../../Components/Button";
 
 export default function Settings(props) {
 
@@ -30,14 +28,13 @@ export default function Settings(props) {
     // useState variables
     const [notification, setNotification] = useState(false);
 
-
+    // initial get notification status
     useEffect(() => {
         _getNotificationStatus();
     }, []);
 
     async function _getNotificationStatus() {
         let permission = await OneSignal.User.pushSubscription.getOptedInAsync();
-        console.log('permission ::=>', permission);
         setNotification(permission);
     }
 
@@ -80,6 +77,7 @@ export default function Settings(props) {
                 <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
                     <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
                 </View>
+
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
 
                     <View style={[Styles.paddingVertical16, Styles.paddingHorizontal12, Styles.borderRadius16, Styles.backgroundColorSpringWood]}>

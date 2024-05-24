@@ -7,8 +7,8 @@
  * Version:1.1
  */
 
-import React, { Fragment, useEffect, useState, useRef } from "react";
-import { View, Text, StatusBar, ScrollView, TouchableOpacity } from "react-native";
+import React, { Fragment, useEffect, useState, useContext } from "react";
+import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -19,11 +19,15 @@ import { SearchInput } from "../../Components/FormElements";
 import { ActivityIndicators, Chip, CustomNavigation } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { EmptyList } from "../../Components/Cards";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function Search() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // navigation declaration
     const navigation = useNavigation();
@@ -105,6 +109,10 @@ export default function Search() {
                 if (response.status_code == 200) {
                     setSearchActive(true);
                     setSearchResult(response.data);
+                } else if (response.status_code == 401) {
+                    signOut();
+                } else {
+                    console.log('api response error');
                 }
                 setSearchLoading(false);
             } catch (error) {
@@ -143,6 +151,10 @@ export default function Search() {
             if (response.status_code == 200) {
                 setPopularSearches(response.data.tending_search);
                 setRecentSearches(response.data.search_history);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (error) {
@@ -194,7 +206,7 @@ export default function Search() {
                                 setSearchValue(value);
                                 if (value.length > 0 || searchActive) {
                                     setSearchActive(false);
-                                }  else {
+                                } else {
                                     _clearSearch();
                                 }
                             }} />

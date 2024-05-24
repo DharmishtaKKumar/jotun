@@ -8,29 +8,23 @@
  */
 
 import React, { Fragment, useEffect, useState } from 'react';
-import { View, Text, FlatList, TouchableOpacity, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { EmptyList } from "../../Components/Cards";
-
-
 
 export default function NotificationCard(props) {
     // useState variables
     const [data, setData] = useState(props.data);
 
     useEffect(() => {
-        console.log('notification data ::=>', props.data);
+        setData(props.data);
     }, [props.data]);
 
     // function handle selection 
     function _handleSelect(data) {
-        console.log('news data :::=>', data);
         props.onSelect(data);
-        //notification card navigation
     }
-
 
     return (
         <Fragment>

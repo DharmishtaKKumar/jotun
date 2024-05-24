@@ -6,18 +6,17 @@
  * Version: 1.1
  */
 
-import React, { useState, useEffect, Fragment } from "react";
-import { View, Text, StatusBar, ScrollView, Image, FlatList, TouchableOpacity, Linking } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import RenderHtml, { defaultSystemFonts } from 'react-native-render-html';
+import React, { useState, useEffect, useContext, Fragment } from "react";
+import { View, Text, ScrollView, Image, FlatList, TouchableOpacity } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
-import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { HtmlParsers } from "../Other";
+import { AuthContext } from "../../../Navigator/router";
 
 
 export default function NewsDetail(props) {
@@ -25,8 +24,8 @@ export default function NewsDetail(props) {
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
-    // navigation variable
-    const navigation = useNavigation();
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(true);
@@ -52,12 +51,14 @@ export default function NewsDetail(props) {
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response));
+            // console.log(api, 'response |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setNewsData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
-                console.log('api response error ')
-            }
+                Toast.show({ type: 'failure', text1: response.message });
+            };
             setApiLoading(false);
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -73,7 +74,6 @@ export default function NewsDetail(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'News details'} />
 
             <ScrollView showsVerticalScrollIndicator={false}

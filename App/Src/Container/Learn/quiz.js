@@ -6,13 +6,13 @@
  * Version:1.1
  */
 
-import React, { useEffect, useState } from "react";
-import { View, StatusBar, ScrollView } from "react-native";
+import React, { useEffect, useState, useContext } from "react";
+import { View, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
-import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
 import QuizQuestionary from "../../Components/Cards/quiz-questionary";
@@ -24,6 +24,9 @@ export default function Quiz(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // navigation variable
     const navigation = useNavigation();
@@ -69,6 +72,8 @@ export default function Quiz(props) {
                     setQuestionIndex(non_attempted_index);
                 }
                 setScreenLoading(false);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 // setScreenLoading(false);

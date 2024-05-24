@@ -7,8 +7,8 @@
  * Version:1.1
  */
 
-import React, { useEffect, useState, Fragment } from "react";
-import { View, ScrollView, FlatList, Keyboard } from "react-native";
+import React, { useEffect, useState, useContext, Fragment } from "react";
+import { View, ScrollView, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -19,12 +19,15 @@ import { NotificationCard, EmptyList } from "../../Components/Cards";
 import { SearchInput } from "../../Components/FormElements";
 import { CustomNavigation, ActivityIndicators, Tab } from "../../Components/Other";
 import { Service } from "../../../Service";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function Notification() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // navigation declaration
     const navigation = useNavigation();
@@ -39,8 +42,7 @@ export default function Notification() {
     const [tabData, setTabData] = useState([]);
     const [pageNum, setPageNum] = useState(1);
     const [searchActive, setSearchActive] = useState(false);
-
-
+    const [footerLoader, setFooterLoader] = useState(false);
 
     // initial get data
     useEffect(() => {
@@ -48,9 +50,16 @@ export default function Notification() {
         _getNotificationFilterData();
     }, []);
 
+    // get notification list on tap selection 
     useEffect(() => {
         _getNotificationList();
     }, [selectedTab]);
+
+    // 
+    useEffect(() => {
+        _getNotificationList();
+        setFooterLoader(true);
+    }, [pageNum]);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -84,24 +93,20 @@ export default function Notification() {
 
     // function handle notification
     function _handleNotification(data) {
-        console.log('notification detail    ::=> ',data);
         navigation.navigate('notificationDetail', { data: data });
-
     }
 
     // Function - handle selected tab
     function _handleSelectedTab(id) {
+        setNotificationData([]);
         setPageNum(1);
-        console.log('selected id :;=>', id);
         setSelectedTab(id);
         setApiLoading(true);
-        _getNotificationList();
     }
-
 
     // Function - handling the pagination
     const _handlePagination = () => {
-        console.log('no end reach');
+        console.log('handle pagination ::=>', pageNum);
         setPageNum(pageNum + 1);
     }
 
@@ -115,17 +120,21 @@ export default function Notification() {
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', JSON.stringify(response), params);
+            console.log('notification/list response ::=>', params, response.data);
             if (response.status_code == 200) {
-                setNotificationData(response.data);
+                setNotificationData([...notificationData, ...response.data]);
                 setApiLoading(false);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
                 console.log('api response error');
             }
             setApiLoading(false);
+            setFooterLoader(false);
         } catch (err) {
             console.log(api, 'catch error |', err);
             setApiLoading(false);
+            setFooterLoader(false);
         }
     }
 
@@ -138,9 +147,10 @@ export default function Notification() {
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', response.data, params);
             if (response.status_code == 200) {
                 setNotificationData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
                 console.log('api response error');
             }
@@ -148,7 +158,6 @@ export default function Notification() {
         } catch (err) {
             console.log(api, 'catch error |', err);
             setApiLoading(false);
-
         }
     }
 
@@ -159,17 +168,18 @@ export default function Notification() {
         let params = null;
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', response.data);
             if (response.status_code == 200) {
                 setTabData(response.data);
                 setScreenLoading(false);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
         } catch (err) {
             console.log(api, 'catch error |', err);
         }
     }
-
-
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
@@ -180,7 +190,6 @@ export default function Notification() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'Notifications'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
@@ -268,7 +277,20 @@ export default function Notification() {
                                                                         lastItem={index == notificationData.length - 1}
                                                                         onSelect={_handleNotification} />
                                                                 )
+                                                            }}
+                                                            ListFooterComponent={() => {
+                                                                return (
+                                                                    <Fragment>
+                                                                        {
+                                                                            (footerLoader) &&
+                                                                            <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                                                <ActivityIndicators />
+                                                                            </View>
+                                                                        }
+                                                                    </Fragment>
+                                                                )
                                                             }} />
+
                                                         :
                                                         <Fragment>
                                                             {

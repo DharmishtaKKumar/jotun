@@ -2,12 +2,12 @@
  * File : webview.js
  * Description: webview screen
  * Author URI : https://evoqins.com
- * Integrations: 
+ * Integrations: @react-navigation/native,react-native-safe-area-context,react-native-webview
  * Version: 1.1
  */
 
-import React, { useState, useEffect, createRef } from "react";
-import { View, Text, ScrollView, ActivityIndicator } from "react-native";
+import React, { useState, createRef } from "react";
+import { View, ScrollView, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from 'react-native-webview';
@@ -15,7 +15,7 @@ import { WebView } from 'react-native-webview';
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
-import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
+import { CustomNavigation } from "../../Components/Other";
 
 
 export default function WebViews(props) {
@@ -29,13 +29,10 @@ export default function WebViews(props) {
     // create ref variable
     const webViewRef = createRef();
 
-    // navigation variable
-    const navigation = useNavigation();
-
     // INLINE-COMPONENT - web loader
     const WebLoader = () => {
         return (
-            <View style={[Styles.fullHeight,Styles.fullWidth, Styles.center,Styles.zeroZindex1]}>
+            <View style={[Styles.fullHeight, Styles.fullWidth, Styles.center, Styles.zeroZindex1]}>
                 <ActivityIndicator color={COLORS.PRIMARY_COLOR}
                     size={'small'} />
             </View>
