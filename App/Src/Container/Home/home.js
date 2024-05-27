@@ -176,6 +176,7 @@ export default function Home() {
                 setPageLoading(true);
             }
             let response = await Service(get, api, params);
+            console.log(api, 'response data ::=>', response);
             initialLoadRef.current = false;             // updating the initial loader to false in order to not to show the loader on second time and onwards
             if (response.status_code == 200) {
                 setHomeData(response.data);
