@@ -31,7 +31,7 @@ import { Home, Update } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail, ConnectivityError, WebViews, CompetitionList } from "../Src/Container/Other";
-import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus } from "../Src/Container/Profile";
+import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB } from "../Src/Container/Profile";
 import { _profile } from "../Helper/api";
 
 
@@ -459,6 +459,13 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+            <Stack.Screen name="edit-dob"
+                component={EditDOB}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
         </Stack.Navigator>
     )
 }

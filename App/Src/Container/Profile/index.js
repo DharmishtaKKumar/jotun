@@ -17,6 +17,7 @@ import FlashQuizStatus from "./flash-quiz-status";
 import QuizStatus from "./quiz-status";
 import VideoWatchedStatus from "./video-watched-status";
 import OnGoingCourseStatus from "./on-going-course-status";
+import EditDOB from "./edit-dob";
 
-export { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus };
+export { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB };
 

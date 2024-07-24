@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { useState, useMemo, useContext } from "react";
+import React, { useState, useMemo, useContext, useEffect } from "react";
 import { View, Text, ScrollView, TouchableOpacity, Image, FlatList } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -39,6 +39,13 @@ export default function Profile(props) {
     // Function - handle navigation
     function _handleNavigation(data) {
         navigation.navigate(data);
+    }
+
+    // Function - navigating to DOB edit screen
+    function _navigateToEditDOB() {
+        if (profileData?.dob != undefined && profileData?.dob != null) {
+            navigation.navigate('edit-dob', { dob: profileData?.dob, dob_text: profileData?.dob_text });
+        }
     }
 
     // Function - training tracking use memo 
@@ -252,7 +259,7 @@ export default function Profile(props) {
                     </Text>
 
                     {/* user email and phone number */}
-                    <View style={[Styles.marginTop4, Styles.center, Styles.marginBottom8]}>
+                    <View style={[Styles.marginTop32, Styles.center, Styles.marginBottom8]}>
                         {
                             profileData.email != null && (
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
@@ -265,6 +272,21 @@ export default function Profile(props) {
                                 {profileData.mobile}
                             </Text>
                         </View>
+                    </View>
+
+                    {/* date of birth */}
+                    <View style={[Styles.rowCenter, Styles.marginBottom8]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorDavyGrey]}>
+                            DOB:{' '}<Text style={[Styles.colorDarkJungleGreen]}>{(profileData?.dob_text != undefined && profileData?.dob_text != null) ? profileData?.dob_text : ''}</Text>
+                        </Text>
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.marginLeft4]}
+                            onPress={() => _navigateToEditDOB()}>
+                            <Icon name={'edit'}
+                                size={CONSTANTS.Width16}
+                                color={COLORS.BLACK} />
+                        </TouchableOpacity>
                     </View>
 
                     {/* store name */}

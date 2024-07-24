@@ -30,7 +30,7 @@ var Service = async function (isGet, api, params, auth_token = null) {
                     return (response.data)
                 })
                 .catch(function (error) {
-                    console.log('api error ::=>', error);
+                    console.log('api error ::=>', error.response.data);
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {

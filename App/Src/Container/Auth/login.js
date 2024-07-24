@@ -197,12 +197,13 @@ export default function Login() {
         };
         try {
             let response = await Service(get, api, params);
-            // console.log('user login response :=>', params, response);
+            console.log('user login response :=>', params, response);
             if (response.status_code == 200) {
-                let access_token = response.data.access_token;
-                Store.dispatch({ type: 'SIGN_IN', payload: access_token });
-                await EncryptedStorage.setItem('@ACCESS_TOKEN', access_token);
-                _profile();
+                navigation.navigate('verifyOtp', { flow_type: 'LOGIN', phone_number: phone });
+                // let access_token = response.data.access_token;
+                // Store.dispatch({ type: 'SIGN_IN', payload: access_token });
+                // await EncryptedStorage.setItem('@ACCESS_TOKEN', access_token);
+                // _profile();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -220,7 +221,7 @@ export default function Login() {
         let params = null;
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', JSON.stringify(response));
+            console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'PROFILE', payload: response.data });
                 await EncryptedStorage.setItem('@ACCOUNT_STATUS', response.data.approval_status);
