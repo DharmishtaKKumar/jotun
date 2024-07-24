@@ -10,11 +10,14 @@
 const initialState = {
     USER_DATA: {},
     USER_TOKEN: null,
+    FLASH_QUIZ_STATUS: false,
+    ALARM_STATUS: false
 };
 
 // Redux: Reducer
 const Reducer = (state = initialState, action) => {
     switch (action.type) {
+
         case 'PROFILE': {
             return {
                 ...state,
@@ -25,6 +28,17 @@ const Reducer = (state = initialState, action) => {
             return {
                 ...state,
                 USER_TOKEN: action.payload
+            };
+        }
+        case 'FLASH_STATUS': {
+            return {
+                ...state,
+                FLASH_QUIZ_STATUS: action.payload
+            };
+        } case 'ALARM': {
+            return {
+                ...state,
+                ALARM_STATUS: action.payload
             };
         }
         default: {

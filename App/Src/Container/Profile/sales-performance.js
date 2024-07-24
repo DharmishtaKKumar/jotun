@@ -6,21 +6,25 @@
  * Version: 1.1
  */
 
-import React, { useEffect, useState, Fragment } from "react";
-import { View, Text, StatusBar, ScrollView, FlatList } from "react-native";
+import React, { useEffect, useState, useContext, Fragment } from "react";
+import { View, Text, ScrollView, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
-import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { ActivityIndicators, CustomNavigation } from "../../Components/Other";
 import { EmptyList, SalesPerformanceCard } from "../../Components/Cards";
 import { Service } from "../../../Service";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function SalesPerformance(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // useState variable
     const [salesData, setSalesData] = useState([]);
@@ -39,11 +43,12 @@ export default function SalesPerformance(props) {
         let params = null;
         try {
             let response = await Service(get, api, params);
-            console.log('get sales detail data ::=>', response.data);
             if (response.status_code == 200) {
                 setSalesData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
-                console.log('api error');
+                Toast.show({ type: 'failure', text1: response.message });
             };
             setPageLoading(false);
         } catch (err) {
@@ -104,7 +109,7 @@ export default function SalesPerformance(props) {
                                             </Text>
                                         </View>
                                     )}
-                                    ListEmptyComponent={() => <EmptyList />}
+                                    ListEmptyComponent={() => <EmptyList type={5} />}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>

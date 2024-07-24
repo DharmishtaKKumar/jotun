@@ -17,6 +17,13 @@ import NewsListing from "./news-listing";
 import NewsDetail from "./news-detail";
 import MyPoints from "./my-points";
 import ConnectivityError from "./connectivity-error";
+import AccountVerification from "./account-verification";
+import WebViews from "./webviews";
+import HtmlParsers from "./html-parser";
+import CompetitionList from "./competition-list";
 
-export { DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail, MyPoints, ConnectivityError };
+export {
+    DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail, MyPoints,
+    ConnectivityError, AccountVerification, WebViews, HtmlParsers, CompetitionList
+};
 

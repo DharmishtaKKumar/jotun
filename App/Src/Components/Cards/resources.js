@@ -19,6 +19,7 @@ function ResourcesCard(props) {
     // useState variables
     const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
+    const [active, setActive] = useState(props.favoriteDisable);
 
     // initial set data
     useEffect(() => {
@@ -26,9 +27,11 @@ function ResourcesCard(props) {
         setType(props.type);
     }, [props.data]);
 
+
     // Function - handling favorite
-    const _handleFavorite = () => {
-        props.onPressFavorite();
+    const _handleFavorite = (data) => {
+        setActive(false);
+        props.onPressFavorite(1, data, props.id);
     }
 
     return (
@@ -40,19 +43,28 @@ function ResourcesCard(props) {
                 imageStyle={[Styles.borderRadius4]}>
 
                 {/* new tag */}
-                <Chip type={3}
-                    item={data.status_text}
-                    chipStyle={[Styles.alignSelfFlexStart, Styles.top10, Styles.left10,Styles.maxWidth114]}
-                    isDisabled={true} />
+                {
+                    (type == 1) ?
+                    <Chip type={3}
+                        item={data.status_text}
+                        chipStyle={[Styles.alignSelfFlexStart, Styles.top10, Styles.left10, Styles.maxWidth114, (data.status_text == "Completed") ? Styles.backgroundColorCaribbeanGreen : data.status_text == "In progress" ? Styles.backgroundColorNeonBlue : Styles.backgroundColorLogoYellow]}
+                        isDisabled={true} />
+                    :
+                    <View/>
+                }
+
 
                 <View style={[Styles.backgroundColorBlur, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
+
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => _handleFavorite()}
+                    disabled={active}
+                    onPress={() => _handleFavorite(data)}
                     style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
                     <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'favorites'}
                         size={CONSTANTS.Width16}
                         color={(data.is_favourite == true || type == 2) ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                 </TouchableOpacity>
+
             </ImageBackground>
 
             <View style={[Styles.marginTop16, Styles.marginBottom8, Styles.height32]}>

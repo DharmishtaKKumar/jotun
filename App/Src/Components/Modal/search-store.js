@@ -6,12 +6,15 @@
     Version: V1.1
 */
 
-import React, { useEffect, useState, useRef, memo } from "react";
-import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import React, { useEffect, useState, useRef, memo, Fragment } from "react";
+import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList, KeyboardAvoidingView, Platform } from "react-native";
 
-//manual importss
+//manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { SearchInput } from "../FormElements";
+import { ActivityIndicators } from "../Other";
+import { EmptyList } from "../Cards";
+
 
 export default memo(SearchStore);
 function SearchStore(props) {
@@ -20,22 +23,28 @@ function SearchStore(props) {
     const scrollRef = useRef(null);
 
     // useState variables
+    const [searchLoading, setSearchLoading] = useState(false);
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [value, setValue] = useState('');
     const [modalVisible, setModalVisible] = useState(props.show);
     const [data, setData] = useState(props.data);
+    const [storeData, setStoreData] = useState(props.data);
     const [searchValue, setSearchValue] = useState('');
     const [focusId, setFocusId] = useState('');
+    const [searchActive, setSearchActive] = useState(false);
 
     // initial set data 
     useEffect(() => {
         setModalVisible(props.show);
         setData(props.data);
+
+        console.log('store data ::=>', props.data);
     }, [setModalVisible]);
 
     // initial select id
     useEffect(() => {
         setSelectedId(props.selectedId);
+        console.log('props.selectedId ::=>', props.selectedId);
     }, [props.selectedId]);
 
     //close modal
@@ -44,14 +53,18 @@ function SearchStore(props) {
     }
 
     // handle select item
-    function _handleSelect(id) {
-        props.onSelect(id);
+    function _handleSelect(store_id, id) {
+        console.log('store id ::=>', id);
+        props.onSelect(store_id, id);
         props.onClose();
     }
 
     // handle search
     function _handleSearch() {
-        _onBlurAnimation()
+        _onBlurAnimation();
+        const filterData = filterStore(searchValue);
+        setData(filterData);
+        setSearchLoading(false);
     }
 
     // text input functions for blur
@@ -63,6 +76,23 @@ function SearchStore(props) {
     const _onFocusAnimation = (data) => {
         setFocusId(data);
     };
+
+    // Function to filter store based on user input
+    function filterStore(input) {
+        const filteredStore = storeData.filter(item =>
+            item.store_name.toLowerCase().includes(input.toLowerCase())
+        );
+        setSearchActive(true);
+        return filteredStore;
+    }
+
+    // Function - clearing search states
+    const _clearSearch = () => {
+        setSearchActive(false);
+        setData(storeData);
+        setSearchValue('');
+    }
+
 
     return (
         <Modal statusBarTranslucent={true}
@@ -77,14 +107,13 @@ function SearchStore(props) {
             </TouchableWithoutFeedback>
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.alignItemsCenter, Styles.backgroundColorBlur]}
-                keyboardShouldPersistTaps={'always'}>
+                style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
 
                 <View style={[Styles.fullWidth, Styles.paddingHorizontal24, Styles.paddingBottom24, Styles.paddingTop16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.backgroundColorWhite, { maxHeight: '70%' }]}>
 
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom16]}>
                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorOnyx]}>
-                            Filter
+                            Select store
                         </Text>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -99,42 +128,72 @@ function SearchStore(props) {
                     {/* search input */}
                     <SearchInput type={1}
                         id={'search'}
-                        placeholder={'Search by store'}
+                        placeholder={'Search store'}
                         value={searchValue}
                         focusId={focusId}
+                        active={searchActive}
                         onFocus={() => _onFocusAnimation('search')}
                         onEndEditing={() => _onBlurAnimation()}
-                        onSubmitEditing={_handleSearch}
+                        onSubmitEditing={(is_search) => {
+                            if (searchValue.length > 0 && !searchActive) {
+                                setSearchLoading(true);
+                                _handleSearch();
+                            } else if (is_search) {
+                                _clearSearch();
+                            }
+                        }}
                         onChangeText={value => {
                             setSearchValue(value);
+                            if (value.length > 0) {
+                                setSearchActive(false);
+                            } else {
+                                _clearSearch();
+
+                            }
                         }} />
 
-                    {/* store list */}
-                    <FlatList data={props.data}
-                        vertical={true}
-                        showsVerticalScrollIndicator={false}
-                        keyExtractor={(item, i) => `key-${i}`}
-                        contentContainerStyle={[Styles.marginTop8]}
-                        renderItem={({ item, index }) => {
-                            return (
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingBottom8]}
-                                    onPress={() => _handleSelect(item.store_id)}>
-                                    <View style={[Styles.flexOne, Styles.borderRadius4, Styles.padding8, Styles.marginRight8, (selectedId - 1 == index) && Styles.backgroundColorCyanBlue]}>
-                                        {/* Store  name */}
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, (selectedId - 1 == index) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}>
-                                            {item.store_name}
-                                        </Text>
-                                    </View>
+                    {
+                        (data.length > 0) ?
+                            <Fragment>
+                                {/* store list */}
+                                <FlatList data={data}
+                                    vertical={true}
+                                    keyboardShouldPersistTaps={"always"}
+                                    showsVerticalScrollIndicator={false}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    contentContainerStyle={[Styles.marginTop8]}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <View>
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingBottom8]}
+                                                    onPress={() => _handleSelect(item.store_id, index)}>
+                                                    <View style={[Styles.flexOne, Styles.borderRadius4, Styles.padding8, Styles.marginRight8, (selectedId == index) && Styles.backgroundColorCyanBlue]}>
+                                                        {/* Store  name */}
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, (selectedId == index) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}>
+                                                            {item.store_name}
+                                                        </Text>
+                                                    </View>
 
-                                    {/* {
+                                                    {/* {
                                             (selectedId == index) && (
                                                 <View style={[Styles.width3, Styles.height25, Styles.borderRadius100, Styles.backgroundColorLogoRed]} />
                                             )
                                         } */}
-                                </TouchableOpacity>
-                            )
-                        }} />
+                                                </TouchableOpacity>
+
+                                            </View>
+                                        )
+                                    }} />
+                            </Fragment>
+                            :
+                            // empty screen
+                            <View style={[Styles.padding32]}>
+                                <EmptyList description={'No store found.'} />
+                            </View>
+
+
+                    }
                 </View>
             </KeyboardAvoidingView>
         </Modal>

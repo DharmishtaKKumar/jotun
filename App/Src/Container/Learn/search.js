@@ -7,8 +7,8 @@
  * Version:1.1
  */
 
-import React, { Fragment, useEffect, useState, useRef } from "react";
-import { View, Text, StatusBar, ScrollView, TouchableOpacity } from "react-native";
+import React, { Fragment, useEffect, useState, useContext } from "react";
+import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -18,11 +18,16 @@ import { Statusbar } from "../../Components/StatusBar";
 import { SearchInput } from "../../Components/FormElements";
 import { ActivityIndicators, Chip, CustomNavigation } from "../../Components/Other";
 import { Service } from "../../../Service";
+import { EmptyList } from "../../Components/Cards";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function Search() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // navigation declaration
     const navigation = useNavigation();
@@ -62,6 +67,7 @@ export default function Search() {
 
     // Function - handling on press of search link
     function _handleLink(obj) {
+        console.log('obj ::=>', obj);
 
         // resource_type_id: 2 => course
         // resource_type_id: 3 => quiz
@@ -72,12 +78,9 @@ export default function Search() {
             if (obj.resource_type_id == 2) {
                 navigation.navigate('course-details', { id: obj.resource_id });
             } else if (obj.resource_type_id == 3) {
-                navigation.navigate('quiz-summary', { id: obj.resource_id });
-            } else if (obj.resource_type_id == 4) {
                 navigation.navigate('flash-video', { id: obj.resource_id });
             }
-            
-            _addSearchedResource(obj);
+            // _addSearchedResource(obj);
         }
     }
 
@@ -89,14 +92,14 @@ export default function Search() {
     }
 
     // API - handle search
-    async function _handleSearch() {
+    async function _handleSearch(data) {
         if (searchActive) {
             _clearSearch();
         } else {
             let get = false;
             let api = 'training/search';
             let params = {
-                query: searchValue
+                query: data
             };
 
             try {
@@ -106,6 +109,10 @@ export default function Search() {
                 if (response.status_code == 200) {
                     setSearchActive(true);
                     setSearchResult(response.data);
+                } else if (response.status_code == 401) {
+                    signOut();
+                } else {
+                    console.log('api response error');
                 }
                 setSearchLoading(false);
             } catch (error) {
@@ -113,7 +120,7 @@ export default function Search() {
             }
         }
     }
-    
+
     // API - add searched resource to search history list
     const _addSearchedResource = async (obj) => {
         let get = false;
@@ -122,7 +129,7 @@ export default function Search() {
             resource_type_id: obj.resource_type_id,
             resource_id: obj.resource_id
         }
-        
+
         try {
             let response = await Service(get, api, params);
             console.log(api, 'response |', { params }, JSON.stringify(response));
@@ -144,6 +151,10 @@ export default function Search() {
             if (response.status_code == 200) {
                 setPopularSearches(response.data.tending_search);
                 setRecentSearches(response.data.search_history);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (error) {
@@ -175,7 +186,7 @@ export default function Search() {
                     <View style={[Styles.marginHorizontal16]}>
                         <SearchInput type={2}
                             id={'search'}
-                            placeholder={'Search for courses, mcq quiz'}
+                            placeholder={'Search for courses, videos'}
                             value={searchValue}
                             focusId={focusId}
                             loading={searchLoading}
@@ -186,14 +197,16 @@ export default function Search() {
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={(is_search) => {
                                 if (searchValue.length > 0 && !searchActive) {
-                                    _handleSearch();
+                                    _handleSearch(searchValue);
                                 } else if (is_search) {
                                     _clearSearch();
                                 }
                             }}
                             onChangeText={value => {
                                 setSearchValue(value);
-                                if (value.length == 0) {
+                                if (value.length > 0 || searchActive) {
+                                    setSearchActive(false);
+                                } else {
                                     _clearSearch();
                                 }
                             }} />
@@ -207,7 +220,7 @@ export default function Search() {
                         screenLoading == true ? (
                             <ActivityIndicators />
                         ) : (
-                            (searchValue.length == 0) ? (
+                            (searchActive == false) ? (
                                 <Fragment>
 
                                     {/* popular search list */}
@@ -227,7 +240,11 @@ export default function Search() {
                                                                     <Chip type={2}
                                                                         item={item.name}
                                                                         icon={'search-normal'}
-                                                                        onPress={() => setSearchValue(item.name)} />
+                                                                        onPress={() => {
+                                                                            setSearchValue(item.name);
+                                                                            _handleSearch(item.name);
+
+                                                                        }} />
                                                                 </View>
                                                             )
                                                         })
@@ -301,10 +318,8 @@ export default function Search() {
                                                 )
                                             })
                                         ) : searchActive && (
-                                            <View style={[Styles.marginVertical16]}>
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                    No Data Found...
-                                                </Text>
+                                            <View style={[Styles.flexOne, Styles.center]}>
+                                                <EmptyList description={'No search found.'} />
                                             </View>
                                         )
                                     }

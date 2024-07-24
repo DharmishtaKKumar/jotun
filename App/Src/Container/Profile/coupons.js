@@ -2,28 +2,32 @@
  * File : coupons.js
  * Description: coupons and redemptions listing screen
  * Author URI : https://evoqins.com
- * Integrations: react-native-safe-area-context
+ * Integrations: @react-navigation/native,react-native-safe-area-context,react-native-toast-message
  * Version: 1.1
  */
 
-import React, { Fragment, useEffect, useState } from "react";
-import { View, Text, StatusBar, ScrollView, TouchableOpacity, FlatList, Image } from "react-native";
+import React, { Fragment, useEffect, useState, useContext } from "react";
+import { View, Text, ScrollView, FlatList, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
 
 // manual imports
-import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { ActivityIndicators, CustomNavigation, Tab } from "../../Components/Other";
 import { CouponCard, EmptyList, RedemptionHistoryCard } from "../../Components/Cards";
 import { RedeemStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function CouponsRedemptionsListing() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // navigation variable
     const navigation = useNavigation();
@@ -36,6 +40,7 @@ export default function CouponsRedemptionsListing() {
     const [redeemStatusModalVisible, setRedeemStatusModalVisible] = useState(false);
     const [rewardData, setRewardData] = useState([]);
     const [historyData, setHistoryData] = useState([]);
+    const [redeemPoints, setRedeemPoints] = useState(0);
 
     // initial get data
     useEffect(() => {
@@ -57,7 +62,7 @@ export default function CouponsRedemptionsListing() {
             setHistoryData([]);
         }
     }
-    
+
     // Function - handling page numbers for history listing
     const _handlePagination = () => {
         if (!historyEndReached && !screenLoading) {
@@ -90,6 +95,10 @@ export default function CouponsRedemptionsListing() {
 
             if (response.status_code == 200) {
                 setRewardData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (err) {
@@ -113,6 +122,10 @@ export default function CouponsRedemptionsListing() {
                 setHistoryData([...historyData, ...response.data]);
                 if (response.data.length == 0) {
                     setHistoryEndReached(true);
+                } else if (response.status_code == 401) {
+                    signOut();
+                } else {
+                    console.log('api response error');
                 }
             }
             setScreenLoading(false);
@@ -124,19 +137,20 @@ export default function CouponsRedemptionsListing() {
     // API Function - handle redeem 
     async function _handleRedeem(data) {
         let offer_points = data.offer_points.replace(/,/g, "");
-        console.log('offer_points ::=>', offer_points);
         let get = false;
         let api = "reward/redeem";
         let params = {
-            id: 1,
+            id: data.offer_id,
             points: offer_points
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', response);
-
+            console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
+                setRedeemPoints(offer_points);
                 setRedeemStatusModalVisible(true);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -189,10 +203,9 @@ export default function CouponsRedemptionsListing() {
                         screenLoading == true ? (
                             <ActivityIndicators />
                         ) : (
-
                             // redeem section
                             selectedTab == 1 ? (
-                                <Fragment>
+                                < Fragment >
                                     <View style={[Styles.height100, Styles.row, Styles.spaceBetween, Styles.padding12, Styles.borderRadius16, Styles.backgroundColorOasis, Styles.marginBottom24]}>
                                         <View>
                                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
@@ -221,7 +234,7 @@ export default function CouponsRedemptionsListing() {
                                         key={'-'}
                                         keyExtractor={(item, index) => `key_${index}`}
                                         ItemSeparatorComponent={() => <View style={[Styles.marginBottom18]} />}
-                                        ListEmptyComponent={() => <EmptyList />}
+                                        ListEmptyComponent={() => <EmptyList type={1} />}
                                         renderItem={({ item, index }) => {
                                             return (
                                                 <CouponCard data={item}
@@ -240,7 +253,7 @@ export default function CouponsRedemptionsListing() {
                                     key={'_'}
                                     keyExtractor={(item, index) => `key_${index}`}
                                     ItemSeparatorComponent={() => <View style={[Styles.marginBottom18]} />}
-                                    ListEmptyComponent={() => <EmptyList />}
+                                    ListEmptyComponent={() => <EmptyList type={2} />}
                                     onEndReached={_handlePagination}
                                     renderItem={({ item, index }) => {
                                         return (
@@ -256,10 +269,11 @@ export default function CouponsRedemptionsListing() {
             {
                 redeemStatusModalVisible == true && (
                     <RedeemStatusModal show={redeemStatusModalVisible}
+                        redeemPoints={redeemPoints}
                         onClose={_closeRedeemModal}
                         onHome={_backToHome} />
                 )
             }
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

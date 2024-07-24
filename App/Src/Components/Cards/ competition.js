@@ -1,0 +1,233 @@
+/**
+ * File : competition.js
+ * Description: competition card
+ * Author URI : https://evoqins.com
+ * Integrations: react-native-linear-gradient
+ * Version:1.1
+*/
+
+import React, { Fragment, useState, useEffect, memo } from 'react';
+import { View, Text, Image, FlatList } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+
+// manual imports
+import { CONSTANTS, COLORS, Styles } from '../../../Theme';
+import { PrimaryButton } from '../Button';
+import { Chip } from '../Other';
+
+export default memo(CompetitionCard);
+function CompetitionCard(props) {
+
+    // useState variable 
+    const [data, setData] = useState(props.data);
+
+    useEffect(() => {
+        setData(props.data);
+    }, [props.data]);
+
+    // inline Component
+    function Title(props) {
+        return (
+            <View style={[Styles.row, Styles.marginTop8, Styles.alignItemsCenter]}>
+                {/* title */}
+                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                    {props.title}:{' '}
+                </Text>
+                {
+                    (props.type == 2) &&
+                    <Image source={require('../../../Assets/images/lit.png')}
+                        resizeMode="contain"
+                        style={[Styles.heightWidth16]} />
+                }
+
+                {/* value */}
+                <Text style={[Styles.notoSansSemiBold, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                    {props.value}{' '}
+                </Text>
+
+                {/* unit */}
+                {
+                    (props.unit) &&
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                        {props.unit}
+                    </Text>
+                }
+            </View>
+        )
+    }
+
+
+    return (
+        <Fragment>
+            {
+                (data.is_enrolled) ?
+                    <View style={[Styles.padding16, Styles.marginHorizontal16, Styles.borderRadius16, Styles.backgroundColorFloralWhite, Styles.marginBottom16]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                            <Chip type={5}
+                                item={'Enrolled'}
+                                chipStyle={[Styles.backgroundColorDairyGreen]}
+                                isDisabled={true} />
+
+                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                                Competition ends in {''}
+                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize12, Styles.lineHeight18]}>
+                                    {data.enrolled_data.remaining_days}
+                                </Text>
+                            </Text>
+                        </View>
+
+                        {/* title */}
+                        <Text style={[Styles.playfairDisplayBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.marginTop8]}>
+                            {data.title}
+                        </Text>
+
+                        {/* description */}
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.marginTop4, Styles.marginBottom4]}>
+                            {data.description}
+                        </Text>
+
+                        {/* target */}
+                        <Title type={1}
+                            title={'Target Product'}
+                            value={data.product_name} />
+
+                        {/* reward points */}
+                        <Title type={2}
+                            title={'Reward point'}
+                            value={data.point}
+                            unit={(data.point > 1) ? 'points' : 'point'} />
+
+                        <View style={[Styles.fullWidth, Styles.height2, Styles.backgroundColorEggShell, Styles.marginTop16]} />
+
+
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.marginTop16]}>
+                            Sales target achieved
+                        </Text>
+
+                        <View style={[Styles.fullWidth, Styles.height8, Styles.borderRadius8, Styles.marginTop16, { backgroundColor: '#EFE5CF' }]}>
+                            <LinearGradient colors={[COLORS.CUSTARD,COLORS.DARK_ORANGE]} 
+                            start={{ x: 0, y: 1.5 }} end={{ x: 0, y: 0}}
+                            style={[Styles.backgroundColorLogoYellow, Styles.height8, Styles.borderRadius8, { width: `${data.enrolled_data.current_unit / data.enrolled_data.max_unit * 100}%` }]}>
+                                <Image source={require('../../../Assets/images/knob.png')}
+                                    resizeMode="contain"
+                                    style={[Styles.heightWidth24, Styles.position, { left: '95%', bottom: -7 }]} />
+                            </LinearGradient>
+                        </View>
+
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8]}>
+                            <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                0{' '}
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize8, Styles.lineHeight14, Styles.colorDavyGrey]}>
+                                    Unit
+                                </Text>
+                            </Text>
+                            <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                {data.enrolled_data.max_unit}{' '}
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize8, Styles.lineHeight14, Styles.colorDavyGrey]}>
+                                    {data.enrolled_data.max_unit > 1 ? 'Units' : 'Unit'}
+                                </Text>
+                            </Text>
+                        </View>
+
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom8]}>
+
+                            {/* sales completed */}
+                            <Title type={1}
+                                title={'Sales completed'}
+                                value={data.enrolled_data.sales_completed}
+                                unit={(data.enrolled_data.sales_completed > 1) ? 'units' : 'unit'} />
+
+                            {/* pending sales */}
+                            <Title type={1}
+                                title={'Pending sales'}
+                                value={data.enrolled_data.pending_sale}
+                                unit={(data.enrolled_data.pending_sale > 1) ? 'units' : 'unit'} />
+                        </View>
+
+                    </View>
+                    :
+                    <View style={[Styles.padding8, Styles.marginHorizontal16, Styles.borderRadius16, Styles.backgroundColorLavenderMist, Styles.marginBottom16]}>
+                        <View style={[Styles.row, Styles.spaceBetween]}>
+                            <Image source={require('../../../Assets/images/win-trophy.png')}
+                                resizeMode="contain"
+                                style={[Styles.height84, Styles.Width64]} />
+                            <View style={[Styles.flexOne]}>
+                                {/* title */}
+                                <Text style={[Styles.playfairDisplayBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.marginTop8]}>
+                                    {data.title}
+                                </Text>
+
+                                {/* description */}
+                                <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.marginTop4]}>
+                                    {data.description}
+                                </Text>
+                            </View>
+                        </View>
+
+                        <View style={[Styles.paddingHorizontal8, Styles.paddingBottom8]}>
+                            {/* sale target */}
+                            <Title type={1}
+                                title={'Sale target'}
+                                value={data.target}
+                                unit={(data.target > 1) ? 'units' : 'unit'} />
+
+                            {/* competition date */}
+                            <View style={[Styles.row]}>
+                                <Title type={1}
+                                    title={'From'}
+                                    value={data.date_from} />
+
+                                <Title type={1}
+                                    title={'To'}
+                                    value={data.date_to} />
+                            </View>
+
+                            {/* target */}
+                            <Title type={1}
+                                title={'Target Product'}
+                                value={data.product_name} />
+
+                            {/* reward points */}
+                            <Title type={2}
+                                title={'Reward point'}
+                                value={data.point}
+                                unit={(data.point > 1) ? 'points' : 'point'} />
+
+                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                                <Icon name={'rule'}
+                                    size={CONSTANTS.Width16}
+                                    color={COLORS.DARK_JUNGLE_GREEN} />
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorDarkJungleGreen, Styles.marginTop8, Styles.marginLeft8]}>
+                                    Rules
+                                </Text>
+                            </View>
+                            <FlatList data={data.rules}
+                                vertical={true}
+                                showsVerticalScrollIndicator={false}
+                                keyExtractor={(item, i) => `key-${i}`}
+                                contentContainerStyle={[Styles.flexOne]}
+                                style={[Styles.marginBottom16]}
+                                renderItem={({ item, index }) => {
+                                    return (
+                                        <View style={[Styles.row, Styles.alignItemCenter, Styles.flexOne]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                                {index + 1}.{' '}
+                                            </Text>
+                                            <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                                {item}
+                                            </Text>
+                                        </View>
+                                    )
+                                }} />
+
+                            {/* enroll button */}
+                            <PrimaryButton type={2}
+                                label={'Enroll now'}
+                                loading={false}
+                                onPress={props.onSelect} />
+                        </View>
+                    </View>
+            }
+        </Fragment >
+    )
+}

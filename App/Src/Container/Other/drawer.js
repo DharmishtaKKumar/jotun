@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, Image, TouchableOpacity, ScrollView, StatusBar } from 'react-native';
+import { View, Text, Image, TouchableOpacity, ScrollView } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 
@@ -17,7 +17,6 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../../Src/Components/StatusBar';
 import { AuthContext } from "../../../Navigator/router";
 import { Store } from '../../../Store';
-import { Service } from '../../../Service';
 
 export default function DrawerContent({ navigation }) {
 
@@ -34,7 +33,7 @@ export default function DrawerContent({ navigation }) {
     const scrollRef = useRef(null);
 
     // useState variable
-    const [profileData, setProfileData] = useState([]);
+    const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
 
     // scroll to top
     useEffect(() => {
@@ -44,13 +43,10 @@ export default function DrawerContent({ navigation }) {
                 y: 0, // Required
                 animated: true
             });
+            setProfileData(Store.getState().Reducer.USER_DATA);
         }
-    }, [isDrawerOpen]);
 
-    // initial get profile data
-    useEffect(() => {
-        _profile();
-    }, []);
+    }, [isDrawerOpen]);
 
     // close drawer
     function _closeDrawer() {
@@ -71,26 +67,10 @@ export default function DrawerContent({ navigation }) {
         _closeDrawer();
     }
 
-    // API Function - get profile data
-    async function _profile() {
-        let get = true;
-        let api = "profile/get";
-        let params = null;
-        try {
-            let response = await Service(get, api, params);
-            // console.log(api, 'response |', JSON.stringify(response));
-
-            if (response.status_code == 200) {
-                setProfileData(response.data);
-                Store.dispatch({ type: 'PROFILE', payload: response.data });
-            } else {
-                console.log('this is api error');
-            };
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-        }
+    // Function - handle profile navigation 
+    function _handleProfile() {
+        navigation.navigate('profile');
     }
-
 
     // drawer item
     function DrawerItem(props) {
@@ -117,7 +97,7 @@ export default function DrawerContent({ navigation }) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}>
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
@@ -130,23 +110,26 @@ export default function DrawerContent({ navigation }) {
                         {/* user profile image */}
                         <View style={[Styles.heightWidth48, Styles.borderRadius8, Styles.backgroundColorWhite, Styles.overFlow]}>
                             <Image source={{ uri: profileData.profile_pic }}
-                                resizeMode={'contain'}
+                                resizeMode={'cover'}
                                 style={[Styles.fullHeight, Styles.fullWidth]} />
                         </View>
 
                         {/* user name and email id */}
-                        <View style={[Styles.marginLeft12, Styles.width203]}>
-                            <Text style={[Styles.playfairDisplayBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
-                                {profileData.name}
-                            </Text>
-                            {
-                                profileData.email != null && (
-                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorGreyNickel, Styles.marginTop4]}>
-                                        {profileData.email}
-                                    </Text>
-                                )
-                            }
-                        </View>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={_handleProfile}>
+                            <View style={[Styles.marginLeft12, Styles.width203]}>
+                                <Text style={[Styles.playfairDisplayBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
+                                    {profileData.name}
+                                </Text>
+                                {
+                                    profileData.email != null && (
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorGreyNickel, Styles.marginTop4]}>
+                                            {profileData.email}
+                                        </Text>
+                                    )
+                                }
+                            </View>
+                        </TouchableOpacity>
                     </View>
 
                     {/* close drawer button */}
@@ -163,7 +146,6 @@ export default function DrawerContent({ navigation }) {
                     overScrollMode={'never'}
                     showsVerticalScrollIndicator={false}
                     style={[Styles.flexOne, Styles.backgroundColorWhite]}
-                    // contentContainerStyle={[Styles.flexOne]}
                     ref={scrollRef}>
 
                     <View style={[Styles.flexOne, Styles.column, Styles.spaceBetween, Styles.marginTop16]}>
@@ -188,11 +170,6 @@ export default function DrawerContent({ navigation }) {
                                 navigationId={'my-points'}
                                 icon={'cup'} />
 
-                            {/* Favourites */}
-                            {/* <DrawerItem label={'Favourites '}
-                                navigationId={'favorites'}
-                                icon={'favorites'} /> */}
-
                             {/* Sales performance */}
                             <DrawerItem label={'Sales performance '}
                                 navigationId={'sales-performance'}
@@ -202,6 +179,10 @@ export default function DrawerContent({ navigation }) {
                             <DrawerItem label={'News'}
                                 navigationId={'news-listing'}
                                 icon={'jotun-news'} />
+
+                            <DrawerItem label={'Competition'}
+                                navigationId={'competition-list'}
+                                icon={'competitions'} />
 
                             {/* Rewards  */}
                             <DrawerItem label={'Rewards'}
@@ -213,10 +194,6 @@ export default function DrawerContent({ navigation }) {
                                 navigationId={'settings'}
                                 icon={'setting'} />
 
-                            {/* Support  */}
-                            {/* <DrawerItem label={'Support'}
-                                navigationId={'support'}
-                                icon={'support'} /> */}
                         </View>
 
                         <View style={[Styles.marginTop32]}>

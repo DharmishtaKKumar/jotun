@@ -35,6 +35,7 @@ export default function QuizQuestionary(props) {
     const [clearTimer, setClearTimer] = useState(false);
     const [answerLoading, setAnswerLoading] = useState(false);
     const [nextQuizId, setNextQuizId] = useState(null);
+    const [resultStatus, setResultStatus] = useState(false);
 
     const [quizResult, setQuizResult] = useState({
         points_earned: 0,
@@ -149,10 +150,18 @@ export default function QuizQuestionary(props) {
                     if (response.data.is_quiz_completed == true) {
                         let arr = response.data.questionnaire.filter((item) => item.result.entered_answer == item.result.correct_answer);
                         console.log('arr |', arr);
+                        console.log('result status ::=>', response.data.questionnaire);
+                        let result = arr.length / response.data.questionnaire.length * 100;
+                        if (result > 35) {
+                            setResultStatus(true);
+                        } else {
+                            setResultStatus(false);
+                        }
                         setQuizResult({
                             points_earned: response.data.points != null ? response.data.points : 0,
                             correct_answers: arr.length
                         });
+
                     }
 
                     if (props.type == 1) {
@@ -190,58 +199,58 @@ export default function QuizQuestionary(props) {
                     )
                 }
 
-                <Image source={require('../../../Assets/images/trophy.png')}
-                    style={[Styles.width182, Styles.height137, Styles.alignSelfCenter]}
-                    resizeMode={'contain'} />
-
-                <View style={[Styles.row, Styles.center, props.type == 1 ? [Styles.marginTop24, Styles.marginBottom8] : [Styles.marginTop40, Styles.marginBottom12]]}>
-                    <Text style={[Styles.colorDarkJungleGreen, props.type == 1 ? [Styles.playfairDisplayRegular, Styles.fontSize20] : [Styles.playfairDisplayMedium, Styles.fontSize24]]}>
-                        Congratulations 🎉
-                    </Text>
-                </View>
-
-                <View style={[Styles.row, Styles.center]}>
-                    {
-                        props.type == 2 && (
-                            <Image source={require('../../../Assets/images/lit.png')}
-                                style={[Styles.heightWidth40]}
-                                resizeMode={'contain'} />
-                        )
-                    }
-                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize40, Styles.lineHeight56, Styles.textAlignCenter, props.type == 1 ? [Styles.colorLogoYellow] : [Styles.colorCarminePink]]}>
-                        {quizResult.points_earned}
-                    </Text>
-                </View>
-
-                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                    Points earned
-                </Text>
-
-                <View style={[Styles.marginTop16, Styles.paddingHorizontal24, props.type == 1 ? [Styles.marginBottom24] : [Styles.marginBottom70]]}>
-                    <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                        That's so great. You have answered correctly {props.type == 1 ? <Text style={[Styles.notoSansSemiBold, Styles.colorLogoYellow]}>{quizResult.correct_answers}/{questionary.length}</Text> : `${quizResult.correct_answers} out of ${questionary.length}`} questions.
-                    </Text>
-                </View>
-
                 {
-                    props.type == 1 ? (
-                        <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
-                            <PrimaryButton type={1}
-                                label={'View points'}
-                                loading={false}
-                                onPress={_handleViewPoints} />
+                    (props.data[questionIndex].is_completed) ?
+                        <View style={[Styles.flexOne, Styles.center]}>
+                            <Text style={[Styles.notoSansSemiMedium, Styles.fontSize20, Styles.colorDarkJungleGreen, Styles.paddingVertical16]}>Quiz Completed</Text>
                         </View>
-                    ) : (
-                        <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
-                            <PrimaryButton type={1}
-                                label={'Take new quiz'}
-                                loading={false}
-                                onPress={_handleTakeNewQuiz} />
+                        :
+                        <View>
+                            <Image source={(resultStatus) ? require('../../../Assets/images/win.gif') : require('../../../Assets/images/trophy.png')}
+                                style={[Styles.alignSelfCenter, (resultStatus) ? [Styles.width182, Styles.height137] : [Styles.heightWidth94, Styles.marginTop32]]}
+                                resizeMode={'contain'} />
+
+                            <View style={[Styles.row, Styles.center, props.type == 1 ? [Styles.marginTop24, Styles.marginBottom8] : [Styles.marginTop40, Styles.marginBottom12]]}>
+                                <Text style={[Styles.colorDarkJungleGreen, props.type == 1 ? [Styles.playfairDisplayRegular, Styles.fontSize20] : [Styles.playfairDisplayMedium, Styles.fontSize24]]}>
+                                    {(resultStatus) ? 'Congratulations 🎉' : 'Better luck next time 🙂'}
+                                </Text>
+                            </View>
+
+                            <View style={[Styles.row, Styles.center]}>
+                                {
+                                    (props.type == 2 && resultStatus) && (
+                                        <Image source={require('../../../Assets/images/lit.png')}
+                                            style={[Styles.heightWidth40]}
+                                            resizeMode={'contain'} />
+                                    )
+                                }
+                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize40, Styles.lineHeight56, Styles.textAlignCenter, props.type == 1 ? [Styles.colorLogoYellow] : [Styles.colorCarminePink]]}>
+                                    {quizResult.points_earned}
+                                </Text>
+                            </View>
+
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                Points earned
+                            </Text>
+
+                            <View style={[Styles.marginTop16, Styles.paddingHorizontal24, props.type == 1 ? [Styles.marginBottom24] : [Styles.marginBottom70]]}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                    {(resultStatus) && `That's so great.`} You have answered correctly {props.type == 1 ? <Text style={[Styles.notoSansSemiBold, Styles.colorLogoYellow]}>{quizResult.correct_answers}/{questionary.length}</Text> : `${quizResult.correct_answers} out of ${questionary.length}`} questions.
+                                </Text>
+                            </View>
                         </View>
-                    )
                 }
+
+
+                <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
+                    <PrimaryButton type={1}
+                        label={'View points'}
+                        loading={false}
+                        onPress={_handleViewPoints} />
+                </View>
+
                 <View style={[Styles.marginHorizontal8]}>
-                    <SecondaryButton label={'Back to home'}
+                    <SecondaryButton label={(props.type == 1) ? 'Back to home' : 'Back to course'}
                         loading={false}
                         onPress={_onClose} />
                 </View>
@@ -293,18 +302,21 @@ export default function QuizQuestionary(props) {
                         </View>
 
                         <View style={[props.type == 2 && [Styles.position, Styles.top0, Styles.left0, Styles.right0]]}>
-                            <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
-                                rotation={0}
-                                size={60}
-                                width={1}
-                                easing={Easing.linear}
-                                prefill={100}
-                                fill={(timer / 30) * 100}
-                                tintColor={COLORS.LOGO_RED}
-                                duration={timer == 30 ? 0 : 1000}
-                                backgroundColor={COLORS.GREEN_WHITE}
-                                style={Styles.alignSelfCenter}
-                                children={() => <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight33, Styles.colorDarkJungleGreen]}>{timer}</Text>} />
+                            {
+                                (!props.data[questionIndex].is_completed) &&
+                                <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
+                                    rotation={0}
+                                    size={60}
+                                    width={1}
+                                    easing={Easing.linear}
+                                    prefill={100}
+                                    fill={(timer / 30) * 100}
+                                    tintColor={COLORS.LOGO_RED}
+                                    duration={timer == 30 ? 0 : 1000}
+                                    backgroundColor={COLORS.GREEN_WHITE}
+                                    style={Styles.alignSelfCenter}
+                                    children={() => <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight33, Styles.colorDarkJungleGreen]}>{timer}</Text>} />
+                            }
                         </View>
 
                         <View style={[props.type == 1 ? [Styles.marginTop24] : [Styles.marginTop40, Styles.borderRadius16, Styles.paddingHorizontal8, Styles.paddingBottom16, Styles.paddingTop24, Styles.backgroundColorCatskillWhite]]}>
@@ -341,21 +353,21 @@ export default function QuizQuestionary(props) {
                                             key={index}
                                             disabled={timer == 0 || isAnswered || answerLoading}
                                             onPress={() => _handleAnswer(item.id)}
-                                            style={[Styles.height40, Styles.center, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth3, index != 4 && Styles.marginBottom8, Styles.borderColorMercury,
+                                            style={[Styles.row, Styles.spaceBetween, Styles.center, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.marginHorizontal24, Styles.borderRadius38, Styles.borderWidth3, index != 4 && Styles.marginBottom8, Styles.borderColorMercury,
                                             is_wrong_answer && [Styles.borderColorLogoRed, { backgroundColor: '#F9D4D5' }],
                                             is_right_answer && [Styles.borderColorLogoYellow, Styles.backgroundColorEggSour]
                                             ]}>
-                                            {
-                                                (is_wrong_answer || is_right_answer) && (
-                                                    <Icon name={is_wrong_answer ? 'close' : 'tick'}
-                                                        size={CONSTANTS.Width24}
-                                                        color={is_wrong_answer ? COLORS.LOGO_RED : COLORS.LOGO_YELLOW}
-                                                        style={[Styles.position, Styles.left16]} />
-                                                )
-                                            }
+                                            <View>
+                                                {
+                                                    (is_wrong_answer || is_right_answer) && (
+                                                        <Icon name={is_wrong_answer ? 'close' : 'tick'}
+                                                            size={CONSTANTS.Width24}
+                                                            color={is_wrong_answer ? COLORS.LOGO_RED : COLORS.LOGO_YELLOW} />
+                                                    )
+                                                }
+                                            </View>
 
-                                            <Text numberOfLines={1}
-                                                ellipsizeMode={'tail'}
+                                            <Text
                                                 style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter,
                                                 isAnswered && (
                                                     (!is_wrong_answer && !is_right_answer) && [Styles.colorDavyGrey]
@@ -384,7 +396,7 @@ export default function QuizQuestionary(props) {
                         </View>
 
                         {
-                            props.type == 2 && (
+                            (props.type == 2) && (
                                 questionIndex != questionary.length - 1 ? (
                                     <View style={[Styles.marginTop16]}>
                                         <PrimaryButton type={1}
@@ -392,19 +404,22 @@ export default function QuizQuestionary(props) {
                                             loading={false}
                                             isDisabled={isAnswered == false}
                                             onPress={() => handlePrimaryButton(false)} />
+                                        {
+                                            (props.data[questionIndex].is_completed == false) &&
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => _onClose()}
+                                                style={[Styles.alignSelfCenter, Styles.padding16]}>
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight17, Styles.colorPrimary, { borderBottomWidth: 1, borderBottomColor: COLORS.PRIMARY_COLOR }]}>
+                                                    Quit quiz
+                                                </Text>
+                                            </TouchableOpacity>
+                                        }
 
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            onPress={() => _onClose()}
-                                            style={[Styles.alignSelfCenter, Styles.padding16]}>
-                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight17, Styles.colorPrimary, { borderBottomWidth: 1, borderBottomColor: COLORS.PRIMARY_COLOR }]}>
-                                                Quit quiz
-                                            </Text>
-                                        </TouchableOpacity>
                                     </View>
                                 ) : (
                                     <View style={[Styles.marginTop16]}>
                                         <PrimaryButton type={1}
-                                            label={'View quiz score'}
+                                            label={'Submit and View Score'}
                                             loading={false}
                                             onPress={() => handlePrimaryButton(true)} />
                                     </View>

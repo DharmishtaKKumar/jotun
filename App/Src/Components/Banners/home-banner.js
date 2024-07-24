@@ -45,8 +45,8 @@ export default function HomeBanner(props) {
     }, [bannerIndex]);
 
     // Function - handling banner press
-    const _handleBannerPress = (id) => {
-        //
+    const _handleBannerPress = (data) => {
+        props.onSelect(data);
     }
 
     return (
@@ -69,7 +69,7 @@ export default function HomeBanner(props) {
                     return (
                         <View style={[Styles.width, Styles.paddingHorizontal16]}>
                             <MarketingBanner data={item}
-                                onPress={_handleBannerPress} />
+                                onPress={(data) => { _handleBannerPress(data) }} />
                         </View>
                     )
                 }} />

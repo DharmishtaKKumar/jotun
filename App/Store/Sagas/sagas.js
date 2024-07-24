@@ -37,6 +37,38 @@ function* _signIn(data) {
     }
 }
 
+
+// flash quiz status
+function* _flashQuiz(data) {
+    try {
+        //Dispatch Action To Redux Store
+        yield put({
+            type: 'FLASH_STATUS',
+            payload: data.payload,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+
+// flash quiz status
+function* _alarm(data) {
+    console.log('alram data ::=>',data);
+    try {
+        //Dispatch Action To Redux Store
+        yield put({
+            type: 'ALARM',
+            payload: data.data,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+
 // Generator: Watch profile
 export function* watchProfile() {
     // Take Every Action
@@ -48,6 +80,18 @@ export function* watchProfile() {
 export function* watchSignIn() {
     // Take Every Action
     yield takeEvery('USER_TOKEN', _signIn);
+}
+
+// Generator: Watch access token
+export function* watchFlashQuiz() {
+    // Take Every Action
+    yield takeEvery('FLASH_QUIZ_STATUS', _flashQuiz);
+}
+
+// Generator: Watch access token
+export function* watchAlarm() {
+    // Take Every Action
+    yield takeEvery('ALARM_STATUS', _alarm);
 }
 
 

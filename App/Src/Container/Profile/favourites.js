@@ -6,23 +6,27 @@
  * Version:1.1
  */
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { View, ScrollView, FlatList, Text } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
-import { ResourcesCard, VideoCard } from "../../Components/Cards";
+import { ResourcesCard, VideoCard, EmptyList } from "../../Components/Cards";
 import { Service } from "../../../Service";
+import { _favorite } from "../../../Helper";
+import Toast from 'react-native-toast-message';
+import { AuthContext } from "../../../Navigator/router";
 
 // favorites tab data
 const TAB_DATA = [
     {
         id: 1,
-        name: 'Resources',
+        name: 'Courses',
         icon: 'flash'
     },
     {
@@ -37,6 +41,9 @@ export default function Favourites() {
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
+
     // navigation declaration
     const navigation = useNavigation();
     const isFocused = useIsFocused();
@@ -45,6 +52,8 @@ export default function Favourites() {
     const [screenLoading, setScreenLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState(0);
     const [favoriteData, setFavoriteData] = useState([]);
+    const [favoriteLoading, setFavoriteLoading] = useState(false);
+
 
     // initial get data
     useEffect(() => {
@@ -81,6 +90,10 @@ export default function Favourites() {
             console.log(api, 'response |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setFavoriteData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (err) {
@@ -89,23 +102,18 @@ export default function Favourites() {
     }
 
     // API Function - remove favorite courses 
-    async function _handleFavorite(type, index, id) {
-        let get = false;
-        let api = "favourite/resource";
-        let params = {
-            id: id,
-            type: (type == 1) ? "COURSE" : "VIDEO"
-        };
-        try {
-            let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response));
-            if (response.status_code == 200) {
-                let arr = [...favoriteData];
-                arr.splice(index, 1);
-                setFavoriteData(arr);
-            }
-        } catch (err) {
-            console.log(api, 'catch error', err);
+    async function _handleFavorite(type, data, index) {
+        setFavoriteLoading(true);
+        let favourite_data = await _favorite((type == 1) ? data.course_id : data.video_id, (type == 1) ? "COURSE" : "VIDEO");
+        if (favourite_data.status_code == 200) {
+            Toast.show({ type: 'success', text1: (type == 1) ? 'Course removed from favorites' : 'Video removed from favorites' });
+            let arr = [...favoriteData];
+            arr.splice(index, 1);
+            setFavoriteData(arr);
+            setFavoriteLoading(false);
+        } else {
+            Toast.show({ type: 'failure', text1: favourite_data.message });
+            setFavoriteLoading(false);
         }
     }
 
@@ -119,7 +127,7 @@ export default function Favourites() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Favorite courses'} />
+            <CustomNavigation title={'Favorites'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -162,19 +170,15 @@ export default function Favourites() {
                                     showsVerticalScrollIndicator={false}
                                     key={'_'}
                                     keyExtractor={(item, index) => `key_${index}`}
-                                    ListEmptyComponent={() => (
-                                        <View style={[Styles.marginVertical24]}>
-                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                No Data Found...
-                                            </Text>
-                                        </View>
-                                    )}
+                                    ListEmptyComponent={() => (<EmptyList type={3} />)}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <View style={[Styles.marginBottom18, index % 2 == 0 ? Styles.marginRight16 : null]}>
                                                 <ResourcesCard data={item}
+                                                    id={index}
                                                     type={2}
-                                                    onPressFavorite={() => _handleFavorite(1, index, item.course_id)}
+                                                    favoriteDisable={favoriteLoading}
+                                                    onPressFavorite={_handleFavorite}
                                                     onPress={_handleResourceCard} />
                                             </View>
                                         )
@@ -189,19 +193,15 @@ export default function Favourites() {
                                     contentContainerStyle={Styles.paddingBottom80}
                                     key={'-'}
                                     keyExtractor={(item, index) => `key_-${index}`}
-                                    ListEmptyComponent={() => (
-                                        <View style={[Styles.marginVertical24]}>
-                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                No Data Found...
-                                            </Text>
-                                        </View>
-                                    )}
+                                    ListEmptyComponent={() => (<EmptyList type={3} />)}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <View style={[Styles.marginBottom16]}>
                                                 <VideoCard data={item}
+                                                    id={index}
                                                     type={2}
-                                                    onPressFavorite={() => _handleFavorite(2, index, item.video_id)}
+                                                    favoriteDisable={favoriteLoading}
+                                                    onPressFavorite={_handleFavorite}
                                                     onPress={_handleVideoCard} />
                                             </View>
                                         )

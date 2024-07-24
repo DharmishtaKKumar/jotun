@@ -6,33 +6,42 @@
  * Version:1.1
  */
 
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect, useContext, Fragment } from "react";
 import { View, ScrollView, Image, Text, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useNavigation } from "@react-navigation/native";
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
-import { CustomNavigation } from "../../Components/Other";
+import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
+import { EmptyList } from "../../Components/Cards";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function OnGoingCourseStatus(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+    const navigation = useNavigation();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // useState variable
+    const [screenLoading, setScreenLoading] = useState(true);
     const [courseData, setCourseData] = useState([]);
 
-      // initial get data 
-      useEffect(() => {
+    // initial get data 
+    useEffect(() => {
         _getOnGoingCourse();
     }, []);
 
     // Function - handle continue learning
-    function _handleContinueLearning() {
+    function _handleContinueLearning(id) {
         console.log('continue learning');
+        navigation.navigate('course-details', { id: id });
     }
 
     // API Function - get on going course data
@@ -44,9 +53,13 @@ export default function OnGoingCourseStatus(props) {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 setCourseData(response.data);
+                setScreenLoading(false);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
-                console.log('api error');
-            };
+                console.log('api response error');
+            }
+            setScreenLoading(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
         }
@@ -64,7 +77,7 @@ export default function OnGoingCourseStatus(props) {
                             {props.data.course_name}
                         </Text>
                         {/* course start date */}
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop6]}>
                             Course started on: {props.data.started_on}
                         </Text>
 
@@ -73,21 +86,21 @@ export default function OnGoingCourseStatus(props) {
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
                         <Image source={require('../../../Assets/images/lit.png')}
                             style={[Styles.heightWidth16]} />
-                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.paddingHorizontal4]}>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.paddingHorizontal4]}>
                             {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            points will credit after completing course
+                            {(props.data.points == 1) ? 'point' : 'points'} will credit after completing course
                         </Text>
                     </View>
 
-                    <View style={[Styles.marginTop16, Styles.Width136]}>
+                    <View style={[Styles.marginTop16]}>
                         <PrimaryButton
                             type={2}
                             label={'Continue learning'}
                             loading={false}
                             buttonStyle={[Styles.height36, Styles.borderRadius16]}
-                            onPress={_handleContinueLearning} />
+                            onPress={() => { _handleContinueLearning(props.data.course_id) }} />
                     </View>
 
                 </View >
@@ -123,30 +136,45 @@ export default function OnGoingCourseStatus(props) {
                 {/* courses data */}
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
 
-                    {/* course status */}
-                    <View style={[Styles.flexOne, Styles.padding16]}>
-                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                            {courseData.ongoing_course} course
-                        </Text>
+                    {
+                        (screenLoading) ?
+                            <View style={[Styles.flexOne, Styles.center]}>
+                                <ActivityIndicators />
+                            </View>
+                            :
+                            (courseData.data.length > 0) ?
+                                <Fragment>
 
-                        {/* learning status list */}
-                        <View style={[Styles.flexOne]}>
-                            <FlatList data={courseData.data}
-                                bounces={false}
-                                horizontal={false}
-                                overScrollMode={'never'}
-                                showsHorizontalScrollIndicator={false}
-                                keyExtractor={(item, index) => `key_${index}`}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        // learning status card
-                                        <LearningStatusCard data={item} />
-                                    );
-                                }} />
+                                    {/* course status */}
+                                    <View style={[Styles.flexOne, Styles.padding16]}>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
+                                            {courseData.ongoing_course} {(courseData.ongoing_course == 1) ? 'Course' : 'Courses'}
+                                        </Text>
 
-                        </View>
+                                        {/* learning status list */}
+                                        <View style={[Styles.flexOne]}>
+                                            <FlatList data={courseData.data}
+                                                bounces={false}
+                                                horizontal={false}
+                                                overScrollMode={'never'}
+                                                showsHorizontalScrollIndicator={false}
+                                                keyExtractor={(item, index) => `key_${index}`}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        // learning status card
+                                                        <LearningStatusCard data={item} />
+                                                    );
+                                                }} />
 
-                    </View>
+                                        </View>
+
+                                    </View>
+                                </Fragment>
+                                :
+                                <View style={[Styles.flexOne, Styles.center]}>
+                                    < EmptyList />
+                                </View>
+                    }
                 </View>
             </ScrollView>
         </SafeAreaView>

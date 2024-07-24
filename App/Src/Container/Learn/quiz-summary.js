@@ -7,7 +7,7 @@
  * Version:1.1
  */
 
-import React, { Fragment, useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState, useContext } from "react";
 import { View, Text, ScrollView, FlatList, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -19,6 +19,7 @@ import { CustomNavigation } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import ActivityIndicators from "../../Components/Other/activity-indicator";
 import { Service } from "../../../Service";
+import { AuthContext } from "../../../Navigator/router";
 
 // quiz hint data
 const QUIZ_HINT_DATA = ['There is a time limit on questions to give answers a sense of urgency', 'Each correct answers scores you points which will add up to your redeemable points.'];
@@ -27,6 +28,9 @@ export default function QuizSummary(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // navigation declaration
     const navigation = useNavigation();
@@ -73,6 +77,10 @@ export default function QuizSummary(props) {
                     setQuizHints(hints_arr);
                 }
                 setScreenLoading(false)
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
         } catch (error) {
             console.log(api, 'error |', error);
@@ -107,16 +115,16 @@ export default function QuizSummary(props) {
                                 {/* summary title */}
                                 <View style={[Styles.rowCenter]}>
                                     <Text style={[Styles.playfairDisplayBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                        {data?.title}:{' '}
+                                        {data.title}:{' '}
                                     </Text>
                                     <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                        {data?.subtitle}
+                                        {data.subtitle}
                                     </Text>
                                 </View>
 
                                 {/* description */}
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkGrey, Styles.marginTop4, Styles.width258]}>
-                                    {data?.description}
+                                    {data.description}
                                 </Text>
 
                                 {/* score card */}
@@ -127,7 +135,7 @@ export default function QuizSummary(props) {
                                                 resizeMode="contain"
                                                 style={[Styles.heightWidth16]} />
                                             <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                                                {data?.points}
+                                                {data.points}
                                             </Text>
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen, Styles.marginLeft4]}>
                                                 points
@@ -139,48 +147,49 @@ export default function QuizSummary(props) {
                                                 resizeMode="contain"
                                                 style={[Styles.heightWidth12, Styles.marginRight3]} />
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                                                {data?.duration_text}
+                                                {data.duration_text}
                                             </Text>
                                         </View>
                                     </View>
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkGrey, Styles.marginTop8]}>
-                                        *{data?.points_per_answer} points for each correct answers
+                                        *{data.points_per_answer} points for each correct answers
                                     </Text>
                                 </View>
 
-                                {
-                                    quizHints.length > 0 && (
-                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop24]}>
-                                            {/* hint icon */}
-                                            <Icon name={'shield-tick'}
-                                                size={CONSTANTS.Width16}
-                                                color={COLORS.DARK_JUNGLE_GREEN} />
 
-                                            {/* hint title */}
-                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft4]}>
-                                                Quiz hints
-                                            </Text>
-                                        </View>
-                                    )
-                                }
+                                <Fragment>
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop24]}>
+                                        {/* hint icon */}
+                                        <Icon name={'shield-tick'}
+                                            size={CONSTANTS.Width16}
+                                            color={COLORS.DARK_JUNGLE_GREEN} />
 
-                                {/* hints list */}
-                                <FlatList data={quizHints}
-                                    vertical={true}
-                                    showsVerticalScrollIndicator={false}
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    contentContainerStyle={[Styles.paddingBottom16]}
-                                    renderItem={({ item, index }) => {
-                                        return (
-                                            <View style={[Styles.row, Styles.marginTop8]}>
-                                                <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4, Styles.marginTop4]} />
+                                        {/* hint title */}
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft4]}>
+                                            Quiz hints
+                                        </Text>
+                                    </View>
 
-                                                <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorThunder, Styles.marginLeft10]}>
-                                                    {item}
-                                                </Text>
-                                            </View>
-                                        )
-                                    }} />
+                                    {/* hints list */}
+                                    <FlatList data={QUIZ_HINT_DATA}
+                                        vertical={true}
+                                        showsVerticalScrollIndicator={false}
+                                        keyExtractor={(item, i) => `key-${i}`}
+                                        contentContainerStyle={[Styles.paddingBottom16]}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <View style={[Styles.row, Styles.marginTop8]}>
+                                                    <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4, Styles.marginTop4]} />
+
+                                                    <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorThunder, Styles.marginLeft10]}>
+                                                        {item}
+                                                    </Text>
+                                                </View>
+                                            )
+                                        }} />
+                                </Fragment>
+
+
 
 
                                 {/* continue button */}

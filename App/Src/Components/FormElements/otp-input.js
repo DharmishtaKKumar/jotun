@@ -99,28 +99,28 @@ export default function OTPInput(props) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     style={[Styles.heightWidth48, Styles.borderRadius8, Styles.borderWidth3, Styles.center, (selected == 1 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
                     onPress={() => _focusFields()}>
-                    {(!value.charAt(0)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
+                    {(!value.charAt(0)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.paddingVertical16]}>*</Text>}
                 </TouchableOpacity>
 
                 {/* Input Two */}
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     style={[Styles.heightWidth48, Styles.borderRadius8, Styles.center, Styles.marginLeft16, Styles.borderWidth3, (selected == 2 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
                     onPress={() => _focusFields()}>
-                    {(!value.charAt(1)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]} >*</Text>}
+                    {(!value.charAt(1)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]} >*</Text>}
                 </TouchableOpacity>
 
                 {/* Input Three */}
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     style={[Styles.heightWidth48, Styles.borderRadius8, Styles.center, Styles.marginLeft16, Styles.borderWidth3, (selected == 3 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
                     onPress={() => _focusFields()}>
-                    {(!value.charAt(2)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
+                    {(!value.charAt(2)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
                 </TouchableOpacity>
 
                 {/* Input Four */}
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     style={[Styles.heightWidth48, Styles.borderRadius8, Styles.center, Styles.marginLeft16, Styles.borderWidth3, (selected == 4 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
                     onPress={() => _focusFields()}>
-                    {(!value.charAt(3)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
+                    {(!value.charAt(3)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
                 </TouchableOpacity>
             </View>
 

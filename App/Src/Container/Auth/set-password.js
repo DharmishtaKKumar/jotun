@@ -20,13 +20,12 @@ import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { PasswordInput } from "../../Components/FormElements";
 import { Service } from "../../../Service";
-import { Store } from "../../../Store";
 
 
 // password hint data
 const PASSWORD_HINT_DATA = [
     'Must be at least 8 characters or longer', 'Must need one upper-case letter', 'Must need one lower-case letter',
-    'Must one numeric', 'Must need a special character (e.g. @&$!)'
+    'Must one numeric', 'Must need a special character (e.g. @&$!)' 
 ]
 
 export default function SetPassword(props) {

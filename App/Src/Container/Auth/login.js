@@ -3,7 +3,7 @@
  * Description:login screen
  * Author URI : https://evoqins.com
  * Integrations:@react-navigation/native,react-native-encrypted-storage,react-native-splash-screen,
- *              react-native-safe-area-context,react-native-toast-message,@react-native-community/netinfo, react-native-config
+ *              react-native-safe-area-context,react-native-toast-message,@react-native-community/netinfo,react-native-config
  * Version:1.1
  */
 
@@ -16,6 +16,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import Toast from 'react-native-toast-message';
 import NetInfo from '@react-native-community/netinfo';
 import Config from 'react-native-config';
+// import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -33,7 +34,7 @@ export default function Login() {
     const insets = useSafeAreaInsets();
 
     // useContext variable
-    const { signIn } = useContext(AuthContext);
+    const { signIn, verifyAccount } = useContext(AuthContext);
 
     // navigation declaration
     const navigation = useNavigation();
@@ -51,6 +52,16 @@ export default function Login() {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
 
+    // initial configure google sign in
+    useEffect(() => {
+        // GoogleSignin.configure({
+        //     offlineAccess: true,
+        //     webClientId: '459200506069-j4im21ass5j6ei1lbmt1b94talv1ttch.apps.googleusercontent.com', // TODO  we need to change in production 
+        //     androidClientId: '459200506069-orn13mso57gcj5ct2me430oq5reremve.apps.googleusercontent.com', // TODO  we need to change in production
+        //     scopes: ['profile', 'email']
+        // });
+    }, []);
+
     // initial set screen position
     useEffect(() => {
         Store.dispatch({ type: 'PROFILE', payload: { name: 'sam' } });
@@ -65,8 +76,8 @@ export default function Login() {
         return unsubscribe;
     }, [navigation]);
 
-     // Callback  - check_network_status
-     useEffect(() => {
+    // Callback  - check_network_status
+    useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
             // console.log('state of internet :::=>',state.isInternetReachable);
             if (!state.isInternetReachable) {
@@ -145,8 +156,33 @@ export default function Login() {
     }
 
     // Function - handle gmail login
-    function _handleGmailLogin() {
-        console.log('this is gamil login button');
+    async function _handleGmailLogin() {
+
+        // try {
+        //     await GoogleSignin.hasPlayServices();
+        //     const userInfo = await GoogleSignin.signIn();
+        //     console.log('userInfo ::=>', userInfo);
+        //     if (userInfo) {
+        //         console.log('user navigation according to requirement');
+        //     }
+        // } catch (error) {
+        //     if (error.code === statusCodes.SIGN_IN_CANCELLED) {
+        //         console.log('user cancelled sign in');
+        //         // user cancelled the login flow
+        //     } else if (error.code === statusCodes.IN_PROGRESS) {
+        //         console.log('user  in progress ')
+        //         // operation (f.e. sign in) is in progress already
+        //     } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+        //         // play services not available or outdated
+        //         console.log('paly store not available');
+        //     } else {
+        //         console.log('internal error', error)
+        //         // some other error happened
+        //     }
+
+        // };
+
+
     }
 
 
@@ -161,12 +197,12 @@ export default function Login() {
         };
         try {
             let response = await Service(get, api, params);
-            console.log('user login response :=>', params, response);
+            // console.log('user login response :=>', params, response);
             if (response.status_code == 200) {
                 let access_token = response.data.access_token;
                 Store.dispatch({ type: 'SIGN_IN', payload: access_token });
-                await EncryptedStorage.setItem('@ACCESS_TOKEN',access_token);
-                signIn();
+                await EncryptedStorage.setItem('@ACCESS_TOKEN', access_token);
+                _profile();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -176,6 +212,32 @@ export default function Login() {
             setApiLoading(false);
         }
     }
+
+    // API Function - get profile data
+    async function _profile() {
+        let get = true;
+        let api = "profile/get";
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            // console.log(api, 'response |', JSON.stringify(response));
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'PROFILE', payload: response.data });
+                await EncryptedStorage.setItem('@ACCOUNT_STATUS', response.data.approval_status);
+                if (response.data.approval_status == "APPROVED") {
+                    signIn();  // user account approve by admin
+                } else {
+                    verifyAccount();  // user not account not verify by admin
+                }
+            } else {
+                console.log('this is api error');
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+
 
 
     return (

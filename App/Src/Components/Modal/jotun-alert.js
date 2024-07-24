@@ -6,7 +6,7 @@
  * Version:1.1
 */
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Image, Text, Modal, TouchableWithoutFeedback, StatusBar, TouchableOpacity } from 'react-native';
 
 // manual imports
@@ -15,6 +15,17 @@ import { PrimaryButton } from '../Button';
 
 
 export default function JotunAlert(props) {
+
+    // useState variable
+    const [data, setData] = useState([]);
+
+    useEffect(() => {
+        setData(props.data);
+        console.log('props.data :::=>', props.data);
+    }, [props.data]);
+
+
+
     return (
         <Modal statusBarTranslucent
             animationType={"fade"}
@@ -23,7 +34,7 @@ export default function JotunAlert(props) {
             style={[Styles.backgroundColorBlur]}
             onRequestClose={() => null}>
 
-            <TouchableWithoutFeedback onPress={() => props.onClose(false)}>
+            <TouchableWithoutFeedback onPress={() => { props.onClose(false) }}>
                 <View style={[Styles.flexOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
@@ -34,30 +45,31 @@ export default function JotunAlert(props) {
                     {/* modal close button */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.position, Styles.top16, Styles.right16]}
-                        onPress={() => props.onClose(false)} >
+                        onPress={() => { props.onClose(false) }} >
                         <Icon name={'close'}
                             color={COLORS.BALTIC_SEA}
                             style={[Styles.fontSize24]} />
                     </TouchableOpacity>
 
                     {/* modal image */}
-                    <Image source={require('../../../Assets/images/challenge-alert.png')}
-                        style={[Styles.width286, Styles.height159, Styles.marginTop32]} />
+                    <Image source={{ uri: data.alarm_image }}
+                        style={[Styles.width286, Styles.height159, Styles.marginTop32]}
+                        resizeMode='cover' />
 
                     {/* modal title */}
                     <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize24, Styles.lineHeight24, Styles.colorDarkJungleGreen, Styles.marginTop32]}>
-                        {(props.type == 1) ? 'Challenge alert' : 'Weekend workshop alert!'}
+                        {data.alarm_title}
                     </Text>
 
                     {/* modal description */}
                     <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingTop24]}>
-                        Can you conquer today’s challenge? Test your knowledge and earn <Text style={[Styles.notoSansSemiBold, Styles.colorPrimary]}>500 </Text>extra  points. Click to participate now.
+                        {data.alarm_description}
                     </Text>
 
                     {/* modal navigation button */}
                     <View style={[Styles.marginTop24]}>
                         <PrimaryButton type={1}
-                            label={(props.type == 1) ? 'Got to quiz' : 'View course'}
+                            label={(data.resource_type_id == 1) ? 'Got to quiz' : 'View course'}
                             loading={false}
                             onPress={() => props.onClose(true)} />
                     </View>
