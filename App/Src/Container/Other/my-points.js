@@ -37,25 +37,25 @@ const POINT_EARN = [
         id: 3,
         name: 'Video ',
         percentage: 0,
-        color: '#718AD1'
+        color: '#324D99'
     },
     {
         id: 4,
         name: 'Sale ',
         percentage: 0,
-        color: '#4A6AC5'
+        color: '#718BF2'
     },
     {
         id: 5,
         name: 'Birthday',
         percentage: 0,
-        color: '#718AD1'
+        color: '#4A6BD6'
     },
     {
         id: 6,
         name: 'Other',
         percentage: 0,
-        color: '#4A6AC5'
+        color: '#324D78'
     },
 ];
 
@@ -75,6 +75,7 @@ export default function MyPoints() {
     const [earnPointData, setEarnPointData] = useState([]);
     const [firstItem, setFirstItem] = useState(null);
     const [lastItem, setLastItem] = useState(null);
+    const [customKPIData, setCustomKPIData] = useState({});
 
     useEffect(() => {
         _getMyPoints();
@@ -92,6 +93,8 @@ export default function MyPoints() {
         let params = null;
         try {
             let response = await Service(get, api, params);
+            // console.log(api, 'response |', JSON.stringify(response));
+
             if (response.status_code == 200) {
                 setEarnPointData(response.data.data);
                 const breakdown_point = response.data.data.points_breakdown;
@@ -112,14 +115,29 @@ export default function MyPoints() {
                         setLastItem(i);
                     }
                 }
+                await _getCustomKPI();
                 setScreenLoading(false);
             } else if (response.status_code == 401) {
                 signOut();
-            } else {
-                console.log('api response error');
-                setScreenLoading(false);
             }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
 
+    // API - get all data in screen
+    const _getCustomKPI = async () => {
+        let api = 'custom-kpi/get';
+        let is_get = true;
+        let params = null;
+
+        try {
+            let response = await Service(is_get, api, params);
+            // console.log(api, 'response |', JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                setCustomKPIData(response.data);
+            }
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
@@ -261,7 +279,6 @@ export default function MyPoints() {
                                                     {earnPointData.other}
                                                 </Text>
                                             </View>
-                                            {console.log(earnPointData)}
                                             <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width64]}>
                                                 Other
                                             </Text>
@@ -280,6 +297,61 @@ export default function MyPoints() {
                                             onPress={_handleRedeem} />
                                     }
                                 </ImageBackground>
+
+                                {
+                                    (Object.keys(customKPIData).length != 0) && (
+                                        <View style={[Styles.marginTop16, Styles.backgroundColorVeryLightPink, Styles.padding8, Styles.borderRadius16]}>
+
+                                            {/* points */}
+                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom6]}>
+                                                <View style={[Styles.rowCenter]}>
+                                                    <Image source={require('../../../Assets/images/star.png')}
+                                                        resizeMode={'contain'}
+                                                        style={[Styles.heightWidth28, Styles.marginRight8]} />
+
+                                                    <Text style={[Styles.playfairDisplayBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                                        Current competitions
+                                                    </Text>
+                                                </View>
+
+                                                <View style={[Styles.rowCenter]}>
+                                                    {
+                                                        customKPIData?.points > 0 && (
+                                                            <Image source={require('../../../Assets/images/lit.png')}
+                                                                resizeMode={'contain'}
+                                                                style={[Styles.heightWidth16]} />
+                                                        )
+                                                    }
+                                                    <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                                        {customKPIData?.points} <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>Points</Text>
+                                                    </Text>
+                                                </View>
+                                            </View>
+
+                                            {/* title, start and end dates */}
+                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom12]}>
+                                                <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack, Styles.flexTwo]}>
+                                                    {customKPIData?.title}
+                                                </Text>
+
+                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.textAlignRight, Styles.flexTwo]}>
+                                                    From:{' '}<Text style={[Styles.notoSansMedium]}>{customKPIData?.start_date}</Text>{'  '}To:{' '}<Text style={[Styles.notoSansMedium]}>{customKPIData?.end_date}</Text>
+                                                </Text>
+                                            </View>
+
+                                            {/* product name and target */}
+                                            <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.fullWidth70]}>
+                                                    Target product:{' '}<Text style={[Styles.notoSansMedium]}>{customKPIData?.product_name}</Text>
+                                                </Text>
+
+                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                                                    Sales target:{' '}<Text style={[Styles.notoSansMedium]}>{customKPIData?.target}</Text>
+                                                </Text>
+                                            </View>
+                                        </View>
+                                    )
+                                }
 
                                 {
                                     (earnPointData.total_points != 0) &&

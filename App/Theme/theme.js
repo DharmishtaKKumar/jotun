@@ -76,6 +76,9 @@ export default StyleSheet.create({
 	fullWidth: {
 		...BASE.fullWidth
 	},
+	fullWidth70: {
+		...BASE.fullWidth70
+	},
 	fullWidth85: {
 		...BASE.fullWidth85
 	},
@@ -715,6 +718,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorEggShell: {
 		...BASE.backgroundColorEggShell
+	},
+	backgroundColorVeryLightPink: {
+		...BASE.backgroundColorVeryLightPink
 	},
 
 	//margin
@@ -1407,6 +1413,9 @@ export default StyleSheet.create({
 	},
 	heightWidth24: {
 		...BASE.heightWidth24
+	},
+	heightWidth28: {
+		...BASE.heightWidth28
 	},
 	heightWidth31: {
 		...BASE.heightWidth31

@@ -171,6 +171,9 @@ export default StyleSheet.create({
 	fullWidth: {
 		width: CONSTANTS.FullWidth
 	},
+	fullWidth70: {
+		width: '70%'
+	},
 	fullWidth85: {
 		width: '85%'
 	},
@@ -726,6 +729,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorEggShell:{
 		backgroundColor:COLOURS.EGG_SHELL
+	},
+	backgroundColorVeryLightPink:{
+		backgroundColor:COLOURS.VERY_LIGHT_PINK
 	},
 	
 	//margin 
@@ -1416,6 +1422,10 @@ export default StyleSheet.create({
 	heightWidth24: {
 		width: CONSTANTS.Width24,
 		height: CONSTANTS.Width24,
+	},
+	heightWidth28: {
+		width: CONSTANTS.Width28,
+		height: CONSTANTS.Width28,
 	},
 	heightWidth31: {
 		width: CONSTANTS.Width31,

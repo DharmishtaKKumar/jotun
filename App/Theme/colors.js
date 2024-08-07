@@ -81,7 +81,8 @@ var COLOUR = {
 	'DAIRY_GREEN':'#F4E5C6',
 	'EGG_SHELL':'#F0E8D8',
 	'DARK_ORANGE':'#FF8B00',
-	'CUSTARD':'#FFFF'
+	'CUSTARD':'#FFFF',
+	'VERY_LIGHT_PINK':'#FFF5EF',
 }
 
 module.exports = COLOUR
