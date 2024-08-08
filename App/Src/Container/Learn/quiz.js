@@ -19,6 +19,7 @@ import QuizQuestionary from "../../Components/Cards/quiz-questionary";
 import ActivityIndicators from "../../Components/Other/activity-indicator";
 import { Service } from "../../../Service";
 import Toast from 'react-native-toast-message';
+import { AuthContext } from "../../../Navigator/router";
 
 export default function Quiz(props) {
 
