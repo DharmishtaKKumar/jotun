@@ -2,13 +2,13 @@
  * File :route.js
  * Description: router file initial file of project
  * Author URI : https://evoqins.com
- * Integrations: react-native-vector-icons,@react-navigation/native,@react-navigation/stack,'@react-navigation/drawer,
+ * Integrations: react-native-vector-icons,@react-navigation/native,@react-navigation/stack,'@react-navigation/drawer, i18n-js, react-native-restart,
  *               react-native-code-push, @react-navigation/bottom-tabs,react-native-encrypted-storage,react-native-safe-area-context,react-native-onesignal,react-native-config
  * Version:1 .1
  */
 
 import React, { useEffect } from "react";
-import { LogBox, Platform, View, } from "react-native";
+import { LogBox, Platform, View, I18nManager } from "react-native";
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
@@ -20,6 +20,8 @@ import { LogLevel, OneSignal } from 'react-native-onesignal';
 import Config from "react-native-config";
 import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 import CodePush from "react-native-code-push";
+import { I18n as Translator } from 'i18n-js';
+import RNRestart from 'react-native-restart';
 
 // manual import
 import { TabElement } from "./Tab";
@@ -33,7 +35,8 @@ import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "..
 import { Notification, NotificationDetail, ConnectivityError, WebViews, CompetitionList } from "../Src/Container/Other";
 import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB } from "../Src/Container/Profile";
 import { _profile } from "../Helper/api";
-
+import en from '../Locales/en.json';
+import ar from '../Locales/ar.json';
 
 // import icomoon
 import icoMoonConfig from '../Assets/icomoon/selection.json';
@@ -45,6 +48,10 @@ import { Store } from "../Store";
 
 // create auth context
 export const AuthContext = React.createContext();
+
+// languages context
+export const I18n = new Translator();
+I18n.translations = { en, ar };
 
 // unwanted logs
 LogBox.ignoreAllLogs();
@@ -617,6 +624,26 @@ export default function App() {
             } catch (error) {
                 dispatch({ type: 'LOGIN', token: null });
                 console.log('Encrypted Storage Error :: ', error)
+            }
+
+            try {
+                const language = await EncryptedStorage.getItem('@selectedLanguage');
+                console.log('language |', language);
+                let rtl = I18nManager.isRTL;
+                if (language == null) {
+                    I18n.locale = 'en';
+                    I18nManager.forceRTL(false);
+                    I18nManager.allowRTL(false);
+                } else {
+                    if (language == 'ar' && rtl == false) {
+                        I18nManager.forceRTL(true);
+                        I18nManager.allowRTL(true);
+                        RNRestart.Restart();
+                    }
+                    I18n.locale = language;
+                }
+            } catch (error) {
+                console.log('i18n catch error |', error);
             }
         };
         bootstrapAsync();
