@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { Fragment, useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState, useContext } from "react";
 import { View, ScrollView, Image, Text, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -16,8 +16,15 @@ import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { EmptyList } from "../../Components/Cards";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function CourseStatus() {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // useState variable
     const [screenLoading, setScreenLoading] = useState(true);
@@ -38,17 +45,16 @@ export default function CourseStatus() {
             if (response.status_code == 200) {
                 setCourseData(response.data);
                 setScreenLoading(false);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
-                console.log('api error');
-            };
+                console.log('api response error');
+            }
+            setScreenLoading(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
         }
     }
-
-
-    // useSafeAreaInsets variable
-    const insets = useSafeAreaInsets();
 
     // INLINE - COMPONENT learning s card
     function CoursesComplete(props) {

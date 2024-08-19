@@ -11,12 +11,10 @@ import React, { useState, useEffect, useContext, useRef } from "react";
 import { View, Text, ScrollView, ImageBackground, Image, TouchableOpacity, FlatList } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
-import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import NetInfo from '@react-native-community/netinfo';
 import SwiperFlatList from '../../Plugins/SwiperFlatlist';
-
 import { useSelector } from 'react-redux';
 
 // manual imports
@@ -36,6 +34,9 @@ export default function Home() {
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
+
     // navigation variable
     const navigation = useNavigation();
     const isFocused = useIsFocused();
@@ -44,24 +45,19 @@ export default function Home() {
     const initialLoadRef = useRef(true);
     const flashQuizRef = useRef(true);
 
-    // useContext variable
-    const { signOut } = useContext(AuthContext);
-
     // useState variables
     const [pageLoading, setPageLoading] = useState(true);
-    const [flashQuizLoader, setFlashQuizLoader] = useState(false);
     const [quizModalVisible, setQuizModalVisible] = useState(false);
     const [flashQuizSummary, setFlashQuizSummary] = useState({});
     const [homeData, setHomeData] = useState([]);
     const [pointsProgress, setPointsProgress] = useState(0);
     const [alarmData, setAlarmData] = useState([]);
     const [showAlarm, setShowAlarm] = useState(false);
+    const [refreshCounter, setRefreshCounter] = useState(0);
 
+    // useSelector variable
     const ALARM_STATUS = useSelector((state) => state.Reducer.ALARM_STATUS);
     const FLASH_QUIZ_STATUS = useSelector((state) => state.Reducer.FLASH_QUIZ_STATUS);
-
-
-    const [refreshCounter, setRefreshCounter] = useState(0);
 
     // initial show quiz modal
     useEffect(() => {
@@ -82,7 +78,6 @@ export default function Home() {
         });
         return unsubscribe;
     }, []);
-
 
     // Function - handle open drawer
     const _openDrawer = () => {
@@ -110,18 +105,6 @@ export default function Home() {
         navigation.navigate('notification');
     }
 
-    // Function - get quiz modal status
-    async function _getQuizModalStatus() {
-        var today_date = new Date().toLocaleDateString();
-        var modal_status = await EncryptedStorage.getItem('@QUIZ_MODAL_STATUS');
-        var modal_date = await EncryptedStorage.getItem('@QUIZ_MODAL_DATE');
-        if (modal_status == null || today_date != modal_date) {
-            setQuizModalVisible(true);
-        } else {
-            setQuizModalVisible(false);
-        }
-    }
-
     // Function - handle alert modal
     function _handleAlertModal(status) {
         setShowAlarm(false);
@@ -130,6 +113,15 @@ export default function Home() {
             navigation.navigate('course-details', { id: alarmData.resource_id });
         }
     }
+
+    // Player Id from One signal
+    const _getNotificationId = async () => {
+        let permission = OneSignal.Notifications.hasPermission();
+        let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
+        if (permission === true) {
+            _saveNotificationId(device_id);
+        };
+    };
 
     // Function - handle banner navigation
     const _handleBannerNavigation = async (data) => {
@@ -145,7 +137,6 @@ export default function Home() {
             } else {
                 console.log(`Don't know how to open this URL: ${data.redirection_url}`);
             }
-
         } else {
             navigation.navigate('course-details', { id: data.navigation_id });
         }
@@ -162,8 +153,13 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', JSON.stringify(response));
-            Store.dispatch({ type: 'FLASH_STATUS', payload: true });
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'FLASH_STATUS', payload: true });
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
+            }
         } catch (error) {
             console.log(api, 'catch error |', error);
         }
@@ -180,7 +176,7 @@ export default function Home() {
                 setPageLoading(true);
             }
             let response = await Service(get, api, params);
-            // console.log('home response ::=>', JSON.stringify(response));
+            console.log(api, 'response data ::=>', response);
             initialLoadRef.current = false;             // updating the initial loader to false in order to not to show the loader on second time and onwards
             if (response.status_code == 200) {
                 setHomeData(response.data);
@@ -200,7 +196,10 @@ export default function Home() {
                     }
                 }
                 setPageLoading(false);
-
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
         } catch (err) {
             console.log(api, 'catch error |', err);
@@ -220,6 +219,10 @@ export default function Home() {
                 flashQuizRef.current = false;
                 setFlashQuizSummary(response.data);
                 setQuizModalVisible(true);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
         } catch (err) {
             console.log(api, 'catch error |', err);
@@ -235,9 +238,10 @@ export default function Home() {
         };
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 // console.log(api, 'response ::=>', response);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
                 console.log('api response error');
             }
@@ -245,19 +249,6 @@ export default function Home() {
             console.log(api, 'catch error |', err);
         }
     }
-
-    const _handleAccountVerification = () => {
-        navigation.navigate('account-verification');
-    }
-
-    // Player Id from One signal
-    const _getNotificationId = async () => {
-        let permission = OneSignal.Notifications.hasPermission();
-        let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
-        if (permission === true) {
-            _saveNotificationId(device_id);
-        };
-    };
 
     return (
         <SafeAreaView style={[Styles.flexOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}>

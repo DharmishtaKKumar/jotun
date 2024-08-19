@@ -8,28 +8,23 @@
  */
 
 import React, { Fragment, useEffect, useState } from 'react';
-import { View, Text, FlatList, TouchableOpacity, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { EmptyList } from "../../Components/Cards";
-
-
 
 export default function NotificationCard(props) {
     // useState variables
     const [data, setData] = useState(props.data);
 
     useEffect(() => {
-        console.log('notification data ::=>', props.data);
+        setData(props.data);
     }, [props.data]);
 
     // function handle selection 
     function _handleSelect(data) {
         props.onSelect(data);
-        //notification card navigation
     }
-
 
     return (
         <Fragment>
@@ -55,8 +50,8 @@ export default function NotificationCard(props) {
                     </Text>
                     {
                         (data.image) &&
-                        <Image source={data.image}
-                            resizeMode={'contain'}
+                        <Image source={{ uri: data.image }}
+                            resizeMode={'cover'}
                             style={[Styles.heightWidth36]} />
                     }
                 </View>
@@ -64,9 +59,9 @@ export default function NotificationCard(props) {
 
             {/* last data */}
             {
-                (props.lastItem) &&
+                (!props.lastItem) &&
                 // card bottom border
-                <View style={[Styles.fullWidth, Styles.height2, Styles.backgroundColorLinkWater, Styles.marginTop4]} />
+                <View style={[Styles.fullWidth, Styles.height1, Styles.backgroundColorLinkWater, Styles.marginTop4]} />
             }
         </Fragment>
 

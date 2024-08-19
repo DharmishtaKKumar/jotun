@@ -7,7 +7,7 @@
  */
 
 import React, { useState } from "react";
-import { View, Text, StatusBar, ScrollView, TouchableOpacity, ImageBackground } from "react-native";
+import { View, Text, StatusBar, ScrollView, TouchableOpacity, ImageBackground, Linking } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
@@ -82,9 +82,16 @@ export default function FAQDetail(props) {
                                         size={CONSTANTS.Width18}
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
-                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                                    support@jotun.com
-                                </Text>
+
+                                {/* support  email */}
+                                <TouchableOpacity
+                                    activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => Linking.openURL('mailto:support@jotun.com')}>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
+                                        support@jotun.com
+                                    </Text>
+                                </TouchableOpacity>
+
                             </View>
 
                             <View style={[Styles.rowCenter, Styles.marginTop4]}>
@@ -93,9 +100,15 @@ export default function FAQDetail(props) {
                                         size={CONSTANTS.Width18}
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
-                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                                    1800-123-456
-                                </Text>
+
+                                <TouchableOpacity
+                                    activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => Linking.openURL('tel:1800-123-456')}>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
+                                        1800-123-456
+                                    </Text>
+                                </TouchableOpacity>
+
                             </View>
                         </View>
                     </ImageBackground>

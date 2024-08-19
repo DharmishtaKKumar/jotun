@@ -2,12 +2,12 @@
  * File : coupons.js
  * Description: coupons and redemptions listing screen
  * Author URI : https://evoqins.com
- * Integrations: react-native-safe-area-context
+ * Integrations: @react-navigation/native,react-native-safe-area-context,react-native-toast-message
  * Version: 1.1
  */
 
-import React, { Fragment, useEffect, useState } from "react";
-import { View, Text, StatusBar, ScrollView, TouchableOpacity, FlatList, Image } from "react-native";
+import React, { Fragment, useEffect, useState, useContext } from "react";
+import { View, Text, ScrollView, FlatList, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
@@ -19,11 +19,15 @@ import { ActivityIndicators, CustomNavigation, Tab } from "../../Components/Othe
 import { CouponCard, EmptyList, RedemptionHistoryCard } from "../../Components/Cards";
 import { RedeemStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function CouponsRedemptionsListing() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // navigation variable
     const navigation = useNavigation();
@@ -91,7 +95,10 @@ export default function CouponsRedemptionsListing() {
 
             if (response.status_code == 200) {
                 setRewardData(response.data);
-
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (err) {
@@ -115,6 +122,10 @@ export default function CouponsRedemptionsListing() {
                 setHistoryData([...historyData, ...response.data]);
                 if (response.data.length == 0) {
                     setHistoryEndReached(true);
+                } else if (response.status_code == 401) {
+                    signOut();
+                } else {
+                    console.log('api response error');
                 }
             }
             setScreenLoading(false);
@@ -126,25 +137,22 @@ export default function CouponsRedemptionsListing() {
     // API Function - handle redeem 
     async function _handleRedeem(data) {
         let offer_points = data.offer_points.replace(/,/g, "");
-        console.log('offer_points ::=>', data.offer_id);
         let get = false;
         let api = "reward/redeem";
         let params = {
             id: data.offer_id,
             points: offer_points
         };
-
-        console.log('params data ::=>', params);
         try {
             let response = await Service(get, api, params);
             console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 setRedeemPoints(offer_points);
                 setRedeemStatusModalVisible(true);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
-                // Toast.show({ type: 'success', text1: response.message });
-
             };
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);

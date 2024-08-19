@@ -21,7 +21,6 @@ function VideoCard(props) {
     const [type, setType] = useState(props.type);
 
     useEffect(() => {
-        console.log('video data ::=>', props.data);
         setData(props.data);
     }, [props.data]);
 
@@ -31,7 +30,6 @@ function VideoCard(props) {
 
     // Function - handling favorite
     const _handleFavorite = (data) => {
-        console.log('favorite data video ::=>', data);
         props.onPressFavorite(2, data, props.id);
     }
 

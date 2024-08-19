@@ -116,6 +116,7 @@ android {
 
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
+    implementation "com.facebook.react:react-native:0.58.3"
     implementation("com.facebook.react:react-android")
     implementation("com.facebook.react:flipper-integration")
     implementation('com.danikula:videocache:2.7.1')// for react-native-video cache package

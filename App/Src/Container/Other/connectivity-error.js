@@ -1,20 +1,19 @@
 /* File : connectivity-error.js
  * Description : internet connection file
  *  Author URI : https://evoqins.com
- * Integrations :react-native-community/netinfo
+ * Integrations :react-native-community/netinfo,@react-navigation/native,react-native-safe-area-context,react-native-orientation-locker
  * Version : v1.1
 */
 
 import React, { useState, useEffect, useContext } from "react";
-import { View, Text, TouchableOpacity, ActivityIndicator, Image, BackHandler } from "react-native";
+import { View, Text, Image, BackHandler } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import Orientation from 'react-native-orientation-locker';
 
 // manual import
-import { AuthContext } from "../../../Navigator/router";
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { PrimaryButton } from "../../Components/Button";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 
 export default function ConnectivityError(props) {
@@ -22,9 +21,6 @@ export default function ConnectivityError(props) {
     // navigation variable
     const navigation = useNavigation();
     const insets = useSafeAreaInsets();
-
-    // context variable
-    const { unlock, signOut } = useContext(AuthContext);
 
     // useState variable
     const [loading, setLoading] = useState(false);
@@ -35,7 +31,6 @@ export default function ConnectivityError(props) {
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
             if (state.isInternetReachable) {
-                console.log('state connected ::=>', state.isConnected);
                 setIsNetwork(state.isConnected);
             }
         });
@@ -50,20 +45,12 @@ export default function ConnectivityError(props) {
     }, [isNetwork]);
 
     useEffect(() => {
+        Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
             return true;
         });
         return () => backHandler.remove();
     }, []);
-
-    // handle try again
-    function _tryAgain() {
-        setLoading(true);
-        setIsAvailable(!isAvailable);
-        setTimeout(() => {
-            setLoading(false);
-        }, 500);
-    }
 
     // handle try again navigation 
     function _handleNavigation() {
@@ -100,7 +87,7 @@ export default function ConnectivityError(props) {
                         No internet, please check your connection
                     </Text>
 
-                    <Text style={[Styles.width296,Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDavyGrey, Styles.marginTop32, Styles.textAlignCenter]}>
+                    <Text style={[Styles.width296, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDavyGrey, Styles.marginTop32, Styles.textAlignCenter]}>
                         Ensure your device's Wi-Fi or mobile data is turned on and properly connected.
                     </Text>
 

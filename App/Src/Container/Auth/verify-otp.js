@@ -2,16 +2,17 @@
  * File : verify-otp.js
  * Description: verify otp screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native, react-native-safe-area-context, react-native-config
+ * Integrations: @react-navigation/native, react-native-safe-area-context, react-native-config, react-native-encrypted-storage
  * Version:1.1
  */
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useContext } from "react";
 import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
 import Config from 'react-native-config';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -20,11 +21,16 @@ import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { OTPInput } from "../../Components/FormElements";
 import { Service } from "../../../Service";
+import { Store } from "../../../Store";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function VerifyOtp(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signIn, verifyAccount } = useContext(AuthContext);
 
     // navigation declaration
     const navigation = useNavigation();
@@ -96,23 +102,36 @@ export default function VerifyOtp(props) {
             country_code: Config.COUNTRY_CODE,
             mobile: phoneNumber,
             otp: otp,
-            type: (flowType == 'SIGNUP') ? "SIGNUP" : "FORGET_PASSWORD"
+            type: (flowType == 'SIGNUP') ? "SIGNUP" : flowType == 'FORGOT_PASSWORD' ? "FORGET_PASSWORD" : 'LOGIN'
         };
         // console.log('params ::=>', params);
         try {
             let response = await Service(get, api, params, token);
-            console.log('response ::=>', response);
+            console.log(api, 'response ::=>', response, params);
             if (response.status_code == 200) {
                 let temp_token = response.data.temp_token;
                 if (flowType == 'SIGNUP') {
+
+                    // ------------ register/signup flow ------------
+                    setApiLoading(false);
                     navigation.replace('completeProfile', { flow_type: 'SIGNUP', temp_token: temp_token });
-                } else {
+                } else if (flowType == 'FORGOT_PASSWORD') {
+
+                    // ------------ forgot password flow ------------
+                    setApiLoading(false);
                     navigation.replace('setPassword', { flow_type: 'FORGOT_PASSWORD', temp_token: temp_token });
+                } else {
+
+                    // ------------ login flow ------------
+                    let access_token = response.data.access_token;
+                    Store.dispatch({ type: 'SIGN_IN', payload: access_token });
+                    await EncryptedStorage.setItem('@ACCESS_TOKEN', access_token);
+                    _profile();
                 }
             } else {
+                setApiLoading(false);
                 Toast.show({ type: 'failure', text1: response.message });
             };
-            setApiLoading(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
@@ -138,6 +157,32 @@ export default function VerifyOtp(props) {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
+    // API Function - get profile data
+    async function _profile() {
+        let get = true;
+        let api = "profile/get";
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response |', JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'PROFILE', payload: response.data });
+                await EncryptedStorage.setItem('@ACCOUNT_STATUS', response.data.approval_status);
+                if (response.data.approval_status == "APPROVED") {
+                    signIn();           // user account approved by admin
+                } else {
+                    verifyAccount();    // user not approved by admin (approval pending or on hold)
+                }
+            }
             setApiLoading(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);

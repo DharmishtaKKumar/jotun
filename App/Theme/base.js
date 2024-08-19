@@ -171,6 +171,9 @@ export default StyleSheet.create({
 	fullWidth: {
 		width: CONSTANTS.FullWidth
 	},
+	fullWidth70: {
+		width: '70%'
+	},
 	fullWidth85: {
 		width: '85%'
 	},
@@ -474,7 +477,9 @@ export default StyleSheet.create({
 	borderColorBlueViolet: {
 		borderColor: COLOURS.BLUE_VIOLET
 	},
+
 	
+
 
 	// letter spacing
 	letterSpacingNormal: {
@@ -716,9 +721,19 @@ export default StyleSheet.create({
 	backgroundColorNeonBlue: {
 		backgroundColor: COLOURS.NEON_BLUE
 	},
+	backgroundColorFloralWhite: {
+		backgroundColor: COLOURS.FLORAL_WHITE
+	},
+	backgroundColorDairyGreen:{
+		backgroundColor:COLOURS.DAIRY_GREEN
+	},
+	backgroundColorEggShell:{
+		backgroundColor:COLOURS.EGG_SHELL
+	},
+	backgroundColorVeryLightPink:{
+		backgroundColor:COLOURS.VERY_LIGHT_PINK
+	},
 	
-
-
 	//margin 
 	margin2: {
 		margin: CONSTANTS.Width2
@@ -1408,6 +1423,10 @@ export default StyleSheet.create({
 		width: CONSTANTS.Width24,
 		height: CONSTANTS.Width24,
 	},
+	heightWidth28: {
+		width: CONSTANTS.Width28,
+		height: CONSTANTS.Width28,
+	},
 	heightWidth31: {
 		width: CONSTANTS.Width31,
 		height: CONSTANTS.Width31,
@@ -1739,6 +1758,9 @@ export default StyleSheet.create({
 	width173: {
 		width: CONSTANTS.Width173
 	},
+	width177: {
+		width: CONSTANTS.Width177
+	},
 	width193: {
 		width: CONSTANTS.Width193
 	},
@@ -2009,6 +2031,9 @@ export default StyleSheet.create({
 	},
 	height100: {
 		height: CONSTANTS.Width100
+	},
+	height104: {
+		height: CONSTANTS.Width104
 	},
 	height107: {
 		height: CONSTANTS.Width107

@@ -2,11 +2,11 @@
  * File : news-listing.js
  * Description: news listing screen
  * Author URI : https://evoqins.com
- * Integrations: react-native-safe-area-context
+ * Integrations: @react-navigation/native,react-native-safe-area-context
  * Version: 1.1
  */
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { View, Text, ScrollView, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -15,9 +15,9 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
-import { SearchInput } from "../../Components/FormElements";
 import { NewsCard, EmptyList } from "../../Components/Cards";
 import { Service } from "../../../Service";
+import { AuthContext } from "../../../Navigator/router";
 
 // news tab data
 const NEWS_TYPES = [
@@ -49,14 +49,14 @@ export default function NewsListing() {
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
+
     // navigation variable
     const navigation = useNavigation();
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(true);
-    const [searchValue, setSearchValue] = useState('');
-    const [searchActive, setSearchActive] = useState(false);
-    const [focusId, setFocusId] = useState('');
     const [selectedType, setSelectedType] = useState(0);
     const [newsData, setNewsData] = useState([]);
 
@@ -64,21 +64,6 @@ export default function NewsListing() {
     useEffect(() => {
         _getNewsData(0);
     }, []);
-
-    // Function - handling textInput focus
-    const _onFocusAnimation = (id) => {
-        setFocusId(id);
-    }
-
-    // Function - handle search
-    async function _handleSearch() {
-        if (searchActive) {
-            setSearchValue('');
-        } else {
-            console.log('call api');
-        }
-        setSearchActive(!searchActive);
-    }
 
     // Function - handling news type change
     const _handleNewsTypeChange = (id) => {
@@ -92,7 +77,6 @@ export default function NewsListing() {
         navigation.push('news-detail', { id });
     }
 
-
     // API - handle search
     async function _getNewsData(type) {
         let get = false;
@@ -100,15 +84,16 @@ export default function NewsListing() {
         let params = {
             type: type
         };
-
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response));
+            // console.log(api, 'response |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setNewsData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
-                console.log('api response error ')
-            }
+                Toast.show({ type: 'failure', text1: response.message });
+            };
             setApiLoading(false);
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -125,7 +110,6 @@ export default function NewsListing() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={'Jotun news'} />
 
             <ScrollView showsVerticalScrollIndicator={false}
@@ -136,24 +120,11 @@ export default function NewsListing() {
                 overScrollMode={'never'}>
 
                 <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
-
-                    {/* search input */}
-                    <SearchInput type={2}
-                        id={'search'}
-                        placeholder={'Search by news category'}
-                        value={searchValue}
-                        focusId={focusId}
-                        active={searchActive}
-                        onFocus={() => _onFocusAnimation('search')}
-                        onEndEditing={() => _onFocusAnimation('')}
-                        onSubmitEditing={_handleSearch}
-                        onChangeText={value => setSearchValue(value)} />
-
                     <View style={[Styles.height56]} />
                 </View>
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32,  Styles.paddingVertical24]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingVertical24]}>
 
-                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack,Styles.paddingHorizontal16]}>
+                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack, Styles.paddingHorizontal16]}>
                         News for you
                     </Text>
 

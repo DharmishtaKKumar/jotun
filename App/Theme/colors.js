@@ -77,7 +77,12 @@ var COLOUR = {
 	'BLUE_BELL': '#8BA0DA',
 	'NEON_BLUE':'#19D5F5',
 	'BLUR': 'rgba(0,0,0,0.5)',
-	'TRANSPARENT': 'rgba(255, 255, 255,0.7)'
+	'TRANSPARENT': 'rgba(255, 255, 255,0.7)',
+	'DAIRY_GREEN':'#F4E5C6',
+	'EGG_SHELL':'#F0E8D8',
+	'DARK_ORANGE':'#FF8B00',
+	'CUSTARD':'#FFFF',
+	'VERY_LIGHT_PINK':'#FFF5EF',
 }
 
 module.exports = COLOUR

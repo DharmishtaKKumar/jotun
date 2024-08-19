@@ -6,10 +6,11 @@
  * Version:1.1
  */
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { View, ScrollView, FlatList, Text } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
@@ -19,8 +20,7 @@ import { ResourcesCard, VideoCard, EmptyList } from "../../Components/Cards";
 import { Service } from "../../../Service";
 import { _favorite } from "../../../Helper";
 import Toast from 'react-native-toast-message';
-
-
+import { AuthContext } from "../../../Navigator/router";
 
 // favorites tab data
 const TAB_DATA = [
@@ -40,6 +40,9 @@ export default function Favourites() {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // navigation declaration
     const navigation = useNavigation();
@@ -87,6 +90,10 @@ export default function Favourites() {
             console.log(api, 'response |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setFavoriteData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (err) {

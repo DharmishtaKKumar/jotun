@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect, useContext, Fragment } from "react";
 import { View, ScrollView, Image, Text, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -16,12 +16,16 @@ import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { EmptyList } from "../../Components/Cards";
+import { AuthContext } from "../../../Navigator/router";
 
 export default function FlashQuizStatus() {
 
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // useState variable
     const [screenLoading, setScreenLoading] = useState(true);
@@ -41,9 +45,11 @@ export default function FlashQuizStatus() {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 setFlashQuizData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
-                console.log('api error');
-            };
+                console.log('api response error');
+            }
             setScreenLoading(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);

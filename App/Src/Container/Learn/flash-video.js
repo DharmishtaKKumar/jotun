@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { useState, useRef, useEffect, Fragment } from "react";
+import React, { useState, useRef, useEffect, useContext, Fragment } from "react";
 import { View, Text, StatusBar, ScrollView, TouchableOpacity, StyleSheet, Image, FlatList, ImageBackground, Platform } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import convertToProxyURL from 'react-native-video-cache';
@@ -21,38 +21,15 @@ import { ActivityIndicators, Chip } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 import { _formatDuration } from "../../../Helper";
-
-const SNIPPET_VIDEOS = [
-    {
-        id: 1,
-        image: require('../../../Assets/images/snippet-1.png'),
-        title: 'What is mixer?',
-        description: 'Lorem ipsum'
-    },
-    {
-        id: 2,
-        image: require('../../../Assets/images/snippet-2.png'),
-        title: 'What is sales?',
-        description: 'Lorem ipsum'
-    },
-    {
-        id: 3,
-        image: require('../../../Assets/images/snippet-1.png'),
-        title: 'What is mixer?',
-        description: 'Lorem ipsum'
-    },
-    {
-        id: 4,
-        image: require('../../../Assets/images/snippet-2.png'),
-        title: 'What is sales?',
-        description: 'Lorem ipsum'
-    },
-];
+import { AuthContext } from "../../../Navigator/router";
 
 export default function FlashVideo(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // navigation variables
     const navigation = useNavigation();
@@ -99,7 +76,6 @@ export default function FlashVideo(props) {
 
     // API - update video progress
     const _updateVideoProgress = async (is_video_completed) => {
-
         if (is_video_completed) {
             setIsVideoCompleted(true);
             setScreenLoading(true);
@@ -121,6 +97,10 @@ export default function FlashVideo(props) {
                     setPointsEarned(response.data.points);
                     setOtherVideos(response.data.other_videos);
                 }
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (err) {
@@ -144,6 +124,10 @@ export default function FlashVideo(props) {
                 setVideoData(response.data);
                 var initial_progress = response.data.progress_in_seconds;
                 videoProgressRef.current = initial_progress;
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
             setScreenLoading(false);
         } catch (err) {
@@ -157,6 +141,7 @@ export default function FlashVideo(props) {
             <View style={[Styles.padding16]}>
                 <View style={[Styles.rowCenter, Styles.flexWrap, Styles.marginBottom8]}>
                     {
+                        (videoData.tags != null) &&
                         videoData.tags.map((item, index) => (
                             <Chip key={index}
                                 type={1}
@@ -164,6 +149,7 @@ export default function FlashVideo(props) {
                                 isDisabled={true}
                                 chipStyle={[Styles.backgroundColorWhite]} />
                         ))
+
                     }
                 </View>
 
@@ -197,12 +183,15 @@ export default function FlashVideo(props) {
                 ) : (
                     (isVideoCompleted == false) ? (
                         <View style={[Styles.flexOne]}>
-                            <VideoPlayer source={{ uri: convertToProxyURL(videoData.video_url) }}
+                            {/* time add in video url to update the video cache */}
+                            <VideoPlayer
+                                type={2}
+                                source={{ uri: convertToProxyURL(videoData.video_url) }}
                                 ref={videoPlayerRef}
                                 disableBack={true}
                                 disableVolume={true}
                                 fullscreenAutorotate={false}
-                                showSeekBar={false}
+                                tapAnywhereToPause={false}
                                 fullScreen={false}
                                 resizeMode={'cover'}
                                 paused={isPaused}
@@ -210,10 +199,17 @@ export default function FlashVideo(props) {
                                 style={[{ ...StyleSheet.absoluteFill, }]}
                                 videoStyle={[Styles.fullWidth, Styles.fullHeight]}
                                 videoContent={() => <VideoContent />}
-                                tapAnywhereToPause={false}
+                                toggleResizeModeOnFullscreen={false} // toggle resize mode on fullscreen
                                 onProgress={(progress) => videoProgressRef.current = progress.currentTime}
                                 onPause={() => _updateVideoProgress(false)}
-                                onEnd={() => _updateVideoProgress(true)} />
+                                onLoadStart={() => {
+                                    console.log('this is video loading');
+                                }}
+                                lastVideo={false}
+                                onEnd={() => _updateVideoProgress(true)}
+                                onChangeSeekLayout={(width) => {
+                                    console.log('seek width ::=>', width);
+                                }} />
                         </View>
                     ) : (
                         <ScrollView showsVerticalScrollIndicator={false}
@@ -276,8 +272,8 @@ export default function FlashVideo(props) {
                                             ItemSeparatorComponent={() => <View style={[Styles.width20]} />}
                                             renderItem={({ item, index }) => {
 
-                                                // let duration_width = (item.progress / item.duration) * 100;      // progress in percentage
-                                                // let formatted_duration = _formatDuration(item.duration);        // formatted duration to min:sec format
+                                                let duration_width = (item.progress / item.duration) * 100;      // progress in percentage
+                                                let formatted_duration = _formatDuration(item.duration);        // formatted duration to min:sec format
 
                                                 return (
                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -292,7 +288,9 @@ export default function FlashVideo(props) {
                                                                 {/* time */}
                                                                 <View style={[Styles.marginBottom3, Styles.marginRight6, Styles.center, Styles.borderRadius4, Styles.height20, Styles.alignSelfFlexEnd, Styles.paddingHorizontal6, { backgroundColor: '#0F0F0FCC' }]}>
                                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
+                                                                        {/* {formatted_duration} */}
                                                                         {item.duration_text}
+
                                                                     </Text>
                                                                 </View>
 

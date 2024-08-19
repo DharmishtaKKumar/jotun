@@ -6,8 +6,8 @@
  * Version: 1.1
  */
 
-import React, { useState, useRef, useEffect } from "react";
-import { View, Text, StatusBar, ScrollView, FlatList, KeyboardAvoidingView, Platform, Keyboard } from "react-native";
+import React, { useState, useRef, useEffect, useContext } from "react";
+import { View, Text, ScrollView, FlatList, KeyboardAvoidingView, Platform, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
@@ -19,8 +19,8 @@ import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
 import { PasswordInput } from "../../Components/FormElements";
 import { PrimaryButton } from "../../Components/Button";
-import { Store } from "../../../Store";
 import { Service } from "../../../Service";
+import { AuthContext } from "../../../Navigator/router";
 
 // password hint data
 const PASSWORD_HINT_DATA = [
@@ -35,6 +35,9 @@ export default function ResetPassword(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // reference variables
     const oldPasswordRef = useRef();
@@ -164,10 +167,12 @@ export default function ResetPassword(props) {
         };
         try {
             let response = await Service(get, api, params, token);
-            console.log(api ,'response', params, response);
+            console.log(api, 'response', params, response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: `You're password reset successfully` });
                 navigation.goBack();
+            } else if (response.status_code == 401) {
+                signOut();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };

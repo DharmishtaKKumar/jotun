@@ -30,8 +30,8 @@ import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword 
 import { Home, Update } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
-import { Notification, NotificationDetail, ConnectivityError, WebViews } from "../Src/Container/Other";
-import { Profile, LearningStatus, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus } from "../Src/Container/Profile";
+import { Notification, NotificationDetail, ConnectivityError, WebViews, CompetitionList } from "../Src/Container/Other";
+import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB } from "../Src/Container/Profile";
 import { _profile } from "../Helper/api";
 
 
@@ -322,13 +322,6 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            {/* <Stack.Screen name='learning_status'
-                component={LearningStatus}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} /> */}
-
             <Stack.Screen name='course-status'
                 component={CourseStatus}
                 options={{
@@ -458,9 +451,21 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+            <Stack.Screen name="competition-list"
+                component={CompetitionList}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
 
-
-
+            <Stack.Screen name="edit-dob"
+                component={EditDOB}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
         </Stack.Navigator>
     )
 }
@@ -615,10 +620,11 @@ export default function App() {
             }
         };
         bootstrapAsync();
-        _codePush();
+
 
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
             _initializeOneSignal();
+            _codePush();
         }
     }, []);
 
@@ -644,7 +650,10 @@ export default function App() {
                 dispatch({ type: 'VERIFICATION', token: user_token }); // user account not verify by admin
             }
         } else {
+            dispatch({ type: 'LOGIN', token: null });
+            // handle - if 404 need to clear local storage 
             console.log('this is api error', profile_data);
+
         }
     }
 

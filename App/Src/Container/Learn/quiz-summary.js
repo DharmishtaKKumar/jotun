@@ -7,7 +7,7 @@
  * Version:1.1
  */
 
-import React, { Fragment, useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState, useContext } from "react";
 import { View, Text, ScrollView, FlatList, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -19,6 +19,7 @@ import { CustomNavigation } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import ActivityIndicators from "../../Components/Other/activity-indicator";
 import { Service } from "../../../Service";
+import { AuthContext } from "../../../Navigator/router";
 
 // quiz hint data
 const QUIZ_HINT_DATA = ['There is a time limit on questions to give answers a sense of urgency', 'Each correct answers scores you points which will add up to your redeemable points.'];
@@ -27,6 +28,9 @@ export default function QuizSummary(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
     // navigation declaration
     const navigation = useNavigation();
@@ -73,6 +77,10 @@ export default function QuizSummary(props) {
                     setQuizHints(hints_arr);
                 }
                 setScreenLoading(false)
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
             }
         } catch (error) {
             console.log(api, 'error |', error);
