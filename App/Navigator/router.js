@@ -630,7 +630,7 @@ export default function App() {
                 const language = await EncryptedStorage.getItem('@selectedLanguage');
                 console.log('language |', language);
                 let rtl = I18nManager.isRTL;
-                if (language == null) {
+                if (language == null || language == undefined) {
                     I18n.locale = 'en';
                     I18nManager.forceRTL(false);
                     I18nManager.allowRTL(false);
@@ -648,10 +648,11 @@ export default function App() {
         };
         bootstrapAsync();
 
+        // code-push update
+        _codePush();
 
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
             _initializeOneSignal();
-            _codePush();
         }
     }, []);
 
@@ -659,10 +660,13 @@ export default function App() {
     function _codePush() {
         CodePush.sync({
             updateDialog: false,
-            // installMode: codePush.installMod
-            installMode: CodePush.InstallMode.ON_NEXT_RESTART,
-            minimumBackgroundDuration: 1 * 60 // 30 minutes
-        })
+            installMode: CodePush.InstallMode.ON_NEXT_RESUME,
+            minimumBackgroundDuration: 60 * 1,
+            rollbackRetryOptions: {
+                delayInHours: 1,
+                maxRetryAttempts: 3
+            }
+        });
     }
 
 

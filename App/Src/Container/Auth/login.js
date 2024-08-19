@@ -80,7 +80,7 @@ export default function Login() {
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
             // console.log('state of internet :::=>',state.isInternetReachable);
-            if (!state.isInternetReachable) {
+            if (state.isInternetReachable == false) {
                 navigation.navigate('connectivity-error');
             }
         });
