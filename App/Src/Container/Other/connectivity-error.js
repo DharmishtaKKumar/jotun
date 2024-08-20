@@ -30,7 +30,7 @@ export default function ConnectivityError(props) {
 
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (state.isInternetReachable) {
+            if (state.isInternetReachable == true) {
                 setIsNetwork(state.isConnected);
             }
         });

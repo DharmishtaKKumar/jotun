@@ -72,7 +72,7 @@ export default function Home() {
     useEffect(() => {
         Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (!state.isInternetReachable) {
+            if (state.isInternetReachable == false) {
                 navigation.navigate('connectivity-error');
             }
         });

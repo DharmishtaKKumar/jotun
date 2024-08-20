@@ -40,7 +40,7 @@ class MainActivity : ReactActivity() {
     OneSignal.Debug.logLevel = LogLevel.VERBOSE
 
     // OneSignal Initialization
-    OneSignal.initWithContext(this, "2bcb3099-97ad-4e8d-9b9e-1265be9c43d1")
+    OneSignal.initWithContext(this, "dbe83d25-5693-4ff1-a998-0531fed0d704")
 
     // requestPermission will show the native Android notification permission prompt.
     // NOTE: It's recommended to use a OneSignal In-App Message to prompt instead.
