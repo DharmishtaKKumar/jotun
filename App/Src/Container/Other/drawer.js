@@ -2,15 +2,15 @@
  *   File : drawer.js
  *   Author URI : https://evoqins.com
  *   Description : Drawer screen for the APP
- *   Integrations : react-native-safe-area-context,@react-navigation/drawer
+ *   Integrations : react-native-safe-area-context,@react-navigation/drawer, react-native-config
  *   Version : v1.1
  */
 
 import React, { useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, Image, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, Image, TouchableOpacity, ScrollView, Linking } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
-
+import Config from 'react-native-config';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -54,12 +54,14 @@ export default function DrawerContent({ navigation }) {
     }
 
     // handle navigation 
-    function _handleNavigation(navigationId) {
+    async function _handleNavigation(navigationId, is_link) {
         if (navigationId == 'logout') {
             signOut();
         } else {
             if (navigationId == 'profile') {
                 navigation.navigate('profile', { tab: 0 });
+            } else if (is_link == true) {
+                await Linking.openURL(navigationId);
             } else {
                 navigation.navigate(navigationId);
             }
@@ -78,15 +80,20 @@ export default function DrawerContent({ navigation }) {
             <View style={[Styles.paddingHorizontal12, Styles.paddingVertical10, Styles.marginBottom8]}>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     style={[Styles.row, Styles.alignItemsCenter]}
-                    onPress={() => _handleNavigation(props.navigationId)}>
+                    onPress={() => _handleNavigation(props.navigationId, props.link)}>
                     {/* icon */}
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginLeft24]}>
-                        <Icon name={props.icon}
-                            size={CONSTANTS.Width20}
-                            color={(props.navigationId == 'logout') ? COLORS.LOGO_RED : COLORS.BLACK} />
+                        {
+                            props.icon != null && (
+                                <Icon name={props.icon}
+                                    size={CONSTANTS.Width20}
+                                    color={(props.navigationId == 'logout') ? COLORS.LOGO_RED : COLORS.BLACK}
+                                    style={[Styles.marginRight12]} />
+                            )
+                        }
 
                         {/* label */}
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.marginLeft12, (props.navigationId == 'logout') ? Styles.colorLogoRed : Styles.colorBlack]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, (props.navigationId == 'logout') ? Styles.colorLogoRed : Styles.colorBlack]}>
                             {props.label}
                         </Text>
                     </View>
@@ -197,10 +204,23 @@ export default function DrawerContent({ navigation }) {
                         </View>
 
                         <View style={[Styles.marginTop32]}>
+
+                            {/* terms and conditions */}
+                            <DrawerItem label={'Terms & conditions'}
+                                navigationId={Config.TERMS_AND_CONDITIONS}
+                                link={true}
+                                icon={null} />
+
+                            {/* privacy policy */}
+                            <DrawerItem label={'Privacy policy'}
+                                navigationId={Config.PRIVACY_POLICY}
+                                link={true}
+                                icon={null} />
+
                             {/* About us */}
-                            <DrawerItem label={'FAQ'}
+                            {/* <DrawerItem label={'FAQ'}
                                 navigationId={'faq'}
-                                icon={'faq'} />
+                                icon={'faq'} /> */}
 
                             {/* Support  */}
                             <DrawerItem label={'Logout account'}
