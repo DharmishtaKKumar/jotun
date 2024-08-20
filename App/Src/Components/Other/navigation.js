@@ -12,6 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
+import { I18n } from '../../../Navigator/router';
 
 export default function CustomNavigation(props) {
 
@@ -51,7 +52,7 @@ export default function CustomNavigation(props) {
                             style={[Styles.row, Styles.alignItemsCenter, Styles.marginRight8]}
                             onPress={() => _handleNavigation('favorites')}>
                             <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite]}>
-                                View favorites
+                                {I18n.t('view_favorites')}
                             </Text>
                         </TouchableOpacity>
                     )

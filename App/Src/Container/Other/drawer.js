@@ -15,7 +15,7 @@ import { useDrawerStatus } from '@react-navigation/drawer';
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../../Src/Components/StatusBar';
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 import { Store } from '../../../Store';
 
 export default function DrawerContent({ navigation }) {
@@ -151,46 +151,46 @@ export default function DrawerContent({ navigation }) {
                     <View style={[Styles.flexOne, Styles.column, Styles.spaceBetween, Styles.marginTop16]}>
                         <View>
                             {/* home */}
-                            <DrawerItem label={'Home'}
+                            <DrawerItem label={I18n.t('home')}
                                 navigationId={'home'}
                                 icon={'home'} />
 
                             {/* profile */}
-                            <DrawerItem label={'Profile'}
+                            <DrawerItem label={I18n.t('profile')}
                                 navigationId={'profile'}
                                 icon={'profile'} />
 
                             {/* learn with us */}
-                            <DrawerItem label={'Training'}    //? commented for production
+                            <DrawerItem label={I18n.t('training')}    //? commented for production
                                 navigationId={'learn'}
                                 icon={'up-skill'} />
 
                             {/* my points */}
-                            <DrawerItem label={'My points'}
+                            <DrawerItem label={I18n.t('my_points')}
                                 navigationId={'my-points'}
                                 icon={'cup'} />
 
                             {/* Sales performance */}
-                            <DrawerItem label={'Sales performance '}
+                            <DrawerItem label={I18n.t('sales_performance')}
                                 navigationId={'sales-performance'}
                                 icon={'sales'} />
 
                             {/* Jotun news  */}
-                            <DrawerItem label={'News'}
+                            <DrawerItem label={I18n.t('news')}
                                 navigationId={'news-listing'}
                                 icon={'jotun-news'} />
 
-                            <DrawerItem label={'Competition'}
+                            <DrawerItem label={I18n.t('competition')}
                                 navigationId={'competition-list'}
                                 icon={'competitions'} />
 
                             {/* Rewards  */}
-                            <DrawerItem label={'Rewards'}
+                            <DrawerItem label={I18n.t('rewards')}
                                 navigationId={'coupons-redemptions'}
                                 icon={'redemption'} />
 
                             {/* Settings  */}
-                            <DrawerItem label={'Settings'}
+                            <DrawerItem label={I18n.t('settings')}
                                 navigationId={'settings'}
                                 icon={'setting'} />
 
@@ -198,12 +198,12 @@ export default function DrawerContent({ navigation }) {
 
                         <View style={[Styles.marginTop32]}>
                             {/* About us */}
-                            <DrawerItem label={'FAQ'}
+                            <DrawerItem label={I18n.t('faq')}
                                 navigationId={'faq'}
                                 icon={'faq'} />
 
                             {/* Support  */}
-                            <DrawerItem label={'Logout account'}
+                            <DrawerItem label={I18n.t('logout_account')}
                                 navigationId={'logout'}
                                 icon={'logout'} />
                         </View>

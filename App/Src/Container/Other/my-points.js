@@ -17,7 +17,7 @@ import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 // point earn data
 const POINT_EARN = [
@@ -178,7 +178,7 @@ export default function MyPoints() {
 
                                     <View style={[Styles.center, Styles.marginTop24]}>
                                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                            Total earned points
+                                            {I18n.t('total_earned_points')}
                                         </Text>
                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
                                             <Image source={require('../../../Assets/images/lit.png')}
@@ -190,7 +190,7 @@ export default function MyPoints() {
                                         </View>
 
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginTop14]}>
-                                            Achievements
+                                            {I18n.t('achievements')}
                                         </Text>
                                     </View>
 
@@ -207,7 +207,7 @@ export default function MyPoints() {
                                                 </Text>
                                             </View>
                                             <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
-                                                Completed courses
+                                                {I18n.t('completed_courses')}
                                             </Text>
                                         </View>
 
@@ -221,7 +221,7 @@ export default function MyPoints() {
                                                 </Text>
                                             </View>
                                             <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
-                                                Videos watched
+                                                {I18n.t('videos_watched')}
                                             </Text>
                                         </View>
 
@@ -235,7 +235,7 @@ export default function MyPoints() {
                                                 </Text>
                                             </View>
                                             <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
-                                                Completed quiz
+                                                {I18n.t('completed_quiz')}
                                             </Text>
                                         </View>
                                     </View>
@@ -252,7 +252,7 @@ export default function MyPoints() {
                                                 </Text>
                                             </View>
                                             <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
-                                                Milestone Birthday
+                                                {I18n.t('milestone_birthday')}
                                             </Text>
                                         </View>
 
@@ -280,7 +280,7 @@ export default function MyPoints() {
                                                 </Text>
                                             </View>
                                             <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width64]}>
-                                                Other
+                                                {I18n.t('other')}
                                             </Text>
                                         </View>
                                     </View>
@@ -359,7 +359,7 @@ export default function MyPoints() {
                                     //  point break down 
                                     <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.padding16, Styles.marginTop16]}>
                                         <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack]}>
-                                            Points earned breakdown
+                                            {I18n.t('points_earned_breakdown')}
                                         </Text>
 
                                         {/* points earned bar */}

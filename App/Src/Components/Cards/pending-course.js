@@ -12,6 +12,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { ProgressBar } from '../Other';
+import { I18n } from '../../../Navigator/router';
 
 export default memo(PendingCourseCard);
 function PendingCourseCard(props) {
@@ -38,7 +39,7 @@ function PendingCourseCard(props) {
 
                 <View style={[Styles.row, Styles.alignItemsCenter]}>
                     <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorGrey]}>
-                        {data.total_modules} {(data.total_modules == 1) ? 'module' : 'modules'}
+                        {data.total_modules} {(data.total_modules == 1) ? I18n.t('module') : I18n.t('modules')}
                     </Text>
 
                     <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorGrey, Styles.borderRadius4]} />
@@ -58,7 +59,7 @@ function PendingCourseCard(props) {
 
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop4, Styles.marginBottom6]}>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorGrey]}>
-                    Completed:
+                    {I18n.t('completed')}:
                 </Text>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorGrey]}>
                     {data.completed_modules}/{data.total_modules}
@@ -72,7 +73,7 @@ function PendingCourseCard(props) {
 
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop16]}>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorDarkJungleGreen]}>
-                    Continue to learn
+                    {I18n.t('continue_to_learn')}
                 </Text>
                 <Icon name={'arrow'}
                     size={CONSTANTS.Width16}

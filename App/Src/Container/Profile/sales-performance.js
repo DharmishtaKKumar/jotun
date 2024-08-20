@@ -16,7 +16,7 @@ import { Statusbar } from "../../Components/StatusBar";
 import { ActivityIndicators, CustomNavigation } from "../../Components/Other";
 import { EmptyList, SalesPerformanceCard } from "../../Components/Cards";
 import { Service } from "../../../Service";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function SalesPerformance(props) {
 
@@ -67,7 +67,7 @@ export default function SalesPerformance(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Master Painter Performance'} />
+            <CustomNavigation title={I18n.t('master_painter_performance')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -91,7 +91,7 @@ export default function SalesPerformance(props) {
                                 {/* sales performance */}
                                 <View style={[Styles.marginBottom24]}>
                                     <SalesPerformanceCard data={salesData.sale_summary}
-                                        label={'Sales summary'}
+                                        label={I18n.t('sales_summary')}
                                         type={2} />
                                 </View>
 
@@ -105,7 +105,7 @@ export default function SalesPerformance(props) {
                                     ListHeaderComponent={() => (
                                         <View style={[Styles.marginBottom16]}>
                                             <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                Sales activity
+                                                {I18n.t('sales_activity')}
                                             </Text>
                                         </View>
                                     )}
@@ -124,7 +124,7 @@ export default function SalesPerformance(props) {
                                                     {/* Painters visited */}
                                                     <View style={[Styles.flexOne]}>
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                            Painters visited
+                                                            {I18n.t('painters_visited')}
                                                         </Text>
                                                         <View style={[Styles.marginTop4]}>
                                                             <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
@@ -136,7 +136,7 @@ export default function SalesPerformance(props) {
                                                     {/* Sales done */}
                                                     <View style={[Styles.flexOne]}>
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                            Sales done
+                                                            {I18n.t('sales_done')}
                                                         </Text>
                                                         <View style={[Styles.marginTop4]}>
                                                             <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>

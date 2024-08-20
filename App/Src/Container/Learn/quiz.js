@@ -19,7 +19,7 @@ import QuizQuestionary from "../../Components/Cards/quiz-questionary";
 import ActivityIndicators from "../../Components/Other/activity-indicator";
 import { Service } from "../../../Service";
 import Toast from 'react-native-toast-message';
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function Quiz(props) {
 
@@ -92,7 +92,7 @@ export default function Quiz(props) {
                 backgroundColor={'transparent'} />
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Quiz'} />
+            <CustomNavigation title={I18n.t('quiz')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

@@ -262,7 +262,7 @@ export default function Login() {
                     ref={scrollRef}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`Welcome back! ${"\n"}You’ve been missed.`}
+                    <AuthBanner bannerTitle={`${I18n.t('welcome_back')} ${"\n"}${I18n.t('youve_been_missed')}`}
                         canGoBack={false} />
 
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>

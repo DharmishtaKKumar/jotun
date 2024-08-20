@@ -13,6 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { SectionTitle } from '../Other';
+import { I18n } from '../../../Navigator/router';
 
 export default memo(SalesPerformanceCard);
 function SalesPerformanceCard(props) {
@@ -38,13 +39,13 @@ function SalesPerformanceCard(props) {
     return (
         <Fragment>
             <SectionTitle leftLabel={props.label}
-                rightLabel={type == 1 ? 'See all' : null}
+                rightLabel={type == 1 ? I18n.t('see_all') : null}
                 onPressRightLabel={_handleSeeAll} />
 
             <View style={[Styles.backgroundColorSoftPeach, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                 <View style={[Styles.center]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                        Painters visited
+                        {I18n.t('painters_visited')}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
                         <Icon name={'profile-group'}
@@ -58,7 +59,7 @@ function SalesPerformanceCard(props) {
                 </View>
                 <View style={[Styles.center]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                        Sales done
+                        {I18n.t('sales_done')}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
                         <Icon name={'chart-up'}

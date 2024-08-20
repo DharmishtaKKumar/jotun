@@ -13,8 +13,9 @@ import { View, Text } from 'react-native';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../Theme';
+import { I18n } from '../router';
 const ICONS = ['home', 'chat', 'up-skill', 'profile'];
-const LABELS = ['Home', 'Chat', 'Training', 'Profile'];
+const LABELS = ['home', 'chat', 'training', 'profile'];
 
 export default function TabElement(props) {
     return (
@@ -27,7 +28,7 @@ export default function TabElement(props) {
             {/* name */}
             <View style={[Styles.marginTop4]} >
                 <Text style={[Styles.fontSize12, Styles.lineHeight20, (props.isFocused) ? [Styles.colorLogoRed, Styles.notoSansBold] : [Styles.colorDarkGrey, Styles.notoSansRegular]]}>
-                    {LABELS[props.index]}
+                    {I18n.t(LABELS[props.index])}
                 </Text>
 
             </View>

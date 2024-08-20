@@ -16,6 +16,7 @@ import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { PrimaryButton, SecondaryButton } from '../Button';
 import { Easing } from 'react-native-reanimated';
 import { Service } from '../../../Service';
+import { I18n } from '../../../Navigator/router';
 
 export default function QuizQuestionary(props) {
 
@@ -202,7 +203,7 @@ export default function QuizQuestionary(props) {
                 {
                     (props.data[questionIndex].is_completed) ?
                         <View style={[Styles.flexOne, Styles.center]}>
-                            <Text style={[Styles.notoSansSemiMedium, Styles.fontSize20, Styles.colorDarkJungleGreen, Styles.paddingVertical16]}>Quiz Completed</Text>
+                            <Text style={[Styles.notoSansSemiMedium, Styles.fontSize20, Styles.colorDarkJungleGreen, Styles.paddingVertical16]}>{I18n.t('quiz_completed')}</Text>
                         </View>
                         :
                         <View>

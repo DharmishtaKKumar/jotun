@@ -12,6 +12,7 @@ import { View, Text, TouchableOpacity, ImageBackground } from 'react-native';
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { Chip } from '../Other';
+import { I18n } from '../../../Navigator/router';
 
 export default memo(ResourcesCard);
 function ResourcesCard(props) {
@@ -76,7 +77,7 @@ function ResourcesCard(props) {
 
             <View style={[Styles.row, Styles.alignItemsCenter]}>
                 <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey]}>
-                    {data.modules} {(data.modules == 1) ? 'module' : 'modules'}
+                    {data.modules} {(data.modules == 1) ? I18n.t('module') : I18n.t('modules')}
                 </Text>
 
                 <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorDavyGrey, Styles.borderRadius4]} />

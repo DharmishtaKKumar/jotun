@@ -11,6 +11,7 @@ import { StyleSheet, Dimensions, View, Text, TouchableWithoutFeedback, Touchable
 import PropTypes from "prop-types";
 
 import styles from "./theme.js";
+import { I18n } from "../../../Navigator/router.js";
 
 export default class ModalDropdown extends Component {
     static propTypes = {
@@ -240,7 +241,7 @@ export default class ModalDropdown extends Component {
                 <TouchableOpacity onPress={this._handleApply}
                     style={{ alignSelf: 'flex-end' }}>
                     <Text style={{ color: 'red', padding: 16 }}>
-                        Apply
+                        {I18n.t('apply')}
                     </Text>
                 </TouchableOpacity>
             </View>

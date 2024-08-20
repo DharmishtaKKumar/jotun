@@ -24,7 +24,7 @@ import { EmptyList, PendingCourseCard, SalesPerformanceCard } from "../../Compon
 import { QuizModal, JotunAlert } from "../../Components/Modal";
 import { ProgressBar, SectionTitle, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 import { OneSignal } from "react-native-onesignal";
 import { Store } from "../../../Store";
 import { MarketingBanner } from "../../Components/Banners";
@@ -340,7 +340,7 @@ export default function Home() {
                                                         {homeData.total_completion?.course}
                                                     </Text>
                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorWhite]}>
-                                                        {' '}Courses
+                                                        {' '}{I18n.t('courses')}
                                                     </Text>
                                                 </View>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
@@ -402,13 +402,13 @@ export default function Home() {
                                 {/* sales performance */}
                                 <View style={[Styles.padding16, Styles.marginBottom8, Styles.marginTop8]}>
                                     <SalesPerformanceCard data={homeData.sales}
-                                        label={'My sales performance'}
+                                        label={I18n.t('my_sales_performance')}
                                         type={1} />
                                 </View>
 
 
-                                <SectionTitle leftLabel={'Training'}
-                                    rightLabel={(homeData.upskill.length != 0) ? 'See all' : null}
+                                <SectionTitle leftLabel={I18n.t('training')}
+                                    rightLabel={(homeData.upskill.length != 0) ? I18n.t('see_all') : null}
                                     sectionStyle={[Styles.paddingHorizontal16]}
                                     onPressRightLabel={_handleSeeAllUpSkill} />
 

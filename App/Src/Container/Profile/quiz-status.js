@@ -16,7 +16,7 @@ import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
 import { Service } from "../../../Service";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 
 export default function QuizStatus() {
@@ -96,7 +96,7 @@ export default function QuizStatus() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Quiz completed'} />
+            <CustomNavigation title={I18n.t('quiz_completed')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -115,7 +115,7 @@ export default function QuizStatus() {
                     {/* course status */}
                     <View style={[Styles.flexOne, Styles.padding16]}>
                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                            {completedQuiz.completed_quiz} {(completedQuiz.completed_quiz == 1) ? 'Quiz completed' : 'Quizzes completed'}
+                            {completedQuiz.completed_quiz} {(completedQuiz.completed_quiz == 1) ? I18n.t('quiz_completed') : I18n.t('quizes_completed')}
                         </Text>
 
                         {/* learning status list */}

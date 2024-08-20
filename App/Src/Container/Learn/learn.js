@@ -31,15 +31,14 @@ import { LearnFilterModal } from "../../Components/Modal";
 import { SearchInput } from "../../Components/FormElements";
 import { Service } from "../../../Service";
 import { _favorite } from "../../../Helper";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 import Toast from 'react-native-toast-message';
 
 // upskill type data
-// const UP_SKILL_TYPES = ['Courses', 'Quiz', 'Videos'];
-const UP_SKILL_TYPES = ['Courses', 'Videos'];
+const UP_SKILL_TYPES = ['courses', 'videos'];
 
 // resources sub type data
-const RESOURCES_SUB_TYPES = ['Products', 'Skills & Services', 'Tracking'];
+const RESOURCES_SUB_TYPES = ['products', 'skills_services', 'tracking'];
 
 export default function Learn(props) {
 
@@ -383,14 +382,14 @@ export default function Learn(props) {
 
                             {/* quiz complete */}
                             <TrainingTracking icon={'cup'}
-                                title={'Quiz completed'}
+                                title={I18n.t('quiz_completed')}
                                 count={trainingData.completed_quiz}
                                 status={(trainingData.completed_quiz <= 1) ? 'quiz played' : 'quizzes played'}
                                 navigation={'quiz-status'} />
 
                             {/* videos watched */}
                             <TrainingTracking icon={'video-watch'}
-                                title={'Videos watched'}
+                                title={I18n.t('videos_watched')}
                                 count={trainingData.video_watched}
                                 status={(trainingData.video_watched <= 1) ? 'video watched' : 'videos watched'}
                                 navigation={'video-watched-status'} />
@@ -418,7 +417,7 @@ export default function Learn(props) {
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
 
-            <CustomNavigation title={'Train yourself'}
+            <CustomNavigation title={I18n.t('train_yourself')}
                 isFavorite={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
@@ -430,7 +429,7 @@ export default function Learn(props) {
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorPrimary, Styles.paddingTop2, Styles.paddingBottom2]}>
                     <View style={[Styles.width280]}>
                         <SearchInput type={2}
-                            placeholder={'Search for courses, videos'}
+                            placeholder={I18n.t('search_for_courses_videos')}
                             value={''}
                             editable={false}
                             onPress={_handleSearch} />
@@ -488,7 +487,7 @@ export default function Learn(props) {
                                     return (
                                         <Tab key={index}
                                             type={3}
-                                            item={item}
+                                            item={I18n.t(item)}
                                             isActive={is_active}
                                             onPress={() => _handleResourceSubType(index)} />
                                     )

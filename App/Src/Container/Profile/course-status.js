@@ -16,7 +16,7 @@ import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { EmptyList } from "../../Components/Cards";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function CourseStatus() {
 
@@ -76,7 +76,7 @@ export default function CourseStatus() {
 
                         <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.padding4]}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                                {props.data.modules} {(props.data.modules == 1) ? 'module' : 'modules'}
+                                {props.data.modules} {(props.data.modules == 1) ? I18n.t('module') : I18n.t('modules')}
                             </Text>
                             <View style={[Styles.heightWidth4, Styles.borderRadius4, Styles.backgroundColorSilver, Styles.marginTop8, Styles.marginHorizontal2]} />
                             <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>

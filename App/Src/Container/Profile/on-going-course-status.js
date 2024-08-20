@@ -18,7 +18,7 @@ import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 import { EmptyList } from "../../Components/Cards";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function OnGoingCourseStatus(props) {
 
@@ -148,7 +148,7 @@ export default function OnGoingCourseStatus(props) {
                                     {/* course status */}
                                     <View style={[Styles.flexOne, Styles.padding16]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                                            {courseData.ongoing_course} {(courseData.ongoing_course == 1) ? 'Course' : 'Courses'}
+                                            {courseData.ongoing_course} {(courseData.ongoing_course == 1) ? I18n.t('course') : I18n.t('courses')}
                                         </Text>
 
                                         {/* learning status list */}

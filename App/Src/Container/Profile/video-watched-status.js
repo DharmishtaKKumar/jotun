@@ -16,7 +16,7 @@ import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { EmptyList } from "../../Components/Cards";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function VideoWatchedStatus(props) {
 
@@ -109,7 +109,7 @@ export default function VideoWatchedStatus(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Videos watched'} />
+            <CustomNavigation title={I18n.t('videos_watched')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -135,7 +135,7 @@ export default function VideoWatchedStatus(props) {
                                     {/* course status */}
                                     <View style={[Styles.flexOne, Styles.padding16]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                                            {videoData.video_watched} Videos watched
+                                            {videoData.video_watched} {I18n.t('videos_watched')}
                                         </Text>
 
                                         {/* learning status list */}

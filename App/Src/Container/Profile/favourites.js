@@ -20,18 +20,18 @@ import { ResourcesCard, VideoCard, EmptyList } from "../../Components/Cards";
 import { Service } from "../../../Service";
 import { _favorite } from "../../../Helper";
 import Toast from 'react-native-toast-message';
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 // favorites tab data
 const TAB_DATA = [
     {
         id: 1,
-        name: 'Courses',
+        name: 'courses',
         icon: 'flash'
     },
     {
         id: 2,
-        name: 'Videos',
+        name: 'videos',
         icon: 'video_player'
     }
 ];
@@ -149,7 +149,7 @@ export default function Favourites() {
                                     <Tab key={index}
                                         type={2}
                                         icon={item.icon}
-                                        item={item.name}
+                                        item={I18n.t(item.name)}
                                         isActive={index == selectedTab}
                                         onPress={() => _handleSelectedTab(index)} />
                                 )

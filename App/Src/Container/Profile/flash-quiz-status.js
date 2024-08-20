@@ -16,7 +16,7 @@ import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { EmptyList } from "../../Components/Cards";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function FlashQuizStatus() {
 
@@ -127,7 +127,7 @@ export default function FlashQuizStatus() {
                                     {/* course status */}
                                     <View style={[Styles.flexOne, Styles.padding16]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                                            {flashQuizData.completed_quiz} Quiz completed
+                                            {flashQuizData.completed_quiz} {I18n.t('quiz_completed')}
                                         </Text>
 
                                         {/* learning status list */}

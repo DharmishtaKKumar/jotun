@@ -30,7 +30,7 @@ import { CustomVideoPlayer } from "../../Components/Video";
 import { EmptyList, ProductCard, QuizCard } from "../../Components/Cards";
 import { _favorite } from "../../../Helper";
 import { HtmlParsers } from "../Other";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 // section data
 const SECTION_DATA = [
@@ -45,7 +45,7 @@ const SECTION_DATA = [
 ];
 
 // course info sub type data
-const COURSE_INFO_SUB_TYPES = ['Modules', 'Products', 'Downloads', 'More'];
+const COURSE_INFO_SUB_TYPES = ['modules', 'products', 'downloads', 'more'];
 
 export default function CourseDetails(props) {
 
@@ -759,7 +759,7 @@ export default function CourseDetails(props) {
                                                             backgroundColor={COLORS.RHINO}
                                                             style={Styles.marginRight8} />
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                                            {courseDetailData.progress.remaining_modules} {(courseDetailData.progress.remaining_modules == 1) ? 'module' : 'modules'} remaining
+                                                            {courseDetailData.progress.remaining_modules} {(courseDetailData.progress.remaining_modules == 1) ? I18n.t('module') : I18n.t('modules')} remaining
                                                         </Text>
                                                     </View>
                                                 }
@@ -848,7 +848,7 @@ export default function CourseDetails(props) {
                                         (!fullScreenEnabled && quizData != null) && (
                                             <Fragment>
                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage, Styles.marginBottom16]}>
-                                                    Quiz
+                                                    {I18n.t('quiz')}
                                                 </Text>
                                                 <View style={[Styles.marginBottom12]}>
                                                     <QuizCard data={quizData}
@@ -913,7 +913,7 @@ export default function CourseDetails(props) {
                                                             return (
                                                                 <Tab key={index}
                                                                     type={3}
-                                                                    item={item}
+                                                                    item={I18n.t(item)}
                                                                     isActive={index == courseInfoSubTypeIndex}
                                                                     onPress={() => _handleTabSelection(index)} />
                                                             )
@@ -926,7 +926,7 @@ export default function CourseDetails(props) {
                                                         <Fragment>
                                                             <View style={[Styles.marginBottom16]}>
                                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>
-                                                                    Your module
+                                                                    {I18n.t('your_module')}
                                                                 </Text>
                                                             </View>
 
@@ -1006,7 +1006,7 @@ export default function CourseDetails(props) {
                                                                             {
                                                                                 (item.is_watched == true) &&
                                                                                 <Chip type={3}
-                                                                                    item={'Completed'}
+                                                                                    item={I18n.t('completed')}
                                                                                     chipStyle={[Styles.marginLeft32, Styles.width96, Styles.backgroundColorCaribbeanGreen]}
                                                                                     isDisabled={true} />
                                                                             }
