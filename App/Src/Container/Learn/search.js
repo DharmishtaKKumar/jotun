@@ -19,7 +19,7 @@ import { SearchInput } from "../../Components/FormElements";
 import { ActivityIndicators, Chip, CustomNavigation } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { EmptyList } from "../../Components/Cards";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function Search() {
 
@@ -186,7 +186,7 @@ export default function Search() {
                     <View style={[Styles.marginHorizontal16]}>
                         <SearchInput type={2}
                             id={'search'}
-                            placeholder={'Search for courses, videos'}
+                            placeholder={I18n.t('Search_courses_videos')}
                             value={searchValue}
                             focusId={focusId}
                             loading={searchLoading}
@@ -228,7 +228,7 @@ export default function Search() {
                                         popularSearches.length > 0 && (
                                             <Fragment>
                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                    Popular searches
+                                                    {I18n.t('popular_searches')}
                                                 </Text>
 
                                                 <View style={[Styles.row, Styles.flexWrap, Styles.paddingTop16]}>
@@ -260,12 +260,12 @@ export default function Search() {
                                         <View>
                                             <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop16, Styles.marginBottom8]}>
                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                    Recent searches
+                                                    {I18n.t('recent_search')}
                                                 </Text>
                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                     onPress={() => _handleClearAll()}>
                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLogoRed]}>
-                                                        Clear all
+                                                       {I18n.t('clear_all')}
                                                     </Text>
                                                 </TouchableOpacity>
                                             </View>
@@ -295,7 +295,7 @@ export default function Search() {
                                     {/* Search results*/}
                                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexEnd, Styles.marginBottom8]}>
                                         <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                            Search results
+                                            {I18n.t('search_result')}
                                         </Text>
                                     </View>
 

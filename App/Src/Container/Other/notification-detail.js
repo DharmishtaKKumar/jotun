@@ -15,6 +15,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
+import { I18n } from "../../../Navigator/router";
 
 export default function NotificationDetail(props) {
 
@@ -38,7 +39,7 @@ export default function NotificationDetail(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Notification detail'} />
+            <CustomNavigation title={I18n.t('notification_detail')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

@@ -148,7 +148,7 @@ export default function SalesPerformance(props) {
                                                     {/* Premium sales */}
                                                     <View style={[Styles.flexOne]}>
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                            Premium sales
+                                                            {I18n.t('premium_sales')}
                                                         </Text>
                                                         <View style={[Styles.marginTop4]}>
                                                             <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>

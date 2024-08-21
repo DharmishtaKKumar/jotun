@@ -194,7 +194,7 @@ export default function CouponsRedemptionsListing() {
 
                         <Tab type={2}
                             icon={'clock'}
-                            item={'History'}
+                            item={I18n.t('history')}
                             isActive={selectedTab == 2}
                             onPress={() => _handleTab(2)} />
                     </View>
@@ -209,7 +209,7 @@ export default function CouponsRedemptionsListing() {
                                     <View style={[Styles.height100, Styles.row, Styles.spaceBetween, Styles.padding12, Styles.borderRadius16, Styles.backgroundColorOasis, Styles.marginBottom24]}>
                                         <View>
                                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                Total points to redeem
+                                                {I18n.t('total_points_to_redeem')}
                                             </Text>
                                             <View style={[Styles.rowCenter, Styles.marginTop4]}>
                                                 <Image source={require('../../../Assets/images/lit.png')}

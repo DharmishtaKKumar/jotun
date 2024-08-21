@@ -14,6 +14,7 @@ import SplashScreen from 'react-native-splash-screen';
 import { Styles, CONSTANTS } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
 import { Store } from "../../../Store";
+import { I18n } from "../../../Navigator/router";
 
 export default function AccountVerification(props) {
 
@@ -103,7 +104,7 @@ export default function AccountVerification(props) {
 
                             <View style={[Styles.paddingTop32]}>
                                 <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorDavyGrey, Styles.textAlignCenter]}>
-                                    For more information contact to
+                                    {I18n.t('contact_us_for_moreinfo')}
                                 </Text>
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={_handleConnect}>

@@ -19,7 +19,7 @@ import { NotificationCard, EmptyList } from "../../Components/Cards";
 import { SearchInput } from "../../Components/FormElements";
 import { CustomNavigation, ActivityIndicators, Tab } from "../../Components/Other";
 import { Service } from "../../../Service";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function Notification() {
 
@@ -190,7 +190,7 @@ export default function Notification() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Notifications'} />
+            <CustomNavigation title={I18n.t('notifications')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -295,7 +295,7 @@ export default function Notification() {
                                                         <Fragment>
                                                             {
                                                                 (searchActive) ?
-                                                                    <EmptyList description={`We couldn’t find notification contains ${searchValue}.`} />
+                                                                    <EmptyList description={`${I18n.t('could_not_find_notification')}${searchValue}.`} />
                                                                     :
                                                                     <EmptyList type={8} />
                                                             }

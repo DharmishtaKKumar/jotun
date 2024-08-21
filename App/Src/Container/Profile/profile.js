@@ -19,7 +19,7 @@ import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Othe
 import { Statusbar } from "../../Components/StatusBar";
 import { Store } from '../../../Store';
 import { Service, AwsService } from "../../../Service";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function Profile(props) {
 
@@ -277,7 +277,7 @@ export default function Profile(props) {
                     {/* date of birth */}
                     <View style={[Styles.rowCenter, Styles.marginBottom8]}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorDavyGrey]}>
-                            DOB:{' '}<Text style={[Styles.colorDarkJungleGreen]}>{(profileData?.dob_text != undefined && profileData?.dob_text != null) ? profileData?.dob_text : ''}</Text>
+                            {I18n.t('dob')}:{' '}<Text style={[Styles.colorDarkJungleGreen]}>{(profileData?.dob_text != undefined && profileData?.dob_text != null) ? profileData?.dob_text : ''}</Text>
                         </Text>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

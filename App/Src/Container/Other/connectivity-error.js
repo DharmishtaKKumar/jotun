@@ -15,6 +15,7 @@ import Orientation from 'react-native-orientation-locker';
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
+import { I18n } from "../../../Navigator/router";
 
 export default function ConnectivityError(props) {
 
@@ -84,11 +85,11 @@ export default function ConnectivityError(props) {
                         resizeMode={'contain'} />
 
                     <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.padding16, Styles.width236, Styles.textAlignCenter]}>
-                        No internet, please check your connection
+                        {I18n.t('no_internet')}
                     </Text>
 
                     <Text style={[Styles.width296, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDavyGrey, Styles.marginTop32, Styles.textAlignCenter]}>
-                        Ensure your device's Wi-Fi or mobile data is turned on and properly connected.
+                        {I18n.t('ensure_wifi')}
                     </Text>
 
                 </View>

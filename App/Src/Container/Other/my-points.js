@@ -266,7 +266,7 @@ export default function MyPoints() {
                                                 </Text>
                                             </View>
                                             <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
-                                                Milestone Sales
+                                                {I18n.t('milestone_sales')}
                                             </Text>
                                         </View>
 
@@ -310,7 +310,7 @@ export default function MyPoints() {
                                                         style={[Styles.heightWidth28, Styles.marginRight8]} />
 
                                                     <Text style={[Styles.playfairDisplayBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                        Current competitions
+                                                        {I18n.t('current_competitions')}
                                                     </Text>
                                                 </View>
 
@@ -342,11 +342,11 @@ export default function MyPoints() {
                                             {/* product name and target */}
                                             <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.fullWidth70]}>
-                                                    Target product:{' '}<Text style={[Styles.notoSansMedium]}>{customKPIData?.product_name}</Text>
+                                                    {I18n.t('target_product')}:{' '}<Text style={[Styles.notoSansMedium]}>{customKPIData?.product_name}</Text>
                                                 </Text>
 
                                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                                                    Sales target:{' '}<Text style={[Styles.notoSansMedium]}>{customKPIData?.target}</Text>
+                                                    {I18n.t('sales_target')}:{' '}<Text style={[Styles.notoSansMedium]}>{customKPIData?.target}</Text>
                                                 </Text>
                                             </View>
                                         </View>

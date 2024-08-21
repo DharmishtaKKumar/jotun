@@ -142,7 +142,7 @@ export default function CourseStatus() {
                                     {/* course status */}
                                     <View style={[Styles.flexOne, Styles.padding16]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                                            {courseData.completed_course} {(courseData.completed_course == 1) ? 'Course completed' : 'Courses completed'}
+                                            {courseData.completed_course} {(courseData.completed_course == 1) ? I18n.t('course_completed') : I18n.t('courses_completed')}
                                         </Text>
 
                                         {/* learning status list */}
