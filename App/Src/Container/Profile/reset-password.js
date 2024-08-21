@@ -20,7 +20,7 @@ import { CustomNavigation } from "../../Components/Other";
 import { PasswordInput } from "../../Components/FormElements";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 // password hint data
 const PASSWORD_HINT_DATA = [
@@ -90,55 +90,55 @@ export default function ResetPassword(props) {
 
         if (!oldPassword) {
             oldPasswordRef.current.focus();
-            setOldPasswordError('The old password can not be empty');
+            setOldPasswordError(I18n.t('old_pass_empty'));
             return false;
         } else if (!uppercase_regex.test(oldPassword)) {
             oldPasswordRef.current.focus();
-            setOldPasswordError('The old password must be at least one upper-case letter');
+            setOldPasswordError(I18n.t('old_password_err_msg_one_uppercase'));
             return false;
         } else if (!lowercase_regex.test(oldPassword)) {
             oldPasswordRef.current.focus();
-            setOldPasswordError('The old password must be at least one lower-case letter');
+            setOldPasswordError(I18n.t('err_msg_one_lower'));
             return false;
         } else if (!numeric_regex.test(oldPassword)) {
             oldPasswordRef.current.focus();
-            setOldPasswordError('The old password must be at least one numeric');
+            setOldPasswordError(I18n.t('err_msg_one_numberic'));
             return false;
         } else if (!special_character_regex.test(oldPassword)) {
             oldPasswordRef.current.focus();
-            setOldPasswordError('The old password must be at least one special character');
+            setOldPasswordError(I18n.t('err_msg_one_special'));
             return false;
         } else if (oldPassword.length < 8) {
             oldPasswordRef.current.focus();
-            setOldPasswordError('The old password must be at least 8 characters or longer');
+            setOldPasswordError(I18n.t('err_msg_eight_character'));
             return false;
         } else if (!newPassword) {
             newPasswordRef.current.focus();
-            setNewPasswordError('The new password can not be empty');
+            setNewPasswordError(I18n.t('new_password_empty'));
             return false;
         } else if (!uppercase_regex.test(newPassword)) {
             newPasswordRef.current.focus();
-            setNewPasswordError('The new password must be at least one upper-case letter');
+            setNewPasswordError(I18n.t('atleast_one_uppercase'));
             return false;
         } else if (!lowercase_regex.test(newPassword)) {
             newPasswordRef.current.focus();
-            setNewPasswordError('The new password must be at least one lower-case letter');
+            setNewPasswordError(I18n.t('atleast_one_lowercase'));
             return false;
         } else if (!numeric_regex.test(newPassword)) {
             newPasswordRef.current.focus();
-            setNewPasswordError('The new password must be at least one numeric');
+            setNewPasswordError(I18n.t('atleast_one_numeric'));
             return false;
         } else if (!special_character_regex.test(newPassword)) {
             newPasswordRef.current.focus();
-            setNewPasswordError('The new password must be at least one special character');
+            setNewPasswordError(I18n.t('one_special_character'));
             return false;
         } else if (newPassword.length < 8) {
             newPasswordRef.current.focus();
-            setNewPasswordError('The new password must be at least 8 characters or longer');
+            setNewPasswordError(I18n.t('atleast_eight_longer'));
             return false;
         } else if (newPassword != confirmNewPassword) {
             confirmNewPasswordRef.current.focus();
-            setConfirmNewPasswordError('The confirm password must be match with new password');
+            setConfirmNewPasswordError(I18n.t('confirm_newpassword'));
             return false;
         }
         return true;
@@ -169,7 +169,7 @@ export default function ResetPassword(props) {
             let response = await Service(get, api, params, token);
             console.log(api, 'response', params, response);
             if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: `You're password reset successfully` });
+                Toast.show({ type: 'success', text1: I18n.t('password_reset_success') });
                 navigation.goBack();
             } else if (response.status_code == 401) {
                 signOut();
@@ -281,7 +281,7 @@ export default function ResetPassword(props) {
 
                                     {/* hint title */}
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                                        Password hints
+                                       {I18n.t('password_hints')}
                                     </Text>
                                 </View>
                             )}

@@ -125,7 +125,7 @@ export default function NewsListing() {
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingVertical24]}>
 
                     <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack, Styles.paddingHorizontal16]}>
-                        News for you
+                        {I18n.t('news_for_you')}
                     </Text>
 
                     <View style={[Styles.marginVertical16]}>

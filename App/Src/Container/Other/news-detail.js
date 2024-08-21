@@ -16,7 +16,7 @@ import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { HtmlParsers } from "../Other";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 
 export default function NewsDetail(props) {
@@ -74,7 +74,7 @@ export default function NewsDetail(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'News details'} />
+            <CustomNavigation title={I18n.t('news_details')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -110,7 +110,7 @@ export default function NewsDetail(props) {
 
                                 <View style={[Styles.marginVertical16]}>
                                     <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack]}>
-                                        More related news
+                                        {I18n.t('more_related_news')}
                                     </Text>
                                 </View>
 

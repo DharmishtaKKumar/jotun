@@ -166,7 +166,7 @@ export default function QuizSummary(props) {
 
                                         {/* hint title */}
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft4]}>
-                                            Quiz hints
+                                            {I18n.t('quiz_hints')}
                                         </Text>
                                     </View>
 

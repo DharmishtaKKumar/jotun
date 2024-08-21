@@ -14,6 +14,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
+import { I18n } from "../../../Navigator/router";
 
 export default function FAQDetail(props) {
 
@@ -33,7 +34,7 @@ export default function FAQDetail(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'FAQ'} />
+            <CustomNavigation title={I18n.t('faq')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -68,12 +69,12 @@ export default function FAQDetail(props) {
                                     color={COLORS.BALTIC_SEA}
                                     style={[Styles.marginRight4]} />
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                                    Need more help?
+                                    {I18n.t('need_more_help')}?
                                 </Text>
                             </View>
 
                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                Can't find an answer to your question? Our support team is ready to assist you.
+                                {I18n.t('cannot_find_answer_to_question')}
                             </Text>
 
                             <View style={[Styles.rowCenter, Styles.marginTop16]}>

@@ -16,6 +16,7 @@ import { OneSignal } from 'react-native-onesignal';
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
+import { I18n } from "../../../Navigator/router";
 
 export default function Settings(props) {
 
@@ -65,7 +66,7 @@ export default function Settings(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Settings'} />
+            <CustomNavigation title={I18n.t('settings')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -90,7 +91,7 @@ export default function Settings(props) {
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
-                                    Notifications
+                                    {I18n.t('notifications')}
                                 </Text>
                             </View>
 
@@ -112,7 +113,7 @@ export default function Settings(props) {
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
-                                    Change password
+                                    {I18n.t('change_password')}
                                 </Text>
                             </View>
 

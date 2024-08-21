@@ -85,7 +85,7 @@ export default function EditDOB(props) {
             return false;
         }
         if (initialDOB.current == dateOfBirth) {
-            Toast.show({type: 'failure', text1: 'Edit DOB to send the request'});
+            Toast.show({ type: 'failure', text1: 'Edit DOB to send the request' });
             return false;
         }
         return true;
@@ -111,7 +111,7 @@ export default function EditDOB(props) {
                 console.log(api, 'response |', params, response);
                 if (response.status_code == 200) {
                     await _profile();
-                    Toast.show({type: 'success', text1: 'DOB edit request submitted successfully'});
+                    Toast.show({ type: 'success', text1: 'DOB edit request submitted successfully' });
                     navigation.goBack();
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
@@ -131,7 +131,7 @@ export default function EditDOB(props) {
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-            <CustomNavigation title={'Edit date of birth'} />
+            <CustomNavigation title={I18n.t('edit_date_of_birth')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -150,19 +150,19 @@ export default function EditDOB(props) {
                         ) : (
                             <View style={[Styles.flexOne]}>
                                 <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                    Change of date of birth
+                                    {I18n.t('change_date_of_birth')}
                                 </Text>
 
                                 <View style={[Styles.marginTop8, Styles.marginBottom16]}>
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                        To ensure the accuracy and security of your  information, changing your Date of Birth (DoB) requires admin approval.
+                                        {I18n.t('change_dob_desc')}
                                     </Text>
                                 </View>
 
                                 {/* current DOB */}
                                 <View style={[Styles.padding16, Styles.marginBottom16, Styles.borderRadius16, Styles.backgroundColorEarlyDawn]}>
                                     <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                                        Your current DoB
+                                        {I18n.t('your_current_dob')}
                                     </Text>
 
                                     <View style={[Styles.marginTop8]}>
@@ -173,14 +173,14 @@ export default function EditDOB(props) {
                                 </View>
 
                                 {/* date picker */}
-                                <DatePicker label={'Add new date of birth'}
+                                <DatePicker label={I18n.t('add_new_date_of_birth')}
                                     maxDate={maxDate}
                                     value={dateOfBirth}
                                     error={dateOfBirthError}
                                     onConfirm={_handleDate} />
 
                                 <PrimaryButton type={1}
-                                    label={'Send request'}
+                                    label={I18n.t('send_request')}
                                     loading={apiLoading}
                                     onPress={_sendRequest} />
 

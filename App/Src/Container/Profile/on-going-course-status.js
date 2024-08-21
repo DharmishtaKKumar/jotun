@@ -78,7 +78,7 @@ export default function OnGoingCourseStatus(props) {
                         </Text>
                         {/* course start date */}
                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop6]}>
-                            Course started on: {props.data.started_on}
+                            {I18n.t('course_started_on')}: {props.data.started_on}
                         </Text>
 
                     </View>
@@ -90,7 +90,7 @@ export default function OnGoingCourseStatus(props) {
                             {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(props.data.points == 1) ? I18n.t('point') : I18n.t('sc_points')} will credit after completing course
+                            {(props.data.points == 1) ? I18n.t('point') : I18n.t('sc_points')} {I18n.t('points_credit_on_course')}
                         </Text>
                     </View>
 

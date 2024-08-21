@@ -72,7 +72,7 @@ export default function VideoWatchedStatus(props) {
                             </Text>
                             {/* course start date */}
                             <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                                Video watched on: {props.data.watched_on}
+                                {I18n.t('video_watched_on')}: {props.data.watched_on}
                             </Text>
                         </View>
 

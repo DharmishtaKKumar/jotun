@@ -100,7 +100,7 @@ export default function FlashQuizStatus() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Flash quiz'} />
+            <CustomNavigation title={I18n.t('flash_quiz')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

@@ -158,7 +158,7 @@ export default function FAQ(props) {
                     {/* search input */}
                     <SearchInput type={2}
                         id={'search'}
-                        placeholder={'Search by your queries'}
+                        placeholder={I18n.t('search_by_your_queries')}
                         value={searchValue}
                         focusId={focusId}
                         active={searchActive}
