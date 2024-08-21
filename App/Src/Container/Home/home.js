@@ -344,7 +344,7 @@ export default function Home() {
                                                     </Text>
                                                 </View>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
-                                                    completed
+                                                    {I18n.t('completed')}
                                                 </Text>
                                             </View>
                                         </View>
@@ -361,11 +361,11 @@ export default function Home() {
                                                         {homeData.total_completion?.videos}
                                                     </Text>
                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorWhite]}>
-                                                        {' '}Videos
+                                                        {' '}{I18n.t('videos')}
                                                     </Text>
                                                 </View>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
-                                                    watched
+                                                    {I18n.t('watched')}
                                                 </Text>
                                             </View>
                                         </View>
@@ -445,8 +445,7 @@ export default function Home() {
                         {/* jotun alert modal */}
                         {
                             (showAlarm) && (
-                                <JotunAlert
-                                    data={alarmData}
+                                <JotunAlert data={alarmData}
                                     show={showAlarm}
                                     loading={false}
                                     onClose={_handleAlertModal} />

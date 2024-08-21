@@ -21,6 +21,7 @@ import { SearchStore } from "../../Components/Modal";
 import { CustomTextInput, DatePicker, Dropdown } from "../../Components/FormElements";
 import { _formatDate, _getAge } from "../../../Helper";
 import { Service } from "../../../Service";
+import { I18n } from "../../../Navigator/router";
 
 export default function CompleteProfile(props) {
 
@@ -127,13 +128,13 @@ export default function CompleteProfile(props) {
     function _validate() {
         if (name.length == 0) {
             nameRef.current.focus();
-            setNameError('Name can not be empty');
+            setNameError(I18n.t('name_empty_error'));
             return false;
         } else if (dateOfBirth.length == 0) {
-            setDateOfBirthError('Date of birth can not be empty');
+            setDateOfBirthError(I18n.t('dob_empty_error'));
             return false;
         } else if (selectedStore == null) {
-            setSelectedStoreError('Store cannot be empty');
+            setSelectedStoreError(I18n.t('store_empty_error'));
             return false;
         }
         return true;
@@ -208,12 +209,12 @@ export default function CompleteProfile(props) {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`Add additional information ${"\n"}about yourself`} />
+                    <AuthBanner bannerTitle={`${I18n.t('add_additional_info')} ${"\n"}${I18n.t('about_yourself')}`} />
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* name input */}
                         <CustomTextInput id={'name'}
-                            label={'Name*'}
+                            label={I18n.t('name_must')}
                             placeholder={'Aiden Declan'}
                             value={name}
                             autoCapitalize='words'
@@ -234,7 +235,7 @@ export default function CompleteProfile(props) {
                             }} />
 
                         {/* date picker */}
-                        <DatePicker label={'Date of birth*'}
+                        <DatePicker label={I18n.t('date_of_birth_must')}
                             maxDate={maxDate}
                             value={dateOfBirth}
                             error={dateOfBirthError}
@@ -242,8 +243,8 @@ export default function CompleteProfile(props) {
 
                         {/* store dropdown*/}
                         <Dropdown value={storeData[selectedStore]?.store_name}
-                            label={'Select your store*'}
-                            placeholder={'Select store'}
+                            label={I18n.t('select_your_store_must')}
+                            placeholder={I18n.t('select_store')}
                             error={selectedStoreError}
                             onSelection={_handleModal} />
                     </View>
@@ -252,7 +253,7 @@ export default function CompleteProfile(props) {
                 {/* continue button */}
                 <View style={[Styles.padding16]}>
                     <PrimaryButton type={1}
-                        label={'Continue'}
+                        label={I18n.t('continue')}
                         loading={apiLoading}
                         isDisabled={false}
                         onPress={_handleContinue} />

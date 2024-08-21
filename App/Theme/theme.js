@@ -116,6 +116,9 @@ export default StyleSheet.create({
 	textAlignCenter: {
 		...BASE.textAlignCenter
 	},
+	textAlignRTL: {
+		...BASE.textAlignRTL
+	},
 	textAlignFlexEnd: {
 		...BASE.textAlignFlexEnd
 	},

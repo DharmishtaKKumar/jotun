@@ -14,6 +14,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { SearchInput } from "../FormElements";
 import { ActivityIndicators } from "../Other";
 import { EmptyList } from "../Cards";
+import { I18n } from "../../../Navigator/router";
 
 
 export default memo(SearchStore);
@@ -113,7 +114,7 @@ function SearchStore(props) {
 
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom16]}>
                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorOnyx]}>
-                            Select store
+                            {I18n.t('select_store')}
                         </Text>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -128,7 +129,7 @@ function SearchStore(props) {
                     {/* search input */}
                     <SearchInput type={1}
                         id={'search'}
-                        placeholder={'Search store'}
+                        placeholder={I18n.t('search_store')}
                         value={searchValue}
                         focusId={focusId}
                         active={searchActive}

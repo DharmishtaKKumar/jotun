@@ -10,7 +10,7 @@
 
 
 import Reacts from 'react';
-import { View, Text, Image, ImageBackground, StatusBar } from 'react-native';
+import { View, Text, Image, ImageBackground, StatusBar, I18nManager } from 'react-native';
 
 // manual import
 import { CONSTANTS, Styles, COLORS } from '../../../Theme';
@@ -51,12 +51,13 @@ export default function AuthBanner(props) {
                     {/* back button */}
                     {
                         props.canGoBack != false && (
-                            <View style={[Styles.position, Styles.left0, Styles.top8]}>
+                            <View style={[Styles.position, Styles.top8, I18nManager.isRTL ? Styles.left0 : Styles.right0]}>
                                 <TouchableOpacity
                                     onPress={() => _handleGoBack()}>
                                     <Icon name={'arrow'}
                                         size={CONSTANTS.Width24}
-                                        color={COLORS.WHITE} />
+                                        color={COLORS.WHITE}
+                                        style={[I18nManager.isRTL && Styles.transForm180]} />
                                 </TouchableOpacity>
                             </View>
                         )

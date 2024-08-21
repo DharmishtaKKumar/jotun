@@ -20,6 +20,7 @@ import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { PhoneInput } from "../../Components/FormElements";
+import { I18n } from "../../../Navigator/router";
 
 export default function ForgotPassword() {
 
@@ -67,11 +68,11 @@ export default function ForgotPassword() {
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can not be empty');
+            setPhoneError(I18n.t('phone_empty_error'));
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can be only ten digits');
+            setPhoneError(I18n.t('phone_ten_digits_error'));
             return false;
         }
         return true;
@@ -124,12 +125,12 @@ export default function ForgotPassword() {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`Forgot password? ${"\n"}Verify your number. `} />
+                    <AuthBanner bannerTitle={`${I18n.t('forgot_pass')} ${"\n"}${I18n.t('verify_your_number')} `} />
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* phone input */}
                         <PhoneInput id={'phone'}
-                            label={'Verify phone number*'}
+                            label={I18n.t('verify_phone')}
                             placeholder={'9834567890'}
                             value={phone}
                             focusId={focusId}
@@ -150,7 +151,7 @@ export default function ForgotPassword() {
                 {/* Send code Button */}
                 <View style={[Styles.margin16]}>
                     <PrimaryButton type={1}
-                        label={'Send Code'}
+                        label={I18n.t('send_code')}
                         loading={apiLoading}
                         isDisabled={false}
                         onPress={_handleSendCode} />

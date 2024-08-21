@@ -12,7 +12,7 @@ import { View, Image, Text, Modal, TouchableWithoutFeedback, StatusBar, Touchabl
 // manual imports
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { PrimaryButton } from '../Button';
-
+import { I18n } from '../../../Navigator/router';
 
 export default function JotunAlert(props) {
 
@@ -21,10 +21,8 @@ export default function JotunAlert(props) {
 
     useEffect(() => {
         setData(props.data);
-        console.log('props.data :::=>', props.data);
+        // console.log('props.data :::=>', props.data);
     }, [props.data]);
-
-
 
     return (
         <Modal statusBarTranslucent
@@ -69,7 +67,7 @@ export default function JotunAlert(props) {
                     {/* modal navigation button */}
                     <View style={[Styles.marginTop24]}>
                         <PrimaryButton type={1}
-                            label={(data.resource_type_id == 1) ? 'Got to quiz' : 'View course'}
+                            label={(data.resource_type_id == 1) ? I18n.t('go_to_quiz') : I18n.t('view_course')}
                             loading={false}
                             onPress={() => props.onClose(true)} />
                     </View>

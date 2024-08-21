@@ -20,6 +20,7 @@ import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
 import { PhoneInput } from "../../Components/FormElements";
 import { Service } from "../../../Service";
+import { I18n } from "../../../Navigator/router";
 
 export default function SignUp() {
 
@@ -68,7 +69,7 @@ export default function SignUp() {
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can not be empty');
+            setPhoneError(I18n.t('phone_empty_error'));
             return false;
         }
         // if (phone.length != 10) {
@@ -130,13 +131,13 @@ export default function SignUp() {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`Enter the gateway ${"\n"}to possibilities`} />
+                    <AuthBanner bannerTitle={`${I18n.t('enter_the_gateway')} ${"\n"}${I18n.t('to_possibilities')}`} />
 
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* phone input */}
                         <PhoneInput id={'phone'}
-                            label={'Phone number*'}
+                            label={I18n.t('phone_number_must')}
                             placeholder={'9834567890'}
                             value={phone}
                             focusId={focusId}
@@ -155,39 +156,39 @@ export default function SignUp() {
 
                         {/* receive an otp text */}
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDavyGrey]}>
-                            You will receive an OTP verification to verify your mobile number.
+                            {I18n.t('otp_received_desc')}
                         </Text>
 
                         {/* primary  sign up button */}
                         <View style={[Styles.marginTop135]}>
                             <PrimaryButton type={1}
-                                label={'Sign up with phone'}
+                                label={I18n.t('signup_with_phone')}
                                 loading={apiLoading}
                                 isDisabled={false}
                                 onPress={_handleSingUp} />
                         </View>
 
                         {/* or text */}
-                        <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginVertical16]}>
+                        {/* <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginVertical16]}>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4]} />
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey]}>
-                                Or
+                                {I18n.t('or')}
                             </Text>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft2]} />
-                        </View>
+                        </View> */}
 
                         {/* continue with gmail button */}
-                        <SocialLoginButton label={'Continue with gmail'}
+                        {/* <SocialLoginButton label={I18n.t('continue_with_gmail')}
                             loading={false}
                             imageSource={require('../../../Assets/images/gmail.png')}
-                            onPress={_handleGmailLogin} />
+                            onPress={_handleGmailLogin} /> */}
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => navigation.navigate('login')}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
-                                I have an account?{' '}
+                                {I18n.t('have_account')}{' '}
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
-                                    Login
+                                    {I18n.t('login')}
                                 </Text>
                             </Text>
                         </TouchableOpacity>

@@ -20,13 +20,11 @@ import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
 import { PasswordInput } from "../../Components/FormElements";
 import { Service } from "../../../Service";
+import { I18n } from "../../../Navigator/router";
 
 
 // password hint data
-const PASSWORD_HINT_DATA = [
-    'Must be at least 8 characters or longer', 'Must need one upper-case letter', 'Must need one lower-case letter',
-    'Must one numeric', 'Must need a special character (e.g. @&$!)' 
-]
+const PASSWORD_HINT_DATA = ['must_8_characters', 'must_1_uppercase', 'must_1_lowecase', 'must_1_numeric', 'must_special_character'];
 
 export default function SetPassword(props) {
 
@@ -210,13 +208,13 @@ export default function SetPassword(props) {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={(flowType == 'SIGNUP') ? `You’ll need to set a ${"\n"}password` : `Create new password ${"\n"}here.`} />
+                    <AuthBanner bannerTitle={(flowType == 'SIGNUP') ? `${I18n.t('you_need_to_set')} ${"\n"}${I18n.t('password')}` : `${I18n.t('create_new_password')} ${"\n"}${I18n.t('here_dot')}`} />
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* password input */}
                         <PasswordInput id={'password'}
-                            label={(flowType == 'SIGNUP') ? 'Password*' : 'Enter new password*'}
-                            placeholder={'Enter your password'}
+                            label={(flowType == 'SIGNUP') ? I18n.t('password_must') : I18n.t('enter_new_pass_must')}
+                            placeholder={I18n.t('enter_your_password')}
                             value={password}
                             focusId={focusId}
                             editable={true}
@@ -233,8 +231,8 @@ export default function SetPassword(props) {
                         />
                         {/* Confirm password */}
                         <PasswordInput id={'confirmPassword'}
-                            label={(flowType == 'SIGNUP') ? 'Confirm password*' : 'Confirm new password*'}
-                            placeholder={'Re-enter your password'}
+                            label={(flowType == 'SIGNUP') ? I18n.t('confirm_pass_must') : I18n.t('confirm_new_pass_must')}
+                            placeholder={I18n.t('re_enter_your_pass')}
                             value={confirmPassword}
                             focusId={focusId}
                             editable={true}
@@ -259,7 +257,7 @@ export default function SetPassword(props) {
 
                             {/* hint title */}
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.marginLeft4, Styles.marginTop4]}>
-                                Password hints
+                                {I18n.t('password_hints')}
                             </Text>
                         </View>
 
@@ -275,7 +273,7 @@ export default function SetPassword(props) {
                                         <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4, Styles.marginTop4]} />
 
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey, Styles.marginLeft10]}>
-                                            {item}
+                                            {I18n.t(item)}
                                         </Text>
                                     </View>
                                 )
@@ -286,12 +284,12 @@ export default function SetPassword(props) {
                 {/* Continue Button */}
                 <View style={[Styles.padding16]}>
                     <PrimaryButton type={1}
-                        label={'Continue'}
+                        label={I18n.t('continue')}
                         loading={apiLoading}
                         isDisabled={false}
                         onPress={_handleContinue} />
                 </View>
             </KeyboardAvoidingView>
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }
