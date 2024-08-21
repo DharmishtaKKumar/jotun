@@ -7,7 +7,7 @@
 */
 
 import React, { useEffect, useState, memo } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, I18nManager } from 'react-native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
@@ -78,7 +78,7 @@ function PendingCourseCard(props) {
                 <Icon name={'arrow'}
                     size={CONSTANTS.Width16}
                     color={COLORS.DARK_JUNGLE_GREEN}
-                    style={[Styles.transForm180]} />
+                    style={[!I18nManager.isRTL && [Styles.transForm180]]} />
             </View>
         </TouchableOpacity>
     )

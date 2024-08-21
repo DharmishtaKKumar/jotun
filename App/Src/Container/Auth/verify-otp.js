@@ -22,7 +22,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { OTPInput } from "../../Components/FormElements";
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function VerifyOtp(props) {
 
@@ -87,7 +87,7 @@ export default function VerifyOtp(props) {
     // Function - otp validation function
     function _validateFields() {
         if (otp.length != 4) {
-            setOtpError('Invalid OTP')
+            setOtpError(I18n.t('invalid_otp'));
             return false;
         }
         return true;
@@ -153,7 +153,7 @@ export default function VerifyOtp(props) {
             let response = await Service(get, api, params, token);
             console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: 'OTP send on your device successfully' });
+                Toast.show({ type: 'success', text1: I18n.t('otp_sent_toast') });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -210,7 +210,7 @@ export default function VerifyOtp(props) {
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`Enter verification ${"\n"}code`} />
+                    <AuthBanner bannerTitle={`${I18n.t('enter_verification')} ${"\n"}${I18n.t('code')}`} />
 
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
@@ -226,10 +226,10 @@ export default function VerifyOtp(props) {
                             onPress={() => _handleResendOtp()}
                             disabled={second > 0}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                Don’t receive the OTP?{' '}
+                                {I18n.t('not_received_otp')}{' '}
 
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, (second != 0) ? [Styles.colorDarkJungleGreen] : [Styles.colorLogoRed, Styles.underLine]]}>
-                                    {(second == 0) ? "Resend now" : (second > 1) ? second + ' seconds' : second + ' second'}
+                                    {(second == 0) ? I18n.t('resend_now') : (second > 1) ? second + ` ${I18n.t('seconds')}` : second + ` ${I18n.t('second')}`}
                                 </Text>
                             </Text>
                         </TouchableOpacity>
@@ -239,7 +239,7 @@ export default function VerifyOtp(props) {
                 {/* verify code  Button */}
                 <View style={[Styles.margin16]}>
                     <PrimaryButton type={1}
-                        label={'Verify code'}
+                        label={I18n.t('verify_code')}
                         loading={apiLoading}
                         isDisabled={false}
                         onPress={_handleVerifyCode} />

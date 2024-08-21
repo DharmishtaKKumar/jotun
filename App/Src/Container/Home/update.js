@@ -15,6 +15,7 @@ import { Styles, CONSTANTS } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/StatusBar";
 import SplashScreen from 'react-native-splash-screen';
+import { I18n } from "../../../Navigator/router";
 
 export default function Update(props) {
 
@@ -49,18 +50,18 @@ export default function Update(props) {
                         resizeMode={'contain'} />
 
                     <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginTopMinus16]}>
-                        Update required
+                        {I18n.t('update_required')}
                     </Text>
 
                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDavyGrey, Styles.marginTop24, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
-                        Please update our application for an improved experience! We have added new features to improve your experience and ensure a smoother process.
+                        {I18n.t('update_required_desc')}
                     </Text>
                 </View>
 
                 {/* update button  */}
                 <View style={[Styles.paddingHorizontal16, Styles.paddingTop35]}>
                     <PrimaryButton type={1}
-                        label={"Update app"}
+                        label={I18n.t('update_app')}
                         disabled={false}
                         onPress={_update} />
                 </View>

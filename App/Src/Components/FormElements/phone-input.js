@@ -134,7 +134,7 @@ export default function PhoneInput(props) {
                         style={Styles.transForm270} />
                 </TouchableOpacity>
 
-                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48]}
+                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48, Styles.textAlignRTL]}
                     placeholder={placeholder}
                     autoCorrect={false}
                     spellCheck={false}

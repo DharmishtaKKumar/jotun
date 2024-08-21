@@ -613,19 +613,6 @@ export default function App() {
 
     useEffect(() => {
         const bootstrapAsync = async () => {
-            let user_token = null;
-            try {
-                user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
-                if (user_token == null) {
-                    dispatch({ type: 'LOGIN', token: null });
-                } else {
-                    _getProfile(user_token);
-                }
-            } catch (error) {
-                dispatch({ type: 'LOGIN', token: null });
-                console.log('Encrypted Storage Error :: ', error)
-            }
-
             try {
                 const language = await EncryptedStorage.getItem('@selectedLanguage');
                 console.log('language |', language);
@@ -642,8 +629,31 @@ export default function App() {
                     }
                     I18n.locale = language;
                 }
+
+                // INFO:- this is only for testing purpose
+                // const language = await EncryptedStorage.getItem('@selectedLanguage');
+                // if (language != 'ar') {
+                //     await EncryptedStorage.setItem('@selectedLanguage', 'ar');
+                //     I18nManager.forceRTL(true);
+                //     I18nManager.allowRTL(true);
+                //     RNRestart.Restart();
+                // }
+                // I18n.locale = 'ar';
             } catch (error) {
                 console.log('i18n catch error |', error);
+            }
+
+            let user_token = null;
+            try {
+                user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+                if (user_token == null) {
+                    dispatch({ type: 'LOGIN', token: null });
+                } else {
+                    _getProfile(user_token);
+                }
+            } catch (error) {
+                dispatch({ type: 'LOGIN', token: null });
+                console.log('Encrypted Storage Error :: ', error)
             }
         };
         bootstrapAsync();

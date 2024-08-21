@@ -8,7 +8,7 @@
 
 
 import React from "react";
-import { View, TouchableOpacity, TextInput, ActivityIndicator } from "react-native";
+import { View, TouchableOpacity, TextInput, ActivityIndicator, I18nManager } from "react-native";
 
 
 //manual imports
@@ -30,7 +30,7 @@ export default function SearchInput(props) {
             {/* search input icon */}
             <Icon name={'search-normal'}
                 size={CONSTANTS.Width16}
-                style={[Styles.paddingLeft16]}
+                style={[I18nManager.isRTL ? [Styles.paddingRight16] : [Styles.paddingLeft16]]}
                 color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.WHITE} />
 
             <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.paddingLeft16, Styles.alignItemsCenter, Styles.height40, (type == 1) ? [Styles.fontSize14, Styles.colorDarkJungleGreen] : [Styles.fontSize12, Styles.colorWhite]]}

@@ -213,7 +213,7 @@ export default function QuizQuestionary(props) {
 
                             <View style={[Styles.row, Styles.center, props.type == 1 ? [Styles.marginTop24, Styles.marginBottom8] : [Styles.marginTop40, Styles.marginBottom12]]}>
                                 <Text style={[Styles.colorDarkJungleGreen, props.type == 1 ? [Styles.playfairDisplayRegular, Styles.fontSize20] : [Styles.playfairDisplayMedium, Styles.fontSize24]]}>
-                                    {(resultStatus) ? 'Congratulations 🎉' : 'Better luck next time 🙂'}
+                                    {(resultStatus) ? I18n.t('cong_celeb') : I18n.t('better_luck_next_time_with_emoji')}
                                 </Text>
                             </View>
 
@@ -231,12 +231,12 @@ export default function QuizQuestionary(props) {
                             </View>
 
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                Points earned
+                                {I18n.t('points_earned')}
                             </Text>
 
                             <View style={[Styles.marginTop16, Styles.paddingHorizontal24, props.type == 1 ? [Styles.marginBottom24] : [Styles.marginBottom70]]}>
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                    {(resultStatus) && `That's so great.`} You have answered correctly {props.type == 1 ? <Text style={[Styles.notoSansSemiBold, Styles.colorLogoYellow]}>{quizResult.correct_answers}/{questionary.length}</Text> : `${quizResult.correct_answers} out of ${questionary.length}`} questions.
+                                    {(resultStatus) && I18n.t('thats_so_great')} {I18n.t('you_have_answered_correctly')} {props.type == 1 ? <Text style={[Styles.notoSansSemiBold, Styles.colorLogoYellow]}>{quizResult.correct_answers}/{questionary.length}</Text> : `${quizResult.correct_answers} ${I18n.t('out_of')} ${questionary.length}`} {I18n.t('questoins_dot')}
                                 </Text>
                             </View>
                         </View>
@@ -245,7 +245,7 @@ export default function QuizQuestionary(props) {
 
                 <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
                     <PrimaryButton type={1}
-                        label={'View points'}
+                        label={I18n.t('view_points')}
                         loading={false}
                         onPress={_handleViewPoints} />
                 </View>
@@ -286,7 +286,7 @@ export default function QuizQuestionary(props) {
                                     style={[Styles.heightWidth16]}
                                     resizeMode={'contain'} />
                                 <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                    {totalPoints} <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>points</Text>
+                                    {totalPoints} <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>{I18n.t('sc_points')}</Text>
                                 </Text>
                             </View>
 
@@ -387,7 +387,7 @@ export default function QuizQuestionary(props) {
 
                                 <View style={[Styles.marginLeft4]}>
                                     <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                        Hint
+                                        {I18n.t('hint')}
                                     </Text>
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                         {questionary[questionIndex].hint}
@@ -401,7 +401,7 @@ export default function QuizQuestionary(props) {
                                 questionIndex != questionary.length - 1 ? (
                                     <View style={[Styles.marginTop16]}>
                                         <PrimaryButton type={1}
-                                            label={'Next'}
+                                            label={I18n.t('next')}
                                             loading={false}
                                             isDisabled={isAnswered == false}
                                             onPress={() => handlePrimaryButton(false)} />
@@ -411,7 +411,7 @@ export default function QuizQuestionary(props) {
                                                 onPress={() => _onClose()}
                                                 style={[Styles.alignSelfCenter, Styles.padding16]}>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight17, Styles.colorPrimary, { borderBottomWidth: 1, borderBottomColor: COLORS.PRIMARY_COLOR }]}>
-                                                    Quit quiz
+                                                    {I18n.t('quit_quiz')}
                                                 </Text>
                                             </TouchableOpacity>
                                         }
@@ -420,7 +420,7 @@ export default function QuizQuestionary(props) {
                                 ) : (
                                     <View style={[Styles.marginTop16]}>
                                         <PrimaryButton type={1}
-                                            label={'Submit and View Score'}
+                                            label={I18n.t('submit_and_view_score')}
                                             loading={false}
                                             onPress={() => handlePrimaryButton(true)} />
                                     </View>

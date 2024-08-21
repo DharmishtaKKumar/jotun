@@ -99,7 +99,7 @@ export default function QuizModal(props) {
 
                             <View style={[Styles.row, Styles.center, Styles.marginTop16, Styles.marginBottom8]}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                    play and earn
+                                    {I18n.t('play_earn')}
                                 </Text>
 
                                 <Image source={require('../../../Assets/images/lit.png')}
@@ -112,7 +112,7 @@ export default function QuizModal(props) {
 
                             <View style={[Styles.row, Styles.center, Styles.marginBottom26]}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                    Average playing time
+                                    {I18n.t('avg_playing_time')}
                                 </Text>
 
                                 <Image source={require('../../../Assets/images/clock.png')}
@@ -125,7 +125,7 @@ export default function QuizModal(props) {
 
                             <View style={[Styles.marginHorizontal8, Styles.marginBottom8]}>
                                 <PrimaryButton type={1}
-                                    label={'Play now'}
+                                    label={I18n.t('play_now')}
                                     loading={apiLoading}
                                     onPress={_handlePlayNow} />
                             </View>
@@ -134,7 +134,7 @@ export default function QuizModal(props) {
                                 style={[Styles.padding16, Styles.alignSelfCenter]}
                                 onPress={() => props.onSkip()}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                    Skip for now
+                                    {I18n.t('skip_for_now')}
                                 </Text>
                             </TouchableOpacity>
                         </View>

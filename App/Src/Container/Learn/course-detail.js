@@ -36,11 +36,11 @@ import { AuthContext, I18n } from "../../../Navigator/router";
 const SECTION_DATA = [
     {
         icon: 'jotun-news',
-        title: 'Notes'
+        title: 'notes'
     },
     {
         icon: 'notifications',
-        title: 'Announcements'
+        title: 'announcements'
     }
 ];
 
@@ -248,7 +248,7 @@ export default function CourseDetails(props) {
     function _validate() {
         if (notesValue.length == 0) {
             notesRef.current.focus();
-            setNoteError('Note can not be empty');
+            setNoteError(I18n.t('note_empty_error'));
             return false;
         }
         return true;
@@ -524,9 +524,9 @@ export default function CourseDetails(props) {
         let favourite_data = await _favorite(courseId, "COURSE");
         if (favourite_data.status_code == 200) {
             if (isFavourite) {
-                Toast.show({ type: 'success', text1: 'Course removed from favorites' });
+                Toast.show({ type: 'success', text1: I18n.t('course_removed_from_favorites') });
             } else {
-                Toast.show({ type: 'success', text1: 'Course added to favorites' });
+                Toast.show({ type: 'success', text1: I18n.t('course_added_to_favorites') });
             }
             setIsFavourite(!isFavourite);
             setFavoriteLoading(false);
@@ -550,7 +550,7 @@ export default function CourseDetails(props) {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 _getCourseDetail(props.route.params.id); // for getting course note data
-                Toast.show({ type: 'success', text1: `Note saved successfully` });
+                Toast.show({ type: 'success', text1: I18n.t('note_saved_success') });
                 setNotesValue('');
             } else if (response.status_code == 401) {
                 signOut();
@@ -579,7 +579,7 @@ export default function CourseDetails(props) {
                 let arr = [...noteData];
                 arr.splice(index, 1);
                 setNoteData(arr);
-                Toast.show({ type: 'success', text1: `Note removed successfully` });
+                Toast.show({ type: 'success', text1: I18n.t('note_remove_success') });
             } else if (response.status_code == 401) {
                 signOut();
             } else {
@@ -656,7 +656,7 @@ export default function CourseDetails(props) {
                         )
                     }
                     <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, (type == 1) ? [Styles.fontSize12] : Styles.fontSize14]}>
-                        {(type == 1) ? section : section.title}
+                        {(type == 1) ? I18n.t(section) : I18n.t(section.title)}
                     </Text>
                 </View>
                 <Icon name={'arrow'}
@@ -673,7 +673,7 @@ export default function CourseDetails(props) {
         return (
             <View style={[Styles.paddingVertical16]}>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                    {courseDetailData.announcement != null ? courseDetailData.announcement : 'No announcements as of now'}
+                    {courseDetailData.announcement != null ? courseDetailData.announcement : I18n.t('no_announcements')}
                 </Text>
             </View>
         )
@@ -695,7 +695,7 @@ export default function CourseDetails(props) {
                     <View style={[Styles.flexOne]}>
                         {   // hide the ui above the video player when full screen is enabled
                             !fullScreenEnabled &&
-                            <CustomNavigation title={'Course details'} />
+                            <CustomNavigation title={I18n.t('course_details')} />
                         }
 
                         <KeyboardAvoidingView behavior={Platform.OS == 'ios' ? 'padding' : null}
@@ -731,12 +731,12 @@ export default function CourseDetails(props) {
 
                                             <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16, { marginBottom: 16 }]}>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                                    Course progress
+                                                    {I18n.t('course_progress')}
                                                 </Text>
 
                                                 <View style={[Styles.marginTop20, Styles.marginBottom8]}>
                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                                        {courseDetailData.progress.percentage}<Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}> completed</Text>
+                                                        {courseDetailData.progress.percentage}<Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}> {I18n.t('completed')}</Text>
                                                     </Text>
                                                 </View>
 
@@ -759,7 +759,7 @@ export default function CourseDetails(props) {
                                                             backgroundColor={COLORS.RHINO}
                                                             style={Styles.marginRight8} />
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                                            {courseDetailData.progress.remaining_modules} {(courseDetailData.progress.remaining_modules == 1) ? I18n.t('module') : I18n.t('modules')} remaining
+                                                            {courseDetailData.progress.remaining_modules} {I18n.t((courseDetailData.progress.remaining_modules == 1) ? 'module' : 'modules')} {I18n.t('remaining')}
                                                         </Text>
                                                     </View>
                                                 }
@@ -862,14 +862,14 @@ export default function CourseDetails(props) {
                                     {
                                         !fullScreenEnabled && (
                                             <Accordion activeSections={showCourseInfo}
-                                                sections={[`Course information's`]}
+                                                sections={['course_info']}
                                                 touchableComponent={View}
                                                 renderHeader={(section, index, is_active) => RenderHeader(section, index, is_active, 1)}
                                                 onChange={_handleCourseInfo}
                                                 renderContent={(section, index, is_active) => (
                                                     <View style={[Styles.backgroundColorRoseWhite, Styles.borderBottomRightRadius8, Styles.borderBottomLeftRadius8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorIridium]}>
-                                                            Created by {''}
+                                                            {I18n.t('created_by')} {''}
                                                             <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorPrimary]}>
                                                                 {courseDetailData.course_information.created_by}
                                                             </Text>
@@ -883,7 +883,7 @@ export default function CourseDetails(props) {
                                                                     size={CONSTANTS.Width12}
                                                                     color={COLORS.BALTIC_SEA} />
                                                                 <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDavyGrey, Styles.marginLeft8]}>
-                                                                    Last updated on {courseDetailData.course_information.last_updated}
+                                                                    {I18n.t('last_updated_on')} {courseDetailData.course_information.last_updated}
                                                                 </Text>
                                                             </View>
 
@@ -941,7 +941,7 @@ export default function CourseDetails(props) {
                                                                 ListFooterComponent={() => (
                                                                     courseDetailData.progress.remaining_modules != 0 && (
                                                                         <PrimaryButton type={1}
-                                                                            label={'Resume course'}
+                                                                            label={I18n.t('resume_course')}
                                                                             loading={false}
                                                                             onPress={() => {
                                                                                 console.log('this is  setIsPaused  5');
@@ -972,7 +972,7 @@ export default function CourseDetails(props) {
                                                                                         <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
 
                                                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
-                                                                                            {item.resource_type == 'VIDEO' && 'Video '}{item.duration_in_text}{item.resource_type == 'DOC' && ' read'}
+                                                                                            {item.resource_type == 'VIDEO' && `${I18n.t('video')} `}{item.duration_in_text}{item.resource_type == 'DOC' && ` ${I18n.t('read')}`}
                                                                                         </Text>
                                                                                     </View>
                                                                                 </View>
@@ -1023,15 +1023,12 @@ export default function CourseDetails(props) {
                                                                                             // style={[Styles.marginLeft4]}
                                                                                             onPress={() => _handleDoc(item)}>
                                                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.flexOne, Styles.paddingTop8]}>
-                                                                                                Click to open
+                                                                                                {I18n.t('click_to_open')}
                                                                                             </Text>
                                                                                         </TouchableOpacity>
                                                                                     )
                                                                                 }
-
                                                                             </View>
-
-
                                                                         </TouchableOpacity>
                                                                     )
                                                                 }} />
@@ -1059,7 +1056,7 @@ export default function CourseDetails(props) {
                                                             {
                                                                 (enrollIdRef.current == null) ?
                                                                     <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                                        You are not enrolled for this course. Enrol to enable downloadable resources.
+                                                                        {I18n.t('not_enrolled_desc')}
                                                                     </Text>
                                                                     :
                                                                     <FlatList data={courseDetailData.downloads}
@@ -1089,7 +1086,7 @@ export default function CourseDetails(props) {
                                                                                                 <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
 
                                                                                                 <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
-                                                                                                    {item.duration_in_text}{' read'}
+                                                                                                    {item.duration_in_text}{` ${I18n.t('read')}`}
                                                                                                 </Text>
                                                                                             </View>
                                                                                         </View>
@@ -1136,7 +1133,7 @@ export default function CourseDetails(props) {
                                                                     style={[Styles.marginRight8]} />
 
                                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                                    Share this course
+                                                                    {I18n.t('share_this_course')}
                                                                 </Text>
                                                             </TouchableOpacity>
                                                             <Accordion activeSections={activeSection}
@@ -1152,12 +1149,12 @@ export default function CourseDetails(props) {
                                                                         {
                                                                             (enrollIdRef.current == null) ?
                                                                                 <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                                                    You are not enrolled for this course. Enrol to enable notes resources.
+                                                                                    {I18n.t('not_enrolled_desc')}
                                                                                 </Text>
                                                                                 :
                                                                                 <View>
                                                                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
-                                                                                        <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.textAlignVerticalCenter]}
+                                                                                        <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.textAlignVerticalCenter, Styles.textAlignRTL]}
                                                                                             placeholder={'Description of what is done here'}
                                                                                             value={notesValue}
                                                                                             ref={notesRef}

@@ -7,7 +7,7 @@
 */
 
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, I18nManager } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual imports
@@ -37,7 +37,8 @@ export default function CustomNavigation(props) {
                     onPress={() => _handleGoBack()}>
                     <Icon name={'arrow-left'}
                         size={CONSTANTS.Width24}
-                        color={COLORS.WHITE} />
+                        color={COLORS.WHITE}
+                        style={[I18nManager.isRTL && [Styles.transForm180]]} />
                 </TouchableOpacity>
 
                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite]}>

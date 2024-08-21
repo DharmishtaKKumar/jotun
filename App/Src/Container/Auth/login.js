@@ -64,7 +64,7 @@ export default function Login() {
 
     // initial set screen position
     useEffect(() => {
-        Store.dispatch({ type: 'PROFILE', payload: { name: 'sam' } });
+        // Store.dispatch({ type: 'PROFILE', payload: { name: 'sam' } });
         const unsubscribe = navigation.addListener('focus', () => {
             scrollRef.current.scrollTo({
                 x: 0,
@@ -123,19 +123,19 @@ export default function Login() {
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can not be empty');
+            setPhoneError(I18n.t('phone_empty_error'));
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can only be ten digits');
+            setPhoneError(I18n.t('phone_ten_digits_error'));
             return false;
         } else if (!password) {
             passwordRef.current.focus();
-            setPasswordError('Password can not be empty');
+            setPasswordError(I18n.t('password_empty_error'));
             return false;
         } else if (password.length < 8) {
             passwordRef.current.focus();
-            setPasswordError('Password can not be less than 8');
+            setPasswordError(I18n.t('password_less8_error'));
             return false;
         }
         return true;
@@ -269,7 +269,7 @@ export default function Login() {
 
                         {/* phone input */}
                         <PhoneInput id={'phone'}
-                            label={'Phone number*'}
+                            label={I18n.t('phone_number_must')}
                             placeholder={'9834567890'}
                             value={phone}
                             focusId={focusId}
@@ -287,8 +287,8 @@ export default function Login() {
 
                         {/* password input */}
                         <PasswordInput id={'password'}
-                            label={'Enter password*'}
-                            placeholder={'Enter your password'}
+                            label={I18n.t('enter_password_must')}
+                            placeholder={I18n.t('enter_your_password')}
                             value={password}
                             focusId={focusId}
                             editable={true}
@@ -314,35 +314,35 @@ export default function Login() {
                         {/* primary  login button */}
                         <View style={[Styles.marginTop57]}>
                             <PrimaryButton type={1}
-                                label={'Login'}
+                                label={I18n.t('login')}
                                 loading={apiLoading}
                                 isDisabled={false}
                                 onPress={_handleLogin} />
                         </View>
 
                         {/* or text */}
-                        <View style={[Styles.row, Styles.justifyCenter, Styles.paddingVertical16]}>
+                        {/* <View style={[Styles.row, Styles.justifyCenter, Styles.paddingVertical16]}>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4, Styles.marginTop4]} />
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey]}>
-                                Or
+                                {I18n.t('or')}
                             </Text>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft4, Styles.marginTop4]} />
-                        </View>
+                        </View> */}
 
 
                         {/* login with email Button */}
-                        <SocialLoginButton label={'Login with gmail'}
+                        {/* <SocialLoginButton label={I18n.t('login_with_gmail')}
                             loading={false}
                             imageSource={require('../../../Assets/images/gmail.png')}
-                            onPress={_handleGmailLogin} />
+                            onPress={_handleGmailLogin} /> */}
 
                         {/* register button */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleRegister} >
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
-                                Don’t have an account?{' '}
+                                {I18n.t('dont_have_account')}{' '}
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
-                                    Register
+                                    {I18n.t('register')}
                                 </Text>
                             </Text>
                         </TouchableOpacity>

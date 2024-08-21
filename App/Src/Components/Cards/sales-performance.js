@@ -73,7 +73,7 @@ function SalesPerformanceCard(props) {
                 </View>
                 <View style={[Styles.center]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                        Premium sales
+                        {I18n.t('premium_sales')}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
                         <Icon name={'chart-favourite'}
