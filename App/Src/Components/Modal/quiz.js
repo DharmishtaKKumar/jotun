@@ -15,6 +15,7 @@ import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import QuizQuestionary from '../Cards/quiz-questionary';
 import { PrimaryButton } from '../Button';
 import { Service } from '../../../Service';
+import { I18n } from '../../../Navigator/router';
 
 export default function QuizModal(props) {
 
@@ -105,7 +106,7 @@ export default function QuizModal(props) {
                                     style={[Styles.heightWidth16, Styles.marginLeft4]}
                                     resizeMode={'contain'} />
                                 <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                    {quizSummary.points} <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}>points</Text>
+                                    {quizSummary.points} <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}>{I18n.t('sc_points')}</Text>
                                 </Text>
                             </View>
 

@@ -14,6 +14,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../Button';
 import { Chip } from '../Other';
+import { I18n } from '../../../Navigator/router';
 
 export default memo(CompetitionCard);
 function CompetitionCard(props) {
@@ -88,14 +89,14 @@ function CompetitionCard(props) {
 
                         {/* target */}
                         <Title type={1}
-                            title={'Target Product'}
+                            title={I18n.t('target_product')}
                             value={data.product_name} />
 
                         {/* reward points */}
                         <Title type={2}
-                            title={'Reward point'}
+                            title={I18n.t('reward_point')}
                             value={data.point}
-                            unit={(data.point > 1) ? 'points' : 'point'} />
+                            unit={(data.point > 1) ? I18n.t('sc_points') : I18n.t('point')} />
 
                         <View style={[Styles.fullWidth, Styles.height2, Styles.backgroundColorEggShell, Styles.marginTop16]} />
 
@@ -167,38 +168,38 @@ function CompetitionCard(props) {
                         <View style={[Styles.paddingHorizontal8, Styles.paddingBottom8]}>
                             {/* sale target */}
                             <Title type={1}
-                                title={'Sale target'}
+                                title={I18n.t('sale_target')}
                                 value={data.target}
                                 unit={(data.target > 1) ? 'units' : 'unit'} />
 
                             {/* competition date */}
                             <View style={[Styles.row]}>
                                 <Title type={1}
-                                    title={'From'}
+                                    title={I18n.t('from')}
                                     value={data.date_from} />
 
                                 <Title type={1}
-                                    title={'To'}
+                                    title={I18n.t('to')}
                                     value={data.date_to} />
                             </View>
 
                             {/* target */}
                             <Title type={1}
-                                title={'Target Product'}
+                                title={I18n.t('target_product')}
                                 value={data.product_name} />
 
                             {/* reward points */}
                             <Title type={2}
-                                title={'Reward point'}
+                                title={I18n.t('reward_point')}
                                 value={data.point}
-                                unit={(data.point > 1) ? 'points' : 'point'} />
+                                unit={(data.point > 1) ? I18n.t('sc_points') : I18n.t('point')} />
 
                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
                                 <Icon name={'rule'}
                                     size={CONSTANTS.Width16}
                                     color={COLORS.DARK_JUNGLE_GREEN} />
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorDarkJungleGreen, Styles.marginTop8, Styles.marginLeft8]}>
-                                    Rules
+                                    {I18n.t('rules')}
                                 </Text>
                             </View>
                             <FlatList data={data.rules}
@@ -222,7 +223,7 @@ function CompetitionCard(props) {
 
                             {/* enroll button */}
                             <PrimaryButton type={2}
-                                label={'Enroll now'}
+                                label={I18n.t('enroll_now')}
                                 loading={false}
                                 onPress={props.onSelect} />
                         </View>

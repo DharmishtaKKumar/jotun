@@ -11,6 +11,7 @@ import { View, Text, Modal, TouchableOpacity, Image } from 'react-native';
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { I18n } from "../../../Navigator/router";
 
 export default function RedeemStatusModal(props) {
 
@@ -65,12 +66,12 @@ export default function RedeemStatusModal(props) {
                     <View style={[Styles.marginTop48, Styles.paddingHorizontal8]}>
                         <PrimaryButton loading={false}
                             type={1}
-                            label={'Close'}
+                            label={I18n.t('close')}
                             buttonStyle={[Styles.marginBottom16]}
                             onPress={_onClose} />
                             
                         <SecondaryButton loading={false}
-                            label={'Back to home'}
+                            label={I18n.t('back_to_home')}
                             onPress={_handleBackToHome} />
                     </View>
                 </View>

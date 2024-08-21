@@ -16,6 +16,7 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation, Tab } from "../../Components/Other";
 import { SearchInput } from "../../Components/FormElements";
+import { I18n } from "../../../Navigator/router";
 
 const FAQS = [
     {
@@ -63,23 +64,23 @@ const FAQS = [
 const FAQ_TYPES = [
     {
         id: null,
-        title: 'All'
+        title: 'all'
     },
     {
         id: 1,
-        title: 'Getting started'
+        title: 'getting_started'
     },
     {
         id: 2,
-        title: 'Features & Modules'
+        title: 'features_modules'
     },
     {
         id: 3,
-        title: 'Progress tracking'
+        title: 'progress_tracking'
     },
     {
         id: 4,
-        title: 'Greetings'
+        title: 'greetings'
     },
 ];
 
@@ -143,7 +144,7 @@ export default function FAQ(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'FAQ'} />
+            <CustomNavigation title={I18n.t('faq')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -180,7 +181,7 @@ export default function FAQ(props) {
                             renderItem={({ item, index }) => {
                                 return (
                                     <Tab type={1}
-                                        item={item.title}
+                                        item={I18n.t(item.title)}
                                         isActive={item.id == selectedType}
                                         chipStyle={[(index == 0) && Styles.marginLeft16, (index == FAQ_TYPES.length - 1) && Styles.marginRight16]}
                                         onPress={() => _handleFAQTypeChange(item.id)} />

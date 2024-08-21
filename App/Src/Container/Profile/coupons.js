@@ -19,7 +19,7 @@ import { ActivityIndicators, CustomNavigation, Tab } from "../../Components/Othe
 import { CouponCard, EmptyList, RedemptionHistoryCard } from "../../Components/Cards";
 import { RedeemStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function CouponsRedemptionsListing() {
 
@@ -170,7 +170,7 @@ export default function CouponsRedemptionsListing() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Rewards request'} />
+            <CustomNavigation title={I18n.t('rewards_request')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -188,7 +188,7 @@ export default function CouponsRedemptionsListing() {
                     <View style={[Styles.rowCenter, Styles.marginBottom24]}>
                         <Tab type={2}
                             icon={'redeem-ticket'}
-                            item={'Redeem'}
+                            item={I18n.t('redeem')}
                             isActive={selectedTab == 1}
                             onPress={() => _handleTab(1)} />
 

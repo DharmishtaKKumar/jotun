@@ -12,6 +12,7 @@ import moment from "moment";
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import CalendarPicker from '../../Plugins/CalendarPicker';
+import { I18n } from "../../../Navigator/router";
 
 export default memo(CustomCalender);
 function CustomCalender(props) {
@@ -140,7 +141,7 @@ function CustomCalender(props) {
                                 disabled={false}
                                 style={[Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8, Styles.borderColorMercury, Styles.borderWidth2, Styles.marginRight16]}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20,Styles.colorDarkJungleGreen]}>
-                                    Cancel
+                                    {I18n.t('cancel')}
                                 </Text>
                             </TouchableOpacity>
 
@@ -149,7 +150,7 @@ function CustomCalender(props) {
                                 disabled={dateSelected.length == 0}
                                 style={[Styles.backgroundColorPrimary, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8]}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20,Styles.colorWhite]}>
-                                    Confirm
+                                    {I18n.t('confirm')}
                                 </Text>
                             </TouchableOpacity>
                         </View>

@@ -13,6 +13,7 @@ import { View, Text, ImageBackground, Image } from 'react-native';
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../Button';
 import { Chip } from '../Other';
+import { I18n } from '../../../Navigator/router';
 
 export default memo(QuizCard);
 function QuizCard(props) {
@@ -55,7 +56,7 @@ function QuizCard(props) {
                             {data.points}{' '}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(data.points == 1) ? 'point' : 'points'}
+                            {(data.points == 1) ? I18n.t('point') : I18n.t('sc_points')}
                         </Text>
                         <Icon name={'timer'}
                             size={CONSTANTS.Width16}

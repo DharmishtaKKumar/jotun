@@ -12,6 +12,7 @@ import { View, Text, TouchableOpacity, ImageBackground, Image } from 'react-nati
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { Chip } from '../Other';
+import { I18n } from '../../../Navigator/router';
 
 export default memo(VideoCard);
 function VideoCard(props) {
@@ -92,7 +93,7 @@ function VideoCard(props) {
                             style={[Styles.heightWidth16, Styles.marginLeft4]}
                             resizeMode={'contain'} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                            {data.points} <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>points</Text>
+                            {data.points} <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>{I18n.t('sc_points')}</Text>
                         </Text>
                     </View>
 

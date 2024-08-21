@@ -18,7 +18,7 @@ import { CompetitionCard, EmptyList } from "../../Components/Cards";
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { CompetitionConfirmation } from "../../Components/Modal";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function CompetitionList() {
 
@@ -116,7 +116,7 @@ export default function CompetitionList() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Competitions'} />
+            <CustomNavigation title={I18n.t('competitions')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

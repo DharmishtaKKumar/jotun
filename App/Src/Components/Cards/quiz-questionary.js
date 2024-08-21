@@ -251,7 +251,7 @@ export default function QuizQuestionary(props) {
                 </View>
 
                 <View style={[Styles.marginHorizontal8]}>
-                    <SecondaryButton label={(props.type == 1) ? 'Back to home' : 'Back to course'}
+                    <SecondaryButton label={(props.type == 1) ? I18n.t('back_to_home') : I18n.t('back_to_course')}
                         loading={false}
                         onPress={_onClose} />
                 </View>

@@ -19,7 +19,7 @@ import { CustomNavigation } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import ActivityIndicators from "../../Components/Other/activity-indicator";
 import { Service } from "../../../Service";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 // quiz hint data
 const QUIZ_HINT_DATA = ['There is a time limit on questions to give answers a sense of urgency', 'Each correct answers scores you points which will add up to your redeemable points.'];
@@ -138,7 +138,7 @@ export default function QuizSummary(props) {
                                                 {data.points}
                                             </Text>
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen, Styles.marginLeft4]}>
-                                                points
+                                                {I18n.t('sc_points')}
                                             </Text>
                                         </View>
 

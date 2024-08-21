@@ -17,29 +17,29 @@ import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
 import { NewsCard, EmptyList } from "../../Components/Cards";
 import { Service } from "../../../Service";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 // news tab data
 const NEWS_TYPES = [
     {
         id: 0,
         icon: 'document',
-        title: 'All'
+        title: 'all'
     },
     {
         id: 1,
         icon: 'flash-circle',
-        title: 'Product launch'
+        title: 'product_launch'
     },
     {
         id: 2,
         icon: 'notifications',
-        title: 'Company updates'
+        title: 'company_updates'
     },
     {
         id: 3,
         icon: 'jotun-news',
-        title: 'Industry insights'
+        title: 'industry_insights'
     },
 ];
 
@@ -110,7 +110,7 @@ export default function NewsListing() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Jotun news'} />
+            <CustomNavigation title={I18n.t('jotun_news')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -139,7 +139,7 @@ export default function NewsListing() {
                                 return (
                                     <Tab type={2}
                                         icon={item.icon}
-                                        item={item.title}
+                                        item={I18n.t(item.title)}
                                         chipStyle={[(index == 0) && Styles.marginLeft16, (index == NEWS_TYPES.length - 1) && Styles.marginRight16]}
                                         isActive={item.id == selectedType}
                                         onPress={() => _handleNewsTypeChange(item.id)} />

@@ -11,6 +11,7 @@ import { View, Text, Modal, TouchableOpacity, Image } from 'react-native';
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { I18n } from '../../../Navigator/router';
 
 export default memo(CompetitionConfirmation);
 function CompetitionConfirmation(props) {
@@ -61,9 +62,9 @@ function CompetitionConfirmation(props) {
                     {/* title */}
                     <Text style={[Styles.playfairDisplayRegular, Styles.fontSize18, Styles.lineHeight24, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                         {(props.type == 1) ?
-                            'Confirm enroll'
+                            I18n.t('confirm_enroll')
                             :
-                            'Enrolled successfully'
+                            I18n.t('enrolled_successfully')
                         }
                     </Text>
 
@@ -71,9 +72,9 @@ function CompetitionConfirmation(props) {
                     <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginTop8]}>
                         {
                             (props.type == 1) ?
-                                'Are you sure you want to enroll this competition?'
+                                I18n.t('enroll_confirmation')
                                 :
-                                'Get ready to dive into a world where every decision you make shapes your destiny.'
+                                I18n.t('enroll_ready')
                         }
 
                     </Text>
@@ -83,14 +84,14 @@ function CompetitionConfirmation(props) {
 
                         <PrimaryButton loading={false}
                             type={1}
-                            label={(props.type == 1) ? 'Confirm' : 'Close'}
+                            label={(props.type == 1) ? I18n.t('confirm') : I18n.t('close')}
                             buttonStyle={[Styles.marginBottom16]}
                             onPress={(props.type == 1) ? _handleConfirm : _handleBack} />
 
                         {
                             (props.type == 1) &&
                             <SecondaryButton loading={false}
-                                label={'Back'}
+                                label={I18n.t('back')}
                                 onPress={_handleBack} />
                         }
 

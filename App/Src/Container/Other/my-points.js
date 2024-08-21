@@ -323,7 +323,7 @@ export default function MyPoints() {
                                                         )
                                                     }
                                                     <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                        {customKPIData?.points} <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>Points</Text>
+                                                        {customKPIData?.points} <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>{I18n.t('points')}</Text>
                                                     </Text>
                                                 </View>
                                             </View>
@@ -335,7 +335,7 @@ export default function MyPoints() {
                                                 </Text>
 
                                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.textAlignRight, Styles.flexTwo]}>
-                                                    From:{' '}<Text style={[Styles.notoSansMedium]}>{customKPIData?.start_date}</Text>{'  '}To:{' '}<Text style={[Styles.notoSansMedium]}>{customKPIData?.end_date}</Text>
+                                                    {I18n.t('from')}:{' '}<Text style={[Styles.notoSansMedium]}>{customKPIData?.start_date}</Text>{'  '}{I18n.t('to')}:{' '}<Text style={[Styles.notoSansMedium]}>{customKPIData?.end_date}</Text>
                                                 </Text>
                                             </View>
 

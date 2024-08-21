@@ -90,7 +90,7 @@ export default function OnGoingCourseStatus(props) {
                             {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(props.data.points == 1) ? 'point' : 'points'} will credit after completing course
+                            {(props.data.points == 1) ? I18n.t('point') : I18n.t('sc_points')} will credit after completing course
                         </Text>
                     </View>
 

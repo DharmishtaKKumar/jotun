@@ -21,6 +21,7 @@ import { DatePicker } from "../../Components/FormElements";
 import { _formatDate } from "../../../Helper";
 import { PrimaryButton } from "../../Components/Button";
 import { _profile } from "../../../Helper/api";
+import { I18n } from "../../../Navigator/router";
 
 export default function EditDOB(props) {
 
@@ -187,7 +188,7 @@ export default function EditDOB(props) {
                                     onPress={() => _handleCancel()}
                                     style={[Styles.paddingVertical16, Styles.paddingHorizontal8]}>
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorPrimary, Styles.textAlignCenter, Styles.underLine]}>
-                                        Cancel
+                                        {I18n.t('cancel')}
                                     </Text>
                                 </TouchableOpacity>
                             </View>
