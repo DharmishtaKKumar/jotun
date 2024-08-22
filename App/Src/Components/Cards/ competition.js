@@ -136,13 +136,13 @@ function CompetitionCard(props) {
                             <Title type={1}
                                 title={'Sales completed'}
                                 value={data.enrolled_data.sales_completed}
-                                unit={(data.enrolled_data.sales_completed > 1) ? 'units' : 'unit'} />
+                                unit={(data.enrolled_data.sales_completed > 1) ? 'units' : I18n.t('unit')} />
 
                             {/* pending sales */}
                             <Title type={1}
                                 title={'Pending sales'}
                                 value={data.enrolled_data.pending_sale}
-                                unit={(data.enrolled_data.pending_sale > 1) ? 'units' : 'unit'} />
+                                unit={(data.enrolled_data.pending_sale > 1) ? 'units' : I18n.t('unit')} />
                         </View>
 
                     </View>

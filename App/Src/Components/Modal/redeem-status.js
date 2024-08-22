@@ -47,7 +47,7 @@ export default function RedeemStatusModal(props) {
                         resizeMode={'contain'} />
 
                     <Text style={[Styles.playfairDisplayRegular, Styles.fontSize18, Styles.lineHeight24, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                        Your redemption request has been successfully sent to admin
+                        {I18n.t('success_redemption_request')}
                     </Text>
 
                     <View style={[Styles.marginTop24, Styles.row, Styles.center]}>
@@ -60,7 +60,7 @@ export default function RedeemStatusModal(props) {
                     </View>
 
                     <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                        Points redeemed
+                        {I18n.t('points_redeemed_cap')}
                     </Text>
                     
                     <View style={[Styles.marginTop48, Styles.paddingHorizontal8]}>

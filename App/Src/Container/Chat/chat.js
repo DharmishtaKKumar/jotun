@@ -16,6 +16,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
+import { I18n } from "../../../Navigator/router";
 
 
 export default function Chat() {
@@ -152,7 +153,7 @@ export default function Chat() {
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             {/* header tab */}
-            <CustomNavigation title={'Chat'} />
+            <CustomNavigation title={I18n.t('chat')} />
 
             <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
 
@@ -160,13 +161,13 @@ export default function Chat() {
             {/* chat container */}
             <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
                 <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.padding16,]}>
-                    Chat with admin
+                    {I18n.t('chat_with_admin')}
                 </Text>
 
                 <GiftedChat
                     text={textMessage}
                     messages={messages}
-                    placeholder='Write a message'
+                    placeholder={I18n.t('write_a_message')}
                     user={{
                         _id: 1,
                         name: 'You',

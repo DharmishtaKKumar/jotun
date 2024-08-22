@@ -11,6 +11,7 @@ import { View, Text, Modal, Image, TouchableOpacity, TouchableWithoutFeedback, F
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { I18n } from "../../../Navigator/router";
 
 export default function LearnFilterModal(props) {
 
@@ -183,7 +184,7 @@ export default function LearnFilterModal(props) {
                                         style={[Styles.marginRight8]} />
 
                                     <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
-                                        Category
+                                        {I18n.t('category')}
                                     </Text>
                                 </View>
                             )}

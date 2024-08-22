@@ -23,13 +23,7 @@ import { Service } from "../../../Service";
 import { AuthContext, I18n } from "../../../Navigator/router";
 
 // password hint data
-const PASSWORD_HINT_DATA = [
-    'Must be at least 8 characters or longer',
-    'Must need one upper-case letter',
-    'Must need one lower-case letter',
-    'Must one numeric',
-    'Must need a special character (e.g. @&$!)',
-];
+const PASSWORD_HINT_DATA = ['must_8_characters', 'must_1_uppercase', 'must_1_lowecase', 'must_1_numeric', 'must_special_character'];
 
 export default function ResetPassword(props) {
 
@@ -193,7 +187,7 @@ export default function ResetPassword(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Reset password'} />
+            <CustomNavigation title={I18n.t('reset_password')} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}>
