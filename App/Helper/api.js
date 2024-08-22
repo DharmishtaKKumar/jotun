@@ -1,5 +1,3 @@
-
-
 /**
  * File : api.js
  * Description: api helper file
@@ -15,11 +13,10 @@ import { Store } from "../Store";
 // API Function - Profile
 export async function _profile(access_token) {
     return new Promise(async (resolve) => {
-
-        console.log('Profile API')
         let get = true;
         let api = "profile/get";
         let params = null;
+
         try {
             let response = await Service(get, api, params, access_token);
             if (response.status_code == 200) {

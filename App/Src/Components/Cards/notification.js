@@ -8,7 +8,7 @@
  */
 
 import React, { Fragment, useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Image, I18nManager } from 'react-native';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -40,7 +40,7 @@ export default function NotificationCard(props) {
                     <Icon name={'arrow'}
                         size={CONSTANTS.Width16}
                         color={COLORS.BALTIC_SEA}
-                        style={[Styles.transForm180]} />
+                        style={[!I18nManager && [Styles.transForm180]]} />
                 </View>
 
                 {/* description and image */}
