@@ -193,7 +193,7 @@ export default function ResetPassword(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Reset password'} />
+            <CustomNavigation title={I18n.t('reset_password')} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}>
@@ -212,8 +212,8 @@ export default function ResetPassword(props) {
 
                         {/* password input */}
                         <PasswordInput id={'oldPassword'}
-                            label={'Enter old password'}
-                            placeholder={'Enter old password'}
+                            label={I18n.t('enter_old_password')}
+                            placeholder={I18n.t('enter_old_password')}
                             value={oldPassword}
                             focusId={focusId}
                             editable={true}
@@ -230,8 +230,8 @@ export default function ResetPassword(props) {
 
                         {/* password input */}
                         <PasswordInput id={'newPassword'}
-                            label={'Enter new password'}
-                            placeholder={'Enter new password'}
+                            label={I18n.t('enter_new_pass_must')}
+                            placeholder={I18n.t('enter_new_pass_must')}
                             value={newPassword}
                             focusId={focusId}
                             editable={true}
@@ -248,8 +248,8 @@ export default function ResetPassword(props) {
 
                         {/* password input */}
                         <PasswordInput id={'confirmNewPassword'}
-                            label={'Confirm new password'}
-                            placeholder={'Re-enter your new password'}
+                            label={I18n.t('confirm_new_pass_must')}
+                            placeholder={I18n.t('re_enter_your_new_password')}
                             value={confirmNewPassword}
                             focusId={focusId}
                             editable={true}
@@ -300,7 +300,7 @@ export default function ResetPassword(props) {
                 </ScrollView>
                 <View style={[Styles.padding16]}>
                     <PrimaryButton type={1}
-                        label={'Continue'}
+                        label={I18n.t('continue')}
                         loading={apiLoading}
                         onPress={_handleContinue} />
                 </View>

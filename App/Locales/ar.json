@@ -296,5 +296,8 @@
     popular_searches: 'عمليات البحث الشعبية',
     Search_courses_videos:'البحث عن الدورات والفيديوهات' ,
     quiz_hints: 'تلميحات الاختبار',
+    no_course_completed: "'لا بالطبع اكتمل",
+    redeem_points: 'استبدال النقاط',
+    search: 'يبحث'
 
 }
