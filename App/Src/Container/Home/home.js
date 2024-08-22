@@ -8,7 +8,7 @@
  */
 
 import React, { useState, useEffect, useContext, useRef } from "react";
-import { View, Text, ScrollView, ImageBackground, Image, TouchableOpacity, FlatList } from "react-native";
+import { View, Text, ScrollView, ImageBackground, Image, TouchableOpacity, FlatList, Linking } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
 import SplashScreen from 'react-native-splash-screen';
@@ -126,10 +126,10 @@ export default function Home() {
     // Function - handle banner navigation
     const _handleBannerNavigation = async (data) => {
         console.log('data banner :;=>', data);
-        if (data.type == "GENERAL") {
+        if (data.type == "EXTERNAL") {
             // Checking if the link is supported for links with custom URL scheme.
             const supported = await Linking.canOpenURL(data.redirection_url);
-            console.log(supported);
+            console.log('supported |', supported);
             if (supported) {
                 // Opening the link with some app, if the URL scheme is "http" the web link should be opened
                 // by some browser in the mobile
@@ -138,7 +138,17 @@ export default function Home() {
                 console.log(`Don't know how to open this URL: ${data.redirection_url}`);
             }
         } else {
-            navigation.navigate('course-details', { id: data.navigation_id });
+            if (data.resource_type == 1) {
+                //
+            } else if (data.resource_type == 2) {
+                navigation.navigate('course-details', { id: data.navigation_id });
+            } else if (data.resource_type == 3) {
+                navigation.navigate('flash-video', { id: data.navigation_id });
+            } else if (data.resource_type == 4) {
+                navigation.navigate('quiz-summary', { id: data.navigation_id });
+            } else if (data.resource_type == 5) {
+                navigation.navigate('news-detail', { id: data.navigation_id });
+            }
         }
     }
 
@@ -176,7 +186,7 @@ export default function Home() {
                 setPageLoading(true);
             }
             let response = await Service(get, api, params);
-            console.log(api, 'response data ::=>', response);
+            // console.log(api, 'response data ::=>', JSON.stringify(response));
             initialLoadRef.current = false;             // updating the initial loader to false in order to not to show the loader on second time and onwards
             if (response.status_code == 200) {
                 setHomeData(response.data);
