@@ -206,7 +206,7 @@ export default function Notification() {
                         <SearchInput
                             type={2}
                             id={'search'}
-                            placeholder={'Search by title'}
+                            placeholder={I18n.t('search_by_title')}
                             value={searchValue}
                             focusId={focusId}
                             active={searchActive}

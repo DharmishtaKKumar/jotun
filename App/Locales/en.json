@@ -293,7 +293,10 @@
     clear_all: 'Clear all',
     recent_search: 'Recent searches',
     popular_searches: 'Popular searches',
-    Search_courses_videos : 'Search for courses, videos',
-    quiz_hints: 'Quiz hints'
+    Search_courses_videos : "Search for courses, videos",
+    quiz_hints: 'Quiz hints',
+    no_course_completed: 'No of course completed',
+    redeem_points: 'Redeem points',
+    search: 'Search',
 
 }

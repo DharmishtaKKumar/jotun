@@ -95,7 +95,7 @@ export default function QuizSummary(props) {
                 backgroundColor={'transparent'} />
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Quiz'} />
+            <CustomNavigation title={I18n.t('quiz')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -195,7 +195,7 @@ export default function QuizSummary(props) {
                                 {/* continue button */}
                                 <View style={[Styles.marginTop80]}>
                                     <PrimaryButton type={1}
-                                        label={'Continue'}
+                                        label={I18n.t('continue')}
                                         loading={false}
                                         onPress={() => _handleContinue()} />
                                 </View>

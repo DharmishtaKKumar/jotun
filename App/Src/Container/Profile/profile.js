@@ -213,7 +213,7 @@ export default function Profile(props) {
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
 
-            <CustomNavigation title={'Profile'} />
+            <CustomNavigation title={I18n.t('profile')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

@@ -151,7 +151,7 @@ export default function MyPoints() {
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-            <CustomNavigation title={'My points'} />
+            <CustomNavigation title={I18n.t('my_points')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -290,7 +290,7 @@ export default function MyPoints() {
                                         (earnPointData.total_points != 0) &&
                                         <PrimaryButton
                                             type={1}
-                                            label={'Redeem points'}
+                                            label={I18n.t('redeem_points')}
                                             loading={false}
                                             buttonStyle={[Styles.height40]}
                                             buttonTextStyle={[Styles.fontSize16, Styles.lineHeight16]}

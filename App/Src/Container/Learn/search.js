@@ -172,7 +172,7 @@ export default function Search() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Search'} />
+            <CustomNavigation title={I18n.t('search')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
