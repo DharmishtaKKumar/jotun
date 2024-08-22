@@ -195,7 +195,7 @@ export default function QuizSummary(props) {
                                 {/* continue button */}
                                 <View style={[Styles.marginTop80]}>
                                     <PrimaryButton type={1}
-                                        label={'Continue'}
+                                        label={I18n.t('continue')}
                                         loading={false}
                                         onPress={() => _handleContinue()} />
                                 </View>

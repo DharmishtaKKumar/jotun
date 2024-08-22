@@ -78,7 +78,7 @@ export default function QuizStatus() {
                             {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            points earned
+                            {I18n.t('points_earned')}
                         </Text>
                     </View>
                 </View >
@@ -132,9 +132,7 @@ export default function QuizStatus() {
                                         <LearningStatusCard data={item} />
                                     );
                                 }} />
-
                         </View>
-
                     </View>
                 </View>
             </ScrollView>

@@ -64,13 +64,15 @@ export default function CourseStatus() {
                 < View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorEarlyDawn]} >
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <View style={[Styles.Width164]}>
+
                             {/* course title */}
                             <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
                                 {props.data.course_name}
                             </Text>
+
                             {/* course start date */}
                             <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                                Course started on: {props.data.completed_at}
+                                {I18n.t('course_started_on')}: {props.data.completed_at}
                             </Text>
                         </View>
 
@@ -83,9 +85,8 @@ export default function CourseStatus() {
                                 {props.data.duration}
                             </Text>
                         </View>
-
-
                     </View>
+
                     {/* course status */}
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8, Styles.backgroundColor]}>
                         <Image source={require('../../../Assets/images/lit.png')}
@@ -94,14 +95,12 @@ export default function CourseStatus() {
                             {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(props.data.points == 1) ? 'earned point' : 'earned points'}
+                            {(props.data.points == 1) ? 'earned point' : I18n.t('earned_points')}
                         </Text>
                     </View>
-                </View >
+                </View>
             </Fragment>
-
         )
-
     }
 
 
@@ -115,7 +114,7 @@ export default function CourseStatus() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'No of course completed'} />
+            <CustomNavigation title={I18n.t('noof_courses_completed')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -137,12 +136,12 @@ export default function CourseStatus() {
                                 <ActivityIndicators />
                             </View>
                             :
-                            (courseData.data.length > 0) ?
+                            (courseData?.data.length > 0) ?
                                 <Fragment>
                                     {/* course status */}
                                     <View style={[Styles.flexOne, Styles.padding16]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                                            {courseData.completed_course} {(courseData.completed_course == 1) ? I18n.t('course_completed') : I18n.t('courses_completed')}
+                                            {courseData.completed_course} {I18n.t(courseData.completed_course == 1 ? 'course_completed' : 'courses_completed')}
                                         </Text>
 
                                         {/* learning status list */}
@@ -159,19 +158,14 @@ export default function CourseStatus() {
                                                         <CoursesComplete data={item} />
                                                     );
                                                 }} />
-
                                         </View>
-
                                     </View>
                                 </Fragment>
                                 :
                                 <View style={[Styles.flexOne, Styles.center]}>
-                                    < EmptyList />
+                                    <EmptyList />
                                 </View>
-
-
                     }
-
                 </View>
             </ScrollView>
         </SafeAreaView>

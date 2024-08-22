@@ -97,7 +97,7 @@ export default function OnGoingCourseStatus(props) {
                     <View style={[Styles.marginTop16]}>
                         <PrimaryButton
                             type={2}
-                            label={'Continue learning'}
+                            label={I18n.t('continue_learning')}
                             loading={false}
                             buttonStyle={[Styles.height36, Styles.borderRadius16]}
                             onPress={() => { _handleContinueLearning(props.data.course_id) }} />
@@ -121,7 +121,7 @@ export default function OnGoingCourseStatus(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'On going courses'} />
+            <CustomNavigation title={I18n.t('on_going_courses')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

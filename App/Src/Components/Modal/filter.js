@@ -11,6 +11,7 @@ import { View, Text, Modal, Image, TouchableOpacity, TouchableWithoutFeedback, F
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { I18n } from "../../../Navigator/router";
 
 export default function LearnFilterModal(props) {
 
@@ -137,7 +138,7 @@ export default function LearnFilterModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.padding24, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16, Styles.backgroundColorAliceBlue]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom12]}>
                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorOnyx]}>
-                            Filter
+                            {I18n.t('filter')}
                         </Text>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

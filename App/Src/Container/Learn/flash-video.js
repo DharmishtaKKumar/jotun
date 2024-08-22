@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useRef, useEffect, useContext, Fragment } from "react";
-import { View, Text, StatusBar, ScrollView, TouchableOpacity, StyleSheet, Image, FlatList, ImageBackground, Platform } from "react-native";
+import { View, Text, StatusBar, ScrollView, TouchableOpacity, StyleSheet, Image, FlatList, ImageBackground, Platform, I18nManager } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import convertToProxyURL from 'react-native-video-cache';
 import Orientation from 'react-native-orientation-locker';
@@ -174,7 +174,8 @@ export default function FlashVideo(props) {
                 onPress={() => _handleBack()}>
                 <Icon name={'arrow-left'}
                     size={CONSTANTS.Width24}
-                    color={isVideoCompleted ? COLORS.BALTIC_SEA_DARK : COLORS.WHITE} />
+                    color={isVideoCompleted ? COLORS.BALTIC_SEA_DARK : COLORS.WHITE}
+                    style={[I18nManager.isRTL && [Styles.transForm180]]} />
             </TouchableOpacity>
 
             {

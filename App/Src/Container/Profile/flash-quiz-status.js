@@ -43,6 +43,8 @@ export default function FlashQuizStatus() {
         let params = null;
         try {
             let response = await Service(get, api, params);
+            console.log(api, 'response |', JSON.stringify(response));
+            
             if (response.status_code == 200) {
                 setFlashQuizData(response.data);
             } else if (response.status_code == 401) {
@@ -60,8 +62,8 @@ export default function FlashQuizStatus() {
         return (
             <Fragment>
                 {/* course status card */}
-                < View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorLilyWhite]} >
-                    <View >
+                <View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorLilyWhite]} >
+                    <View>
                         {/* course title */}
                         <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
                             {props.data.quiz_name}
@@ -76,19 +78,16 @@ export default function FlashQuizStatus() {
                         <Image source={require('../../../Assets/images/lit.png')}
                             style={[Styles.heightWidth16]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.paddingHorizontal4]}>
-                            {props.data.earned_point}
+                            {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {props.data.points} earned
+                            {props.data.points == 1 ? 'point earned' : I18n.t('points_sc_earned')}
                         </Text>
                     </View>
                 </View >
             </Fragment>
-
         )
-
     }
-
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
@@ -111,7 +110,6 @@ export default function FlashQuizStatus() {
                 overScrollMode={'never'}>
 
                 <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
-
 
                 {/* courses data */}
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
@@ -151,7 +149,7 @@ export default function FlashQuizStatus() {
                                 </Fragment>
                                 :
                                 <View style={[Styles.flexOne, Styles.center]}>
-                                    < EmptyList />
+                                    <EmptyList />
                                 </View>
                     }
                 </View>

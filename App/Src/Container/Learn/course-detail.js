@@ -1155,7 +1155,7 @@ export default function CourseDetails(props) {
                                                                                 <View>
                                                                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
                                                                                         <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.textAlignVerticalCenter, Styles.textAlignRTL]}
-                                                                                            placeholder={'Description of what is done here'}
+                                                                                            placeholder={I18n.t('notes_placeholder')}
                                                                                             value={notesValue}
                                                                                             ref={notesRef}
                                                                                             returnKeyType={'done'}
@@ -1176,7 +1176,7 @@ export default function CourseDetails(props) {
                                                                                                     <ActivityIndicators />
                                                                                                     :
                                                                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
-                                                                                                        Save
+                                                                                                        {I18n.t('save')}
                                                                                                     </Text>
                                                                                             }
 
@@ -1208,7 +1208,7 @@ export default function CourseDetails(props) {
                                                                             (noteData.length != 0) &&
                                                                             <Fragment>
                                                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                                                    Saved notes
+                                                                                    {I18n.t('saved_notes')}
                                                                                 </Text>
                                                                                 {/* notes list */}
                                                                                 <FlatList data={noteData}
@@ -1231,7 +1231,7 @@ export default function CourseDetails(props) {
                                                                                                     style={[Styles.paddingTop16]}
                                                                                                     onPress={() => _removeSaveNote(index, item.note_id)}>
                                                                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
-                                                                                                        Delete
+                                                                                                        {I18n.t('delete')}
                                                                                                     </Text>
                                                                                                 </TouchableOpacity>
                                                                                             </View>
