@@ -139,7 +139,7 @@ export default function Home() {
             }
         } else {
             if (data.resource_type == 1) {
-                //
+                navigation.navigate('competition-list');
             } else if (data.resource_type == 2) {
                 navigation.navigate('course-details', { id: data.navigation_id });
             } else if (data.resource_type == 3) {
