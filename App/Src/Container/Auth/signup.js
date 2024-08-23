@@ -131,7 +131,8 @@ export default function SignUp() {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`${I18n.t('enter_the_gateway')} ${"\n"}${I18n.t('to_possibilities')}`} />
+                    <AuthBanner bannerTitle={`${I18n.t('enter_the_gateway')} ${"\n"}${I18n.t('to_possibilities')}`}
+                        appLang={true} />
 
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
