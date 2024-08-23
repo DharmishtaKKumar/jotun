@@ -125,10 +125,10 @@ export default function Login() {
             phoneRef.current.focus();
             setPhoneError('Phone number can not be empty');
             return false;
-        } else if (phone.length != 10) {
-            phoneRef.current.focus();
-            setPhoneError('Phone number can only be ten digits');
-            return false;
+        // } else if (phone.length != 10) {
+        //     phoneRef.current.focus();
+        //     setPhoneError('Phone number can only be ten digits');
+        //     return false;
         } else if (!password) {
             passwordRef.current.focus();
             setPasswordError('Password can not be empty');

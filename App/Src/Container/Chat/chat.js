@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect, useCallback } from "react";
-import { View, Text, TouchableOpacity, StatusBar, Linking } from "react-native";
+import { View, Text, TouchableOpacity, StatusBar, Linking, Image } from "react-native";
 import { GiftedChat, InputToolbar, Send, Composer, Bubble } from '../../Plugins/GiftedChat';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -154,7 +154,7 @@ export default function Chat() {
 
             const supported = await Linking.canOpenURL(url);
             // console.log('supported |', supported, url);
-            
+
             if (supported == true) {
                 await Linking.openURL(url);
             } else {
@@ -180,11 +180,17 @@ export default function Chat() {
 
             <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
 
-                <View style={[Styles.fullWidth, Styles.paddingHorizontal16]}>
-                    <PrimaryButton label={'Open Whatsapp'}
-                        loading={false}
-                        onPress={_openWhatsapp} />
-                </View>
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    onPress={() => _openWhatsapp()}
+                    style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.height48, Styles.width224, Styles.borderRadius48, Styles.backgroundColorPrimary]}>
+                    <Image source={require('../../../Assets/images/whatsapp.png')}
+                        resizeMode={'cover'}
+                        style={[Styles.heightWidth24, Styles.marginRight6]} />
+
+                    <Text style={[Styles.notoSansMedium, Styles.colorWhite, Styles.fontSize16, Styles.lineHeight22]}>
+                        Open Whatsapp
+                    </Text>
+                </TouchableOpacity>
             </View>
 
             {/* chat container */}

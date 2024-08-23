@@ -69,11 +69,12 @@ export default function ForgotPassword() {
             phoneRef.current.focus();
             setPhoneError('Phone number can not be empty');
             return false;
-        } else if (phone.length != 10) {
-            phoneRef.current.focus();
-            setPhoneError('Phone number can be only ten digits');
-            return false;
-        }
+        } 
+        // else if (phone.length != 10) {
+        //     phoneRef.current.focus();
+        //     setPhoneError('Phone number can be only ten digits');
+        //     return false;
+        // }
         return true;
     };
 
