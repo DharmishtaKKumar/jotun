@@ -608,7 +608,7 @@ export default function App() {
     useEffect(() => {
         const bootstrapAsync = async () => {
             let update_status = await _checkAppUpdateStatus();
-            console.log('update_status |', update_status);
+            // console.log('update_status |', update_status);
             if (update_status == true) {
                 return;
             }

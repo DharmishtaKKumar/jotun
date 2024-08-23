@@ -168,19 +168,19 @@ export default function SignUp() {
                         </View>
 
                         {/* or text */}
-                        <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginVertical16]}>
+                        {/* <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginVertical16]}>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4]} />
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey]}>
                                 Or
                             </Text>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft2]} />
-                        </View>
+                        </View> */}
 
                         {/* continue with gmail button */}
-                        <SocialLoginButton label={'Continue with gmail'}
+                        {/* <SocialLoginButton label={'Continue with gmail'}
                             loading={false}
                             imageSource={require('../../../Assets/images/gmail.png')}
-                            onPress={_handleGmailLogin} />
+                            onPress={_handleGmailLogin} /> */}
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => navigation.navigate('login')}>

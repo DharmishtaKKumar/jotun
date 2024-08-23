@@ -321,20 +321,19 @@ export default function Login() {
                         </View>
 
                         {/* or text */}
-                        <View style={[Styles.row, Styles.justifyCenter, Styles.paddingVertical16]}>
+                        {/* <View style={[Styles.row, Styles.justifyCenter, Styles.paddingVertical16]}>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4, Styles.marginTop4]} />
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey]}>
                                 Or
                             </Text>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft4, Styles.marginTop4]} />
-                        </View>
-
+                        </View> */}
 
                         {/* login with email Button */}
-                        <SocialLoginButton label={'Login with gmail'}
+                        {/* <SocialLoginButton label={'Login with gmail'}
                             loading={false}
                             imageSource={require('../../../Assets/images/gmail.png')}
-                            onPress={_handleGmailLogin} />
+                            onPress={_handleGmailLogin} /> */}
 
                         {/* register button */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
