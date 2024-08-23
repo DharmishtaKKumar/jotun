@@ -33,6 +33,7 @@ local.properties
 .cxx/
 *.keystore
 !debug.keystore
+!the-jotun-way.keystore
 
 # node.js
 #
