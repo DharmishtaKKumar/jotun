@@ -200,9 +200,9 @@ export default function Learn(props) {
                 arr[index].is_favourite = !data.is_favourite;
                 setCourseData(arr);
                 if (!data.is_favourite) {
-                    Toast.show({ type: 'success', text1: 'Course removed from favorites' });
+                    Toast.show({ type: 'success', text1: I18n.t('course_removed_from_favorites') });
                 } else {
-                    Toast.show({ type: 'success', text1: 'Course added to favorites' });
+                    Toast.show({ type: 'success', text1: I18n.t('course_added_to_favorites') });
                 }
                 setFavoriteLoading(false);
             } else {
@@ -370,14 +370,14 @@ export default function Learn(props) {
                             <TrainingTracking icon={'book'}
                                 title={I18n.t('noof_courses_complete')}
                                 count={trainingData.completed_course}
-                                status={(trainingData.completed_course <= 1) ? 'course completed' : I18n.t('courses_completed')}
+                                status={I18n.t((trainingData.completed_course <= 1) ? 'course_completed' : 'courses_completed')}
                                 navigation={'course-status'} />
 
                             {/* on going course */}
                             <TrainingTracking icon={'up-skill'}
                                 title={I18n.t('on_going_courses')}
                                 count={trainingData.ongoing_course}
-                                status={(trainingData.ongoing_course <= 1) ? 'course in progress' : I18n.t('courses_in_progress')}
+                                status={I18n.t((trainingData.ongoing_course <= 1) ? 'course_in_progress' : 'courses_in_progress')}
                                 navigation={'on-going-course-status'} />
 
                             {/* quiz complete */}
