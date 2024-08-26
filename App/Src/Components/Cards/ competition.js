@@ -229,6 +229,6 @@ function CompetitionCard(props) {
                         </View>
                     </View>
             }
-        </Fragment >
+        </Fragment>
     )
 }

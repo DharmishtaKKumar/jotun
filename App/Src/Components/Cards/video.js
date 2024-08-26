@@ -86,7 +86,7 @@ function VideoCard(props) {
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                     <View style={[Styles.row, Styles.alignItemsCenter]}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDavyGrey]}>
-                            Watch points
+                            {I18n.t('watch_points')}
                         </Text>
 
                         <Image source={require('../../../Assets/images/lit.png')}

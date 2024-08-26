@@ -21,7 +21,7 @@ import { ActivityIndicators, Chip } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 import { _formatDuration } from "../../../Helper";
-import { AuthContext } from "../../../Navigator/router";
+import { AuthContext, I18n } from "../../../Navigator/router";
 
 export default function FlashVideo(props) {
 
@@ -238,7 +238,7 @@ export default function FlashVideo(props) {
                                         </View>
 
                                         <Text style={[Styles.playfairDisplayRegular, Styles.fontSize16, Styles.lineHeight21, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                            Watch points rewards added to your profile
+                                            {I18n.t('watch_points_added_to_profile')}
                                         </Text>
                                     </Fragment>
                                 )
@@ -249,7 +249,7 @@ export default function FlashVideo(props) {
                                 <Fragment>
                                     <View style={pointsEarned != null ? [Styles.marginTop4] : [Styles.marginTop56]}>
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.textAlignCenter]}>
-                                            Watch more videos to earn more rewards.
+                                            {I18n.t('watch_videos_earn_rewards')}
                                         </Text>
                                     </View>
 
@@ -260,7 +260,7 @@ export default function FlashVideo(props) {
                                                 color={COLORS.LOGO_RED}
                                                 style={[Styles.marginRight8]} />
                                             <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                Other snippet videos
+                                                {I18n.t('other_snippet_videos')}
                                             </Text>
                                         </View>
 
@@ -291,7 +291,6 @@ export default function FlashVideo(props) {
                                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
                                                                         {/* {formatted_duration} */}
                                                                         {item.duration_text}
-
                                                                     </Text>
                                                                 </View>
 
@@ -321,18 +320,16 @@ export default function FlashVideo(props) {
 
                                     <View style={[Styles.margin24]}>
                                         <PrimaryButton type={1}
-                                            label={'Browse more videos'}
+                                            label={I18n.t('browse_more_videos')}
                                             loading={false}
                                             onPress={_handleMoreVideos} />
                                     </View>
                                 </Fragment>
                             }
-
-
                         </ScrollView>
                     )
                 )
             }
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }

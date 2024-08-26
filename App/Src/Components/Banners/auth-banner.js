@@ -56,7 +56,7 @@ export default function AuthBanner(props) {
                         {/* back button */}
                         {
                             props.canGoBack != false && (
-                                <View style={[Styles.position, Styles.top8, I18nManager.isRTL ? Styles.right0 : Styles.left0]}>
+                                <View style={[Styles.position, Styles.top8, Styles.left0]}>
                                     <TouchableOpacity
                                         onPress={() => _handleGoBack()}>
                                         <Icon name={'arrow'}
@@ -77,7 +77,7 @@ export default function AuthBanner(props) {
 
                         {
                             (props.appLang == true) &&
-                            <View style={[Styles.position, Styles.borderRadius32, Styles.row, Styles.padding6, Styles.backgroundColorUCLAblueSolid, I18nManager.isRTL ? Styles.left0 : Styles.right0]}>
+                            <View style={[Styles.position, Styles.borderRadius32, Styles.row, Styles.padding6, Styles.backgroundColorUCLAblueSolid, Styles.right0]}>
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={() => _handleOpenLangModal()}
                                     style={[Styles.rowCenter]}>

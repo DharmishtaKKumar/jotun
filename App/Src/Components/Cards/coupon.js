@@ -35,7 +35,7 @@ function CouponCard(props) {
             <ImageBackground source={{ uri: data.offer_image }}
                 style={[Styles.fullWidth, Styles.fullHeight]}
                 imageStyle={[Styles.borderRadius8]} >
-            </ImageBackground >
-        </TouchableOpacity >
+            </ImageBackground>
+        </TouchableOpacity>
     )
 }
