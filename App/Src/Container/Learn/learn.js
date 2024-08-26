@@ -17,7 +17,7 @@
 // 2 => tracking section
 
 import React, { useState, useEffect, Fragment, useMemo, useContext } from "react";
-import { View, Text, ScrollView, FlatList, TouchableOpacity } from "react-native";
+import { View, Text, ScrollView, FlatList, TouchableOpacity, I18nManager } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -352,7 +352,7 @@ export default function Learn(props) {
                         <Icon name={'arrow'}
                             size={CONSTANTS.Width16}
                             color={COLORS.DARK_JUNGLE_GREEN}
-                            style={[Styles.transForm180]} />
+                            style={[!I18nManager.isRTL && [Styles.transForm180]]} />
                     </View>
                 </TouchableOpacity>
             )
@@ -368,16 +368,16 @@ export default function Learn(props) {
                         <Fragment>
                             {/* complete course */}
                             <TrainingTracking icon={'book'}
-                                title={'No of course complete'}
+                                title={I18n.t('noof_courses_complete')}
                                 count={trainingData.completed_course}
-                                status={(trainingData.completed_course <= 1) ? 'course completed' : 'courses completed'}
+                                status={(trainingData.completed_course <= 1) ? 'course completed' : I18n.t('courses_completed')}
                                 navigation={'course-status'} />
 
                             {/* on going course */}
                             <TrainingTracking icon={'up-skill'}
-                                title={'On going courses'}
+                                title={I18n.t('on_going_courses')}
                                 count={trainingData.ongoing_course}
-                                status={(trainingData.ongoing_course <= 1) ? 'course in progress' : 'courses in progress'}
+                                status={(trainingData.ongoing_course <= 1) ? 'course in progress' : I18n.t('courses_in_progress')}
                                 navigation={'on-going-course-status'} />
 
                             {/* quiz complete */}
@@ -391,7 +391,7 @@ export default function Learn(props) {
                             <TrainingTracking icon={'video-watch'}
                                 title={I18n.t('videos_watched')}
                                 count={trainingData.video_watched}
-                                status={(trainingData.video_watched <= 1) ? 'video watched' : 'videos watched'}
+                                status={(trainingData.video_watched <= 1) ? 'video watched' : I18n.t('videos_sc_watched')}
                                 navigation={'video-watched-status'} />
 
                             {/* flash quiz */}
@@ -456,7 +456,7 @@ export default function Learn(props) {
                         onPress={() => _handleDropdown(true)}
                         style={[Styles.row, Styles.alignItemsCenter, Styles.height32, Styles.paddingHorizontal16, Styles.backgroundColorDune, Styles.borderRadius24, Styles.alignSelfFlexStart, Styles.marginTop8, Styles.marginBottom16]}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorPorcelain]}>
-                            {UP_SKILL_TYPES[selectedTypeIndex]}
+                            {I18n.t(UP_SKILL_TYPES[selectedTypeIndex])}
                         </Text>
                         <Icon name={'drop-down-arrow'}
                             size={CONSTANTS.Width6}
@@ -498,7 +498,7 @@ export default function Learn(props) {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _handleMyPoints()}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.paddingTop8]}>
-                                My points
+                                {I18n.t('my_points')}
                             </Text>
                         </TouchableOpacity>
                     </View>

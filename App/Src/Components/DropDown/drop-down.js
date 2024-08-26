@@ -230,7 +230,7 @@ export default class ModalDropdown extends Component {
                     bounces={false}
                     scrollEnabled={scrollEnabled}
                     style={styles.list}
-                    // contentContainerStyle={{ paddingVertical: 8, paddingHorizontal: 4 }}
+                    contentContainerStyle={{ alignItems: 'flex-start' }}
                     keyExtractor={(item, i) => `key-${i}`}
                     renderItem={this._renderItem}
                     // ItemSeparatorComponent={renderSeparator || this._renderSeparator}
@@ -274,7 +274,7 @@ export default class ModalDropdown extends Component {
 
         const row = !renderRow ? (
             <Text style={[styles.rowText, dropdownTextStyle, highlighted && styles.highlightedRowText, highlighted && dropdownTextHighlightStyle]}>
-                {item}
+                {I18n.t(item)}
             </Text>
         ) : (
             renderRow(item, index, highlighted)

@@ -56,14 +56,12 @@ export default function VideoWatchedStatus(props) {
         }
     }
 
-
-
     // INLINE - COMPONENT learning status card
     function LearningStatusCard(props) {
         return (
             <Fragment>
                 {/* course status card */}
-                < View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorEarlyDawn]} >
+                <View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorEarlyDawn]} >
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <View style={[Styles.Width164]}>
                             {/* course title */}
@@ -91,13 +89,10 @@ export default function VideoWatchedStatus(props) {
                             {(props.data.points == 1) ? 'earned point' : I18n.t('earned_points')}
                         </Text>
                     </View>
-                </View >
+                </View>
             </Fragment>
-
         )
-
     }
-
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
@@ -115,12 +110,10 @@ export default function VideoWatchedStatus(props) {
                 bounces={false}
                 keyboardShouldPersistTaps={'always'}
                 style={[Styles.fullHeight]}
-
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
                 <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
-
 
                 {/* courses data */}
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
@@ -152,14 +145,12 @@ export default function VideoWatchedStatus(props) {
                                                         <LearningStatusCard data={item} />
                                                     );
                                                 }} />
-
                                         </View>
-
                                     </View>
                                 </Fragment>
                                 :
                                 <View style={[Styles.flexOne, Styles.center]}>
-                                    < EmptyList />
+                                    <EmptyList />
                                 </View>
                     }
                 </View>
