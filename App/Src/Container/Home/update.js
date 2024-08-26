@@ -15,11 +15,8 @@ import SplashScreen from 'react-native-splash-screen';
 import { Styles, CONSTANTS } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/StatusBar";
-<<<<<<< HEAD
 import SplashScreen from 'react-native-splash-screen';
 import { I18n } from "../../../Navigator/router";
-=======
->>>>>>> origin/sampath-dev
 
 export default function Update(props) {
 

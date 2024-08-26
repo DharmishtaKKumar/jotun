@@ -329,16 +329,9 @@ export default function Login() {
                             </Text>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft4, Styles.marginTop4]} />
                         </View> */}
-<<<<<<< HEAD
-
-
-                        {/* login with email Button */}
-                        {/* <SocialLoginButton label={I18n.t('login_with_gmail')}
-=======
 
                         {/* login with email Button */}
                         {/* <SocialLoginButton label={'Login with gmail'}
->>>>>>> origin/sampath-dev
                             loading={false}
                             imageSource={require('../../../Assets/images/gmail.png')}
                             onPress={_handleGmailLogin} /> */}
