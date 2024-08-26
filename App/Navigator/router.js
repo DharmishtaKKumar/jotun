@@ -511,10 +511,16 @@ export default function App() {
     // initializing onesignal
     const _initializeOneSignal = async () => {
         // Remove this method to stop OneSignal Debugging
-        OneSignal.Debug.setLogLevel(LogLevel.Verbose);
+        // await OneSignal.Debug.setLogLevel(LogLevel.Verbose);
 
         // OneSignal Initialization
-        OneSignal.initialize(Config.ONESIGNAL_APPID);
+        await OneSignal.initialize(Config.ONESIGNAL_APPID);
+        await OneSignal.Notifications.requestPermission(true);
+
+        // Method for listening for notification clicks
+        await OneSignal.Notifications.addEventListener('click', (event) => {
+            console.log('OneSignal: notification clicked:', event);
+        });
     }
 
     // const insets = useSafeAreaInsets();
@@ -631,9 +637,8 @@ export default function App() {
         // code-push update
         _codePush();
 
-        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
-            _initializeOneSignal();
-        }
+        // onesignal initialization
+        _initializeOneSignal();
     }, []);
 
     // Function handle code push
