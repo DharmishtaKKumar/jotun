@@ -106,7 +106,7 @@ export default function Favourites() {
         setFavoriteLoading(true);
         let favourite_data = await _favorite((type == 1) ? data.course_id : data.video_id, (type == 1) ? "COURSE" : "VIDEO");
         if (favourite_data.status_code == 200) {
-            Toast.show({ type: 'success', text1: (type == 1) ? 'Course removed from favorites' : 'Video removed from favorites' });
+            Toast.show({ type: 'success', text1: (type == 1) ? I18n.t('course_removed_from_favorites') : 'Video removed from favorites' });
             let arr = [...favoriteData];
             arr.splice(index, 1);
             setFavoriteData(arr);
