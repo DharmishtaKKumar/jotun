@@ -33,7 +33,7 @@ import { Home, Update } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail, ConnectivityError, WebViews, CompetitionList } from "../Src/Container/Other";
-import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB } from "../Src/Container/Profile";
+import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage } from "../Src/Container/Profile";
 import { _profile } from "../Helper/api";
 import en from '../Locales/en.json';
 import ar from '../Locales/ar.json';
@@ -434,6 +434,14 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+            <Stack.Screen name='app-language'
+                component={AppLanguage}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+                
             <Stack.Screen name='news-listing'
                 component={NewsListing}
                 options={{

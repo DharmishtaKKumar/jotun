@@ -301,4 +301,8 @@
     notes_placeholder: 'Description of what is done here',
     saved_notes: 'Saved notes',
     filter: 'Filter',
+    no_course_completed: 'No of course completed',
+    redeem_points: 'Redeem points',
+    search: 'Search',
+
 }

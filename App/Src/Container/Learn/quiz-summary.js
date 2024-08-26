@@ -95,7 +95,7 @@ export default function QuizSummary(props) {
                 backgroundColor={'transparent'} />
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Quiz'} />
+            <CustomNavigation title={I18n.t('quiz')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

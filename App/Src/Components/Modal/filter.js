@@ -184,7 +184,7 @@ export default function LearnFilterModal(props) {
                                         style={[Styles.marginRight8]} />
 
                                     <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
-                                        Category
+                                        {I18n.t('category')}
                                     </Text>
                                 </View>
                             )}

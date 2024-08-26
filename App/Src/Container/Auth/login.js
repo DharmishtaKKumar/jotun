@@ -263,7 +263,8 @@ export default function Login() {
 
                     {/* auth banner */}
                     <AuthBanner bannerTitle={`${I18n.t('welcome_back')} ${"\n"}${I18n.t('youve_been_missed')}`}
-                        canGoBack={false} />
+                        canGoBack={false}
+                        appLang={true} />
 
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 

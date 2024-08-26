@@ -56,6 +56,11 @@ export default function Settings(props) {
         navigation.navigate('reset-password');
     }
 
+    //Function - handling app language 
+    const _handleAppLang = () => {
+        navigation.navigate('app-language');
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
@@ -104,7 +109,7 @@ export default function Settings(props) {
                         </View>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.rowCenter, Styles.spaceBetween]}
+                            style={[Styles.rowCenter,Styles.marginBottom16,Styles.spaceBetween]}
                             onPress={() => _handleNavigation()}>
                             <View style={[Styles.rowCenter]}>
                                 <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorFog, Styles.marginRight16]}>
@@ -122,6 +127,27 @@ export default function Settings(props) {
                                 color={COLORS.BALTIC_SEA}
                                 style={[Styles.transForm180]} />
                         </TouchableOpacity>
+                        
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.rowCenter, Styles.spaceBetween]}
+                            onPress={() => _handleAppLang()}>
+                            <View style={[Styles.rowCenter]}>
+                                <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorFog, Styles.marginRight16]}>
+                                    <Icon name={'global'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.BALTIC_SEA} />
+                                </View>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
+                                App language
+                                </Text>
+                            </View>
+
+                            <Icon name={'arrow'}
+                                size={CONSTANTS.Width24}
+                                color={COLORS.BALTIC_SEA}
+                                style={[Styles.transForm180]} />
+                        </TouchableOpacity>
+
                     </View>
                 </View>
             </ScrollView>

@@ -37,7 +37,7 @@ function QuizCard(props) {
                         style={[Styles.height43, Styles.Width36]} />
 
                     <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.marginTop4]}>
-                        Complete course to unlock quiz
+                        {I18n.t('complete_course_to_unlock_quiz')}
                     </Text>
 
                 </View>
@@ -82,7 +82,7 @@ function QuizCard(props) {
                 </View>
 
                 <PrimaryButton type={2}
-                    label={(data.is_completed != true) ? 'Play now' : 'View Quiz'}
+                    label={(data.is_completed != true) ? I18n.t('play_now') : 'View Quiz'}
                     loading={false}
                     onPress={() => props.onPlay(data.id)} />
             </View>

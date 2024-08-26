@@ -575,6 +575,9 @@ export default StyleSheet.create({
 	backgroundColorWhite: {
 		...BASE.backgroundColorWhite
 	},
+	backgroundColorUCLAblueSolid: {
+		...BASE.backgroundColorUCLAblueSolid
+	},
 	backgroundColorWhite40: {
 		...BASE.backgroundColorWhite40
 	},

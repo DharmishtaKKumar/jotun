@@ -18,6 +18,8 @@ import QuizStatus from "./quiz-status";
 import VideoWatchedStatus from "./video-watched-status";
 import OnGoingCourseStatus from "./on-going-course-status";
 import EditDOB from "./edit-dob";
+import AppLanguage from "./app-language";
 
-export { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB };
+export { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus,
+     QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage };
 

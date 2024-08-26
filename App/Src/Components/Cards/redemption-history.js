@@ -11,6 +11,7 @@ import { View, Text, TouchableOpacity, Image } from 'react-native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
+import { I18n } from '../../../Navigator/router';
 
 export default memo(RedemptionHistoryCard);
 function RedemptionHistoryCard(props) {
@@ -33,7 +34,7 @@ function RedemptionHistoryCard(props) {
                         {data.points}{' '}
                     </Text>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                        Points redeemed
+                        {I18n.t('points_redeemed_cap')}
                     </Text>
                 </View>
 

@@ -1,0 +1,135 @@
+/**
+ * File : app-language.js
+ * Description: app language screen
+ * Author URI : https://evoqins.com
+ * Integrations: @react-navigation/native,react-native-restart,react-native-safe-area-context,react-native-toast-message, @react-navigation/native, react-native-splash-screen
+ * Version: 1.1
+ */
+
+import React, { useState, useEffect } from "react";
+import { View, Text, ScrollView, I18nManager } from "react-native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
+import SplashScreen from "react-native-splash-screen";
+import RNRestart from 'react-native-restart';
+import EncryptedStorage from 'react-native-encrypted-storage';
+
+//manual imports 
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { Statusbar } from "../../Components/StatusBar";
+import { CustomNavigation } from "../../Components/Other";
+import { TouchableOpacity } from "react-native";
+import { I18n } from "../../../Navigator/router";
+
+const LANGUAGE = [
+    {
+        id: 1,
+        name: 'English',
+        locale_name: 'en'
+    },
+    {
+        id: 2,
+        name: 'Arabic',
+        locale_name: 'ar'
+    }
+];
+
+export default function AppLanguage() {
+
+    // useSafeAreaInsets variable
+    const insets = useSafeAreaInsets();
+
+    // navigation variable
+    const navigation = useNavigation();
+
+    //manual imports
+    const [selectedLanguage, setSelectedLanguage] = useState();
+
+    useEffect(() => {
+        const subscribe = navigation.addListener('focus', () => {
+            _appLanguage()
+        });
+        return subscribe;
+    }, [navigation]);
+
+    //Function to get the selected lang
+    const _appLanguage = async () => {
+        const language = await EncryptedStorage.getItem('@selectedLanguage');
+        setSelectedLanguage(language);
+    }
+
+    //Function to handle the selection of language 
+    const _handleSelectLang = (item) => {
+        if (item.locale_name != I18n.locale) {
+            _storeData(item.locale_name);
+            setSelectedLanguage(item.locale_name);
+            SplashScreen.show();
+            RNRestart.Restart();
+        }
+    }
+
+    const _storeData = async (locale) => {
+        try {
+            if (locale === 'ar') {
+                I18nManager.forceRTL(true);
+            } else {
+                I18nManager.forceRTL(false);
+            }
+            await EncryptedStorage.setItem('@selectedLanguage', locale);
+
+        } catch (e) {
+            console.log('Error :: ', e);
+        }
+    };
+
+    return (
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+            forceInset={CONSTANTS.forceInset}>
+
+            {/* status bar */}
+            <Statusbar barStyle={'light-content'}
+                backgroundColor={'transparent'} />
+
+            <CustomNavigation title={'App language'} />
+
+            <ScrollView showsVerticalScrollIndicator={false}
+                bounces={false}
+                keyboardShouldPersistTaps={'always'}
+                style={[Styles.flexGrowOne]}
+                contentContainerStyle={[Styles.flexGrowOne]}
+                overScrollMode={'never'}>
+
+                <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
+                </View>
+
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.marginTop24]}>
+                        {
+                            LANGUAGE.map((item, key) => {
+                                return (
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _handleSelectLang(item)}>
+                                        <View style={[Styles.row, Styles.paddingTop16, Styles.alignItemsCenter]}>
+                                            <Icon name={(item.locale_name == selectedLanguage) ? 'clred-radio-button' : 'plane-radio-button'}
+                                                size={CONSTANTS.Width20}
+                                                color={item.locale_name == selectedLanguage ? COLORS.PRIMARY_COLOR : COLORS.SILVER_FOIL_SOLID}
+                                                style={[Styles.marginRight8]} />
+
+                                            <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight21, Styles.colorDarkJungleGreen]}>
+                                                    {item.name}
+                                                </Text>
+                                            </View>
+                                        </View>
+                                    </TouchableOpacity>
+                                )
+                            })
+                        }
+                    </View>
+                </View>
+
+            </ScrollView>
+        </SafeAreaView>
+    )
+}

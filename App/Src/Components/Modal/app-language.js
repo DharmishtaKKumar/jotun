@@ -1,0 +1,147 @@
+/* 
+    File: app-language.js
+    Description: app language modal
+    Author URI : https://evoqins.com
+    Integration: react-native-toast-message, react-native-restart, react-native-splash-screen, react-native-encrypted-storage
+    Version: V1.1
+*/
+
+import React, { useEffect, useState } from "react";
+import { View, Text, Modal, Image, TouchableWithoutFeedback, TouchableOpacity, FlatList, I18nManager } from "react-native";
+import RNRestart from 'react-native-restart';
+import SplashScreen from "react-native-splash-screen";
+import EncryptedStorage from 'react-native-encrypted-storage';
+import { useNavigation } from "@react-navigation/native";
+
+//manual imports 
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { I18n } from "../../../Navigator/router";
+
+const LANGUAGE = [
+    {
+        id: 1,
+        name: 'English',
+        locale_name: 'en',
+    },
+    {
+        id: 2,
+        name: 'Arabic',
+        locale_name: 'ar',
+    }
+];
+
+export default function AppLanguageModal(props) {
+
+    // navigation variable
+    const navigation = useNavigation();
+
+    //manual imports
+    const [modalVisible, setModalVisible] = useState(props.show);
+    const [selectedLanguage, setSelectedLanguage] = useState();
+
+    useEffect(() => {
+        const subscribe = navigation.addListener('focus', () => {
+            _appLanguage()
+        });
+        return subscribe;
+    }, [navigation]);
+
+    //Function to get the selected language
+    const _appLanguage = async () => {
+        const language = await EncryptedStorage.getItem('@selectedLanguage');
+        console.log('dbcsdjcdslcjkdsdsjcdscids', language);
+        setSelectedLanguage(language);
+    }
+
+    //close modal
+    const _onClose = () => {
+        props.onClose();
+    }
+
+    //Function to select the language 
+    const _handleSelectLang = (item) => {
+        if (item.locale_name != I18n.locale) {
+            _storeData(item.locale_name);
+            setSelectedLanguage(item.locale_name);
+            SplashScreen.show();
+            RNRestart.Restart();
+        } else {
+            _onClose();
+            setSelectedLanguage(item.locale_name);
+        }
+    }
+
+    const _storeData = async (locale) => {
+        try {
+            if (locale === 'ar') {
+                I18nManager.forceRTL(true);
+            } else {
+                I18nManager.forceRTL(false);
+            }
+            await EncryptedStorage.setItem('@selectedLanguage', locale);
+
+        } catch (e) {
+            console.log('Error :: ', e);
+        }
+    };
+
+    return (
+        <Modal statusBarTranslucent
+            animationType={"fade"}
+            transparent={true}
+            visible={modalVisible}
+            style={[Styles.backgroundColorBlur]}
+            onRequestClose={() => _onClose()}>
+
+            <TouchableWithoutFeedback onPress={() => _onClose()}>
+                <View style={[Styles.flexOne, Styles.backgroundColorBlur]} />
+            </TouchableWithoutFeedback>
+
+            {/* name of the  dropdown and list*/}
+            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.alignItemlsCenter, Styles.backgroundColorBlur]}>
+                <View style={[Styles.borderTopRightRadius16, Styles.paddingBottom24, Styles.paddingHorizontal24, Styles.borderTopLeftRadius16, Styles.heigkht304, Styles.paddilng16, Styles.borderRadius4, Styles.backgroundColorWhite]}>
+
+                    <View style={[Styles.paddingTop28, Styles.rowCenter, Styles.spaceBetween]}>
+                        <Text style={[Styles.fontSize16, Styles.lineHeight16, Styles.notoSansBold, Styles.colorOnyx]}>
+                            App language
+                        </Text>
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.heightWidth32, Styles.center, Styles.borderRadius24, Styles.backgroundColorDawnPink]}
+                            onPress={() => _onClose()}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BALTIC_SEA} />
+                        </TouchableOpacity>
+                    </View>
+
+                    <FlatList data={LANGUAGE}
+                        vertical={true}
+                        showsVerticalScrollIndicator={false}
+                        keyboardShouldPersistTaps={'always'}
+                        keyExtractor={(item, i) => `key-${i}`}
+                        renderItem={({ item, index }) => {
+                            return (
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _handleSelectLang(item)}>
+                                    <View style={[Styles.row, Styles.paddingTop16, Styles.alignItemsCenter]}>
+                                        <Icon name={(item.locale_name == selectedLanguage) ? 'clred-radio-button' : 'plane-radio-button'}
+                                            size={CONSTANTS.Width20}
+                                            color={item.locale_name == selectedLanguage ? COLORS.PRIMARY_COLOR : COLORS.SILVER_FOIL_SOLID}
+                                            style={[Styles.marginRight8]} />
+
+                                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight21, Styles.colorDarkJungleGreen]}>
+                                                {item.name}
+                                            </Text>
+                                        </View>
+                                    </View>
+                                </TouchableOpacity>
+                            )
+                        }}
+                    />
+                </View>
+            </View>
+        </Modal>
+    )
+}
