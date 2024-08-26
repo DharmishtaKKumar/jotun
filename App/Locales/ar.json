@@ -247,12 +247,9 @@
     cong_celeb: 'تهانينا 🎉',
     better_luck_next_time_with_emoji: 'حظاً أفضل في المرة القادمة 🙂',
     points_earned: 'النقاط المكتسبة',
-<<<<<<< HEAD
     thats_so_great: 'أداء رائع',
-=======
     points_sc_earned: 'النقاط المكتسبة',
     thats_so_great: 'أداء رائع.',
->>>>>>> 0d16375aeb03f6b9d69413902a342fd7b562e2d6
     you_have_answered_correctly: 'لقد أجبت بشكل صحيح',
     questoins_dot: 'أسئلة.',
     out_of: 'خارج',
@@ -318,17 +315,16 @@
     pending_sales: 'المبيعات المعلقة',
     filter: 'تصفية',
     cap_units: "الوحدات",
-
-
-    popular_searches: 'عمليات بحث شائعة',
-    Search_courses_videos:'البحث عن الدورات والفيديوهات' ,
-    quiz_hints: 'تلميح عن الاختبار',
+    
+    // popular_searches: 'عمليات بحث شائعة',
+    // Search_courses_videos:'البحث عن الدورات والفيديوهات' ,
+    // quiz_hints: 'تلميح عن الاختبار',
     notes_placeholder: 'وصف لما تم القيام به هنا',
     saved_notes: 'الملاحظات المحفوظة',
-    filter: 'تصفية',
-    no_course_completed: "'لا بالطبع اكتمل",
-    redeem_points: 'استبدال النقاط',
-    search: 'يبحث',
+    // filter: 'تصفية',
+    // no_course_completed: "'لا بالطبع اكتمل",
+    // redeem_points: 'استبدال النقاط',
+    // search: 'يبحث',
     account_on_hold: 'الحساب معلّق',
     account_hold_desc: 'حسابك معلّق من قبل المشرف',
     quiz_hint_1: 'يتم تعيين حد زمني للأسئلة لتعزيز الاستجابة السريعة',
@@ -338,9 +334,8 @@
     other_snippet_videos: 'المزيد من مقاطع الفيديو المختارة',
     watch_points_added_to_profile: 'تمت إضافة نقاط المشاهدة إلى ملفك الشخصي',
     watch_videos_earn_rewards: 'شاهد المزيد من مقاطع الفيديو لكسب المزيد من المكافآت',
-    watch_points: 'نقاط المشاهدة',
     you_havent_completed_course_videos: 'لم تكمل الدورات أو مقاطع الفيديو',
-    password_empty_error: 'لا يمكن ترك حقل كلمة المرور فارغاً',
+    the_password_empty_error: 'لا يمكن ترك حقل كلمة المرور فارغاً',
     pass_upper_case_error: 'يجب أن تتضمن كلمة المرور حرفاً كبيراً واحداً على الأقل',
     pass_lower_case_error: 'يجب أن تتضمن كلمة المرور حرفاً صغيراً واحداً على الأقل',
     pass_special_char_error: 'يجب أن يتضمن كلمة المرور رمزاً خاصاً واحداً على الأقل',
@@ -355,4 +350,5 @@
     confirm_pass_mismatch_error: 'يجب أن يتطابق تأكيد كلمة المرور مع كلمة المرور',
     pending_approval: 'في انتظار الموافقة',
     pending_approval_desc: 'في انتظار الموافقة من المشرف، ويستغرق الأمر في العادة ما يصل إلى يومين.',
+    videos_sc_watched: 'مقاطع الفيديو التي تمت مشاهدتها',
 }

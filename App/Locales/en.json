@@ -311,7 +311,7 @@
     units: 'units',
     pending_sales: 'Pending sales',
     filter: 'Filter',
-    cap_units: 'Units'
+    cap_units: 'Units',
 
     account_on_hold: 'Account on hold',
     account_hold_desc: 'Your account is on hold from admin',
@@ -322,9 +322,8 @@
     other_snippet_videos: 'Other snippet videos',
     watch_points_added_to_profile: 'Watch points rewards added to your profile',
     watch_videos_earn_rewards: 'Watch more videos to earn more rewards.',
-    watch_points: 'Watch points',
     you_havent_completed_course_videos: "You haven't completed courses or videos",
-    password_empty_error: 'The Password can not be empty',
+    the_password_empty_error: 'The Password can not be empty',
     pass_upper_case_error: 'The password must be at least one upper-case letter',
     pass_lower_case_error: 'The password must be at least one lower-case letter',
     pass_special_char_error: 'The password must be at least one special character',
@@ -339,4 +338,5 @@
     confirm_pass_mismatch_error: 'The confirm password must be match with password',
     pending_approval: 'Pending approval',
     pending_approval_desc: 'Your approval is pending from admin usually it will take upto 2 days.',
+    videos_sc_watched: 'videos watched',
 }

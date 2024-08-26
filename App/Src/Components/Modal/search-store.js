@@ -27,7 +27,6 @@ function SearchStore(props) {
     const [searchLoading, setSearchLoading] = useState(false);
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [value, setValue] = useState('');
-    const [modalVisible, setModalVisible] = useState(props.show);
     const [data, setData] = useState(props.data);
     const [storeData, setStoreData] = useState(props.data);
     const [searchValue, setSearchValue] = useState('');
@@ -36,16 +35,12 @@ function SearchStore(props) {
 
     // initial set data 
     useEffect(() => {
-        setModalVisible(props.show);
         setData(props.data);
-
-        console.log('store data ::=>', props.data);
-    }, [setModalVisible]);
+    }, [props.data]);
 
     // initial select id
     useEffect(() => {
         setSelectedId(props.selectedId);
-        console.log('props.selectedId ::=>', props.selectedId);
     }, [props.selectedId]);
 
     //close modal
@@ -99,7 +94,7 @@ function SearchStore(props) {
         <Modal statusBarTranslucent={true}
             animationType={"fade"}
             transparent={true}
-            visible={modalVisible}
+            visible={props.show}
             style={[Styles.backgroundColorBlur]}
             onRequestClose={() => _onClose()}>
 
