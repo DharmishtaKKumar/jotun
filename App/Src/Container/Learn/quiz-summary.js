@@ -22,7 +22,7 @@ import { Service } from "../../../Service";
 import { AuthContext, I18n } from "../../../Navigator/router";
 
 // quiz hint data
-const QUIZ_HINT_DATA = ['There is a time limit on questions to give answers a sense of urgency', 'Each correct answers scores you points which will add up to your redeemable points.'];
+const QUIZ_HINT_DATA = ['quiz_hint_2', 'quiz_hint_1'];
 
 export default function QuizSummary(props) {
 
@@ -152,7 +152,7 @@ export default function QuizSummary(props) {
                                         </View>
                                     </View>
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkGrey, Styles.marginTop8]}>
-                                        *{data.points_per_answer} points for each correct answers
+                                        *{data.points_per_answer} {I18n.t('points_for_each_correct_answers')}
                                     </Text>
                                 </View>
 
@@ -182,7 +182,7 @@ export default function QuizSummary(props) {
                                                     <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4, Styles.marginTop4]} />
 
                                                     <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorThunder, Styles.marginLeft10]}>
-                                                        {item}
+                                                        {I18n.t(item)}
                                                     </Text>
                                                 </View>
                                             )

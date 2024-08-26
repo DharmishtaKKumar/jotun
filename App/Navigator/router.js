@@ -46,6 +46,7 @@ Icon = createIconSetFromIcoMoon(icoMoonConfig);
 // redux
 import { Provider as ReduxProvider } from 'react-redux';
 import { Store } from "../Store";
+import { Service } from "../Service";
 
 // create auth context
 export const AuthContext = React.createContext();
@@ -599,7 +600,7 @@ export default function App() {
                         isVerify: true,
                         isUpdation: false,
                     };
-                case 'UPDATION':
+                case 'APP_UPDATE':
                     return {
                         ...prevState,
                         isLoading: false,
@@ -622,6 +623,12 @@ export default function App() {
 
     useEffect(() => {
         const bootstrapAsync = async () => {
+            let update_status = await _checkAppUpdateStatus();
+            // console.log('update_status |', update_status);
+            if (update_status == true) {
+                return;
+            }
+
             try {
                 const language = await EncryptedStorage.getItem('@SELECTED_LANGUAGE');
                 console.log('language |', language);
@@ -690,6 +697,29 @@ export default function App() {
         });
     }
 
+    // API - check app-update status
+    const _checkAppUpdateStatus = async () => {
+        let is_get = true;
+        let api = 'general/latest-version';
+        let params = null;
+
+        try {
+            let response = await Service(is_get, api, params);
+            console.log(api, 'response |', response);
+
+            if (response.status_code == 200) {
+                let current_version = (Platform.OS === 'ios') ? Config.IOS_RELEASE_VERSION : Config.ANDROID_RELEASE_VERSION;
+                let new_version = (Platform.OS === 'ios') ? response.data.ios : response.data.android;
+
+                if (new_version != null && (parseInt(new_version) > parseInt(current_version))) {
+                    dispatch({ type: 'APP_UPDATE' });
+                    return true;
+                }
+            }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
 
     // API Function - get profile data
     async function _getProfile(user_token) {
@@ -708,8 +738,6 @@ export default function App() {
 
         }
     }
-
-
 
     return (
         <SafeAreaProvider>

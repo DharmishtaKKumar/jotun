@@ -125,10 +125,10 @@ export default function Login() {
             phoneRef.current.focus();
             setPhoneError(I18n.t('phone_empty_error'));
             return false;
-        } else if (phone.length != 10) {
-            phoneRef.current.focus();
-            setPhoneError(I18n.t('phone_ten_digits_error'));
-            return false;
+        // } else if (phone.length != 10) {
+        //     phoneRef.current.focus();
+        //     setPhoneError('Phone number can only be ten digits');
+        //     return false;
         } else if (!password) {
             passwordRef.current.focus();
             setPasswordError(I18n.t('password_empty_error'));
@@ -330,9 +330,8 @@ export default function Login() {
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft4, Styles.marginTop4]} />
                         </View> */}
 
-
                         {/* login with email Button */}
-                        {/* <SocialLoginButton label={I18n.t('login_with_gmail')}
+                        {/* <SocialLoginButton label={'Login with gmail'}
                             loading={false}
                             imageSource={require('../../../Assets/images/gmail.png')}
                             onPress={_handleGmailLogin} /> */}
