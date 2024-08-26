@@ -68,6 +68,21 @@ function* _alarm(data) {
     }
 }
 
+// flash language status
+function* _language(data) {
+    console.log('language data ::=>',data);
+    try {
+        //Dispatch Action To Redux Store
+        yield put({
+            type: 'LANGUAGE_SELECTION',
+            payload: data,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
 
 // Generator: Watch profile
 export function* watchProfile() {
@@ -92,6 +107,12 @@ export function* watchFlashQuiz() {
 export function* watchAlarm() {
     // Take Every Action
     yield takeEvery('ALARM_STATUS', _alarm);
+}
+
+// Generator: Watch access token
+export function* watchLanguage() {
+    // Take Every Action
+    yield takeEvery('APP_LANGUAGE', _language);
 }
 
 

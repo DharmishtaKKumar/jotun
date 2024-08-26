@@ -186,7 +186,7 @@ export default function Search() {
                     <View style={[Styles.marginHorizontal16]}>
                         <SearchInput type={2}
                             id={'search'}
-                            placeholder={I18n.t('Search_courses_videos')}
+                            placeholder={I18n.t('search_courses_videos')}
                             value={searchValue}
                             focusId={focusId}
                             loading={searchLoading}

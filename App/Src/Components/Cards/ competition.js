@@ -70,7 +70,7 @@ function CompetitionCard(props) {
                                 isDisabled={true} />
 
                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
-                                Competition ends in {''}
+                                {I18n.t('competition_ends_in')}{''}
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize12, Styles.lineHeight18]}>
                                     {data.enrolled_data.remaining_days}
                                 </Text>
@@ -102,13 +102,13 @@ function CompetitionCard(props) {
 
 
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.marginTop16]}>
-                            Sales target achieved
+                            {I18n.t('sales_target_achieved')}
                         </Text>
 
                         <View style={[Styles.fullWidth, Styles.height8, Styles.borderRadius8, Styles.marginTop16, { backgroundColor: '#EFE5CF' }]}>
-                            <LinearGradient colors={[COLORS.CUSTARD,COLORS.DARK_ORANGE]} 
-                            start={{ x: 0, y: 1.5 }} end={{ x: 0, y: 0}}
-                            style={[Styles.backgroundColorLogoYellow, Styles.height8, Styles.borderRadius8, { width: `${data.enrolled_data.current_unit / data.enrolled_data.max_unit * 100}%` }]}>
+                            <LinearGradient colors={[COLORS.CUSTARD, COLORS.DARK_ORANGE]}
+                                start={{ x: 0, y: 1.5 }} end={{ x: 0, y: 0 }}
+                                style={[Styles.backgroundColorLogoYellow, Styles.height8, Styles.borderRadius8, { width: `${data.enrolled_data.current_unit / data.enrolled_data.max_unit * 100}%` }]}>
                                 <Image source={require('../../../Assets/images/knob.png')}
                                     resizeMode="contain"
                                     style={[Styles.heightWidth24, Styles.position, { left: '95%', bottom: -7 }]} />
@@ -119,13 +119,13 @@ function CompetitionCard(props) {
                             <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                                 0{' '}
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize8, Styles.lineHeight14, Styles.colorDavyGrey]}>
-                                    Unit
+                                    {I18n.t('unit')}
                                 </Text>
                             </Text>
                             <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                                 {data.enrolled_data.max_unit}{' '}
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize8, Styles.lineHeight14, Styles.colorDavyGrey]}>
-                                    {data.enrolled_data.max_unit > 1 ? 'Units' : 'Unit'}
+                                    {data.enrolled_data.max_unit > 1 ? I18n.t('cap_units') : I18n.t('unit')}
                                 </Text>
                             </Text>
                         </View>
@@ -134,15 +134,16 @@ function CompetitionCard(props) {
 
                             {/* sales completed */}
                             <Title type={1}
-                                title={'Sales completed'}
+                                title={I18n.t('sales_completed')}
                                 value={data.enrolled_data.sales_completed}
-                                unit={(data.enrolled_data.sales_completed > 1) ? 'units' : I18n.t('unit')} />
+                                unit={(data.enrolled_data.sales_completed > 1) ? I18n.t('units') : I18n.t('unit')} />
 
                             {/* pending sales */}
                             <Title type={1}
-                                title={'Pending sales'}
+                                title={I18n.t('pending_sales')}
                                 value={data.enrolled_data.pending_sale}
-                                unit={(data.enrolled_data.pending_sale > 1) ? 'units' : I18n.t('unit')} />
+                                unit={(data.enrolled_data.pending_sale > 1) ? I18n.t('units') : I18n.t('unit')}
+                            />
                         </View>
 
                     </View>
@@ -170,7 +171,7 @@ function CompetitionCard(props) {
                             <Title type={1}
                                 title={I18n.t('sale_target')}
                                 value={data.target}
-                                unit={(data.target > 1) ? 'units' : 'unit'} />
+                                unit={(data.target > 1) ? I18n.t('units') : I18n.t('unit')} />
 
                             {/* competition date */}
                             <View style={[Styles.row]}>

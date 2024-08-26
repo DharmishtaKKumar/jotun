@@ -12,6 +12,7 @@ import RNRestart from 'react-native-restart';
 import SplashScreen from "react-native-splash-screen";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { useNavigation } from "@react-navigation/native";
+import { useSelector } from 'react-redux';
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -32,12 +33,15 @@ const LANGUAGE = [
 
 export default function AppLanguageModal(props) {
 
+    //useSelector variable
+    const APP_LANGUAGE = useSelector((state) => state.Reducer.APP_LANGUAGE);
+
     // navigation variable
     const navigation = useNavigation();
 
     //manual imports
     const [modalVisible, setModalVisible] = useState(props.show);
-    const [selectedLanguage, setSelectedLanguage] = useState();
+    const [selectedLanguage, setSelectedLanguage] = useState(APP_LANGUAGE);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -48,9 +52,8 @@ export default function AppLanguageModal(props) {
 
     //Function to get the selected language
     const _appLanguage = async () => {
-        const language = await EncryptedStorage.getItem('@selectedLanguage');
-        console.log('dbcsdjcdslcjkdsdsjcdscids', language);
-        setSelectedLanguage(language);
+        // const language = await EncryptedStorage.getItem('@SELECTED_LANGUAGE');
+        setSelectedLanguage(APP_LANGUAGE);
     }
 
     //close modal
@@ -78,8 +81,7 @@ export default function AppLanguageModal(props) {
             } else {
                 I18nManager.forceRTL(false);
             }
-            await EncryptedStorage.setItem('@selectedLanguage', locale);
-
+            await EncryptedStorage.setItem('@SELECTED_LANGUAGE', locale);
         } catch (e) {
             console.log('Error :: ', e);
         }

@@ -86,7 +86,7 @@ export default function VideoWatchedStatus(props) {
                             {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(props.data.points == 1) ? 'earned point' : I18n.t('earned_points')}
+                            {(props.data.points == 1) ? I18n.t('earned_point') : 'earned points'}
                         </Text>
                     </View>
                 </View>

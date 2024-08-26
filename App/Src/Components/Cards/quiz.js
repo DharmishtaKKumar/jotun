@@ -82,7 +82,7 @@ function QuizCard(props) {
                 </View>
 
                 <PrimaryButton type={2}
-                    label={(data.is_completed != true) ? I18n.t('play_now') : 'View Quiz'}
+                    label={(data.is_completed != true) ? I18n.t('play_now') : I18n.t('view_quiz')}
                     loading={false}
                     onPress={() => props.onPlay(data.id)} />
             </View>
