@@ -137,7 +137,7 @@ export default function CompetitionList() {
                             <ActivityIndicators />
                             :
                             <View style={[Styles.flexOne]}>
-                                <FlatList data={[competitionData]}
+                                <FlatList data={competitionData}
                                     vertical={true}
                                     showsVerticalScrollIndicator={false}
                                     keyExtractor={(item, i) => `key-${i}`}
