@@ -39,13 +39,13 @@ export default function AccountVerification(props) {
         switch (userStatus) {
             case "PENDING":
                 setImage(require('../../../Assets/images/sand-timer.png'));
-                setTitle('Pending approval');
-                setSubTitle('Your approval is pending from admin usually it will take upto 2 days.')
+                setTitle(I18n.t('pending_approval'));
+                setSubTitle(I18n.t('pending_approval_desc'));
                 break;
             default:
                 setImage(require('../../../Assets/images/calender.png'));
-                setTitle('Account on hold');
-                setSubTitle('Your account is on hold from admin')
+                setTitle(I18n.t('account_on_hold'));
+                setSubTitle(I18n.t('account_hold_desc'));
                 break;
         }
         console.log('user status ::=>', userStatus);

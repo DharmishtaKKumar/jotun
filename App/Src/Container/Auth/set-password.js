@@ -104,57 +104,57 @@ export default function SetPassword(props) {
 
         if (!password) {
             passwordRef.current.focus();
-            setPasswordError('The Password can not be empty');
+            setPasswordError(I18n.t('the_password_empty_error'));
             return false;
         } else if (!uppercase_regx.test(password)) {
             console.log('password ::=>', password);
             passwordRef.current.focus();
-            setPasswordError('The password must be at least one upper-case letter');
+            setPasswordError(I18n.t('pass_upper_case_error'));
             return false;
         } else if (!lowercase_regx.test(password)) {
             passwordRef.current.focus();
-            setPasswordError('The password must be at least one lower-case letter');
+            setPasswordError(I18n.t('pass_lower_case_error'));
             return false;
         } else if (!numeric_regx.test(password)) {
             passwordRef.current.focus();
-            setPasswordError('The password must be at least one numeric');
+            setPasswordError(I18n.t('pass_numeric_error'));
             return false;
         } else if (!special_character_regx.test(password)) {
             passwordRef.current.focus();
-            setPasswordError('The password must be at least one special character');
+            setPasswordError(I18n.t('pass_special_char_error'));
             return false;
         } else if (password.length < 8) {
             passwordRef.current.focus();
-            setPasswordError('The password must be at least 8 characters or longer');
+            setPasswordError(I18n.t('pass_8Char_error'));
             return false;
         } else if (!confirmPassword) {
             confirmPasswordRef.current.focus();
-            setConfirmPasswordError('The Confirm password can not be empty');
+            setConfirmPasswordError(I18n.t('confirm_pass_empty_error'));
             return false;
         } else if (!uppercase_regx.test(confirmPassword)) {
             console.log('password ::=>', password);
             confirmPasswordRef.current.focus();
-            setConfirmPasswordError('The confirm password must be at least one upper-case letter');
+            setConfirmPasswordError(I18n.t('confirm_pass_upper_case_error'));
             return false;
         } else if (!lowercase_regx.test(confirmPassword)) {
             confirmPasswordRef.current.focus();
-            setConfirmPasswordError('The confirm password must be at least one lower-case letter');
+            setConfirmPasswordError(I18n.t('confirm_pass_lower_case_error'));
             return false;
         } else if (!numeric_regx.test(confirmPassword)) {
             confirmPasswordRef.current.focus();
-            setConfirmPasswordError('The confirm password must be at least one numeric');
+            setConfirmPasswordError(I18n.t('confirm_pass_numeric_error'));
             return false;
         } else if (!special_character_regx.test(confirmPassword)) {
             confirmPasswordRef.current.focus();
-            setConfirmPasswordError('The confirm password must be at least one special character');
+            setConfirmPasswordError(I18n.t('confirm_pass_special_char_error'));
             return false;
         } else if (confirmPassword.length < 8) {
             confirmPasswordRef.current.focus();
-            setConfirmPasswordError('The confirm password must be at least 8 characters long');
+            setConfirmPasswordError(I18n.t('confirm_pass_8char_error'));
             return false;
         }
         else if (password != confirmPassword) {
-            setConfirmPasswordError('The confirm password must be match with password');
+            setConfirmPasswordError(I18n.t('confirm_pass_mismatch_error'));
             return false;
         }
         return true;
