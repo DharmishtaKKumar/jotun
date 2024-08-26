@@ -761,13 +761,13 @@ export default function App() {
                             )
                         }
                     </NavigationContainer>
+                    
                     <Toast position='bottom'
                         bottomOffset={20}
                         config={toastConfig}
                         autoHide={true}
                         swipeable={false}
                         onPress={() => {
-                            console.log('toast modal close');
                             Toast.hide();
                         }} />
                 </AuthContext.Provider>
