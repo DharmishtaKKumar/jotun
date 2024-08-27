@@ -23,57 +23,9 @@ const COUNTRY_DATA = [
     },
     {
         id: 1,
-        country_name: 'Canada',
-        flag_image: require('../../../Assets/images/canada.png'),
-        country_code: '+1'
-    },
-    {
-        id: 2,
-        country_name: 'Brazil',
-        flag_image: require('../../../Assets/images/brazil.png'),
-        country_code: '+2'
-    },
-    {
-        id: 3,
-        country_name: 'United Kingdom',
-        flag_image: require('../../../Assets/images/uk.png'),
-        country_code: '+3'
-    },
-    {
-        id: 4,
-        country_name: 'Germany',
-        flag_image: require('../../../Assets/images/germany.png'),
-        country_code: '+4'
-    },
-    {
-        id: 5,
-        country_name: 'Democratic Republic of Congo',
-        flag_image: require('../../../Assets/images/uk.png'),
-        country_code: '+5'
-    },
-    {
-        id: 6,
-        country_name: 'United Kingdom',
-        flag_image: require('../../../Assets/images/uk.png'),
-        country_code: '+6'
-    },
-    {
-        id: 7,
-        country_name: 'United Kingdom',
-        flag_image: require('../../../Assets/images/uk.png'),
-        country_code: '+7'
-    },
-    {
-        id: 8,
-        country_name: 'United Kingdom',
-        flag_image: require('../../../Assets/images/uk.png'),
-        country_code: '+8'
-    },
-    {
-        id: 9,
-        country_name: 'United Kingdom',
-        flag_image: require('../../../Assets/images/uk.png'),
-        country_code: '+9'
+        country_name: 'United Arab Emirates',
+        flag_image: require('../../../Assets/images/uae.webp'),
+        country_code: '+971'
     },
 ];
 
@@ -82,6 +34,13 @@ export default function PhoneInput(props) {
     // useState variables
     const [showModal, setShowModal] = useState(false);
     const [selectedCountry, setSelectedCountry] = useState(0);
+
+    useEffect(() => {
+        let index = COUNTRY_DATA.findIndex((item) => item.country_code == props.countryCode);
+        if (index != -1) {
+            setSelectedCountry(COUNTRY_DATA[index].id);
+        }
+    }, [props.countryCode]);
 
     // common props for text input
     let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef } = { ...props };
@@ -97,8 +56,9 @@ export default function PhoneInput(props) {
     }
 
     // handle on selection
-    function _handleOnSelection(id, status, name) {
+    function _handleOnSelection(id, country_code) {
         setSelectedCountry(id);
+        props.onChangeCountryCode && props.onChangeCountryCode(country_code);
     }
 
     return (
@@ -116,8 +76,8 @@ export default function PhoneInput(props) {
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorSilverSand]]}>
 
                 <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter]}
-                    disabled={true}
-                    onPress={_handleShowModal}>
+                    // disabled={true}
+                    onPress={() => _handleShowModal()}>
                     {/* country flag */}
                     <View style={[Styles.width20, Styles.height15,Styles.marginRight4]}>
                         <Image source={COUNTRY_DATA[selectedCountry].flag_image}

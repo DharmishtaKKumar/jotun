@@ -21,6 +21,8 @@ export async function _profile(access_token) {
 
         try {
             let response = await Service(get, api, params, access_token);
+            // console.log(api, 'response |', response);
+            
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'PROFILE', payload: response.data });
                 resolve(response);
