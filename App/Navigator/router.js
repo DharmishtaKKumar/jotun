@@ -647,16 +647,6 @@ export default function App() {
                     I18n.locale = language;
                     Store.dispatch({type: 'LANGUAGE_SELECTION', payload: language});
                 }
-
-                // INFO:- this is only for testing purpose
-                // const language = await EncryptedStorage.getItem('@SELECTED_LANGUAGE');
-                // if (language != 'ar') {
-                //     await EncryptedStorage.setItem('@SELECTED_LANGUAGE', 'ar');
-                //     I18nManager.forceRTL(true);
-                //     I18nManager.allowRTL(true);
-                //     RNRestart.Restart();
-                // }
-                // I18n.locale = 'ar';
             } catch (error) {
                 console.log('i18n catch error |', error);
             }
