@@ -24,7 +24,7 @@ const COUNTRY_DATA = [
     {
         id: 1,
         country_name: 'United Arab Emirates',
-        flag_image: require('../../../Assets/images/uae.webp'),
+        flag_image: require('../../../Assets/images/uae.png'),
         country_code: '+971'
     },
 ];
