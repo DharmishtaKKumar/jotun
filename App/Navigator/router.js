@@ -3,7 +3,8 @@
  * Description: router file initial file of project
  * Author URI : https://evoqins.com
  * Integrations: react-native-vector-icons,@react-navigation/native,@react-navigation/stack,'@react-navigation/drawer,
- *               react-native-code-push, @react-navigation/bottom-tabs,react-native-encrypted-storage,react-native-safe-area-context,react-native-onesignal,react-native-config
+ *               react-native-code-push, @react-navigation/bottom-tabs, react-native-encrypted-storage, react-native-safe-area-context,
+ *               react-native-onesignal, react-native-config, @sentry/react-native
  * Version:1 .1
  */
 
@@ -20,6 +21,7 @@ import { LogLevel, OneSignal } from 'react-native-onesignal';
 import Config from "react-native-config";
 import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 import CodePush from "react-native-code-push";
+import * as Sentry from '@sentry/react-native';
 
 // manual import
 import { TabElement } from "./Tab";
@@ -503,10 +505,20 @@ function Updation() {
     )
 }
 
+export default Sentry.wrap(App);
+function App() {
 
-
-export default function App() {
-
+    Sentry.init({
+        dsn: 'https://5ac14cc4a092cdd8f60f0ae4442f6a95@o4507841003192320.ingest.de.sentry.io/4507841007910992',
+        debug: __DEV__,
+        tracesSampleRate: 1.0,
+        beforeSend(event) {
+            if (__DEV__) {
+                return null;
+            }
+            return event;
+        },
+    });
 
     // initializing onesignal
     const _initializeOneSignal = async () => {
