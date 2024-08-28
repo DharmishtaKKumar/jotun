@@ -45,6 +45,7 @@ export default function Login() {
     const passwordRef = useRef();
 
     // useState variable
+    const [countryCode, setCountryCode] = useState('+20');
     const [phone, setPhone] = useState('');
     const [phoneError, setPhoneError] = useState('');
     const [password, setPassword] = useState('');
@@ -64,7 +65,6 @@ export default function Login() {
 
     // initial set screen position
     useEffect(() => {
-        Store.dispatch({ type: 'PROFILE', payload: { name: 'sam' } });
         const unsubscribe = navigation.addListener('focus', () => {
             scrollRef.current.scrollTo({
                 x: 0,
@@ -80,7 +80,7 @@ export default function Login() {
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
             // console.log('state of internet :::=>',state.isInternetReachable);
-            if (!state.isInternetReachable) {
+            if (state.isInternetReachable == false) {
                 navigation.navigate('connectivity-error');
             }
         });
@@ -97,7 +97,6 @@ export default function Login() {
         setPasswordError('');
     }, [password]);
 
-
     // text input functions for blur
     const _onBlurAnimation = () => {
         setFocusId('');
@@ -107,6 +106,12 @@ export default function Login() {
     const _onFocusAnimation = (data) => {
         setFocusId(data);
     };
+
+    // Function - updating the country code
+    const _handleCountryCode = (code) => {
+        setCountryCode(code);
+        setPhone('');
+    }
 
     // Function - handle login
     async function _handleLogin() {
@@ -125,10 +130,10 @@ export default function Login() {
             phoneRef.current.focus();
             setPhoneError('Phone number can not be empty');
             return false;
-        } else if (phone.length != 10) {
-            phoneRef.current.focus();
-            setPhoneError('Phone number can only be ten digits');
-            return false;
+        // } else if (phone.length != 10) {
+        //     phoneRef.current.focus();
+        //     setPhoneError('Phone number can only be ten digits');
+        //     return false;
         } else if (!password) {
             passwordRef.current.focus();
             setPasswordError('Password can not be empty');
@@ -185,13 +190,12 @@ export default function Login() {
 
     }
 
-
     // API Function - login
     async function _login() {
         let get = false;
         let api = "auth/login";
         let params = {
-            country_code: Config.COUNTRY_CODE,
+            country_code: countryCode,
             mobile: phone,
             password: password
         };
@@ -199,7 +203,7 @@ export default function Login() {
             let response = await Service(get, api, params);
             console.log('user login response :=>', params, response);
             if (response.status_code == 200) {
-                navigation.navigate('verifyOtp', { flow_type: 'LOGIN', phone_number: phone });
+                navigation.navigate('verifyOtp', { flow_type: 'LOGIN', phone_number: phone, country_code: countryCode });
                 // let access_token = response.data.access_token;
                 // Store.dispatch({ type: 'SIGN_IN', payload: access_token });
                 // await EncryptedStorage.setItem('@ACCESS_TOKEN', access_token);
@@ -238,9 +242,6 @@ export default function Login() {
         }
     }
 
-
-
-
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
@@ -271,16 +272,18 @@ export default function Login() {
                         <PhoneInput id={'phone'}
                             label={'Phone number*'}
                             placeholder={'9834567890'}
+                            countryCode={countryCode}
                             value={phone}
                             focusId={focusId}
                             editable={true}
                             inputRef={phoneRef}
                             error={phoneError}
-                            returnKeyType={'next'}
+                            returnKeyType={'done'}
                             keyboardType={'number-pad'}
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={() => passwordRef.current.focus()}
+                            onChangeCountryCode={(code) => _handleCountryCode(code)}
                             onChangeText={(value) => {
                                 setPhone(value);
                             }} />
@@ -321,20 +324,19 @@ export default function Login() {
                         </View>
 
                         {/* or text */}
-                        <View style={[Styles.row, Styles.justifyCenter, Styles.paddingVertical16]}>
+                        {/* <View style={[Styles.row, Styles.justifyCenter, Styles.paddingVertical16]}>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4, Styles.marginTop4]} />
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey]}>
                                 Or
                             </Text>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft4, Styles.marginTop4]} />
-                        </View>
-
+                        </View> */}
 
                         {/* login with email Button */}
-                        <SocialLoginButton label={'Login with gmail'}
+                        {/* <SocialLoginButton label={'Login with gmail'}
                             loading={false}
                             imageSource={require('../../../Assets/images/gmail.png')}
-                            onPress={_handleGmailLogin} />
+                            onPress={_handleGmailLogin} /> */}
 
                         {/* register button */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

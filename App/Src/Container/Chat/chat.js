@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect, useCallback } from "react";
-import { View, Text, TouchableOpacity, StatusBar } from "react-native";
+import { View, Text, TouchableOpacity, StatusBar, Linking, Image } from "react-native";
 import { GiftedChat, InputToolbar, Send, Composer, Bubble } from '../../Plugins/GiftedChat';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -16,6 +16,9 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
+import { PrimaryButton } from "../../Components/Button";
+import Toast from "react-native-toast-message";
+import { Store } from "../../../Store";
 
 
 export default function Chat() {
@@ -27,9 +30,14 @@ export default function Chat() {
     const [messages, setMessages] = useState([]);
     const [loading, setLoading] = useState(false);
     const [textMessage, setTextMessage] = useState('');
+    const [adminMobile, setAdminMobile] = useState(null);
 
     // initial set chat data
     useEffect(() => {
+        let user_data = Store.getState().Reducer.USER_DATA;
+        // console.log('user_data |', user_data);
+        setAdminMobile(user_data?.country_admin_mobile);
+
         setMessages([
             {
                 _id: '12u33088090909',
@@ -42,8 +50,6 @@ export default function Chat() {
             },
         ])
     }, []);
-
-
 
     // Function - handle message
     const _handleMessage = useCallback((messages = []) => {
@@ -141,6 +147,22 @@ export default function Chat() {
         return Math.floor(Math.random() * max);
     }
 
+    // Function - open whatsapp
+    const _openWhatsapp = async () => {
+        if (adminMobile != null) {
+            let url = `whatsapp://send?phone=${adminMobile}`;
+
+            const supported = await Linking.canOpenURL(url);
+            // console.log('supported |', supported, url);
+
+            if (supported == true) {
+                await Linking.openURL(url);
+            } else {
+                Toast.show({ type: 'failure', text1: 'Unable to open whatsapp' });
+            }
+        }
+    }
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
@@ -156,9 +178,23 @@ export default function Chat() {
 
             <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
 
+            <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
+
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    onPress={() => _openWhatsapp()}
+                    style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.height48, Styles.width224, Styles.borderRadius48, Styles.backgroundColorPrimary]}>
+                    <Image source={require('../../../Assets/images/whatsapp.png')}
+                        resizeMode={'cover'}
+                        style={[Styles.heightWidth24, Styles.marginRight6]} />
+
+                    <Text style={[Styles.notoSansMedium, Styles.colorWhite, Styles.fontSize16, Styles.lineHeight22]}>
+                        Open Whatsapp
+                    </Text>
+                </TouchableOpacity>
+            </View>
 
             {/* chat container */}
-            <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
+            {/* <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
                 <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.padding16,]}>
                     Chat with admin
                 </Text>
@@ -203,7 +239,7 @@ export default function Chat() {
                         }
                     }
                 />
-            </View>
-        </SafeAreaView >
+            </View> */}
+        </SafeAreaView>
     )
 }

@@ -33,6 +33,7 @@ export default function ForgotPassword() {
     const phoneRef = useRef();
 
     // useState variable
+    const [countryCode, setCountryCode] = useState('+20');
     const [phone, setPhone] = useState('');
     const [phoneError, setPhoneError] = useState('');
     const [focusId, setFocusId] = useState('');
@@ -52,6 +53,13 @@ export default function ForgotPassword() {
     const _onFocusAnimation = (data) => {
         setFocusId(data);
     };
+
+    // Function - updating the country code
+    const _handleCountryCode = (code) => {
+        setCountryCode(code);
+        setPhone('');
+    }
+
     // Function - handle send code
     const _handleSendCode = () => {
         setFocusId('');
@@ -69,11 +77,12 @@ export default function ForgotPassword() {
             phoneRef.current.focus();
             setPhoneError('Phone number can not be empty');
             return false;
-        } else if (phone.length != 10) {
-            phoneRef.current.focus();
-            setPhoneError('Phone number can be only ten digits');
-            return false;
-        }
+        } 
+        // else if (phone.length != 10) {
+        //     phoneRef.current.focus();
+        //     setPhoneError('Phone number can be only ten digits');
+        //     return false;
+        // }
         return true;
     };
 
@@ -83,7 +92,7 @@ export default function ForgotPassword() {
         let api = "auth/forget-password";
         let token = null;
         let params = {
-            country_code: Config.COUNTRY_CODE,
+            country_code: countryCode,
             mobile: phone,
         };
         try {
@@ -91,7 +100,7 @@ export default function ForgotPassword() {
             // console.log('get otp data ::=>', response);
             if (response.status_code == 200) {
                 setPhone('');
-                navigation.navigate('verifyOtp', { flow_type: 'FORGOT_PASSWORD', phone_number: phone });
+                navigation.navigate('verifyOtp', { flow_type: 'FORGOT_PASSWORD', phone_number: phone, country_code: countryCode });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -131,6 +140,7 @@ export default function ForgotPassword() {
                         <PhoneInput id={'phone'}
                             label={'Verify phone number*'}
                             placeholder={'9834567890'}
+                            countryCode={countryCode}
                             value={phone}
                             focusId={focusId}
                             editable={true}
@@ -141,6 +151,7 @@ export default function ForgotPassword() {
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={() => _onBlurAnimation()}
+                            onChangeCountryCode={(code) => _handleCountryCode(code)}
                             onChangeText={(value) => {
                                 setPhone(value);
                             }} />

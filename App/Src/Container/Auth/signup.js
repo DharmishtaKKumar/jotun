@@ -33,6 +33,7 @@ export default function SignUp() {
     const phoneRef = useRef();
 
     // useState variable
+    const [countryCode, setCountryCode] = useState('+20');
     const [phone, setPhone] = useState('');
     const [phoneError, setPhoneError] = useState('');
     const [focusId, setFocusId] = useState('');
@@ -53,6 +54,13 @@ export default function SignUp() {
     const _onFocusAnimation = (data) => {
         setFocusId(data);
     };
+
+    // Function - updating the country code
+    const _handleCountryCode = (code) => {
+        setCountryCode(code);
+        setPhone('');
+    }
+
     // handle login
     const _handleSingUp = () => {
         setFocusId('');
@@ -90,7 +98,7 @@ export default function SignUp() {
         let api = "auth/get-reg-otp";
         let token = null;
         let params = {
-            country_code: Config.COUNTRY_CODE,
+            country_code: countryCode,
             mobile: phone,
             type: null
         };
@@ -98,7 +106,7 @@ export default function SignUp() {
             let response = await Service(get, api, params, token);
             // console.log('get otp response :;=>',response); 
             if (response.status_code == 200) {
-                navigation.navigate('verifyOtp', { flow_type: 'SIGNUP', phone_number: phone });
+                navigation.navigate('verifyOtp', { flow_type: 'SIGNUP', phone_number: phone, country_code: countryCode });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
@@ -138,6 +146,7 @@ export default function SignUp() {
                         <PhoneInput id={'phone'}
                             label={'Phone number*'}
                             placeholder={'9834567890'}
+                            countryCode={countryCode}
                             value={phone}
                             focusId={focusId}
                             editable={true}
@@ -148,6 +157,7 @@ export default function SignUp() {
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={() => _onBlurAnimation()}
+                            onChangeCountryCode={(code) => _handleCountryCode(code)}
                             onChangeText={(value) => {
                                 setPhone(value);
                             }}
@@ -168,19 +178,19 @@ export default function SignUp() {
                         </View>
 
                         {/* or text */}
-                        <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginVertical16]}>
+                        {/* <View style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginVertical16]}>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4]} />
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey]}>
                                 Or
                             </Text>
                             <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft2]} />
-                        </View>
+                        </View> */}
 
                         {/* continue with gmail button */}
-                        <SocialLoginButton label={'Continue with gmail'}
+                        {/* <SocialLoginButton label={'Continue with gmail'}
                             loading={false}
                             imageSource={require('../../../Assets/images/gmail.png')}
-                            onPress={_handleGmailLogin} />
+                            onPress={_handleGmailLogin} /> */}
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => navigation.navigate('login')}>
