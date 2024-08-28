@@ -104,7 +104,7 @@ export default function SetPassword(props) {
 
         if (!password) {
             passwordRef.current.focus();
-            setPasswordError(I18n.t('password_empty_error'));
+            setPasswordError(I18n.t('the_password_empty_error'));
             return false;
         } else if (!uppercase_regx.test(password)) {
             console.log('password ::=>', password);

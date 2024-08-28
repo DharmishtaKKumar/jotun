@@ -38,6 +38,7 @@ import { _profile } from "../Helper/api";
 import en from '../Locales/en.json';
 import ar from '../Locales/ar.json';
 
+
 // import icomoon
 import icoMoonConfig from '../Assets/icomoon/selection.json';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
@@ -45,6 +46,7 @@ Icon = createIconSetFromIcoMoon(icoMoonConfig);
 // redux
 import { Provider as ReduxProvider } from 'react-redux';
 import { Store } from "../Store";
+import { Service } from "../Service";
 
 // create auth context
 export const AuthContext = React.createContext();
@@ -441,7 +443,7 @@ function SignIn() {
                     gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-                
+
             <Stack.Screen name='news-listing'
                 component={NewsListing}
                 options={{
@@ -598,7 +600,7 @@ export default function App() {
                         isVerify: true,
                         isUpdation: false,
                     };
-                case 'UPDATION':
+                case 'APP_UPDATE':
                     return {
                         ...prevState,
                         isLoading: false,
@@ -621,14 +623,21 @@ export default function App() {
 
     useEffect(() => {
         const bootstrapAsync = async () => {
+            let update_status = await _checkAppUpdateStatus();
+            // console.log('update_status |', update_status);
+            if (update_status == true) {
+                return;
+            }
+
             try {
-                const language = await EncryptedStorage.getItem('@selectedLanguage');
+                const language = await EncryptedStorage.getItem('@SELECTED_LANGUAGE');
                 console.log('language |', language);
                 let rtl = I18nManager.isRTL;
                 if (language == null || language == undefined) {
                     I18n.locale = 'en';
                     I18nManager.forceRTL(false);
                     I18nManager.allowRTL(false);
+                    Store.dispatch({type: 'LANGUAGE_SELECTION', payload: 'en'});
                 } else {
                     if (language == 'ar' && rtl == false) {
                         I18nManager.forceRTL(true);
@@ -636,17 +645,8 @@ export default function App() {
                         RNRestart.Restart();
                     }
                     I18n.locale = language;
+                    Store.dispatch({type: 'LANGUAGE_SELECTION', payload: language});
                 }
-
-                // INFO:- this is only for testing purpose
-                // const language = await EncryptedStorage.getItem('@selectedLanguage');
-                // if (language != 'ar') {
-                //     await EncryptedStorage.setItem('@selectedLanguage', 'ar');
-                //     I18nManager.forceRTL(true);
-                //     I18nManager.allowRTL(true);
-                //     RNRestart.Restart();
-                // }
-                // I18n.locale = 'ar';
             } catch (error) {
                 console.log('i18n catch error |', error);
             }
@@ -687,6 +687,29 @@ export default function App() {
         });
     }
 
+    // API - check app-update status
+    const _checkAppUpdateStatus = async () => {
+        let is_get = true;
+        let api = 'general/latest-version';
+        let params = null;
+
+        try {
+            let response = await Service(is_get, api, params);
+            console.log(api, 'response |', response);
+
+            if (response.status_code == 200) {
+                let current_version = (Platform.OS === 'ios') ? Config.IOS_RELEASE_VERSION : Config.ANDROID_RELEASE_VERSION;
+                let new_version = (Platform.OS === 'ios') ? response.data.ios : response.data.android;
+
+                if (new_version != null && (parseInt(new_version) > parseInt(current_version))) {
+                    dispatch({ type: 'APP_UPDATE' });
+                    return true;
+                }
+            }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
 
     // API Function - get profile data
     async function _getProfile(user_token) {
@@ -705,8 +728,6 @@ export default function App() {
 
         }
     }
-
-
 
     return (
         <SafeAreaProvider>
@@ -730,13 +751,13 @@ export default function App() {
                             )
                         }
                     </NavigationContainer>
+                    
                     <Toast position='bottom'
                         bottomOffset={20}
                         config={toastConfig}
                         autoHide={true}
                         swipeable={false}
                         onPress={() => {
-                            console.log('toast modal close');
                             Toast.hide();
                         }} />
                 </AuthContext.Provider>

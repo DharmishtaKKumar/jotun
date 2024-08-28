@@ -89,7 +89,7 @@ export default function CompleteProfile(props) {
     }
 
     // handle store modal 
-    function _handleModal() {
+    const _handleModal = () => {
         setShowStoreModal(true);
     }
 
@@ -247,7 +247,7 @@ export default function CompleteProfile(props) {
                             label={I18n.t('select_your_store_must')}
                             placeholder={I18n.t('select_store')}
                             error={selectedStoreError}
-                            onSelection={_handleModal} />
+                            onSelection={() => _handleModal()} />
                     </View>
                 </ScrollView>
 

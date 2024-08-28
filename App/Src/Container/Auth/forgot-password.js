@@ -70,11 +70,12 @@ export default function ForgotPassword() {
             phoneRef.current.focus();
             setPhoneError(I18n.t('phone_empty_error'));
             return false;
-        } else if (phone.length != 10) {
-            phoneRef.current.focus();
-            setPhoneError(I18n.t('phone_ten_digits_error'));
-            return false;
-        }
+        } 
+        // else if (phone.length != 10) {
+        //     phoneRef.current.focus();
+        //     setPhoneError('Phone number can be only ten digits');
+        //     return false;
+        // }
         return true;
     };
 

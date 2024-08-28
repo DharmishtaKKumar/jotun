@@ -95,7 +95,7 @@ export default function CourseStatus() {
                             {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(props.data.points == 1) ? 'earned point' : I18n.t('earned_points')}
+                            {(props.data.points == 1) ? I18n.t('earned_point') : I18n.t('earned_points')}
                         </Text>
                     </View>
                 </View>

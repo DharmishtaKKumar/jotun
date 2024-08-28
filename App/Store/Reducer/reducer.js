@@ -11,7 +11,8 @@ const initialState = {
     USER_DATA: {},
     USER_TOKEN: null,
     FLASH_QUIZ_STATUS: false,
-    ALARM_STATUS: false
+    ALARM_STATUS: false,
+    APP_LANGUAGE: null,
 };
 
 // Redux: Reducer
@@ -39,6 +40,11 @@ const Reducer = (state = initialState, action) => {
             return {
                 ...state,
                 ALARM_STATUS: action.payload
+            };
+        } case 'LANGUAGE_SELECTION': {
+            return {
+                ...state,
+                APP_LANGUAGE: action.payload
             };
         }
         default: {

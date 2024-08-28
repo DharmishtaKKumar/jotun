@@ -13,6 +13,7 @@ import { useNavigation, useIsFocused } from "@react-navigation/native";
 import SplashScreen from "react-native-splash-screen";
 import RNRestart from 'react-native-restart';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import { useSelector } from 'react-redux';
 
 //manual imports 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -39,11 +40,14 @@ export default function AppLanguage() {
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+     //useSelector variable
+     const APP_LANGUAGE = useSelector((state) => state.Reducer.APP_LANGUAGE);
+
     // navigation variable
     const navigation = useNavigation();
 
     //manual imports
-    const [selectedLanguage, setSelectedLanguage] = useState();
+    const [selectedLanguage, setSelectedLanguage] = useState(APP_LANGUAGE);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -54,8 +58,7 @@ export default function AppLanguage() {
 
     //Function to get the selected lang
     const _appLanguage = async () => {
-        const language = await EncryptedStorage.getItem('@selectedLanguage');
-        setSelectedLanguage(language);
+        setSelectedLanguage(APP_LANGUAGE);
     }
 
     //Function to handle the selection of language 
@@ -72,10 +75,12 @@ export default function AppLanguage() {
         try {
             if (locale === 'ar') {
                 I18nManager.forceRTL(true);
+                I18nManager.allowRTL(true);
             } else {
                 I18nManager.forceRTL(false);
+                I18nManager.allowRTL(false);
             }
-            await EncryptedStorage.setItem('@selectedLanguage', locale);
+            await EncryptedStorage.setItem('@SELECTED_LANGUAGE', locale);
 
         } catch (e) {
             console.log('Error :: ', e);

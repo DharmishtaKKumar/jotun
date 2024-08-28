@@ -1,7 +1,7 @@
 /* File : Update.js
  * Description : update file
  *  Author URI : https://evoqins.com
- * Integrations :react-native-community/netinfo
+ * Integrations : react-native-splash-screen
  * Version : v1.1
 */
 
@@ -9,12 +9,12 @@ import React, { useState, } from "react";
 import { View, Text, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import SplashScreen from 'react-native-splash-screen';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/StatusBar";
-import SplashScreen from 'react-native-splash-screen';
 import { I18n } from "../../../Navigator/router";
 
 export default function Update(props) {
@@ -28,7 +28,7 @@ export default function Update(props) {
 
     // API Function - handle update
     const _update = () => {
-
+        // TODO:- stores linking
     }
 
     return (
@@ -65,9 +65,7 @@ export default function Update(props) {
                         disabled={false}
                         onPress={_update} />
                 </View>
-
             </View>
-        </SafeAreaView >
-
+        </SafeAreaView>
     )
 }
