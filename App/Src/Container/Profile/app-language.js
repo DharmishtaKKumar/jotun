@@ -58,7 +58,6 @@ export default function AppLanguage() {
 
     //Function to get the selected lang
     const _appLanguage = async () => {
-        // const language = await EncryptedStorage.getItem('@SELECTED_LANGUAGE');
         setSelectedLanguage(APP_LANGUAGE);
     }
 
@@ -76,8 +75,10 @@ export default function AppLanguage() {
         try {
             if (locale === 'ar') {
                 I18nManager.forceRTL(true);
+                I18nManager.allowRTL(true);
             } else {
                 I18nManager.forceRTL(false);
+                I18nManager.allowRTL(false);
             }
             await EncryptedStorage.setItem('@SELECTED_LANGUAGE', locale);
 
