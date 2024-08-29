@@ -70,7 +70,7 @@ export default function Profile(props) {
                 type: document.assets[0].type,
             }
             if (document.assets[0].fileSize > 5000000) {
-                Toast.show({ type: 'failure', text1: 'Image should not be greater than 5mb.' });
+                Toast.show({ type: 'failure', text1: I18n.t('image_should_not_greater_than_5mb') });
             } else {
                 if (!document.didCancel) {
                     setFileLoading(true);

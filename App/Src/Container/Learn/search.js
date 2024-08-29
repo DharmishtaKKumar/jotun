@@ -319,7 +319,7 @@ export default function Search() {
                                             })
                                         ) : searchActive && (
                                             <View style={[Styles.flexOne, Styles.center]}>
-                                                <EmptyList description={'No search found.'} />
+                                                <EmptyList description={I18n.t('no_search_found')} />
                                             </View>
                                         )
                                     }

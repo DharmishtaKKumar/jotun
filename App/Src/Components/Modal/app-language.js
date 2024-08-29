@@ -20,12 +20,12 @@ import { I18n } from "../../../Navigator/router";
 const LANGUAGE = [
     {
         id: 1,
-        name: 'English',
+        name: 'english',
         locale_name: 'en',
     },
     {
         id: 2,
-        name: 'Arabic',
+        name: 'arabic',
         locale_name: 'ar',
     }
 ];
@@ -107,7 +107,7 @@ export default function AppLanguageModal(props) {
 
                     <View style={[Styles.paddingTop28, Styles.rowCenter, Styles.spaceBetween]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight16, Styles.notoSansBold, Styles.colorOnyx]}>
-                            App language
+                            {I18n.t('app_language')}
                         </Text>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -136,7 +136,7 @@ export default function AppLanguageModal(props) {
 
                                         <View style={[Styles.row, Styles.alignItemsCenter]}>
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight21, Styles.colorDarkJungleGreen]}>
-                                                {item.name}
+                                                {I18n.t(item.name)}
                                             </Text>
                                         </View>
                                     </View>

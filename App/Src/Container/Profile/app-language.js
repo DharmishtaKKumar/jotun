@@ -24,12 +24,12 @@ import { I18n } from "../../../Navigator/router";
 const LANGUAGE = [
     {
         id: 1,
-        name: 'English',
+        name: 'english',
         locale_name: 'en'
     },
     {
         id: 2,
-        name: 'Arabic',
+        name: 'arabic',
         locale_name: 'ar'
     }
 ];
@@ -95,7 +95,7 @@ export default function AppLanguage() {
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-            <CustomNavigation title={'App language'} />
+            <CustomNavigation title={I18n.t('app_language')} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -123,7 +123,7 @@ export default function AppLanguage() {
 
                                             <View style={[Styles.row, Styles.alignItemsCenter]}>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight21, Styles.colorDarkJungleGreen]}>
-                                                    {item.name}
+                                                    {I18n.t(item.name)}
                                                 </Text>
                                             </View>
                                         </View>

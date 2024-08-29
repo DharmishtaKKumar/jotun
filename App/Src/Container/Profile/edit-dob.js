@@ -81,11 +81,11 @@ export default function EditDOB(props) {
     // Function - DOB validation
     const _validateDate = () => {
         if (dateOfBirth.length == 0) {
-            setDateOfBirthError('Date of birth can not be empty');
+            setDateOfBirthError(I18n.t('dob_empty_error'));
             return false;
         }
         if (initialDOB.current == dateOfBirth) {
-            Toast.show({ type: 'failure', text1: 'Edit DOB to send the request' });
+            Toast.show({ type: 'failure', text1: I18n.t('edit_dob_to_send_request') });
             return false;
         }
         return true;
@@ -111,7 +111,7 @@ export default function EditDOB(props) {
                 console.log(api, 'response |', params, response);
                 if (response.status_code == 200) {
                     await _profile();
-                    Toast.show({ type: 'success', text1: 'DOB edit request submitted successfully' });
+                    Toast.show({ type: 'success', text1: I18n.t('dob_edit_request_sent') });
                     navigation.goBack();
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });

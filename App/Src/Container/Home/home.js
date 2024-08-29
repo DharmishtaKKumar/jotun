@@ -431,7 +431,7 @@ export default function Home() {
                                     keyExtractor={(item, index) => `key_${index}`}
                                     key={'_'}
                                     ItemSeparatorComponent={() => <View style={[Styles.Width16]} />}
-                                    ListEmptyComponent={() => <EmptyList description={'No course in progress'} />}
+                                    ListEmptyComponent={() => <EmptyList description={I18n.t('no_course_in_progress')} />}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <PendingCourseCard data={item}

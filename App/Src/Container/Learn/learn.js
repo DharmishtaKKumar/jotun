@@ -210,9 +210,9 @@ export default function Learn(props) {
                 arr[index].is_favourite = !data.is_favourite;
                 setVideosData(arr);
                 if (!data.is_favourite) {
-                    Toast.show({ type: 'success', text1: 'Video removed from favorites' });
+                    Toast.show({ type: 'success', text1: I18n.t('video_removed_from_favourites') });
                 } else {
-                    Toast.show({ type: 'success', text1: 'Video added to favorites' });
+                    Toast.show({ type: 'success', text1: I18n.t('video_added_to_favourites') });
                 }
                 setFavoriteLoading(false);
             }
@@ -402,7 +402,7 @@ export default function Learn(props) {
                                 navigation={'flash-quiz-status'} />
                         </Fragment>
                         :
-                        <EmptyList description={'You haven’t completed courses or videos'} />
+                        <EmptyList description={I18n.t('not_completed_course_videos')} />
                 }
             </View>
         )

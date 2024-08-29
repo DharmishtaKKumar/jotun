@@ -185,10 +185,8 @@ function SearchStore(props) {
                             :
                             // empty screen
                             <View style={[Styles.padding32]}>
-                                <EmptyList description={'No store found.'} />
+                                <EmptyList description={I18n.t('no_stores_found')} />
                             </View>
-
-
                     }
                 </View>
             </KeyboardAvoidingView>

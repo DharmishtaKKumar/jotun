@@ -65,7 +65,7 @@ function CompetitionCard(props) {
                     <View style={[Styles.padding16, Styles.marginHorizontal16, Styles.borderRadius16, Styles.backgroundColorFloralWhite, Styles.marginBottom16]}>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                             <Chip type={5}
-                                item={'Enrolled'}
+                                item={I18n.t('enrolled')}
                                 chipStyle={[Styles.backgroundColorDairyGreen]}
                                 isDisabled={true} />
 

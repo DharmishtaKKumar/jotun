@@ -1067,7 +1067,7 @@ export default function CourseDetails(props) {
                                                                         showsVerticalScrollIndicator={false}
                                                                         key={'-'}
                                                                         keyExtractor={(item, index) => `key_${index}`}
-                                                                        ListEmptyComponent={() => <EmptyList description={'No downloads available'} />}
+                                                                        ListEmptyComponent={() => <EmptyList description={I18n.t('no_downloads_available')} />}
                                                                         renderItem={({ item, index }) => {
                                                                             return (
                                                                                 <View style={[Styles.marginBottom12, Styles.paddingVertical4, Styles.flexOne]}>

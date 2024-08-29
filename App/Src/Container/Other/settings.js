@@ -138,7 +138,7 @@ export default function Settings(props) {
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
-                                App language
+                                    {I18n.t('app_language')}
                                 </Text>
                             </View>
 

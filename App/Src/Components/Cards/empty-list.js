@@ -11,6 +11,7 @@ import { View, Text, Image } from 'react-native';
 
 // manual imports
 import { Styles } from '../../../Theme';
+import { I18n } from '../../../Navigator/router';
 
 export default function EmptyList(props) {
 
@@ -24,48 +25,48 @@ export default function EmptyList(props) {
         switch (props.type) {
             case 1:
                 setImage(require('../../../Assets/images/no-rewards.png'));
-                setTitle('No rewards found');
-                setDescription('Stay tuned for upcoming quizzes and new courses where new rewards might be waiting.');
+                setTitle(I18n.t('no_reward_found'));
+                setDescription(I18n.t('stay_tuned_for_quizes_courses'));
                 break;
             case 2:
                 setImage(require('../../../Assets/images/no-history.png'));
-                setTitle('There are no history to show');
-                setDescription('History will appear only when you redeem your rewards');
+                setTitle(I18n.t('no_history'));
+                setDescription(I18n.t('history_appear_on_redeem'));
                 break;
             case 3:
                 setImage(require('../../../Assets/images/no-favorite.png'));
-                setTitle('No favorites');
-                setDescription('You can add an item to your favorites by clicking star icon');
+                setTitle(I18n.t('no_favorites'));
+                setDescription(I18n.t('add_item_to_fav'));
                 break;
             case 4:
                 setImage(require('../../../Assets/images/no-data.png'));
-                setTitle('No data found');
-                setDescription('It seems there is no data available for this section at the moment. Please try again later or check back after some time.');
+                setTitle(I18n.t('no_data_found'));
+                setDescription(I18n.t('no_data_available_desc'));
                 break;
             case 5:
                 setImage(require('../../../Assets/images/no-sales.png'));
-                setTitle('No data found');
-                setDescription(`We're sorry, but it seems like you haven't earned any points yet. Keep exploring and engaging with our platform to start earning rewards!`);
+                setTitle(I18n.t('no_data_found'));
+                setDescription(I18n.t('no_points_desc'));
                 break;
             case 6:
                 setImage(require('../../../Assets/images/no-point.png'));
                 setTitle(`Let's get you on the path to rewards.`);
-                setDescription(`We're sorry, but it seems like you haven't earned any points yet. Keep exploring and engaging with our platform to start earning rewards!`);
+                setDescription(I18n.t('no_points_desc'));
                 break;
             case 7:
                 setImage(require('../../../Assets/images/no-news.png'));
-                setTitle(`There are no news`);
-                setDescription(`Update your preferences to receive news tailored to your interests.`);
+                setTitle(I18n.t('there_are_no_news'));
+                setDescription(I18n.t('update_preference'));
                 break;
             case 8:
                 setImage(require('../../../Assets/images/no-notification.png'));
-                setTitle(`There are no notifications`);
-                setDescription(`Notifications will pop up here when there's something you need to know.`);
+                setTitle(I18n.t('no_notifications'));
+                setDescription(I18n.t('no_notifications_desc'));
                 break;
             default:
                 setImage(require('../../../Assets/images/no-sales.png'));
-                setTitle('No data found');
-                setDescription((props.description) ? props.description : 'No data found.');
+                setTitle(I18n.t('no_data_found'));
+                setDescription((props.description) ? props.description : I18n.t('no_data_found'));
                 break;
         }
 
