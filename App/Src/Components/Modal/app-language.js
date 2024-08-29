@@ -7,7 +7,7 @@
 */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Modal, Image, TouchableWithoutFeedback, TouchableOpacity, FlatList, I18nManager } from "react-native";
+import { View, Text, Modal, Image, TouchableWithoutFeedback, TouchableOpacity, FlatList, I18nManager, ActivityIndicator } from "react-native";
 import RNRestart from 'react-native-restart';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { useNavigation } from "@react-navigation/native";
@@ -41,6 +41,7 @@ export default function AppLanguageModal(props) {
     //manual imports
     const [modalVisible, setModalVisible] = useState(props.show);
     const [selectedLanguage, setSelectedLanguage] = useState(APP_LANGUAGE);
+    const [languageLoader, setLanguageLoader] = useState(false);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -62,20 +63,18 @@ export default function AppLanguageModal(props) {
     //Function to select the language 
     const _handleSelectLang = (item) => {
         if (item.locale_name != I18n.locale) {
+            setLanguageLoader(true);
             _storeData(item.locale_name);
-            setSelectedLanguage(item.locale_name);
             setTimeout(() => {
                 RNRestart.Restart();
             }, 100);
         } else {
             _onClose();
-            setSelectedLanguage(item.locale_name);
         }
     }
 
     const _storeData = async (locale) => {
         try {
-            I18n.locale = locale;
             await EncryptedStorage.setItem('@SELECTED_LANGUAGE', locale);
             if (locale === 'ar') {
                 I18nManager.forceRTL(true);
@@ -127,18 +126,26 @@ export default function AppLanguageModal(props) {
                         renderItem={({ item, index }) => {
                             return (
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    disabled={languageLoader}
                                     onPress={() => _handleSelectLang(item)}>
-                                    <View style={[Styles.row, Styles.paddingTop16, Styles.alignItemsCenter]}>
-                                        <Icon name={(item.locale_name == selectedLanguage) ? 'clred-radio-button' : 'plane-radio-button'}
-                                            size={CONSTANTS.Width20}
-                                            color={item.locale_name == selectedLanguage ? COLORS.PRIMARY_COLOR : COLORS.SILVER_FOIL_SOLID}
-                                            style={[Styles.marginRight8]} />
-
+                                    <View style={[Styles.row, Styles.paddingTop16, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                         <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                            <Icon name={(item.locale_name == selectedLanguage) ? 'clred-radio-button' : 'plane-radio-button'}
+                                                size={CONSTANTS.Width20}
+                                                color={item.locale_name == selectedLanguage ? COLORS.PRIMARY_COLOR : COLORS.SILVER_FOIL_SOLID}
+                                                style={[Styles.marginRight8]} />
+
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight21, Styles.colorDarkJungleGreen]}>
                                                 {I18n.t(item.name)}
                                             </Text>
                                         </View>
+
+                                        {
+                                            (languageLoader == true && (item.locale_name != selectedLanguage)) && (
+                                                <ActivityIndicator size={'small'}
+                                                    color={COLORS.PRIMARY_COLOR} />
+                                            )
+                                        }
                                     </View>
                                 </TouchableOpacity>
                             )

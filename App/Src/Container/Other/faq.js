@@ -7,7 +7,7 @@
  */
 
 import React, { useState } from "react";
-import { View, Text, StatusBar, ScrollView, TouchableOpacity, FlatList } from "react-native";
+import { View, Text, StatusBar, ScrollView, TouchableOpacity, FlatList, I18nManager } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -209,7 +209,7 @@ export default function FAQ(props) {
                                     <Icon name={'arrow'}
                                         size={CONSTANTS.Width16}
                                         color={COLORS.BALTIC_SEA}
-                                        style={[Styles.transForm180]} />
+                                        style={[!I18nManager.isRTL && Styles.transForm180]} />
                                 </TouchableOpacity>
                             )
                         }} />

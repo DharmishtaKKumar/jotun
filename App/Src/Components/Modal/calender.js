@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState, useRef, memo } from "react";
-import { View, Text, Modal, TouchableOpacity } from 'react-native'
+import { View, Text, Modal, TouchableOpacity, I18nManager } from 'react-native'
 import moment from "moment";
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -83,7 +83,7 @@ function CustomCalender(props) {
                 <Icon name={'arrow'}
                     size={CONSTANTS.Width12}
                     color={COLORS.PRIMARY_COLOR}
-                    style={[type == 1 && Styles.transForm180]} />
+                    style={[(type == 1 && !I18nManager.isRTL) && Styles.transForm180]} />
             </View>
         )
     }

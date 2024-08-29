@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, ScrollView, I18nManager } from "react-native";
+import { View, Text, ScrollView, I18nManager, ActivityIndicator } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import RNRestart from 'react-native-restart';
@@ -39,14 +39,15 @@ export default function AppLanguage() {
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
-     //useSelector variable
-     const APP_LANGUAGE = useSelector((state) => state.Reducer.APP_LANGUAGE);
+    //useSelector variable
+    const APP_LANGUAGE = useSelector((state) => state.Reducer.APP_LANGUAGE);
 
     // navigation variable
     const navigation = useNavigation();
 
     //manual imports
     const [selectedLanguage, setSelectedLanguage] = useState(APP_LANGUAGE);
+    const [languageLoader, setLanguageLoader] = useState(false);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -63,8 +64,8 @@ export default function AppLanguage() {
     //Function to handle the selection of language 
     const _handleSelectLang = (item) => {
         if (item.locale_name != I18n.locale) {
+            setLanguageLoader(true);
             _storeData(item.locale_name);
-            setSelectedLanguage(item.locale_name);
             setTimeout(() => {
                 RNRestart.Restart();
             }, 100);
@@ -73,7 +74,6 @@ export default function AppLanguage() {
 
     const _storeData = async (locale) => {
         try {
-            I18n.locale = locale;
             await EncryptedStorage.setItem('@SELECTED_LANGUAGE', locale);
             if (locale === 'ar') {
                 I18nManager.forceRTL(true);
@@ -114,18 +114,27 @@ export default function AppLanguage() {
                             LANGUAGE.map((item, key) => {
                                 return (
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        disabled={languageLoader}
                                         onPress={() => _handleSelectLang(item)}>
-                                        <View style={[Styles.row, Styles.paddingTop16, Styles.alignItemsCenter]}>
-                                            <Icon name={(item.locale_name == selectedLanguage) ? 'clred-radio-button' : 'plane-radio-button'}
-                                                size={CONSTANTS.Width20}
-                                                color={item.locale_name == selectedLanguage ? COLORS.PRIMARY_COLOR : COLORS.SILVER_FOIL_SOLID}
-                                                style={[Styles.marginRight8]} />
-
+                                        <View style={[Styles.row, Styles.paddingTop16, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                             <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                <Icon name={(item.locale_name == selectedLanguage) ? 'clred-radio-button' : 'plane-radio-button'}
+                                                    size={CONSTANTS.Width20}
+                                                    color={item.locale_name == selectedLanguage ? COLORS.PRIMARY_COLOR : COLORS.SILVER_FOIL_SOLID}
+                                                    style={[Styles.marginRight8]} />
+
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight21, Styles.colorDarkJungleGreen]}>
                                                     {I18n.t(item.name)}
                                                 </Text>
                                             </View>
+
+
+                                            {
+                                                (languageLoader == true && (item.locale_name != selectedLanguage)) && (
+                                                    <ActivityIndicator size={'small'}
+                                                        color={COLORS.PRIMARY_COLOR} />
+                                                )
+                                            }
                                         </View>
                                     </TouchableOpacity>
                                 )

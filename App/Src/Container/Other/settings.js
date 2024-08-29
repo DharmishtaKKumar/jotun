@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, ScrollView, TouchableOpacity, Image } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, Image, I18nManager } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { OneSignal } from 'react-native-onesignal';
@@ -125,7 +125,7 @@ export default function Settings(props) {
                             <Icon name={'arrow'}
                                 size={CONSTANTS.Width24}
                                 color={COLORS.BALTIC_SEA}
-                                style={[Styles.transForm180]} />
+                                style={[!I18nManager.isRTL && Styles.transForm180]} />
                         </TouchableOpacity>
                         
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -145,7 +145,7 @@ export default function Settings(props) {
                             <Icon name={'arrow'}
                                 size={CONSTANTS.Width24}
                                 color={COLORS.BALTIC_SEA}
-                                style={[Styles.transForm180]} />
+                                style={[!I18nManager.isRTL && Styles.transForm180]} />
                         </TouchableOpacity>
 
                     </View>
