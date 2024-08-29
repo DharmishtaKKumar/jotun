@@ -22,6 +22,7 @@ import Config from "react-native-config";
 import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 import CodePush from "react-native-code-push";
 import * as Sentry from '@sentry/react-native';
+import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
 import { TabElement } from "./Tab";
@@ -505,20 +506,19 @@ function Updation() {
     )
 }
 
-export default Sentry.wrap(App);
-function App() {
+Sentry.init({
+    dsn: 'https://5ac14cc4a092cdd8f60f0ae4442f6a95@o4507841003192320.ingest.de.sentry.io/4507841007910992',
+    debug: __DEV__,
+    tracesSampleRate: 1.0,
+    beforeSend(event) {
+        if (__DEV__) {
+            return null;
+        }
+        return event;
+    },
+});
 
-    Sentry.init({
-        dsn: 'https://5ac14cc4a092cdd8f60f0ae4442f6a95@o4507841003192320.ingest.de.sentry.io/4507841007910992',
-        debug: __DEV__,
-        tracesSampleRate: 1.0,
-        beforeSend(event) {
-            if (__DEV__) {
-                return null;
-            }
-            return event;
-        },
-    });
+export default function App() {
 
     // initializing onesignal
     const _initializeOneSignal = async () => {
@@ -651,6 +651,8 @@ function App() {
 
         // onesignal initialization
         _initializeOneSignal();
+
+        crashlytics().log('crashlytics enabled');
     }, []);
 
     // Function handle code push

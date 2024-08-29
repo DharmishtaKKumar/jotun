@@ -3,12 +3,13 @@
  * Description:home screen
  * Author URI : https://evoqins.com
  * Integrations: @react-navigation/native,react-native-orientation-locker,react-native-encrypted-storage,
- *               react-native-splash-screen,react-native-safe-area-context,@react-native-community/netinfo
+ *               react-native-splash-screen,react-native-safe-area-context,@react-native-community/netinfo,
+ *               react-native-onesignal
  * Version:1.1
  */
 
 import React, { useState, useEffect, useContext, useRef } from "react";
-import { View, Text, ScrollView, ImageBackground, Image, TouchableOpacity, FlatList, Linking } from "react-native";
+import { View, Text, ScrollView, ImageBackground, Image, TouchableOpacity, FlatList, Linking, AppState } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Orientation from 'react-native-orientation-locker';
 import SplashScreen from 'react-native-splash-screen';
@@ -16,6 +17,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import NetInfo from '@react-native-community/netinfo';
 import SwiperFlatList from '../../Plugins/SwiperFlatlist';
 import { useSelector } from 'react-redux';
+import { OneSignal } from "react-native-onesignal";
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -25,7 +27,6 @@ import { QuizModal, JotunAlert } from "../../Components/Modal";
 import { ProgressBar, SectionTitle, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { AuthContext } from "../../../Navigator/router";
-import { OneSignal } from "react-native-onesignal";
 import { Store } from "../../../Store";
 import { MarketingBanner } from "../../Components/Banners";
 
@@ -42,10 +43,12 @@ export default function Home() {
     const isFocused = useIsFocused();
 
     // useRef variables
+    const appStateRef = useRef(AppState.currentState);
     const initialLoadRef = useRef(true);
     const flashQuizRef = useRef(true);
 
     // useState variables
+    const [appState, setAppState] = useState(AppState.currentState);
     const [pageLoading, setPageLoading] = useState(true);
     const [quizModalVisible, setQuizModalVisible] = useState(false);
     const [flashQuizSummary, setFlashQuizSummary] = useState({});
@@ -58,6 +61,17 @@ export default function Home() {
     // useSelector variable
     const ALARM_STATUS = useSelector((state) => state.Reducer.ALARM_STATUS);
     const FLASH_QUIZ_STATUS = useSelector((state) => state.Reducer.FLASH_QUIZ_STATUS);
+
+    // app state listener
+    useEffect(() => {
+        const subscription = AppState.addEventListener('change', (nextAppState) => {
+            appStateRef.current = nextAppState;
+            setAppState(appStateRef.current);
+        });
+        return () => {
+            subscription.remove();
+          };
+    }, []);
 
     // initial show quiz modal
     useEffect(() => {
@@ -77,7 +91,7 @@ export default function Home() {
             }
         });
         return unsubscribe;
-    }, []);
+    }, [appState]);
 
     // Function - handle open drawer
     const _openDrawer = () => {
@@ -116,8 +130,8 @@ export default function Home() {
 
     // Player Id from One signal
     const _getNotificationId = async () => {
-        let permission = OneSignal.Notifications.hasPermission();
-        let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
+        let permission = await OneSignal.Notifications.getPermissionAsync();
+        let device_id = await OneSignal.User.pushSubscription.getIdAsync();
         if (permission === true) {
             _saveNotificationId(device_id);
         };

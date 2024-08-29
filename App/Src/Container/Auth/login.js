@@ -8,7 +8,7 @@
  */
 
 import React, { useState, useRef, useEffect, useContext } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform, AppState } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
@@ -40,11 +40,13 @@ export default function Login() {
     const navigation = useNavigation();
 
     // useRef variables
+    const appStateRef = useRef(AppState.currentState);
     const scrollRef = useRef(null);
     const phoneRef = useRef();
     const passwordRef = useRef();
 
     // useState variable
+    const [appState, setAppState] = useState(AppState.currentState);
     const [countryCode, setCountryCode] = useState('+20');
     const [phone, setPhone] = useState('');
     const [phoneError, setPhoneError] = useState('');
@@ -63,6 +65,17 @@ export default function Login() {
         // });
     }, []);
 
+    // app state listener
+    useEffect(() => {
+        const subscription = AppState.addEventListener('change', (nextAppState) => {
+            appStateRef.current = nextAppState;
+            setAppState(appStateRef.current);
+        });
+        return () => {
+            subscription.remove();
+          };
+    }, []);
+
     // initial set screen position
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
@@ -79,13 +92,13 @@ export default function Login() {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            // console.log('state of internet :::=>',state.isInternetReachable);
-            if (state.isInternetReachable == false) {
+            // console.log('state of internet :::=>',state.isInternetReachable, appState);
+            if (state.isInternetReachable == false && appState == 'active') {
                 navigation.navigate('connectivity-error');
             }
         });
         return unsubscribe;
-    }, []);
+    }, [appState]);
 
     // clear phone input error 
     useEffect(() => {
