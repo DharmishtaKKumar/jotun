@@ -2,7 +2,7 @@
  * File : app-language.js
  * Description: app language screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native,react-native-restart,react-native-safe-area-context,react-native-toast-message, @react-navigation/native, react-native-splash-screen
+ * Integrations: @react-navigation/native,react-native-restart,react-native-safe-area-context,react-native-toast-message, @react-navigation/native
  * Version: 1.1
  */
 
@@ -10,7 +10,6 @@ import React, { useState, useEffect } from "react";
 import { View, Text, ScrollView, I18nManager } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
-import SplashScreen from "react-native-splash-screen";
 import RNRestart from 'react-native-restart';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { useSelector } from 'react-redux';
@@ -66,13 +65,16 @@ export default function AppLanguage() {
         if (item.locale_name != I18n.locale) {
             _storeData(item.locale_name);
             setSelectedLanguage(item.locale_name);
-            SplashScreen.show();
-            RNRestart.Restart();
+            setTimeout(() => {
+                RNRestart.Restart();
+            }, 100);
         }
     }
 
     const _storeData = async (locale) => {
         try {
+            I18n.locale = locale;
+            await EncryptedStorage.setItem('@SELECTED_LANGUAGE', locale);
             if (locale === 'ar') {
                 I18nManager.forceRTL(true);
                 I18nManager.allowRTL(true);
@@ -80,8 +82,6 @@ export default function AppLanguage() {
                 I18nManager.forceRTL(false);
                 I18nManager.allowRTL(false);
             }
-            await EncryptedStorage.setItem('@SELECTED_LANGUAGE', locale);
-
         } catch (e) {
             console.log('Error :: ', e);
         }

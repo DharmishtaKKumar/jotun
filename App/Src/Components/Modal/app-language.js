@@ -2,14 +2,13 @@
     File: app-language.js
     Description: app language modal
     Author URI : https://evoqins.com
-    Integration: react-native-toast-message, react-native-restart, react-native-splash-screen, react-native-encrypted-storage
+    Integration: react-native-toast-message, react-native-restart, react-native-encrypted-storage
     Version: V1.1
 */
 
 import React, { useEffect, useState } from "react";
 import { View, Text, Modal, Image, TouchableWithoutFeedback, TouchableOpacity, FlatList, I18nManager } from "react-native";
 import RNRestart from 'react-native-restart';
-import SplashScreen from "react-native-splash-screen";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
@@ -65,8 +64,9 @@ export default function AppLanguageModal(props) {
         if (item.locale_name != I18n.locale) {
             _storeData(item.locale_name);
             setSelectedLanguage(item.locale_name);
-            SplashScreen.show();
-            RNRestart.Restart();
+            setTimeout(() => {
+                RNRestart.Restart();
+            }, 100);
         } else {
             _onClose();
             setSelectedLanguage(item.locale_name);
@@ -75,6 +75,8 @@ export default function AppLanguageModal(props) {
 
     const _storeData = async (locale) => {
         try {
+            I18n.locale = locale;
+            await EncryptedStorage.setItem('@SELECTED_LANGUAGE', locale);
             if (locale === 'ar') {
                 I18nManager.forceRTL(true);
                 I18nManager.allowRTL(true);
@@ -82,7 +84,6 @@ export default function AppLanguageModal(props) {
                 I18nManager.forceRTL(false);
                 I18nManager.allowRTL(false);
             }
-            await EncryptedStorage.setItem('@SELECTED_LANGUAGE', locale);
         } catch (e) {
             console.log('Error :: ', e);
         }

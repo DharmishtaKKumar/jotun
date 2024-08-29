@@ -86,27 +86,29 @@ export default function ResetPassword(props) {
             oldPasswordRef.current.focus();
             setOldPasswordError(I18n.t('old_pass_empty'));
             return false;
-        } else if (!uppercase_regex.test(oldPassword)) {
-            oldPasswordRef.current.focus();
-            setOldPasswordError(I18n.t('old_password_err_msg_one_uppercase'));
-            return false;
-        } else if (!lowercase_regex.test(oldPassword)) {
-            oldPasswordRef.current.focus();
-            setOldPasswordError(I18n.t('err_msg_one_lower'));
-            return false;
-        } else if (!numeric_regex.test(oldPassword)) {
-            oldPasswordRef.current.focus();
-            setOldPasswordError(I18n.t('err_msg_one_numberic'));
-            return false;
-        } else if (!special_character_regex.test(oldPassword)) {
-            oldPasswordRef.current.focus();
-            setOldPasswordError(I18n.t('err_msg_one_special'));
-            return false;
-        } else if (oldPassword.length < 8) {
-            oldPasswordRef.current.focus();
-            setOldPasswordError(I18n.t('err_msg_eight_character'));
-            return false;
-        } else if (!newPassword) {
+        }
+        // else if (!uppercase_regex.test(oldPassword)) {
+        //     oldPasswordRef.current.focus();
+        //     setOldPasswordError(I18n.t('old_password_err_msg_one_uppercase'));
+        //     return false;
+        // } else if (!lowercase_regex.test(oldPassword)) {
+        //     oldPasswordRef.current.focus();
+        //     setOldPasswordError(I18n.t('err_msg_one_lower'));
+        //     return false;
+        // } else if (!numeric_regex.test(oldPassword)) {
+        //     oldPasswordRef.current.focus();
+        //     setOldPasswordError(I18n.t('err_msg_one_numberic'));
+        //     return false;
+        // } else if (!special_character_regex.test(oldPassword)) {
+        //     oldPasswordRef.current.focus();
+        //     setOldPasswordError(I18n.t('err_msg_one_special'));
+        //     return false;
+        // } else if (oldPassword.length < 8) {
+        //     oldPasswordRef.current.focus();
+        //     setOldPasswordError(I18n.t('err_msg_eight_character'));
+        //     return false;
+        // }
+        else if (!newPassword) {
             newPasswordRef.current.focus();
             setNewPasswordError(I18n.t('new_password_empty'));
             return false;
