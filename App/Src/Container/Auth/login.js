@@ -8,14 +8,14 @@
  */
 
 import React, { useState, useRef, useEffect, useContext } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform, AppState } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
 import NetInfo from '@react-native-community/netinfo';
-import Config from 'react-native-config';
+// import Config from 'react-native-config';
 // import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
 
 // manual imports
@@ -40,11 +40,14 @@ export default function Login() {
     const navigation = useNavigation();
 
     // useRef variables
+    const appStateRef = useRef(AppState.currentState);
     const scrollRef = useRef(null);
     const phoneRef = useRef();
     const passwordRef = useRef();
 
     // useState variable
+    const [appState, setAppState] = useState(AppState.currentState);
+    const [countryCode, setCountryCode] = useState('+20');
     const [phone, setPhone] = useState('');
     const [phoneError, setPhoneError] = useState('');
     const [password, setPassword] = useState('');
@@ -62,9 +65,19 @@ export default function Login() {
         // });
     }, []);
 
+    // app state listener
+    useEffect(() => {
+        const subscription = AppState.addEventListener('change', (nextAppState) => {
+            appStateRef.current = nextAppState;
+            setAppState(appStateRef.current);
+        });
+        return () => {
+            subscription.remove();
+          };
+    }, []);
+
     // initial set screen position
     useEffect(() => {
-        // Store.dispatch({ type: 'PROFILE', payload: { name: 'sam' } });
         const unsubscribe = navigation.addListener('focus', () => {
             scrollRef.current.scrollTo({
                 x: 0,
@@ -79,13 +92,13 @@ export default function Login() {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            // console.log('state of internet :::=>',state.isInternetReachable);
-            if (state.isInternetReachable == false) {
+            // console.log('state of internet :::=>',state.isInternetReachable, appState);
+            if (state.isInternetReachable == false && appState == 'active') {
                 navigation.navigate('connectivity-error');
             }
         });
         return unsubscribe;
-    }, []);
+    }, [appState]);
 
     // clear phone input error 
     useEffect(() => {
@@ -97,7 +110,6 @@ export default function Login() {
         setPasswordError('');
     }, [password]);
 
-
     // text input functions for blur
     const _onBlurAnimation = () => {
         setFocusId('');
@@ -107,6 +119,12 @@ export default function Login() {
     const _onFocusAnimation = (data) => {
         setFocusId(data);
     };
+
+    // Function - updating the country code
+    const _handleCountryCode = (code) => {
+        setCountryCode(code);
+        setPhone('');
+    }
 
     // Function - handle login
     async function _handleLogin() {
@@ -185,13 +203,12 @@ export default function Login() {
 
     }
 
-
     // API Function - login
     async function _login() {
         let get = false;
         let api = "auth/login";
         let params = {
-            country_code: Config.COUNTRY_CODE,
+            country_code: countryCode,
             mobile: phone,
             password: password
         };
@@ -199,7 +216,7 @@ export default function Login() {
             let response = await Service(get, api, params);
             console.log('user login response :=>', params, response);
             if (response.status_code == 200) {
-                navigation.navigate('verifyOtp', { flow_type: 'LOGIN', phone_number: phone });
+                navigation.navigate('verifyOtp', { flow_type: 'LOGIN', phone_number: phone, country_code: countryCode });
                 // let access_token = response.data.access_token;
                 // Store.dispatch({ type: 'SIGN_IN', payload: access_token });
                 // await EncryptedStorage.setItem('@ACCESS_TOKEN', access_token);
@@ -238,9 +255,6 @@ export default function Login() {
         }
     }
 
-
-
-
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
@@ -272,16 +286,18 @@ export default function Login() {
                         <PhoneInput id={'phone'}
                             label={I18n.t('phone_number_must')}
                             placeholder={'9834567890'}
+                            countryCode={countryCode}
                             value={phone}
                             focusId={focusId}
                             editable={true}
                             inputRef={phoneRef}
                             error={phoneError}
-                            returnKeyType={'next'}
+                            returnKeyType={'done'}
                             keyboardType={'number-pad'}
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={() => passwordRef.current.focus()}
+                            onChangeCountryCode={(code) => _handleCountryCode(code)}
                             onChangeText={(value) => {
                                 setPhone(value);
                             }} />

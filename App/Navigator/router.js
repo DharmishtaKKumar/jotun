@@ -2,8 +2,9 @@
  * File :route.js
  * Description: router file initial file of project
  * Author URI : https://evoqins.com
- * Integrations: react-native-vector-icons,@react-navigation/native,@react-navigation/stack,'@react-navigation/drawer, i18n-js, react-native-restart,
- *               react-native-code-push, @react-navigation/bottom-tabs,react-native-encrypted-storage,react-native-safe-area-context,react-native-onesignal,react-native-config
+ * Integrations: react-native-vector-icons,@react-navigation/native,@react-navigation/stack,'@react-navigation/drawer,
+ *               react-native-code-push, @react-navigation/bottom-tabs, react-native-encrypted-storage, react-native-safe-area-context,
+ *               react-native-onesignal, react-native-config, @sentry/react-native
  * Version:1 .1
  */
 
@@ -18,10 +19,12 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LogLevel, OneSignal } from 'react-native-onesignal';
 import Config from "react-native-config";
-import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
+import Toast, { BaseToast } from 'react-native-toast-message';
 import CodePush from "react-native-code-push";
 import { I18n as Translator } from 'i18n-js';
 import RNRestart from 'react-native-restart';
+import * as Sentry from '@sentry/react-native';
+import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
 import { TabElement } from "./Tab";
@@ -34,10 +37,10 @@ import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail, ConnectivityError, WebViews, CompetitionList } from "../Src/Container/Other";
 import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage } from "../Src/Container/Profile";
-import { _profile } from "../Helper/api";
+import { _checkAppUpdateStatus, _profile } from "../Helper/api";
+
 import en from '../Locales/en.json';
 import ar from '../Locales/ar.json';
-
 
 // import icomoon
 import icoMoonConfig from '../Assets/icomoon/selection.json';
@@ -46,7 +49,6 @@ Icon = createIconSetFromIcoMoon(icoMoonConfig);
 // redux
 import { Provider as ReduxProvider } from 'react-redux';
 import { Store } from "../Store";
-import { Service } from "../Service";
 
 // create auth context
 export const AuthContext = React.createContext();
@@ -116,7 +118,6 @@ function DrawerScreen() {
     return (
         <Drawer.Navigator drawerContent={(props) => <DrawerContent {...props} />}
             screenOptions={{
-                headerBackground: 'red',
                 drawerStyle: {
                     width: CONSTANTS.Width310,
                     overflow: 'hidden',
@@ -148,12 +149,6 @@ function Tabs() {
                 swipeEnabled: false,
                 tabBarVisible: false,
                 tabBarStyle: {
-                    // safeAreaInsets: {
-                    //     top: 0,
-                    //     bottom: 0,
-                    //     left: 0,
-                    //     right: 0,
-                    // },
                     height: CONSTANTS.Width62,
                     paddingTop: CONSTANTS.Width16,
                     paddingBottom: CONSTANTS.Width8,
@@ -191,7 +186,6 @@ function Tabs() {
                         <TabElement index={3} isFocused={focused} />
                     )
                 })} />
-
         </Tab.Navigator>
 
     );
@@ -249,7 +243,6 @@ function LoginStack() {
                     gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-
         </Stack.Navigator>
     )
 }
@@ -500,6 +493,12 @@ function Verification() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+            <Stack.Screen name="connectivity-error" component={ConnectivityError}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
         </Stack.Navigator>
     )
 }
@@ -515,22 +514,44 @@ function Updation() {
                     gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+
+            <Stack.Screen name="connectivity-error" component={ConnectivityError}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
         </Stack.Navigator>
     )
 }
 
-
+Sentry.init({
+    dsn: 'https://5ac14cc4a092cdd8f60f0ae4442f6a95@o4507841003192320.ingest.de.sentry.io/4507841007910992',
+    debug: __DEV__,
+    tracesSampleRate: 1.0,
+    beforeSend(event) {
+        if (__DEV__) {
+            return null;
+        }
+        return event;
+    },
+});
 
 export default function App() {
-
 
     // initializing onesignal
     const _initializeOneSignal = async () => {
         // Remove this method to stop OneSignal Debugging
-        OneSignal.Debug.setLogLevel(LogLevel.Verbose);
+        // await OneSignal.Debug.setLogLevel(LogLevel.Verbose);
 
         // OneSignal Initialization
-        OneSignal.initialize(Config.ONESIGNAL_APPID);
+        await OneSignal.initialize(Config.ONESIGNAL_APPID);
+        await OneSignal.Notifications.requestPermission(true);
+
+        // Method for listening for notification clicks
+        // await OneSignal.Notifications.addEventListener('click', (event) => {
+            // console.log('OneSignal: notification clicked:', event);
+        // });
     }
 
     // const insets = useSafeAreaInsets();
@@ -550,6 +571,9 @@ export default function App() {
         signOut: async () => {
             dispatch({ type: 'SIGN_OUT', token: null });
             _clearAll();
+        },
+        appUpdate: async () => {
+            dispatch({ type: 'APP_UPDATE' });
         }
     }), []);
 
@@ -662,6 +686,7 @@ export default function App() {
             let update_status = await _checkAppUpdateStatus();
             // console.log('update_status |', update_status);
             if (update_status == true) {
+                dispatch({ type: 'APP_UPDATE' });
                 return;
             }
 
@@ -683,10 +708,20 @@ export default function App() {
         // code-push update
         _codePush();
 
-        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
-            _initializeOneSignal();
-        }
+        // onesignal initialization
+        _initializeOneSignal();
+
+        _initializeFirebaseCrashlytics();
     }, []);
+
+    const _initializeFirebaseCrashlytics = async () => {
+        let is_enabled = crashlytics().isCrashlyticsCollectionEnabled;
+
+        if (is_enabled == false) {
+            await crashlytics().setCrashlyticsCollectionEnabled(true)
+                .then(() => console.log('is enabled enabled? = ', crashlytics().isCrashlyticsCollectionEnabled))
+        }
+    }
 
     // Function handle code push
     function _codePush() {
@@ -701,45 +736,20 @@ export default function App() {
         });
     }
 
-    // API - check app-update status
-    const _checkAppUpdateStatus = async () => {
-        let is_get = true;
-        let api = 'general/latest-version';
-        let params = null;
-
-        try {
-            let response = await Service(is_get, api, params);
-            console.log(api, 'response |', response);
-
-            if (response.status_code == 200) {
-                let current_version = (Platform.OS === 'ios') ? Config.IOS_RELEASE_VERSION : Config.ANDROID_RELEASE_VERSION;
-                let new_version = (Platform.OS === 'ios') ? response.data.ios : response.data.android;
-
-                if (new_version != null && (parseInt(new_version) > parseInt(current_version))) {
-                    dispatch({ type: 'APP_UPDATE' });
-                    return true;
-                }
-            }
-        } catch (error) {
-            console.log(api, 'catch error |', error);
-        }
-    }
-
     // API Function - get profile data
     async function _getProfile(user_token) {
         let profile_data = await _profile(user_token);
         if (profile_data.status_code == 200) {
+            Store.dispatch({ type: 'SIGN_IN', payload: user_token });
             if (profile_data.data.approval_status == "APPROVED") {
-                Store.dispatch({ type: 'SIGN_IN', payload: user_token });
-                dispatch({ type: 'SIGN_IN', token: user_token }); // user account approve by admin
+                dispatch({ type: 'SIGN_IN', token: user_token });           // user account approve by admin
             } else {
-                dispatch({ type: 'VERIFICATION', token: user_token }); // user account not verify by admin
+                dispatch({ type: 'VERIFICATION', token: user_token });      // user account not verify by admin
             }
         } else {
             dispatch({ type: 'LOGIN', token: null });
             // handle - if 404 need to clear local storage 
             console.log('this is api error', profile_data);
-
         }
     }
 

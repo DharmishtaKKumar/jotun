@@ -40,6 +40,7 @@ export default function VerifyOtp(props) {
 
     // useState variable
     const [flowType, setFlowType] = useState(props.route.params?.flow_type);
+    const [countryCode, setCountryCode] = useState(props.route.params.country_code);
     const [phoneNumber, setPhoneNumber] = useState(props.route.params.phone_number);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
@@ -99,7 +100,7 @@ export default function VerifyOtp(props) {
         let api = 'auth/verify-otp';
         let token = null;
         let params = {
-            country_code: Config.COUNTRY_CODE,
+            country_code: countryCode,
             mobile: phoneNumber,
             otp: otp,
             type: (flowType == 'SIGNUP') ? "SIGNUP" : flowType == 'FORGOT_PASSWORD' ? "FORGET_PASSWORD" : 'LOGIN'
@@ -145,7 +146,7 @@ export default function VerifyOtp(props) {
         let api = 'auth/get-reg-otp';
         let token = null;
         let params = {
-            country_code: Config.COUNTRY_CODE,
+            country_code: countryCode,
             mobile: phoneNumber,
             type: "RESEND"
         };

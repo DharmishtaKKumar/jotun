@@ -1,14 +1,16 @@
 /* File : account-verification.js
  * Description : internet connection file
  *  Author URI : https://evoqins.com
- * Integrations : react-native-safe-area-context,react-native-splash-screen
+ * Integrations : react-native-safe-area-context,react-native-splash-screen, @react-native-community/netinfo
  * Version : v1.1
 */
 
-import React, { useEffect, useState } from "react";
-import { View, Text, ImageBackground, Image, Linking, TouchableOpacity, ScrollView } from "react-native";
+import React, { useEffect, useState, useRef } from "react";
+import { View, Text, ImageBackground, Image, Linking, TouchableOpacity, ScrollView, AppState } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import SplashScreen from 'react-native-splash-screen';
+import NetInfo from '@react-native-community/netinfo';
+import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -21,11 +23,40 @@ export default function AccountVerification(props) {
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+    // navigation declaration
+    const navigation = useNavigation();
+
+    // useRef variables
+    const appStateRef = useRef(AppState.currentState);
+
     // useState variables
+    const [appState, setAppState] = useState(AppState.currentState);
     const [image, setImage] = useState('');
     const [title, setTitle] = useState('');
     const [subTitle, setSubTitle] = useState('');
     const [userStatus, setUserStatus] = useState('');
+
+    // app state listener
+    useEffect(() => {
+        const subscription = AppState.addEventListener('change', (nextAppState) => {
+            appStateRef.current = nextAppState;
+            setAppState(appStateRef.current);
+        });
+        return () => {
+            subscription.remove();
+        };
+    }, []);
+
+    // net-info listener
+    useEffect(() => {
+        const unsubscribe = NetInfo.addEventListener(state => {
+            // console.log('state of internet :::=>',state.isInternetReachable, appState);
+            if (state.isInternetReachable == false && appState == 'active') {
+                navigation.navigate('connectivity-error');
+            }
+        });
+        return unsubscribe;
+    }, [appState]);
 
     // initial hide splash screen
     useEffect(() => {

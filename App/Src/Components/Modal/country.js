@@ -18,15 +18,12 @@ export default function CountryModal(props) {
 
     // useState variables
     const [selectedId, setSelectedId] = useState(props.selectedId);
-    const [value, setValue] = useState('');
-    const [modalVisible, setModalVisible] = useState(props.show);
     const [data, setData] = useState(props.data);
 
     // initial set data 
     useEffect(() => {
-        setModalVisible(props.show);
         setData(props.data);
-    }, [setModalVisible]);
+    }, [props.data]);
 
     // initial select id
     useEffect(() => {
@@ -40,7 +37,7 @@ export default function CountryModal(props) {
 
     // handle select item
     const _handleSelect = (item) => {
-        props.onSelect(item.id, true, item.country_name);
+        props.onSelect(item.id, item.country_code);
         props.onClose();
     }
 
@@ -48,7 +45,7 @@ export default function CountryModal(props) {
         <Modal statusBarTranslucent
             animationType={"fade"}
             transparent={true}
-            visible={modalVisible}
+            visible={props.show}
             style={[Styles.backgroundColorBlur]}
             onRequestClose={() => _onClose()}>
 
@@ -59,7 +56,7 @@ export default function CountryModal(props) {
             {/* name of the  dropdown and list*/}
             <View style={[Styles.flexGrowOne, Styles.justifyCenter, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
                 <View style={[Styles.Width250, Styles.height304, Styles.padding16, Styles.borderRadius4, Styles.backgroundColorWhite]}>
-                    <FlatList data={props.data}
+                    <FlatList data={data}
                         vertical={true}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
@@ -68,7 +65,7 @@ export default function CountryModal(props) {
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingBottom8]}
                                     onPress={() => _handleSelect(item)}>
-                                    <View style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.borderRadius4, Styles.padding8, Styles.marginRight8, (selectedId == index) && Styles.backgroundColorCyanBlue]}>
+                                    <View style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.borderRadius4, Styles.padding8, Styles.marginRight8, (selectedId == item.id) && Styles.backgroundColorCyanBlue]}>
                                         {/* country flag */}
                                         <View style={[Styles.width20, Styles.height15, Styles.marginRight8]}>
                                             <Image source={item.flag_image}
@@ -76,7 +73,7 @@ export default function CountryModal(props) {
                                                 style={[Styles.fullHeight, Styles.fullWidth]} />
                                         </View>
                                         {/* country name */}
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, (selectedId == index) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, (selectedId == item.id) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}
                                             numberOfLines={1}>
                                             {item.country_name}
                                         </Text>
