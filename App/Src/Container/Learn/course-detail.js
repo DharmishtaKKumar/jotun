@@ -8,7 +8,7 @@
  */
 
 import React, { useState, useEffect, useRef, useContext, Fragment } from "react";
-import { View, Text, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, TextInput, KeyboardAvoidingView, Keyboard, Image } from "react-native";
+import { View, Text, ScrollView, FlatList, TouchableOpacity, Platform, BackHandler, Share, ActivityIndicator, TextInput, KeyboardAvoidingView, Keyboard, Image, I18nManager } from "react-native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
@@ -672,7 +672,7 @@ export default function CourseDetails(props) {
     function AnnouncementsSection() {
         return (
             <View style={[Styles.paddingVertical16]}>
-                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
                     {courseDetailData.announcement != null ? courseDetailData.announcement : I18n.t('no_announcements')}
                 </Text>
             </View>
@@ -725,7 +725,7 @@ export default function CourseDetails(props) {
                                                         color={isFavourite == true ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                                                 </TouchableOpacity>
                                             </View>
-                                            <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite, Styles.textAlignLeft]}>
                                                 {courseDetailData.description}
                                             </Text>
 
@@ -789,7 +789,7 @@ export default function CourseDetails(props) {
                                                 <Fragment>
                                                     {
                                                         !fullScreenEnabled && (
-                                                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                                                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
                                                                 {modules[module_ref.current].name}
                                                             </Text>
                                                         )
@@ -802,7 +802,8 @@ export default function CourseDetails(props) {
                                                                 onPress={() => _handleVideoBack()}>
                                                                 <Icon name={'arrow-left'}
                                                                     size={CONSTANTS.Width20}
-                                                                    color={COLORS.BLACK} />
+                                                                    color={COLORS.BLACK}
+                                                                    style={[I18nManager.isRTL && Styles.transForm180]} />
                                                             </TouchableOpacity>
                                                         }
 
@@ -1012,10 +1013,10 @@ export default function CourseDetails(props) {
                                                                             }
 
                                                                             <View style={[Styles.paddingRight24, Styles.paddingLeft32, (item.is_watched == true) && Styles.paddingTop4]}>
-                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
+                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne, Styles.textAlignLeft]}
                                                                                     numberOfLines={2}
                                                                                     ellipsizeMode={'tail'}>
-                                                                                    {item.description} {item.description}
+                                                                                    {item.description}
                                                                                 </Text>
                                                                                 {
                                                                                     (item.resource_type == 'DOC' || item.resource_type == 'PPT') && (
@@ -1111,7 +1112,7 @@ export default function CourseDetails(props) {
                                                                                     </View>
 
                                                                                     <View style={[Styles.paddingRight24, Styles.paddingLeft32]}>
-                                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne]}
+                                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne, Styles.textAlignLeft]}
                                                                                             numberOfLines={2}
                                                                                             ellipsizeMode={'tail'}>
                                                                                             {item.description}
@@ -1222,7 +1223,7 @@ export default function CourseDetails(props) {
                                                                                     renderItem={({ item, index }) => {
                                                                                         return (
                                                                                             <View style={[Styles.backgroundColorRoseWhite, Styles.borderRadius8, Styles.padding16, Styles.marginTop16]}>
-                                                                                                <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, Styles.fontSize12]}>
+                                                                                                <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, Styles.fontSize12, Styles.textAlignLeft]}>
                                                                                                     {item.note}
                                                                                                 </Text>
 

@@ -123,7 +123,7 @@ export default function QuizSummary(props) {
                                 </View>
 
                                 {/* description */}
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkGrey, Styles.marginTop4, Styles.width258]}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkGrey, Styles.marginTop4, Styles.width258, Styles.textAlignLeft]}>
                                     {data.description}
                                 </Text>
 
@@ -188,9 +188,6 @@ export default function QuizSummary(props) {
                                             )
                                         }} />
                                 </Fragment>
-
-
-
 
                                 {/* continue button */}
                                 <View style={[Styles.marginTop80]}>

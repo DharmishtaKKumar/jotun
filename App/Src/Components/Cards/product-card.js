@@ -23,10 +23,10 @@ function ProductCard(props) {
                     style={[Styles.Width64, Styles.height75]} />
             </View>
             <View style={[Styles.flexOne]}>
-                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.paddingBottom8]}>
+                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.paddingBottom8, Styles.textAlignLeft]}>
                     {props.data.name}
                 </Text>
-                <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+                <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
                     {props.data.description}
                 </Text>
             </View>

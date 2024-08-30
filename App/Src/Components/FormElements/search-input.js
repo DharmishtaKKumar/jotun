@@ -33,7 +33,7 @@ export default function SearchInput(props) {
                 style={[I18nManager.isRTL ? [Styles.paddingRight16] : [Styles.paddingLeft16]]}
                 color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.WHITE} />
 
-            <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.paddingLeft16, Styles.alignItemsCenter, Styles.height40, (type == 1) ? [Styles.fontSize14, Styles.colorDarkJungleGreen] : [Styles.fontSize12, Styles.colorWhite]]}
+            <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.paddingLeft16, Styles.alignItemsCenter, Styles.height40, Styles.textAlignRTL, (type == 1) ? [Styles.fontSize14, Styles.colorDarkJungleGreen] : [Styles.fontSize12, Styles.colorWhite]]}
                 placeholder={placeholder}
                 autoCorrect={false}
                 spellCheck={false}
@@ -71,7 +71,7 @@ export default function SearchInput(props) {
                             <Icon name={(active) ? 'close' : 'arrow-left'}
                                 size={(active) ? CONSTANTS.Width20 : CONSTANTS.Width16}
                                 color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.PRIMARY_COLOR}
-                                style={[Styles.transForm180]} />
+                                style={[!I18nManager.isRTL && Styles.transForm180]} />
                         </TouchableOpacity>
                     </View>
                 )

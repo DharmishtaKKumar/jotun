@@ -59,14 +59,14 @@ export default function QuizStatus() {
         return (
             <Fragment>
                 {/* course status card */}
-                < View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorLilyWhite]} >
-                    <View >
+                <View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorLilyWhite]}>
+                    <View>
                         {/* course title */}
-                        <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                        <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
                             {props.data.quiz_name}
                         </Text>
                         {/* course start date */}
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4, Styles.textAlignLeft]}>
                             Answered {props.data.answered_questions} out of {props.data.total_questions}  question
                         </Text>
                     </View>
@@ -81,7 +81,7 @@ export default function QuizStatus() {
                             {I18n.t('points_earned')}
                         </Text>
                     </View>
-                </View >
+                </View>
             </Fragment>
         )
     }

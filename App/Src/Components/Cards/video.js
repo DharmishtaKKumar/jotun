@@ -62,7 +62,7 @@ function VideoCard(props) {
             </ImageBackground>
 
             <View style={[Styles.paddingTop12, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
                     {data.name}
                 </Text>
 

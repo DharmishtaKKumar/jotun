@@ -286,7 +286,7 @@ export default function ResetPassword(props) {
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
                                         <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4, Styles.marginRight10]} />
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey]}>
-                                            {item}
+                                            {I18n.t(item)}
                                         </Text>
                                     </View>
 

@@ -212,7 +212,7 @@ export default function VerifyOtp(props) {
                     overScrollMode={'never'}>
                     {/* auth banner */}
                     <AuthBanner bannerTitle={`${I18n.t('enter_verification')} ${"\n"}${I18n.t('code')}`}
-                        appLang={true} />
+                        appLang={false} />
 
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 

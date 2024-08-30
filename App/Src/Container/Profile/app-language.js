@@ -111,10 +111,11 @@ export default function AppLanguage() {
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16]}>
                     <View style={[Styles.marginTop24]}>
                         {
-                            LANGUAGE.map((item, key) => {
+                            LANGUAGE.map((item, index) => {
                                 return (
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         disabled={languageLoader}
+                                        key={index}
                                         onPress={() => _handleSelectLang(item)}>
                                         <View style={[Styles.row, Styles.paddingTop16, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                             <View style={[Styles.row, Styles.alignItemsCenter]}>

@@ -360,15 +360,5 @@
     image_should_not_greater_than_5mb: 'Image should not be greater than 5mb.',
     video_added_to_favourites: 'Video added to favorites',
     video_removed_from_favourites: 'Video removed from favorites',
-    key: 'value',
-    key: 'value',
-    key: 'value',
-    key: 'value',
-    key: 'value',
-    key: 'value',
-    key: 'value',
-    key: 'value',
-    key: 'value',
-    key: 'value',
-    key: 'value',
+    no_competition_data_found: 'No competition data found'
 }

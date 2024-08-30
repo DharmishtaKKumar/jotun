@@ -153,7 +153,7 @@ export default function FlashVideo(props) {
                     }
                 </View>
 
-                <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite]}
+                <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite, Styles.textAlignLeft]}
                     ellipsizeMode={'tail'}
                     numberOfLines={2}>
                     {videoData.video_name}
@@ -304,13 +304,13 @@ export default function FlashVideo(props) {
                                                         <View style={[Styles.marginTop6, Styles.marginBottom2]}>
                                                             <Text numberOfLines={1}
                                                                 ellipsizeMode={'tail'}
-                                                                style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                                                style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
                                                                 {item.name}
                                                             </Text>
                                                         </View>
                                                         <Text numberOfLines={1}
                                                             ellipsizeMode={'tail'}
-                                                            style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey]}>
+                                                            style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.textAlignLeft]}>
                                                             {item.description}
                                                         </Text>
                                                     </TouchableOpacity>

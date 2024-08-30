@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, Image, TouchableOpacity, ScrollView, Linking } from 'react-native';
+import { View, Text, Image, TouchableOpacity, ScrollView, Linking, I18nManager } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 import Config from 'react-native-config';
@@ -88,7 +88,7 @@ export default function DrawerContent({ navigation }) {
                                 <Icon name={props.icon}
                                     size={CONSTANTS.Width20}
                                     color={(props.navigationId == 'logout') ? COLORS.LOGO_RED : COLORS.BLACK}
-                                    style={[Styles.marginRight12]} />
+                                    style={[Styles.marginRight12, (props.navigationId == 'logout' && I18nManager.isRTL) && [Styles.transForm180]]} />
                             )
                         }
 
@@ -125,7 +125,7 @@ export default function DrawerContent({ navigation }) {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleProfile}>
                             <View style={[Styles.marginLeft12, Styles.width203]}>
-                                <Text style={[Styles.playfairDisplayBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
+                                <Text style={[Styles.playfairDisplayBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite, Styles.textAlignLeft]}>
                                     {profileData.name}
                                 </Text>
                                 {

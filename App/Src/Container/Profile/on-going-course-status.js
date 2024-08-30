@@ -70,10 +70,10 @@ export default function OnGoingCourseStatus(props) {
         return (
             <Fragment>
                 {/* course status card */}
-                < View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorEarlyDawn]} >
-                    <View >
+                <View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorEarlyDawn]} >
+                    <View>
                         {/* course title */}
-                        <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                        <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
                             {props.data.course_name}
                         </Text>
                         {/* course start date */}

@@ -65,7 +65,7 @@ export default function VideoWatchedStatus(props) {
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <View style={[Styles.Width164]}>
                             {/* course title */}
-                            <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}>
+                            <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
                                 {props.data.video_name}
                             </Text>
                             {/* course start date */}

@@ -70,12 +70,12 @@ function QuizCard(props) {
                 </View>
 
                 {/* heading */}
-                <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
                     {data.title}: <Text style={[Styles.notoSansRegular]}>{data.subtitle}</Text>
                 </Text>
 
                 <View style={[Styles.marginTop4, Styles.marginBottom12, Styles.height34]}>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey]}
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.textAlignLeft]}
                         numberOfLines={2}>
                         {data.description}
                     </Text>

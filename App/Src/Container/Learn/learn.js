@@ -368,7 +368,7 @@ export default function Learn(props) {
                         <Fragment>
                             {/* complete course */}
                             <TrainingTracking icon={'book'}
-                                title={I18n.t('noof_courses_complete')}
+                                title={I18n.t('noof_courses_completed')}
                                 count={trainingData.completed_course}
                                 status={I18n.t((trainingData.completed_course <= 1) ? 'course_completed' : 'courses_completed')}
                                 navigation={'course-status'} />

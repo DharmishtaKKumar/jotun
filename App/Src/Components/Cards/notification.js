@@ -34,7 +34,7 @@ export default function NotificationCard(props) {
 
                 {/* title and icon */}
                 <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart]}>
-                    <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.width264]}>
+                    <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.width264, Styles.textAlignLeft]}>
                         {data.title}
                     </Text>
                     <Icon name={'arrow'}
