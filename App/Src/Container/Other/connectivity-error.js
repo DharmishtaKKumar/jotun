@@ -1,7 +1,8 @@
 /* File : connectivity-error.js
  * Description : internet connection file
  *  Author URI : https://evoqins.com
- * Integrations :react-native-community/netinfo,@react-navigation/native,react-native-safe-area-context,react-native-orientation-locker
+ * Integrations :react-native-community/netinfo,@react-navigation/native,react-native-safe-area-context,react-native-orientation-locker,
+ *               react-native-encrypted-storage
  * Version : v1.1
 */
 
@@ -11,16 +12,23 @@ import NetInfo from "@react-native-community/netinfo";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Orientation from 'react-native-orientation-locker';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
+import { _checkAppUpdateStatus, _profile } from "../../../Helper/api";
+import { AuthContext } from "../../../Navigator/router";
+import { Store } from "../../../Store";
 
 export default function ConnectivityError(props) {
 
     // navigation variable
     const navigation = useNavigation();
     const insets = useSafeAreaInsets();
+
+    // useContext variable
+    const { signIn, verifyAccount, appUpdate, login } = useContext(AuthContext);
 
     // useState variable
     const [loading, setLoading] = useState(false);
@@ -53,8 +61,41 @@ export default function ConnectivityError(props) {
     }, []);
 
     // handle try again navigation 
-    function _handleNavigation() {
-        navigation.popToTop();
+    async function _handleNavigation() {
+
+        // Flow - checking for app update status (user may be logged in or not)
+        let update_status = await _checkAppUpdateStatus();
+        console.log('update_status |', update_status);
+        if (update_status == true) {
+            navigation.popToTop();
+            appUpdate();                        // if app update is there, then going to app update screen
+            return;
+        }
+
+        let user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+        // console.log('user_token |', user_token);
+        if (user_token == null || user_token == undefined) {
+
+            // Flow - user not logged in
+            navigation.popToTop();
+        } else {
+
+            // Flow - user logged in and getting profile data
+            let profile_data = await _profile(user_token);
+            navigation.popToTop();
+            console.log('profile_data |', profile_data);
+
+            if (profile_data.status_code == 200) {
+                Store.dispatch({ type: 'SIGN_IN', payload: user_token });
+                if (profile_data.data.approval_status == "APPROVED") {
+                    signIn();                       // user account approve by admin
+                } else {
+                    verifyAccount();                // user account not verify by admin
+                }
+            } else {
+                login();                            // if unable to get the user data, then going back to login screen
+            }
+        }
     }
 
     return (

@@ -35,7 +35,7 @@ import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail, ConnectivityError, WebViews, CompetitionList } from "../Src/Container/Other";
 import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB } from "../Src/Container/Profile";
-import { _profile } from "../Helper/api";
+import { _checkAppUpdateStatus, _profile } from "../Helper/api";
 
 
 // import icomoon
@@ -186,7 +186,6 @@ function Tabs() {
                         <TabElement index={3} isFocused={focused} />
                     )
                 })} />
-
         </Tab.Navigator>
 
     );
@@ -244,7 +243,6 @@ function LoginStack() {
                     gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-
         </Stack.Navigator>
     )
 }
@@ -487,6 +485,12 @@ function Verification() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+            <Stack.Screen name="connectivity-error" component={ConnectivityError}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
         </Stack.Navigator>
     )
 }
@@ -497,6 +501,13 @@ function Updation() {
         <Stack.Navigator headerShown='none'>
             <Stack.Screen name="update"
                 component={Update}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name="connectivity-error" component={ConnectivityError}
                 options={{
                     headerShown: false,
                     gestureEnabled: false,
@@ -552,6 +563,9 @@ export default function App() {
         signOut: async () => {
             dispatch({ type: 'SIGN_OUT', token: null });
             _clearAll();
+        },
+        appUpdate: async () => {
+            dispatch({ type: 'APP_UPDATE' });
         }
     }), []);
 
@@ -628,6 +642,7 @@ export default function App() {
             let update_status = await _checkAppUpdateStatus();
             // console.log('update_status |', update_status);
             if (update_status == true) {
+                dispatch({ type: 'APP_UPDATE' });
                 return;
             }
 
@@ -652,8 +667,17 @@ export default function App() {
         // onesignal initialization
         _initializeOneSignal();
 
-        crashlytics().log('crashlytics enabled');
+        _initializeFirebaseCrashlytics();
     }, []);
+
+    const _initializeFirebaseCrashlytics = async () => {
+        let is_enabled = crashlytics().isCrashlyticsCollectionEnabled;
+
+        if (is_enabled == false) {
+            await crashlytics().setCrashlyticsCollectionEnabled(true)
+                .then(() => console.log('is enabled enabled? = ', crashlytics().isCrashlyticsCollectionEnabled))
+        }
+    }
 
     // Function handle code push
     function _codePush() {
@@ -668,45 +692,20 @@ export default function App() {
         });
     }
 
-    // API - check app-update status
-    const _checkAppUpdateStatus = async () => {
-        let is_get = true;
-        let api = 'general/latest-version';
-        let params = null;
-
-        try {
-            let response = await Service(is_get, api, params);
-            console.log(api, 'response |', response);
-
-            if (response.status_code == 200) {
-                let current_version = (Platform.OS === 'ios') ? Config.IOS_RELEASE_VERSION : Config.ANDROID_RELEASE_VERSION;
-                let new_version = (Platform.OS === 'ios') ? response.data.ios : response.data.android;
-
-                if (new_version != null && (parseInt(new_version) > parseInt(current_version))) {
-                    dispatch({ type: 'APP_UPDATE' });
-                    return true;
-                }
-            }
-        } catch (error) {
-            console.log(api, 'catch error |', error);
-        }
-    }
-
     // API Function - get profile data
     async function _getProfile(user_token) {
         let profile_data = await _profile(user_token);
         if (profile_data.status_code == 200) {
+            Store.dispatch({ type: 'SIGN_IN', payload: user_token });
             if (profile_data.data.approval_status == "APPROVED") {
-                Store.dispatch({ type: 'SIGN_IN', payload: user_token });
-                dispatch({ type: 'SIGN_IN', token: user_token }); // user account approve by admin
+                dispatch({ type: 'SIGN_IN', token: user_token });           // user account approve by admin
             } else {
-                dispatch({ type: 'VERIFICATION', token: user_token }); // user account not verify by admin
+                dispatch({ type: 'VERIFICATION', token: user_token });      // user account not verify by admin
             }
         } else {
             dispatch({ type: 'LOGIN', token: null });
             // handle - if 404 need to clear local storage 
             console.log('this is api error', profile_data);
-
         }
     }
 
