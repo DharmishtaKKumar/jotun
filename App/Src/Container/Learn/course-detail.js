@@ -836,7 +836,6 @@ export default function CourseDetails(props) {
 
                                                             onFullScreen={(status) => {
                                                                 setFullScreenEnabled(status);
-                                                                console.log('this is  setIsPaused  4');
                                                                 setIsPaused(false);
                                                             }} />
                                                     </View>
@@ -945,7 +944,6 @@ export default function CourseDetails(props) {
                                                                             label={I18n.t('resume_course')}
                                                                             loading={false}
                                                                             onPress={() => {
-                                                                                console.log('this is  setIsPaused  5');
                                                                                 setIsPaused(false);
                                                                                 _scrollToVideoPlayer();
                                                                             }} />

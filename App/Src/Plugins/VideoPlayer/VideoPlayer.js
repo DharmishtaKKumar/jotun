@@ -227,7 +227,6 @@ export default class VideoPlayer extends Component {
    */
   _onLoad(data = {}) {
     if (!this.state.isBuffer) {
-      console.log('this is loading');
       let state = this.state;
       state.duration = data.duration;
       state.loading = false;
