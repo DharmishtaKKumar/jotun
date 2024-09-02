@@ -24,6 +24,10 @@ function QuizCard(props) {
         setData(props.data);
     }, [props.data]);
 
+    // useEffect(() => {
+    //     console.log('progressStatus |', props.progressStatus);
+    // }, [props.progressStatus]);
+
     return (
 
         <ImageBackground source={require('../../../Assets/images/quiz-bg.png')}

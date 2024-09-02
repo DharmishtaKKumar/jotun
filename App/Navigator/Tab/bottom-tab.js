@@ -19,7 +19,7 @@ const LABELS = ['home', 'chat', 'training', 'profile'];
 
 export default function TabElement(props) {
     return (
-        <View style={[Styles.alignItemsCenter, Styles.Width56]}>
+        <View style={[Styles.alignItemsCenter, Styles.flexOne]}>
             {/* Icon */}
             <Icon name={ICONS[props.index]}
                 size={CONSTANTS.Width20}

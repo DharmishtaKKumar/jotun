@@ -23,37 +23,37 @@ import { AuthContext, I18n } from "../../../Navigator/router";
 const POINT_EARN = [
     {
         id: 1,
-        name: 'Quiz ',
+        name: 'quiz',
         percentage: 0,
         color: '#718AD1'
     },
     {
         id: 2,
-        name: 'Course ',
+        name: 'course',
         percentage: 0,
         color: '#4A6AC5'
     },
     {
         id: 3,
-        name: 'Video ',
+        name: 'video',
         percentage: 0,
         color: '#324D99'
     },
     {
         id: 4,
-        name: 'Sale ',
+        name: 'sale',
         percentage: 0,
         color: '#718BF2'
     },
     {
         id: 5,
-        name: 'Birthday',
+        name: 'birthday',
         percentage: 0,
         color: '#4A6BD6'
     },
     {
         id: 6,
-        name: 'Other',
+        name: 'other',
         percentage: 0,
         color: '#324D78'
     },
@@ -386,10 +386,10 @@ export default function MyPoints() {
                                                     return (
                                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12]}>
                                                             {/* color */}
-                                                            <View style={[Styles.heightWidth16, Styles.borderRadius4, { backgroundColor: item.color }]} />
+                                                            <View style={[Styles.heightWidth16, Styles.borderRadius4, Styles.marginRight4, { backgroundColor: item.color }]} />
                                                             {/* name */}
-                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDavyGrey, Styles.paddingLeft4]}>
-                                                                {item.name}
+                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDavyGrey]}>
+                                                                {I18n.t(item.name)}
                                                             </Text>
                                                             {/* percentage */}
                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
