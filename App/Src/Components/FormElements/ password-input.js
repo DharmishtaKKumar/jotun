@@ -7,7 +7,7 @@
 */
 
 import React, { useState } from 'react';
-import { View, TextInput, Text } from 'react-native';
+import { View, TextInput, Text, I18nManager } from 'react-native';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -39,8 +39,8 @@ export default function PasswordInput(props) {
             }
 
             {/* phone text input */}
-            <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorSilverSand]]}>
-                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48, Styles.textAlignRTL]}
+            <View style={[I18nManager.isRTL ? [Styles.rowReverse] : [Styles.row], Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorSilverSand]]}>
+                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48]}
                     placeholder={placeholder}
                     autoCorrect={false}
                     spellCheck={false}

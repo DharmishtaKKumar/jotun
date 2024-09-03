@@ -26,8 +26,9 @@ export default function TabElement(props) {
                 color={(props.isFocused) ? COLORS.LOGO_RED : COLORS.DARK_GREY} />
 
             {/* name */}
-            <View style={[Styles.marginTop4]} >
-                <Text style={[Styles.fontSize12, Styles.lineHeight20, (props.isFocused) ? [Styles.colorLogoRed, Styles.notoSansBold] : [Styles.colorDarkGrey, Styles.notoSansRegular]]}>
+            <View style={[Styles.marginTop4]}>
+                <Text style={[Styles.fontSize12, Styles.lineHeight20, (props.isFocused) ? [Styles.colorLogoRed, Styles.notoSansBold] : [Styles.colorDarkGrey, Styles.notoSansRegular]]}
+                    numberOfLines={1}>
                     {I18n.t(LABELS[props.index])}
                 </Text>
 

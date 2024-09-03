@@ -9,7 +9,7 @@
  */
 
 import React, { useEffect } from "react";
-import { LogBox, Platform, View, I18nManager } from "react-native";
+import { LogBox, Platform, View, I18nManager, Text } from "react-native";
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
@@ -59,6 +59,7 @@ I18n.translations = { en, ar };
 
 // unwanted logs
 LogBox.ignoreAllLogs();
+Text.defaultProps = { allowFontScaling: false };
 
 export const toastConfig = {
     /*

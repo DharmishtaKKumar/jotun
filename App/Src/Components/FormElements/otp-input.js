@@ -7,7 +7,7 @@
 */
 
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, Keyboard } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, Keyboard, I18nManager } from 'react-native';
 
 
 // Manual import
@@ -94,10 +94,10 @@ export default function OTPInput(props) {
 
     return (
         <View style={[Styles.paddingHorizontal16]}>
-            <View style={[Styles.row, Styles.alignSelfCenter]}>
+            <View style={[I18nManager.isRTL ? [Styles.rowReverse] : [Styles.row], Styles.alignSelfCenter]}>
                 {/* Input one */}
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.heightWidth48, Styles.borderRadius8, Styles.borderWidth3, Styles.center, (selected == 1 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
+                    style={[Styles.heightWidth48, Styles.borderRadius8, Styles.borderWidth3, Styles.center, I18nManager.isRTL && [Styles.marginLeft16], (selected == 1 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
                     onPress={() => _focusFields()}>
                     {(!value.charAt(0)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.paddingVertical16]}>*</Text>}
                 </TouchableOpacity>
@@ -118,7 +118,7 @@ export default function OTPInput(props) {
 
                 {/* Input Four */}
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.heightWidth48, Styles.borderRadius8, Styles.center, Styles.marginLeft16, Styles.borderWidth3, (selected == 4 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
+                    style={[Styles.heightWidth48, Styles.borderRadius8, Styles.center, !I18nManager.isRTL && [Styles.marginLeft16], Styles.borderWidth3, (selected == 4 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorSilverSand : Styles.borderColorMercury]}
                     onPress={() => _focusFields()}>
                     {(!value.charAt(3)) ? null : <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
                 </TouchableOpacity>

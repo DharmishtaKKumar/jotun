@@ -206,13 +206,13 @@ export default function DrawerContent({ navigation }) {
                         <View style={[Styles.marginTop32]}>
 
                             {/* terms and conditions */}
-                            <DrawerItem label={'Terms & conditions'}
+                            <DrawerItem label={I18n.t('terms_and_conditions')}
                                 navigationId={Config.TERMS_AND_CONDITIONS}
                                 link={true}
                                 icon={null} />
 
                             {/* privacy policy */}
-                            <DrawerItem label={'Privacy policy'}
+                            <DrawerItem label={I18n.t('privacy_policy')}
                                 navigationId={Config.PRIVACY_POLICY}
                                 link={true}
                                 icon={null} />

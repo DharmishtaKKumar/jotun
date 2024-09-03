@@ -83,7 +83,7 @@ function CustomCalender(props) {
                 <Icon name={'arrow'}
                     size={CONSTANTS.Width12}
                     color={COLORS.PRIMARY_COLOR}
-                    style={[(type == 1 && !I18nManager.isRTL) && Styles.transForm180]} />
+                    style={[I18nManager.isRTL ? ([type == 2 && Styles.transForm180]) : (type == 1 && Styles.transForm180)]} />
             </View>
         )
     }

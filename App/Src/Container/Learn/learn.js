@@ -382,23 +382,23 @@ export default function Learn(props) {
 
                             {/* quiz complete */}
                             <TrainingTracking icon={'cup'}
-                                title={I18n.t('quiz_completed')}
+                                title={I18n.t('quiz_taken')}
                                 count={trainingData.completed_quiz}
-                                status={(trainingData.completed_quiz <= 1) ? 'quiz played' : 'quizzes played'}
+                                status={I18n.t((trainingData.completed_quiz <= 1) ? 'quiz_played' : 'quizzes_played')}
                                 navigation={'quiz-status'} />
 
                             {/* videos watched */}
                             <TrainingTracking icon={'video-watch'}
                                 title={I18n.t('videos_watched')}
                                 count={trainingData.video_watched}
-                                status={(trainingData.video_watched <= 1) ? 'video watched' : I18n.t('videos_sc_watched')}
+                                status={I18n.t((trainingData.video_watched <= 1) ? 'video_watched' : 'videos_sc_watched')}
                                 navigation={'video-watched-status'} />
 
                             {/* flash quiz */}
                             <TrainingTracking icon={'flash'}
-                                title={'Flash quiz taken'}
+                                title={I18n.t('flash_quiz_taken')}
                                 count={trainingData.flash_quiz}
-                                status={(trainingData.flash_quiz <= 1) ? 'flash quiz played' : 'flash quizzes played'}
+                                status={I18n.t((trainingData.flash_quiz <= 1) ? 'flash_quiz_played' : 'flash_quizzes_played')}
                                 navigation={'flash-quiz-status'} />
                         </Fragment>
                         :

@@ -59,7 +59,7 @@ function PendingCourseCard(props) {
 
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop4, Styles.marginBottom6]}>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorGrey]}>
-                    {I18n.t('completed')}:
+                    {I18n.t('completed_colun')}:
                 </Text>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorGrey]}>
                     {data.completed_modules}/{data.total_modules}

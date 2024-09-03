@@ -7,7 +7,7 @@
 */
 
 import React, { useEffect, useState } from 'react';
-import { View, TextInput, Text, Image, TouchableOpacity } from 'react-native';
+import { View, TextInput, Text, Image, TouchableOpacity, I18nManager } from 'react-native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
@@ -73,13 +73,13 @@ export default function PhoneInput(props) {
             }
 
             {/* phone text input */}
-            <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorSilverSand]]}>
+            <View style={[I18nManager.isRTL ? [Styles.rowReverse] : [Styles.row], Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorSilverSand]]}>
 
-                <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter]}
+                <TouchableOpacity style={[I18nManager.isRTL ? [Styles.rowReverse] : [Styles.row], Styles.alignItemsCenter]}
                     // disabled={true}
                     onPress={() => _handleShowModal()}>
                     {/* country flag */}
-                    <View style={[Styles.width20, Styles.height15,Styles.marginRight4]}>
+                    <View style={[Styles.width20, Styles.height15, I18nManager.isRTL ? [Styles.marginLeft4] : [Styles.marginRight4]]}>
                         <Image source={COUNTRY_DATA[selectedCountry].flag_image}
                             resizeMode={'contain'}
                             style={[Styles.fullHeight, Styles.fullWidth, Styles.borderColorBlue,Styles.borderRadius4]} />
@@ -94,7 +94,7 @@ export default function PhoneInput(props) {
                         style={Styles.transForm270} />
                 </TouchableOpacity>
 
-                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48, Styles.textAlignRTL]}
+                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48]}
                     placeholder={placeholder}
                     autoCorrect={false}
                     spellCheck={false}

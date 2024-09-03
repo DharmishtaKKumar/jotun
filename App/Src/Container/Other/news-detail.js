@@ -84,7 +84,7 @@ export default function NewsDetail(props) {
                 overScrollMode={'never'}>
 
                 <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
-                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite]}>
+                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite, Styles.textAlignLeft]}>
                         {newsData.title}
                     </Text>
 
@@ -132,14 +132,14 @@ export default function NewsDetail(props) {
                                                     style={[Styles.fullWidth, Styles.height100, Styles.borderRadius8]} />
 
                                                 <View style={[Styles.marginTop11, Styles.marginBottom5]}>
-                                                    <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}
+                                                    <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}
                                                         numberOfLines={3}
                                                         ellipsizeMode={'tail'}>
                                                         {item.title}
                                                     </Text>
                                                 </View>
 
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorLogoRed]}>
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorLogoRed, Styles.textAlignLeft]}>
                                                     {item.news_category}
                                                 </Text>
                                             </TouchableOpacity>

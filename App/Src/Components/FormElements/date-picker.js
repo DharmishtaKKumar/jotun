@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity, I18nManager } from "react-native";
 
 
 // manual import
@@ -71,7 +71,7 @@ export default function DatePicker(props) {
             }
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _openCalendar(true)}>
-                <View style={[Styles.height48, Styles.row,Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16]}>
+                <View style={[I18nManager.isRTL ? [Styles.rowReverse] : [Styles.row], Styles.height48, Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, selectedDate ? Styles.colorDarkJungleGreen : Styles.colorBoulder]}>
                         {selectedDate ? selectedDate : 'DD - MM - YYYY'}
                     </Text>

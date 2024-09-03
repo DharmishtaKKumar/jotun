@@ -159,7 +159,7 @@ export default function Chat() {
             if (supported == true) {
                 await Linking.openURL(url);
             } else {
-                Toast.show({ type: 'failure', text1: 'Unable to open whatsapp' });
+                Toast.show({ type: 'failure', text1: I18n.t('unable_to_open_whatsapp') });
             }
         }
     }
@@ -189,7 +189,7 @@ export default function Chat() {
                         style={[Styles.heightWidth24, Styles.marginRight6]} />
 
                     <Text style={[Styles.notoSansMedium, Styles.colorWhite, Styles.fontSize16, Styles.lineHeight22]}>
-                        Open Whatsapp
+                        {I18n.t('open_whatsapp')}
                     </Text>
                 </TouchableOpacity>
             </View>

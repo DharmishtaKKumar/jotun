@@ -50,7 +50,7 @@ export default function EmptyList(props) {
                 break;
             case 6:
                 setImage(require('../../../Assets/images/no-point.png'));
-                setTitle(`Let's get you on the path to rewards.`);
+                setTitle(I18n.t('get_you_on_path_to_rewards'));
                 setDescription(I18n.t('no_points_desc'));
                 break;
             case 7:

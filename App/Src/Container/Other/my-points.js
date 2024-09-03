@@ -176,7 +176,7 @@ export default function MyPoints() {
                                     style={[Styles.width328, Styles.paddingHorizontal24, Styles.paddingVertical16]}
                                     imageStyle={[Styles.borderRadius16]} >
 
-                                    <View style={[Styles.center, Styles.marginTop24]}>
+                                    <View style={[Styles.center, Styles.marginTop30]}>
                                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                                             {I18n.t('total_earned_points')}
                                         </Text>
