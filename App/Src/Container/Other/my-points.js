@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState, useContext } from "react";
-import { Text, View, ScrollView, FlatList, ImageBackground, Image } from "react-native";
+import { Text, View, ScrollView, FlatList, ImageBackground, Image, I18nManager } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Service } from "../../../Service";
@@ -173,8 +173,8 @@ export default function MyPoints() {
                             <View>
                                 <ImageBackground source={require('../../../Assets/images/profile-bg.png')}
                                     // resizeMode="contain"
-                                    style={[Styles.width328, Styles.paddingHorizontal24, Styles.paddingVertical16]}
-                                    imageStyle={[Styles.borderRadius16]} >
+                                    style={[Styles.width328, Styles.paddingVertical16]}
+                                    imageStyle={[Styles.borderRadius16]}>
 
                                     <View style={[Styles.center, Styles.marginTop30]}>
                                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
@@ -195,93 +195,98 @@ export default function MyPoints() {
                                     </View>
 
                                     {/* achievements  */}
-                                    <View style={[Styles.flexOne, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal14, Styles.paddingTop13, Styles.paddingBottom8]}>
+                                    <View style={[Styles.width272, Styles.row, Styles.spaceAround, Styles.paddingTop13, Styles.alignSelfCenter]}>
 
-                                        <View style={[Styles.center]}>
-                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                <Image source={require('../../../Assets/images/lit.png')}
-                                                    resizeMode="contain"
-                                                    style={[Styles.heightWidth16]} />
-                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                    {earnPointData.completed_course}
+                                        <View style={[Styles.marginBottom16, Styles.flexOne, Styles.flexWrap]}>
+                                            <View style={[Styles.alignItemsCenter, Styles.height62]}>
+                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
+                                                    <Image source={require('../../../Assets/images/lit.png')}
+                                                        resizeMode="contain"
+                                                        style={[Styles.heightWidth16]} />
+                                                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
+                                                        {earnPointData.completed_course}
+                                                    </Text>
+                                                </View>
+                                                <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.flexWrap]}>
+                                                    {I18n.t('completed_courses')}
                                                 </Text>
                                             </View>
-                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
-                                                {I18n.t('completed_courses')}
-                                            </Text>
+                                            <View style={[Styles.alignItemsCenter]}>
+                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
+                                                    <Image source={require('../../../Assets/images/lit.png')}
+                                                        resizeMode="contain"
+                                                        style={[Styles.heightWidth16]} />
+                                                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
+                                                        {earnPointData.birthday}
+                                                    </Text>
+                                                </View>
+                                                <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                                    {I18n.t('milestone_birthday')}
+                                                </Text>
+                                            </View>
                                         </View>
 
-                                        <View style={[Styles.center]}>
-                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                <Image source={require('../../../Assets/images/lit.png')}
-                                                    resizeMode="contain"
-                                                    style={[Styles.heightWidth16]} />
-                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                    {earnPointData.video_watched}
+                                        <View style={[Styles.width20]} />
+
+                                        <View style={[Styles.marginBottom16, Styles.flexOne, Styles.flexWrap]}>
+                                            <View style={[Styles.alignItemsCenter, Styles.height62]}>
+                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
+                                                    <Image source={require('../../../Assets/images/lit.png')}
+                                                        resizeMode="contain"
+                                                        style={[Styles.heightWidth16]} />
+                                                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
+                                                        {earnPointData.video_watched}
+                                                    </Text>
+                                                </View>
+                                                <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                                    {I18n.t('videos_watched')}
                                                 </Text>
                                             </View>
-                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
-                                                {I18n.t('videos_watched')}
-                                            </Text>
+
+                                            <View style={[Styles.alignItemsCenter]}>
+                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
+                                                    <Image source={require('../../../Assets/images/lit.png')}
+                                                        resizeMode="contain"
+                                                        style={[Styles.heightWidth16]} />
+                                                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
+                                                        {earnPointData.sales}
+                                                    </Text>
+                                                </View>
+                                                <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                                    {I18n.t('milestone_sales')}
+                                                </Text>
+                                            </View>
                                         </View>
 
-                                        <View style={[Styles.center]}>
-                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                <Image source={require('../../../Assets/images/lit.png')}
-                                                    resizeMode="contain"
-                                                    style={[Styles.heightWidth16]} />
-                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                    {earnPointData.completed_quiz}
+                                        <View style={[Styles.width20]} />
+
+                                        <View style={[Styles.marginBottom16, Styles.flexOne, Styles.flexWrap]}>
+                                            <View style={[Styles.alignItemsCenter, Styles.height62]}>
+                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
+                                                    <Image source={require('../../../Assets/images/lit.png')}
+                                                        resizeMode="contain"
+                                                        style={[Styles.heightWidth16]} />
+                                                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
+                                                        {earnPointData.completed_quiz}
+                                                    </Text>
+                                                </View>
+                                                <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                                    {I18n.t('completed_quiz')}
                                                 </Text>
                                             </View>
-                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
-                                                {I18n.t('completed_quiz')}
-                                            </Text>
-                                        </View>
-                                    </View>
-
-                                    <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.paddingHorizontal14, Styles.paddingBottom16]}>
-
-                                        <View style={[Styles.center]}>
-                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                <Image source={require('../../../Assets/images/lit.png')}
-                                                    resizeMode="contain"
-                                                    style={[Styles.heightWidth16]} />
-                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                    {earnPointData.birthday}
+                                            <View style={[Styles.alignItemsCenter]}>
+                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
+                                                    <Image source={require('../../../Assets/images/lit.png')}
+                                                        resizeMode="contain"
+                                                        style={[Styles.heightWidth16]} />
+                                                    <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
+                                                        {earnPointData.other}
+                                                    </Text>
+                                                </View>
+                                                <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                                    {I18n.t('other')}
                                                 </Text>
                                             </View>
-                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
-                                                {I18n.t('milestone_birthday')}
-                                            </Text>
-                                        </View>
-
-                                        <View style={[Styles.center]}>
-                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                <Image source={require('../../../Assets/images/lit.png')}
-                                                    resizeMode="contain"
-                                                    style={[Styles.heightWidth16]} />
-                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                    {earnPointData.sales}
-                                                </Text>
-                                            </View>
-                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width54]}>
-                                                {I18n.t('milestone_sales')}
-                                            </Text>
-                                        </View>
-
-                                        <View style={[Styles.center]}>
-                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                <Image source={require('../../../Assets/images/lit.png')}
-                                                    resizeMode="contain"
-                                                    style={[Styles.heightWidth16]} />
-                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                    {earnPointData.other}
-                                                </Text>
-                                            </View>
-                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.Width64]}>
-                                                {I18n.t('other')}
-                                            </Text>
                                         </View>
                                     </View>
 
@@ -292,7 +297,7 @@ export default function MyPoints() {
                                             type={1}
                                             label={I18n.t('redeem_points')}
                                             loading={false}
-                                            buttonStyle={[Styles.height40]}
+                                            buttonStyle={[Styles.height40, Styles.marginHorizontal24]}
                                             buttonTextStyle={[Styles.fontSize16, Styles.lineHeight16]}
                                             onPress={_handleRedeem} />
                                     }
@@ -393,7 +398,7 @@ export default function MyPoints() {
                                                             </Text>
                                                             {/* percentage */}
                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
-                                                                {item.percentage}%
+                                                                {I18nManager.isRTL ? '%' : ''}{item.percentage}{!I18nManager.isRTL ? '%' : ''}
                                                             </Text>
                                                         </View>
                                                     );

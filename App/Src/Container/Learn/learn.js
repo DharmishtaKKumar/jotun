@@ -382,7 +382,7 @@ export default function Learn(props) {
 
                             {/* quiz complete */}
                             <TrainingTracking icon={'cup'}
-                                title={I18n.t('quiz_taken')}
+                                title={I18n.t('quiz_completed')}
                                 count={trainingData.completed_quiz}
                                 status={I18n.t((trainingData.completed_quiz <= 1) ? 'quiz_played' : 'quizzes_played')}
                                 navigation={'quiz-status'} />
