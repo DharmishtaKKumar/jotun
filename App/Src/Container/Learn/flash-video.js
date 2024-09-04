@@ -2,7 +2,8 @@
  * File : flash-video.js
  * Description: flash video screen
  * Author URI : https://evoqins.com
- * Integrations: @react-navigation/native,react-native-orientation-locker, react-native-video-cache,react-native-safe-area-context,
+ * Integrations: @react-navigation/native,react-native-orientation-locker, react-native-video-cache, react-native-safe-area-context,
+ *               react-native-system-navigation-bar
  * Version:1.1
  */
 
@@ -12,6 +13,7 @@ import { useNavigation, useIsFocused } from "@react-navigation/native";
 import convertToProxyURL from 'react-native-video-cache';
 import Orientation from 'react-native-orientation-locker';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import SystemNavigationBar from 'react-native-system-navigation-bar';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -50,8 +52,13 @@ export default function FlashVideo(props) {
 
     useEffect(() => {
         if (isFocused) {
-            Orientation.lockToPortrait();
+            SystemNavigationBar.navigationHide();
+            Orientation.unlockAllOrientations();
             _getVideoDetails();
+        }
+        return () => {
+            Orientation.lockToPortrait();
+            SystemNavigationBar.navigationShow();
         }
     }, [isFocused, videoId]);
 
@@ -63,6 +70,8 @@ export default function FlashVideo(props) {
     // Function - playing new video
     const _handlePlayNewVideo = (id) => {
         if (id != videoId) {
+            Orientation.unlockAllOrientations();
+            SystemNavigationBar.navigationHide();
             setScreenLoading(true);
             setVideoId(id);
             setIsVideoCompleted(false);
@@ -77,6 +86,8 @@ export default function FlashVideo(props) {
     // API - update video progress
     const _updateVideoProgress = async (is_video_completed) => {
         if (is_video_completed) {
+            Orientation.lockToPortrait();
+            SystemNavigationBar.navigationShow();
             setIsVideoCompleted(true);
             setScreenLoading(true);
         }
@@ -194,7 +205,7 @@ export default function FlashVideo(props) {
                                 fullscreenAutorotate={false}
                                 tapAnywhereToPause={false}
                                 fullScreen={false}
-                                resizeMode={'cover'}
+                                resizeMode={'contain'}
                                 paused={isPaused}
                                 showOnStart={false}
                                 style={[{ ...StyleSheet.absoluteFill, }]}

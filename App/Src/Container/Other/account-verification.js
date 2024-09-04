@@ -137,12 +137,12 @@ export default function AccountVerification(props) {
                                 <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorDavyGrey, Styles.textAlignCenter]}>
                                     {I18n.t('contact_us_for_moreinfo')}
                                 </Text>
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={_handleConnect}>
                                     <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorDavyGrey, Styles.textAlignCenter]}>
                                         jotunconnects@gmail.com
                                     </Text>
-                                </TouchableOpacity>
+                                </TouchableOpacity> */}
                             </View>
                         </View>
                     </View>
