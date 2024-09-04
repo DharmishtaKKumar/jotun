@@ -39,7 +39,7 @@ function VideoCard(props) {
             onPress={() => props.onPress(props.type == 1 ? data.snippet_video_id : data.video_id)}
             style={[Styles.fullWidth, Styles.borderRadius16, Styles.backgroundColorTitanWhite]}>
             <ImageBackground source={{ uri: data.thumbnail_url }}
-                style={[Styles.fullWidth, Styles.height149, Styles.borderRadius16, Styles.center]}
+                style={[Styles.fullWidth, Styles.height150, Styles.borderRadius16, Styles.center]}
                 imageStyle={[Styles.borderRadius6]}>
 
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
