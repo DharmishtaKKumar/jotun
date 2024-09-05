@@ -99,7 +99,7 @@ export default function PhoneInput(props) {
                     autoCorrect={false}
                     spellCheck={false}
                     value={value}
-                    maxLength={9}
+                    maxLength={11}
                     allowFontScaling={false}
                     editable={editable != undefined ? editable : true}
                     ref={inputRef}

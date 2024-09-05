@@ -71,7 +71,8 @@ export default function CourseDetails(props) {
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
-    const [apiLoading, setApiLoading] = useState(false);
+    const [noteSaveLoader, setNoteSaveLoader] = useState(false);
+    const [noteDeleteLoader, setNoteDeleteLoader] = useState(false);
     const [isFavourite, setIsFavourite] = useState(false);
     const [fullScreenEnabled, setFullScreenEnabled] = useState(false);
     const [isPaused, setIsPaused] = useState(false);
@@ -238,7 +239,7 @@ export default function CourseDetails(props) {
         let valid = _validate();
         if (valid == true) {
             Keyboard.dismiss();
-            setApiLoading(true);
+            setNoteSaveLoader(true);
             notesRef.current.blur();
             _saveNotes();
         };
@@ -272,7 +273,7 @@ export default function CourseDetails(props) {
             navigation.navigate('quiz-summary', { id: id });
         }
     }
-    
+
     // Function - downloading docs
     const _downloadDocs = async (index, type) => {
         // type = 1 :- for downloads of resource tab
@@ -557,10 +558,10 @@ export default function CourseDetails(props) {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
-            setApiLoading(false);
+            setNoteSaveLoader(false);
         } catch (error) {
             console.log(api, 'catch error |', error);
-            setApiLoading(false);
+            setNoteSaveLoader(false);
         }
     }
 
@@ -573,6 +574,7 @@ export default function CourseDetails(props) {
             note_id: id
         }
         try {
+            setNoteDeleteLoader(true);
             let response = await Service(get, api, params);
             // console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
@@ -585,7 +587,9 @@ export default function CourseDetails(props) {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
+            setNoteDeleteLoader(false);
         } catch (error) {
+            setNoteDeleteLoader(false);
             console.log(api, 'catch error |', error);
         }
     }
@@ -710,6 +714,9 @@ export default function CourseDetails(props) {
                                 overScrollMode={'never'}>
 
                                 {
+
+
+                                    // ------------------------------------ course info and progress section ------------------------------------
                                     !fullScreenEnabled && (
                                         <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop14, Styles.marginBottom4]}>
@@ -769,12 +776,13 @@ export default function CourseDetails(props) {
                                     )
                                 }
 
-                                {/* {!fullScreenEnabled && } */}
-
                                 <View style={[fullScreenEnabled ? [Styles.flexOne, Styles.backgroundColorBlack] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
                                     {
 
                                         (courseDetailData.course_type_id == 2) ?
+
+                                        
+                                            // ------------------------------------ doc section ------------------------------------
                                             <View style={[Styles.marginBottom16]}>
                                                 <HtmlParsers
                                                     type={1}
@@ -786,6 +794,9 @@ export default function CourseDetails(props) {
                                                     resizeMode={'cover'}
                                                     style={[Styles.width328, Styles.height210, Styles.backgroundColorBlack, Styles.borderRadius8, Styles.marginBottom8]} />
                                                 :
+
+
+                                                // ------------------------------------ video player section ------------------------------------
                                                 <Fragment>
                                                     {
                                                         !fullScreenEnabled && (
@@ -839,11 +850,10 @@ export default function CourseDetails(props) {
                                                                 setIsPaused(false);
                                                             }} />
                                                     </View>
-
                                                 </Fragment>
                                     }
 
-                                    {/* quiz card */}
+                                    {/* ------------------------------------ quiz card ------------------------------------ */}
                                     {
                                         (!fullScreenEnabled && quizData != null) && (
                                             <Fragment>
@@ -860,6 +870,8 @@ export default function CourseDetails(props) {
                                     }
 
                                     {
+
+                                        // ------------------------------------ quiz card ------------------------------------
                                         !fullScreenEnabled && (
                                             <Accordion activeSections={showCourseInfo}
                                                 sections={['course_info']}
@@ -922,7 +934,10 @@ export default function CourseDetails(props) {
                                                 </View>
 
                                                 {
-                                                    (courseInfoSubTypeIndex == 0 && courseDetailData.course_type_id != 2) ? (           // modules tab
+                                                    (courseInfoSubTypeIndex == 0 && courseDetailData.course_type_id != 2) ? (
+
+
+                                                        // ------------------------------------------------ Modules Tab ------------------------------------------------
                                                         <Fragment>
                                                             <View style={[Styles.marginBottom16]}>
                                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>
@@ -1032,7 +1047,10 @@ export default function CourseDetails(props) {
                                                                     )
                                                                 }} />
                                                         </Fragment>
-                                                    ) : (courseInfoSubTypeIndex == 1) ? (       // products tab
+                                                    ) : (courseInfoSubTypeIndex == 1) ? (
+
+
+                                                        // ------------------------------------------------ Products Tab ------------------------------------------------
                                                         <Fragment>
                                                             <FlatList data={courseDetailData.products}
                                                                 bounces={false}
@@ -1050,7 +1068,10 @@ export default function CourseDetails(props) {
                                                                 }} />
 
                                                         </Fragment>
-                                                    ) : (courseInfoSubTypeIndex == 2) ? (       // downloads tab
+                                                    ) : (courseInfoSubTypeIndex == 2) ? (
+
+
+                                                        // ------------------------------------------------ Downloads Tab ------------------------------------------------
                                                         <Fragment>
                                                             {
                                                                 (enrollIdRef.current == null) ?
@@ -1121,7 +1142,10 @@ export default function CourseDetails(props) {
                                                                         }} />
                                                             }
                                                         </Fragment>
-                                                    ) : (                                       // more tab
+                                                    ) : (
+
+
+                                                        // ------------------------------------------------ More Tab ------------------------------------------------
                                                         <View>
                                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                 onPress={() => _shareCourse()}
@@ -1171,7 +1195,7 @@ export default function CourseDetails(props) {
                                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                                             onPress={() => _handleSaveNote()}>
                                                                                             {
-                                                                                                (apiLoading) ?
+                                                                                                (noteSaveLoader) ?
                                                                                                     <ActivityIndicators />
                                                                                                     :
                                                                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
@@ -1228,6 +1252,7 @@ export default function CourseDetails(props) {
                                                                                                 {/* delete button  */}
                                                                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                                                     style={[Styles.paddingTop16]}
+                                                                                                    disabled={noteDeleteLoader}
                                                                                                     onPress={() => _removeSaveNote(index, item.note_id)}>
                                                                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
                                                                                                         {I18n.t('delete')}

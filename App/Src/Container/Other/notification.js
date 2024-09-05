@@ -7,7 +7,7 @@
  * Version:1.1
  */
 
-import React, { useEffect, useState, useContext, Fragment, useLayoutEffect } from "react";
+import React, { useEffect, useState, useContext, Fragment, useLayoutEffect, useRef } from "react";
 import { View, ScrollView, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -29,6 +29,9 @@ export default function Notification() {
     // useContext variable
     const { signOut } = useContext(AuthContext);
 
+    // reference variables
+    const searchRef = useRef();
+
     // navigation declaration
     const navigation = useNavigation();
 
@@ -44,6 +47,7 @@ export default function Notification() {
     const [endReached, setEndReached] = useState(false);
     const [searchActive, setSearchActive] = useState(false);
     const [footerLoader, setFooterLoader] = useState(false);
+    const [reloads, setReloads] = useState(0);
 
     // initial get data
     useLayoutEffect(() => {
@@ -55,7 +59,7 @@ export default function Notification() {
         if (tabData.length != 0) {
             _getNotificationList();
         }
-    }, [tabData, selectedTab, pageNum]);
+    }, [tabData, selectedTab, pageNum, reloads]);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -68,23 +72,19 @@ export default function Notification() {
     };
 
     // function handle search
-    function _handleSearch() {
-        if (searchActive) {
-            _clearSearch();
+    function _handleSearch(is_search) {
+        searchRef.current.blur();
+        if ((is_search && searchActive) || searchValue.length == 0) {
+            setSearchValue('');
+            setNotificationData([]);
+            setApiLoading(true);
+            setPageNum(1);
+            setSearchActive(false);
+            setReloads(reloads + 1);
         } else {
             setApiLoading(true);
             _searchNotification();
         }
-        setSearchActive(!searchActive);
-    }
-
-    // Function - clearing search states
-    const _clearSearch = () => {
-        setApiLoading(true);
-        _getNotificationList();
-        setPageNum(1);
-        setSearchActive(false);
-        setSearchValue('');
     }
 
     // function handle notification
@@ -94,10 +94,10 @@ export default function Notification() {
 
     // Function - handle selected tab
     function _handleSelectedTab(id) {
+        setApiLoading(true);
         setNotificationData([]);
         setPageNum(1);
         setSelectedTab(id);
-        setApiLoading(true);
         setEndReached(false);
     }
 
@@ -150,13 +150,14 @@ export default function Notification() {
         };
         try {
             let response = await Service(get, api, params);
+            console.log(api, 'response |', params, response);
+
             if (response.status_code == 200) {
                 setNotificationData(response.data);
             } else if (response.status_code == 401) {
                 signOut();
-            } else {
-                console.log('api response error');
             }
+            setSearchActive(true);
             setApiLoading(false);
         } catch (err) {
             console.log(api, 'catch error |', err);
@@ -200,24 +201,18 @@ export default function Notification() {
 
                     {/* search input */}
                     <View style={[Styles.marginHorizontal16]}>
-                        <SearchInput
-                            type={2}
+                        <SearchInput type={2}
                             id={'search'}
                             placeholder={I18n.t('search_by_title')}
                             value={searchValue}
                             focusId={focusId}
                             active={searchActive}
+                            inputRef={searchRef}
                             onFocus={() => _onFocusAnimation('search')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={_handleSearch}
                             onChangeText={(value) => {
                                 setSearchValue(value);
-                                if (value.length > 0 || searchActive) {
-                                    setSearchActive(false);
-                                    _getNotificationList();
-                                } else {
-                                    _clearSearch();
-                                }
                             }} />
                     </View>
                     <View style={[Styles.height48]} />
@@ -240,6 +235,7 @@ export default function Notification() {
                                             bounces={false}
                                             overScrollMode={'never'}
                                             horizontal={true}
+                                            keyboardShouldPersistTaps={true}
                                             showsHorizontalScrollIndicator={false}
                                             keyExtractor={(item, index) => `key_${index}`}
                                             renderItem={({ item, index }) => {
@@ -247,6 +243,7 @@ export default function Notification() {
                                                     <Tab type={1}
                                                         item={item.label}
                                                         isActive={item.value == selectedTab}
+                                                        isDisabled={item.value == selectedTab}
                                                         chipStyle={[(index == 0) && Styles.marginLeft16, (index == tabData.length - 1) && Styles.marginRight16]}
                                                         onPress={() => _handleSelectedTab(item.value)} />
                                                 )
@@ -257,42 +254,45 @@ export default function Notification() {
                                     (apiLoading) ?
                                         <ActivityIndicators />
                                         :
-                                        (notificationData.length != 0) ?
-                                            <FlatList data={notificationData}
-                                                bounces={false}
-                                                overScrollMode='never'
-                                                showsVerticalScrollIndicator={false}
-                                                keyExtractor={(item, i) => `key-${i}`}
-                                                onEndReachedThreshold={0.1}
-                                                onEndReached={() => _handlePagination()}
-                                                renderItem={({ item, index }) => {
-                                                    return (
-                                                        <NotificationCard data={item}
-                                                            lastItem={index == notificationData.length - 1}
-                                                            onSelect={_handleNotification} />
-                                                    )
-                                                }}
-                                                ListFooterComponent={() => {
-                                                    return (
-                                                        <Fragment>
-                                                            {
-                                                                (footerLoader) &&
-                                                                <View style={[Styles.marginTop16, Styles.marginBottom16]}>
-                                                                    <ActivityIndicators />
-                                                                </View>
-                                                            }
-                                                        </Fragment>
-                                                    )
-                                                }} />
-                                        :
-                                            <Fragment>
-                                                {
-                                                    (searchActive) ?
-                                                        <EmptyList description={`${I18n.t('could_not_find_notification')}${searchValue}.`} />
-                                                        :
-                                                        <EmptyList type={8} />
-                                                }
-                                            </Fragment >
+                                        <FlatList data={notificationData}
+                                            bounces={false}
+                                            overScrollMode='never'
+                                            showsVerticalScrollIndicator={false}
+                                            keyExtractor={(item, i) => `key-${i}`}
+                                            keyboardShouldPersistTaps={true}
+                                            onEndReachedThreshold={0.1}
+                                            onEndReached={() => _handlePagination()}
+                                            ListEmptyComponent={() => {
+                                                return (
+                                                    <Fragment>
+                                                        {
+                                                            (searchActive) ?
+                                                                <EmptyList description={`${I18n.t('could_not_find_notification')}${searchValue}.`} />
+                                                                :
+                                                                <EmptyList type={8} />
+                                                        }
+                                                    </Fragment>
+                                                )
+                                            }}
+                                            renderItem={({ item, index }) => {
+                                                return (
+                                                    <NotificationCard data={item}
+                                                        lastItem={index == notificationData.length - 1}
+                                                        onSelect={_handleNotification} />
+                                                )
+                                            }}
+                                            ListFooterComponent={() => {
+                                                return (
+                                                    <Fragment>
+                                                        {
+                                                            (footerLoader) &&
+                                                            <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                                <ActivityIndicators />
+                                                            </View>
+                                                        }
+                                                    </Fragment>
+                                                )
+                                            }} />
                                 }
                             </View>
                     }

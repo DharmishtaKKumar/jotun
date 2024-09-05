@@ -252,7 +252,7 @@ export default function CompleteProfile(props) {
                 </ScrollView>
 
                 {/* continue button */}
-                <View style={[Styles.padding16]}>
+                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                     <PrimaryButton type={1}
                         label={I18n.t('continue')}
                         loading={apiLoading}

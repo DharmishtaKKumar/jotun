@@ -40,7 +40,7 @@ export default function NotificationCard(props) {
                     <Icon name={'arrow'}
                         size={CONSTANTS.Width16}
                         color={COLORS.BALTIC_SEA}
-                        style={[!I18nManager && [Styles.transForm180]]} />
+                        style={[!I18nManager.isRTL && [Styles.transForm180]]} />
                 </View>
 
                 {/* description and image */}

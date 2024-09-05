@@ -50,6 +50,7 @@ export default function SearchInput(props) {
                 placeholderTextColor={(type == 1) ? COLORS.BOULDER : COLORS.GREY_GOOSE}
                 // cursorColor={(type == 1) ? COLORS.DARK_JUNGLE_GREEN : COLORS.GREY_GOOSE}
                 cursorColor={COLORS.BLUE_BELL}
+                ref={inputRef}
                 onFocus={() => onFocus(id)}
                 onBlur={onBlur()}
                 onChangeText={onChangeText}
@@ -78,8 +79,7 @@ export default function SearchInput(props) {
 
             }
 
-        </TouchableOpacity >
-
+        </TouchableOpacity>
     )
 }
 

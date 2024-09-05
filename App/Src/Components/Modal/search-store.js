@@ -16,7 +16,6 @@ import { ActivityIndicators } from "../Other";
 import { EmptyList } from "../Cards";
 import { I18n } from "../../../Navigator/router";
 
-
 export default memo(SearchStore);
 function SearchStore(props) {
 
@@ -166,7 +165,7 @@ function SearchStore(props) {
                                                     onPress={() => _handleSelect(item.store_id, index)}>
                                                     <View style={[Styles.flexOne, Styles.borderRadius4, Styles.padding8, Styles.marginRight8, (selectedId == index) && Styles.backgroundColorCyanBlue]}>
                                                         {/* Store  name */}
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, (selectedId == index) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}>
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.textAlignLeft, (selectedId == index) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}>
                                                             {item.store_name}
                                                         </Text>
                                                     </View>

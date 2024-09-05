@@ -239,7 +239,7 @@ export default function VerifyOtp(props) {
                 </ScrollView>
 
                 {/* verify code  Button */}
-                <View style={[Styles.margin16]}>
+                <View style={[Styles.marginHorizontal16, Styles.marginBottom16]}>
                     <PrimaryButton type={1}
                         label={I18n.t('verify_code')}
                         loading={apiLoading}
@@ -247,6 +247,6 @@ export default function VerifyOtp(props) {
                         onPress={_handleVerifyCode} />
                 </View>
             </KeyboardAvoidingView>
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }
