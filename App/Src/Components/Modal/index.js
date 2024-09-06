@@ -15,5 +15,6 @@ import LearnFilterModal from "./filter";
 import RedeemStatusModal from "./redeem-status";
 import JotunAlert from "./jotun-alert";
 import CompetitionConfirmation from "./competition-confirmation";
+import AccountDeleteModal from "./account-delete";
 
-export { CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal, JotunAlert, CompetitionConfirmation };
+export { CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal, JotunAlert, CompetitionConfirmation, AccountDeleteModal };

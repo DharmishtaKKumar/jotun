@@ -16,6 +16,7 @@ import { OneSignal } from 'react-native-onesignal';
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
+import { AccountDeleteModal } from "../../Components/Modal";
 
 export default function Settings(props) {
 
@@ -27,6 +28,7 @@ export default function Settings(props) {
 
     // useState variables
     const [notification, setNotification] = useState(false);
+    const [deleteAccountModalVisible, setDeleteAccountModalVisible] = useState(false);
 
     // initial get notification status
     useEffect(() => {
@@ -53,6 +55,11 @@ export default function Settings(props) {
     // Function - handling navigation
     const _handleNavigation = () => {
         navigation.navigate('reset-password');
+    }
+
+    // Function - toggling account deletion modal
+    const _toggleDeleteModal = (status) => {
+        setDeleteAccountModalVisible(status);
     }
 
     return (
@@ -103,7 +110,7 @@ export default function Settings(props) {
                         </View>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.rowCenter, Styles.spaceBetween]}
+                            style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom16]}
                             onPress={() => _handleNavigation()}>
                             <View style={[Styles.rowCenter]}>
                                 <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorFog, Styles.marginRight16]}>
@@ -121,9 +128,38 @@ export default function Settings(props) {
                                 color={COLORS.BALTIC_SEA}
                                 style={[Styles.transForm180]} />
                         </TouchableOpacity>
+
+                        {/* account delete section */}
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.rowCenter, Styles.spaceBetween]}
+                            onPress={() => _toggleDeleteModal(true)}>
+                            <View style={[Styles.rowCenter]}>
+                                <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorFog, Styles.marginRight16]}>
+                                    <Icon name={'delete'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.BALTIC_SEA} />
+                                </View>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
+                                    Delete Account
+                                </Text>
+                            </View>
+
+                            <Icon name={'arrow'}
+                                size={CONSTANTS.Width24}
+                                color={COLORS.BALTIC_SEA}
+                                style={[Styles.transForm180]} />
+                        </TouchableOpacity>
                     </View>
                 </View>
             </ScrollView>
+
+            {/* account delete modal */}
+            {
+                (deleteAccountModalVisible == true) && (
+                    <AccountDeleteModal show={deleteAccountModalVisible}
+                        onClose={() => _toggleDeleteModal(false)} />
+                )
+            }
         </SafeAreaView>
     )
 }

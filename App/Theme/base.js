@@ -733,6 +733,9 @@ export default StyleSheet.create({
 	backgroundColorVeryLightPink:{
 		backgroundColor:COLOURS.VERY_LIGHT_PINK
 	},
+	backgroundColorCarminePink:{
+		backgroundColor:COLOURS.CARMINE_PINK
+	},
 	
 	//margin 
 	margin2: {
