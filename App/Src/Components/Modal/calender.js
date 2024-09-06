@@ -115,6 +115,11 @@ function CustomCalender(props) {
                         initialDate={(dateSelected.length == 0) ? props.initialDate : dateSelected}
                         ref={calendarRef}
                         todayBackgroundColor='transparent'
+                        weekdays={I18n.locale == 'ar' ? ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'] : undefined}
+                        months={I18n.locale == 'ar' ? ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'] : undefined}
+                        fontScaling={false}
+                        selectMonthTitle={I18n.locale == 'ar' ? 'Select Month in ' : undefined}
+                        selectYearTitle={I18n.locale == 'ar' ? 'Select Year ' : undefined}
                         restrictMonthNavigation={false}
                         nextComponent={<NavButtons type={1} />}       // type 1 for next button
                         previousComponent={<NavButtons type={2} />}   // type 2 for previous button
@@ -154,7 +159,6 @@ function CustomCalender(props) {
                                 </Text>
                             </TouchableOpacity>
                         </View>
-
                     </View>
                 </View>
             </View>
