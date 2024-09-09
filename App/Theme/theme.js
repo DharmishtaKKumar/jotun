@@ -728,6 +728,9 @@ export default StyleSheet.create({
 	backgroundColorVeryLightPink: {
 		...BASE.backgroundColorVeryLightPink
 	},
+	backgroundColorCarminePink: {
+		...BASE.backgroundColorCarminePink
+	},
 
 	//margin
 	margin2: {

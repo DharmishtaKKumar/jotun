@@ -16,6 +16,10 @@ import RedeemStatusModal from "./redeem-status";
 import JotunAlert from "./jotun-alert";
 import CompetitionConfirmation from "./competition-confirmation";
 import AppLanguageModal from "./app-language";
+import AccountDeleteModal from "./account-delete";
 
-export { CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal, JotunAlert, 
-    CompetitionConfirmation, AppLanguageModal};
+export { CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal, 
+    JotunAlert,CompetitionConfirmation, AppLanguageModal, AccountDeleteModal 
+};
+
+
