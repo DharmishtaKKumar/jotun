@@ -208,7 +208,7 @@ export default function SetPassword(props) {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={(flowType == 'SIGNUP') ? `${I18n.t('you_need_to_set')} ${"\n"}${I18n.t('password')}` : `${I18n.t('create_new_password')} ${"\n"}${I18n.t('here_dot')}`} />
+                    <AuthBanner bannerTitle={(flowType == 'SIGNUP') ? `${I18n.t('you_need_to_set_password')}` : `${I18n.t('create_new_password_here')}`} />
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* password input */}

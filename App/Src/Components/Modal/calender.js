@@ -118,8 +118,8 @@ function CustomCalender(props) {
                         weekdays={I18n.locale == 'ar' ? ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'] : undefined}
                         months={I18n.locale == 'ar' ? ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'] : undefined}
                         fontScaling={false}
-                        selectMonthTitle={I18n.locale == 'ar' ? 'Select Month in ' : undefined}
-                        selectYearTitle={I18n.locale == 'ar' ? 'Select Year ' : undefined}
+                        selectMonthTitle={I18n.t('select_month_in')}
+                        selectYearTitle={I18n.t('select_year')}
                         restrictMonthNavigation={false}
                         nextComponent={<NavButtons type={1} />}       // type 1 for next button
                         previousComponent={<NavButtons type={2} />}   // type 2 for previous button

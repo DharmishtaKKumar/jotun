@@ -209,7 +209,7 @@ export default function CompleteProfile(props) {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`${I18n.t('add_additional_info')} ${"\n"}${I18n.t('about_yourself')}`}
+                    <AuthBanner bannerTitle={`${I18n.t('add_additional_info')}`}
                         appLang={false} />
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
