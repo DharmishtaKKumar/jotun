@@ -135,7 +135,7 @@ export default function Settings(props) {
                         </TouchableOpacity>
                         
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.rowCenter, Styles.spaceBetween]}
+                            style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom16]}
                             onPress={() => _handleAppLang()}>
                             <View style={[Styles.rowCenter]}>
                                 <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorFog, Styles.marginRight16]}>
