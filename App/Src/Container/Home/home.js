@@ -339,10 +339,10 @@ export default function Home() {
 
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12]}>
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorWhite]}>
-                                            {I18n.t('your')} <Text style={[Styles.notoSansBold]}>{I18n.t('points')}{' '}</Text>
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorWhite]}>
+                                            {I18n.t('your_points')}{' '}
                                         </Text>
-                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorWhite]}>
+                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorWhite]}>
                                             {homeData.progress.achieved}
                                         </Text>
                                     </View>

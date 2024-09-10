@@ -208,7 +208,7 @@ export default function ResetPassword(props) {
 
                         {/* password input */}
                         <PasswordInput id={'oldPassword'}
-                            label={I18n.t('enter_old_password')}
+                            label={I18n.t('enter_old_password_must')}
                             placeholder={I18n.t('enter_old_password')}
                             value={oldPassword}
                             focusId={focusId}
@@ -227,7 +227,7 @@ export default function ResetPassword(props) {
                         {/* password input */}
                         <PasswordInput id={'newPassword'}
                             label={I18n.t('enter_new_pass_must')}
-                            placeholder={I18n.t('enter_new_pass_must')}
+                            placeholder={I18n.t('enter_new_pass')}
                             value={newPassword}
                             focusId={focusId}
                             editable={true}
@@ -276,7 +276,7 @@ export default function ResetPassword(props) {
                                         style={[Styles.marginRight4]} />
 
                                     {/* hint title */}
-                                    <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
+                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
                                        {I18n.t('password_hints')}
                                     </Text>
                                 </View>
@@ -285,11 +285,10 @@ export default function ResetPassword(props) {
                                 return (
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
                                         <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4, Styles.marginRight10]} />
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey]}>
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDavyGrey]}>
                                             {I18n.t(item)}
                                         </Text>
                                     </View>
-
                                 )
                             }} />
                     </View>

@@ -256,7 +256,7 @@ export default function SetPassword(props) {
                                 color={COLORS.DARK_JUNGLE_GREEN} />
 
                             {/* hint title */}
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.marginLeft4, Styles.marginTop4]}>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen, Styles.marginLeft4, Styles.marginTop4]}>
                                 {I18n.t('password_hints')}
                             </Text>
                         </View>
@@ -272,7 +272,7 @@ export default function SetPassword(props) {
                                     <View style={[Styles.row, Styles.marginTop8]}>
                                         <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4, Styles.marginTop4]} />
 
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey, Styles.marginLeft10]}>
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDavyGrey, Styles.marginLeft10]}>
                                             {I18n.t(item)}
                                         </Text>
                                     </View>

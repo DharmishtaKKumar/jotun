@@ -165,14 +165,14 @@ export default function Settings(props) {
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
-                                    Delete Account
+                                    {I18n.t('delete_account')}
                                 </Text>
                             </View>
 
                             <Icon name={'arrow'}
                                 size={CONSTANTS.Width24}
                                 color={COLORS.BALTIC_SEA}
-                                style={[Styles.transForm180]} />
+                                style={[!I18nManager.isRTL && Styles.transForm180]} />
                         </TouchableOpacity>
 
                     </View>

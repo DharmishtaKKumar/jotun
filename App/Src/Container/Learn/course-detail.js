@@ -68,6 +68,7 @@ export default function CourseDetails(props) {
     const videoTimerRef = useRef(0);
     const enrollIdRef = useRef(null);
     const lastVideoRef = useRef(true);
+    const endRef = useRef(false);
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
@@ -479,7 +480,6 @@ export default function CourseDetails(props) {
                 lastVideoRef.current = true;
                 _handleSeek(0);
                 setIsPaused(true);
-            } else {
             }
         }
         setModules(modules_list);
@@ -501,7 +501,7 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
-            console.log(' response  training/course/update-progress ::=> ', JSON.stringify(response));
+            console.log(' response  training/course/update-progress ::=> ', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setIsPaused(true);
                 if (status == true) {
@@ -781,7 +781,7 @@ export default function CourseDetails(props) {
 
                                         (courseDetailData.course_type_id == 2) ?
 
-                                        
+
                                             // ------------------------------------ doc section ------------------------------------
                                             <View style={[Styles.marginBottom16]}>
                                                 <HtmlParsers
@@ -839,7 +839,18 @@ export default function CourseDetails(props) {
                                                                 }
                                                             }}
                                                             onEnd={() => {
-                                                                _handleVideoProgress(true);
+
+                                                                // here onEnd callback is triggering twice from package itself
+                                                                // so, using endRef to avoid calling the api twice.
+                                                                // call api only endRef is false and make it true after one second
+                                                                if (endRef.current == false) {
+                                                                    endRef.current = true;
+                                                                    _handleVideoProgress(true);
+
+                                                                    setTimeout(() => {
+                                                                        endRef.current = false;
+                                                                    }, 1000);
+                                                                }
                                                             }}
                                                             onBuffer={(e) => {
                                                                 console.log('this is buffering ::=>', e);

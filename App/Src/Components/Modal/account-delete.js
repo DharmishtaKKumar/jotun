@@ -14,7 +14,7 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { err } from "react-native-svg";
 import { Service } from "../../../Service";
-import { AuthContext, toastConfig } from "../../../Navigator/router";
+import { AuthContext, I18n, toastConfig } from "../../../Navigator/router";
 
 export default function AccountDeleteModal(props) {
 
@@ -41,7 +41,7 @@ export default function AccountDeleteModal(props) {
             console.log(api, 'response |', response);
 
             if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: 'Account removed successfully' });
+                Toast.show({ type: 'success', text1: response?.message });
                 setTimeout(() => {
                     signOut();
                 }, 1000);
@@ -81,24 +81,24 @@ export default function AccountDeleteModal(props) {
                     </View>
 
                     <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
-                        Do you want to delete account?
+                        {I18n.t('delete_account_question')}
                     </Text>
 
                     <View style={[Styles.marginTop12]}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
-                            You won't able to learn new product info until you login again.
+                            {I18n.t('delete_account_desc')}
                         </Text>
                     </View>
 
                     <View style={[Styles.paddingHorizontal8, Styles.marginTop24]}>
                         <PrimaryButton loading={apiLoading}
                             type={1}
-                            label={'Delete Account'}
+                            label={I18n.t('delete_account')}
                             buttonStyle={[Styles.marginBottom16]}
                             onPress={_handleDeleteAccount} />
 
                         <SecondaryButton loading={false}
-                            label={'Cancel'}
+                            label={I18n.t('cancel')}
                             onPress={_onClose} />
                     </View>
                 </View>
