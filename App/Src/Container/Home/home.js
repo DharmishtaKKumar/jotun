@@ -402,8 +402,7 @@ export default function Home() {
                             <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                                 <View>
-                                    <SwiperFlatList
-                                        index={2}
+                                    <SwiperFlatList index={2}
                                         showPagination={true}
                                         autoplay={true}
                                         autoplayDelay={2}
@@ -419,8 +418,7 @@ export default function Home() {
                                                 <MarketingBanner data={item}
                                                     onPress={(data) => { _handleBannerNavigation(data) }} />
                                             </View>
-                                        )}
-                                    />
+                                        )} />
                                 </View>
 
                                 {/* sales performance */}

@@ -33,7 +33,7 @@ function PendingCourseCard(props) {
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom8]}>
                 <View style={[Styles.paddingVertical4, Styles.paddingHorizontal10, Styles.borderRadius16, Styles.backgroundColorBananaMania]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                        {data.status_text}
+                        {I18n.t(data.status_text == 'Completed' ? 'completed' : data.status_text == 'In progress' ? 'in_progress' : 'new')}
                     </Text>
                 </View>
 

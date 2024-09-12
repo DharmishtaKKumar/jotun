@@ -159,6 +159,7 @@
     course_details: 'Course details',
     course_progress: 'Course progress',
     modules_remaining: 'modules remaining',
+    module_remaining: 'module remaining',
     remaining: 'remaining',
     play_now: 'Play now',
     complete_course_to_unlock_quiz: 'Complete course to unlock quiz',

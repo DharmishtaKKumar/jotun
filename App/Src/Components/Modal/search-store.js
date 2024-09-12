@@ -123,7 +123,7 @@ function SearchStore(props) {
                     {/* search input */}
                     <SearchInput type={1}
                         id={'search'}
-                        placeholder={I18n.t('search_store')}
+                        placeholder={I18n.t('select_store')}
                         value={searchValue}
                         focusId={focusId}
                         active={searchActive}

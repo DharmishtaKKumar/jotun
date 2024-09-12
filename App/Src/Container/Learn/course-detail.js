@@ -766,7 +766,7 @@ export default function CourseDetails(props) {
                                                             backgroundColor={COLORS.RHINO}
                                                             style={Styles.marginRight8} />
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                                            {courseDetailData.progress.remaining_modules} {I18n.t((courseDetailData.progress.remaining_modules == 1) ? 'module' : 'modules')} {I18n.t('remaining')}
+                                                            {courseDetailData.progress.remaining_modules} {I18n.t((courseDetailData.progress.remaining_modules == 1) ? 'module_remaining' : 'modules_remaining')}
                                                         </Text>
                                                     </View>
                                                 }

@@ -47,7 +47,7 @@ function ResourcesCard(props) {
                 {
                     (type == 1) ?
                     <Chip type={3}
-                        item={data.status_text}
+                        item={I18n.t(data.status_text == 'Completed' ? 'completed' : data.status_text == 'In progress' ? 'in_progress' : 'new')}
                         chipStyle={[Styles.alignSelfFlexStart, Styles.top10, Styles.left10, Styles.maxWidth114, (data.status_text == "Completed") ? Styles.backgroundColorCaribbeanGreen : data.status_text == "In progress" ? Styles.backgroundColorNeonBlue : Styles.backgroundColorLogoYellow]}
                         isDisabled={true} />
                     :
