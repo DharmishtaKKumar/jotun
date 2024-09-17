@@ -241,6 +241,8 @@
     about_yourself: 'about yourself',
     name_must: 'Name*',
     date_of_birth_must: 'Date of birth*',
+    select_your_country_must: 'Select your country*',
+    select_country: 'Select country',
     select_your_store_must: 'Select your store*',
     select_store: 'Select store',
     search_store: 'Search store',

@@ -6,7 +6,7 @@
  * Version:1.1
  */
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { View, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -17,8 +17,8 @@ import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
-import { SearchStore } from "../../Components/Modal";
-import { CustomTextInput, DatePicker, Dropdown } from "../../Components/FormElements";
+import { DropDownModal, SearchStore } from "../../Components/Modal";
+import { CustomTextInput, DatePicker, DropdownView } from "../../Components/FormElements";
 import { _formatDate, _getAge } from "../../../Helper";
 import { Service } from "../../../Service";
 import { I18n } from "../../../Navigator/router";
@@ -40,7 +40,11 @@ export default function CompleteProfile(props) {
     const [nameError, setNameError] = useState('');
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
-    // const [minorStatus, setMinorStatus] = useState(false);
+    const [countriesList, setCountriesList] = useState([]);
+    const [selectedCountry, setSelectedCountry] = useState(null);
+    const [countryId, setCountryId] = useState(null);
+    const [countryError, setCountryError] = useState('');
+    const [showCountryModal, setShowCountryModal] = useState(false);
     const [storeData, setStoreData] = useState([]);
     const [selectedStore, setSelectedStore] = useState(null);
     const [storeId, setStoreId] = useState(null);
@@ -50,13 +54,21 @@ export default function CompleteProfile(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [tempToken, setTempToken] = useState(props.route.params?.temp_token);
 
-    // initial set max date
-    useEffect(() => {
-        _getStoreData();
+    useLayoutEffect(() => {
+        _getCountriesList();
         _maxDate(18);
     }, []);
 
+    // initial set max date
+    useEffect(() => {
+        _getStoreData();
+    }, [countryId]);
+
     // clear name error
+    useEffect(() => {
+        setCountryError('');
+    }, [selectedCountry]);
+
     useEffect(() => {
         setNameError('');
     }, [name]);
@@ -89,14 +101,29 @@ export default function CompleteProfile(props) {
     }
 
     // handle store modal 
-    const _handleModal = () => {
-        setShowStoreModal(true);
+    const _handleModal = (type) => {
+        if (type == 1) {
+            setShowCountryModal(true);
+        } else {
+            setShowStoreModal(true);
+        }
     }
 
     // handle close modal
-    function _handleCloseModal() {
-        setShowStoreModal(false);
+    function _handleCloseModal(type) {
+        if (type == 1) {
+            setShowCountryModal(false);
+        } else {
+            setShowStoreModal(false);
+        }
+    }
 
+    // select country
+    function _handleSelectCountry(item, index) {
+        setSelectedCountry(index);
+        setCountryId(item.country_id);
+        setSelectedStore(null);
+        setStoreId(null);
     }
 
     // handle on select item
@@ -141,18 +168,47 @@ export default function CompleteProfile(props) {
     };
 
     // API Function - get store data
-    async function _getStoreData() {
+    async function _getCountriesList() {
         let get = true;
-        let api = 'auth/get-store-data';
+        let api = 'auth/get-country';
         let token = null;
         let params = null;
+
         try {
             let response = await Service(get, api, params, token);
+            // console.log(api, 'response |', response);
+
+            if (response.status_code == 200) {
+                let data = response.data.map((item) => {
+                    return {
+                        ...item,
+                        value: item.country_name,
+                        id: item.country_id
+                    }
+                });
+                setCountriesList(data);
+            }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+    // API Function - get store data
+    async function _getStoreData() {
+        let get = false;
+        let api = 'auth/get-store-data';
+        let token = null;
+        let params = {
+            country_id: countryId
+        };
+
+        try {
+            let response = await Service(get, api, params, token);
+            console.log(api, 'response |', response, params);
+
             if (response.status_code == 200) {
                 setStoreData(response.data);
-            } else {
-                console.log('this is error');
-            };
+            }
             setApiLoading(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
@@ -242,12 +298,21 @@ export default function CompleteProfile(props) {
                             error={dateOfBirthError}
                             onConfirm={_handleDate} />
 
+                        {/* country dropdown*/}
+                        <DropdownView value={countriesList[selectedCountry]?.country_name}
+                            disabled={countriesList.length == 0}
+                            label={I18n.t('select_your_country_must')}
+                            placeholder={I18n.t('select_country')}
+                            error={countryError}
+                            onPress={() => _handleModal(1)} />
+
                         {/* store dropdown*/}
-                        <Dropdown value={storeData[selectedStore]?.store_name}
+                        <DropdownView value={storeData[selectedStore]?.store_name}
+                            disabled={selectedCountry == null || storeData.length == 0}
                             label={I18n.t('select_your_store_must')}
                             placeholder={I18n.t('select_store')}
                             error={selectedStoreError}
-                            onSelection={() => _handleModal()} />
+                            onPress={() => _handleModal(2)} />
                     </View>
                 </ScrollView>
 
@@ -267,9 +332,20 @@ export default function CompleteProfile(props) {
                 <SearchStore show={showStoreModal}
                     data={storeData}
                     selectedId={selectedStore}
-                    onClose={_handleCloseModal}
+                    onClose={() => _handleCloseModal(2)}
                     onSelect={_handleOnSelection} />
             }
-        </SafeAreaView >
+
+            {/* countries dropdown modal */}
+            {
+                (showCountryModal == true) && (
+                    <DropDownModal show={showCountryModal}
+                        data={countriesList}
+                        selectedId={countryId}
+                        onClose={() => _handleCloseModal(1)}
+                        onSelect={_handleSelectCountry} />
+                )
+            }
+        </SafeAreaView>
     )
 }

@@ -17,9 +17,10 @@ import JotunAlert from "./jotun-alert";
 import CompetitionConfirmation from "./competition-confirmation";
 import AppLanguageModal from "./app-language";
 import AccountDeleteModal from "./account-delete";
+import DropDownModal from "./drop-down";
 
 export { CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal, 
-    JotunAlert,CompetitionConfirmation, AppLanguageModal, AccountDeleteModal 
+    JotunAlert,CompetitionConfirmation, AppLanguageModal, AccountDeleteModal, DropDownModal
 };
 
 

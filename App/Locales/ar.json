@@ -395,4 +395,6 @@
     delete_account_question: 'هل تريد حذف الحساب؟',
     delete_account_desc: "لن تتمكن من الوصول إلى معلومات المنتجات الجديدة إلا بعد تسجيل الدخول مرة أخرى",
     your_points: 'نقاطك',
+    select_your_country_must: 'Select your country*',
+    select_country: 'Select country',
 }

@@ -14,7 +14,7 @@ import { View, Text, TouchableOpacity, TextInput } from "react-native";
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
-export default function Dropdown(props) {
+export default function DropdownView(props) {
 
 
     // common props for text input
@@ -22,7 +22,7 @@ export default function Dropdown(props) {
 
     // handle drop down 
     function _handleDropDown() {
-        props.onSelection();
+        props.onPress();
     }
 
     return (
@@ -38,6 +38,7 @@ export default function Dropdown(props) {
 
             {/* drop down input */}
             <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16]}
+                disabled={props.disabled ? props.disabled : false}
                 onPress={() => _handleDropDown()}>
                 <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48, Styles.textAlignRTL]}
                     placeholder={placeholder}
@@ -75,7 +76,7 @@ export default function Dropdown(props) {
                         }
                     </View>
             }
-        </View >
+        </View>
     )
 }
 

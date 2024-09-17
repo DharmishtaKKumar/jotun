@@ -108,6 +108,7 @@ export default class ModalDropdown extends Component {
         this.setState({
             showDropdown: false
         });
+        this.select(this.props.defaultIndex);
         this.props.onSelect(null, null, false);
     }
 
