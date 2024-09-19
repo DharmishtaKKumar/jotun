@@ -20,13 +20,13 @@ import { I18n } from "../../../Navigator/router";
 const LANGUAGE = [
     {
         id: 1,
-        name: 'english',
-        locale_name: 'en',
+        name: 'arabic',
+        locale_name: 'ar'
     },
     {
         id: 2,
-        name: 'arabic',
-        locale_name: 'ar',
+        name: 'english',
+        locale_name: 'en'
     }
 ];
 

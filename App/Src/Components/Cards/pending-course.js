@@ -33,7 +33,7 @@ function PendingCourseCard(props) {
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom8]}>
                 <View style={[Styles.paddingVertical4, Styles.paddingHorizontal10, Styles.borderRadius16, Styles.backgroundColorBananaMania]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                        {I18n.t(data.status_text == 'Completed' ? 'completed' : data.status_text == 'In progress' ? 'in_progress' : 'new')}
+                        {I18n.t(data.status_text == 'Completed' ? 'completed' : data.status_text == 'In progress' ? 'in_progress' : 'new')}njn
                     </Text>
                 </View>
 
@@ -50,14 +50,14 @@ function PendingCourseCard(props) {
                 </View>
             </View>
 
-            <View style={[Styles.height36]}>
+            <View style={[Styles.height36, (I18nManager.isRTL ? Styles.rowCenter : Styles.row)]}>
                 <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen]}
                     numberOfLines={2}>
                     {data.course_name}
                 </Text>
             </View>
 
-            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop4, Styles.marginBottom6]}>
+            <View style={[(I18nManager.isRTL ? Styles.rowCenter : Styles.row), Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop4, Styles.marginBottom6]}>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorGrey]}>
                     {I18n.t('completed_colun')}
                 </Text>

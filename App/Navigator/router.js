@@ -648,41 +648,41 @@ export default function App() {
 
     useEffect(() => {
         const bootstrapAsync = async () => {
-            // try {
-            //     const language = await EncryptedStorage.getItem('@SELECTED_LANGUAGE');
-            //     let rtl = await I18nManager.isRTL;
-            //     console.log('language |', language, I18nManager.isRTL);
+            try {
+                const language = await EncryptedStorage.getItem('@SELECTED_LANGUAGE');
+                let rtl = await I18nManager.isRTL;
+                console.log('language |', language, I18nManager.isRTL);
 
-            //     if (language == null || language == undefined) {
-            //         I18n.locale = 'en';
-            //         await Store.dispatch({ type: 'LANGUAGE_SELECTION', payload: 'en' });
-            //         await EncryptedStorage.setItem('@SELECTED_LANGUAGE', 'en');
-            //         I18nManager.forceRTL(false);
-            //         I18nManager.allowRTL(false);
-            //     } else {
-            //         I18n.locale = language;
-            //         await Store.dispatch({ type: 'LANGUAGE_SELECTION', payload: language });
+                if (language == null || language == undefined) {
+                    I18n.locale = 'en';
+                    await Store.dispatch({ type: 'LANGUAGE_SELECTION', payload: 'en' });
+                    await EncryptedStorage.setItem('@SELECTED_LANGUAGE', 'en');
+                    I18nManager.forceRTL(false);
+                    I18nManager.allowRTL(false);
+                } else {
+                    I18n.locale = language;
+                    await Store.dispatch({ type: 'LANGUAGE_SELECTION', payload: language });
 
-            //         // restart the app if language is arabic and the format is not right to left
-            //         if (language == 'ar' && rtl == false) {
-            //             I18nManager.forceRTL(true);
-            //             I18nManager.allowRTL(true);
-            //             setTimeout(() => {
-            //                 RNRestart.Restart();
-            //             }, 100);
+                    // restart the app if language is arabic and the format is not right to left
+                    if (language == 'ar' && rtl == false) {
+                        I18nManager.forceRTL(true);
+                        I18nManager.allowRTL(true);
+                        setTimeout(() => {
+                            RNRestart.Restart();
+                        }, 100);
 
-            //             // restart the app if language is english and the format is not left to right
-            //         } else if (language == 'en' && rtl == true) {
-            //             I18nManager.forceRTL(false);
-            //             I18nManager.allowRTL(false);
-            //             setTimeout(() => {
-            //                 RNRestart.Restart();
-            //             }, 100);
-            //         }
-            //     }
-            // } catch (error) {
-            //     console.log('i18n catch error |', error);
-            // }
+                        // restart the app if language is english and the format is not left to right
+                    } else if (language == 'en' && rtl == true) {
+                        I18nManager.forceRTL(false);
+                        I18nManager.allowRTL(false);
+                        setTimeout(() => {
+                            RNRestart.Restart();
+                        }, 100);
+                    }
+                }
+            } catch (error) {
+                console.log('i18n catch error |', error);
+            }
 
             let update_status = await _checkAppUpdateStatus();
             // console.log('update_status |', update_status);

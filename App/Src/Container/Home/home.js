@@ -29,6 +29,20 @@ import { Service } from "../../../Service";
 import { AuthContext, I18n } from "../../../Navigator/router";
 import { Store } from "../../../Store";
 import { MarketingBanner } from "../../Components/Banners";
+import Toast from "react-native-toast-message";
+
+const LANGUAGE = [
+    {
+        id: 1,
+        name: 'arabic',
+        locale_name: 'ar'
+    },
+    {
+        id: 2,
+        name: 'english',
+        locale_name: 'en'
+    }
+];
 
 export default function Home() {
 
@@ -57,10 +71,12 @@ export default function Home() {
     const [alarmData, setAlarmData] = useState([]);
     const [showAlarm, setShowAlarm] = useState(false);
     const [refreshCounter, setRefreshCounter] = useState(0);
+    const [defaultLang, setDefaultLang] = useState(null);
 
     // useSelector variable
     const ALARM_STATUS = useSelector((state) => state.Reducer.ALARM_STATUS);
     const FLASH_QUIZ_STATUS = useSelector((state) => state.Reducer.FLASH_QUIZ_STATUS);
+    const APP_LANGUAGE = useSelector((state) => state.Reducer.APP_LANGUAGE);
 
     // app state listener
     useEffect(() => {
@@ -70,7 +86,7 @@ export default function Home() {
         });
         return () => {
             subscription.remove();
-          };
+        };
     }, []);
 
     // initial show quiz modal
@@ -78,9 +94,21 @@ export default function Home() {
         if (isFocused) {
             _getHomeData();
             _getNotificationId();
+            
             SplashScreen.hide();
         }
     }, [isFocused, refreshCounter]);
+
+    useEffect(() => {
+        let filtered_default_lang = LANGUAGE.find((item) => item.locale_name == APP_LANGUAGE);
+        setDefaultLang(filtered_default_lang);
+    }, [APP_LANGUAGE]);
+
+    useEffect(() => {
+        if (defaultLang != null) {
+            _setLanguage();
+        }
+    }, [defaultLang]);
 
     // Callback  - check_network_status
     useEffect(() => {
@@ -269,6 +297,28 @@ export default function Home() {
             } else {
                 console.log('api response error');
             }
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
+    }
+
+    // API - set the language
+    const _setLanguage = async () => {
+        let get = false;
+        let api = "profile/set-language";
+        let params = {
+            language_id: defaultLang.id
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            // console.log('home language response  ===>', response, params);
+            if (response.status_code == 200) {
+                await Store.dispatch({ type: 'LANGUAGE_SELECTION', payload: defaultLang.locale_name });
+            } else if (response.status_code == 400) {
+                // Toast.show({ type: 'failure', text1: response.message });
+            }
+            setPageLoading(false);
         } catch (err) {
             console.log(api, 'catch error |', err);
         }

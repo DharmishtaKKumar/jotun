@@ -741,10 +741,15 @@ export default function CourseDetails(props) {
                                                     {I18n.t('course_progress')}
                                                 </Text>
 
-                                                <View style={[Styles.marginTop20, Styles.marginBottom8]}>
+                                                <View style={[Styles.marginTop20, Styles.alignItemsCenter, (I18nManager.isRTL ? Styles.rowReverse : Styles.row), Styles.marginBottom8]}>
                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                                        {courseDetailData.progress.percentage}<Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}> {I18n.t('completed')}</Text>
+                                                        {I18nManager.isRTL ? courseDetailData.progress.percentage.split('').reverse().join('') : courseDetailData.progress.percentage}
                                                     </Text>
+                                                    <View style={[I18nManager.isRTL ? Styles.marginRight4 : Styles.marginLeft4]}>
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
+                                                            {I18n.t('percentage_completed')}
+                                                        </Text>
+                                                    </View>
                                                 </View>
 
                                                 {/* progress bar */}
@@ -755,7 +760,7 @@ export default function CourseDetails(props) {
                                                 {/* show remaining module count  */}
                                                 {
                                                     courseDetailData.progress.remaining_modules != 0 &&
-                                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
+                                                    <View style={[(I18nManager.isRTL ? Styles.rowReverse : Styles.row), Styles.alignItemsCenter, Styles.marginTop8]}>
                                                         <AnimatedCircularProgress ref={circularProgressBarAnimationRef}
                                                             rotation={0}
                                                             size={12}

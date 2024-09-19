@@ -13,6 +13,7 @@ import { useNavigation, useIsFocused } from "@react-navigation/native";
 import RNRestart from 'react-native-restart';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { useSelector } from 'react-redux';
+import { Service } from "../../../Service";
 
 //manual imports 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -20,17 +21,18 @@ import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
 import { TouchableOpacity } from "react-native";
 import { I18n } from "../../../Navigator/router";
+import Toast from "react-native-toast-message";
 
 const LANGUAGE = [
     {
         id: 1,
-        name: 'english',
-        locale_name: 'en'
+        name: 'arabic',
+        locale_name: 'ar'
     },
     {
         id: 2,
-        name: 'arabic',
-        locale_name: 'ar'
+        name: 'english',
+        locale_name: 'en'
     }
 ];
 
@@ -63,15 +65,10 @@ export default function AppLanguage() {
 
     //Function to handle the selection of language 
     const _handleSelectLang = (item) => {
-        if (item.locale_name != I18n.locale) {
-            setLanguageLoader(true);
-            _storeData(item.locale_name);
-            setTimeout(() => {
-                RNRestart.Restart();
-            }, 100);
-        }
+        _setLanguage(item);
     }
 
+    //Function to store the language 
     const _storeData = async (locale) => {
         try {
             await EncryptedStorage.setItem('@SELECTED_LANGUAGE', locale);
@@ -86,6 +83,36 @@ export default function AppLanguage() {
             console.log('Error :: ', e);
         }
     };
+
+    // API - set the language
+    const _setLanguage = async (languageDetails) => {
+        let get = false;
+        let api = "profile/set-language";
+        let params = {
+            language_id: languageDetails.id
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            // console.log(api, 'response ', response);
+            // console.log('I18n.local -==>', I18n.locale);
+            // console.log('languageDetails.locale_name  ', languageDetails.locale_name );
+          
+            if (response.status_code == 200) {
+                if (languageDetails.locale_name != I18n.locale) {
+                    setLanguageLoader(true);
+                    _storeData(languageDetails.locale_name);
+                    setTimeout(() => {
+                        RNRestart.Restart();
+                    }, 100);
+                }
+            } else if (response.status_code == 400) {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
+    }
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}

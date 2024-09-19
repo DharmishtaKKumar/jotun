@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState, useContext, Fragment } from "react";
-import { View, ScrollView, Image, Text, FlatList } from "react-native";
+import { View, ScrollView, Image, Text, FlatList, I18nManager } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 
@@ -67,7 +67,7 @@ export default function QuizStatus() {
                         </Text>
                         {/* course start date */}
                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4, Styles.textAlignLeft]}>
-                            Answered {props.data.answered_questions} out of {props.data.total_questions}  question
+                            {I18n.t('answered')} {props.data.answered_questions} {I18n.t('out_of')}  {props.data.total_questions}   {I18n.t('questions')}   // TODO: CONTEXT
                         </Text>
                     </View>
                     {/* course status */}

@@ -134,7 +134,7 @@ export default function Settings(props) {
                                 style={[!I18nManager.isRTL && Styles.transForm180]} />
                         </TouchableOpacity>
                         
-                        {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom16]}
                             onPress={() => _handleAppLang()}>
                             <View style={[Styles.rowCenter]}>
@@ -152,7 +152,7 @@ export default function Settings(props) {
                                 size={CONSTANTS.Width24}
                                 color={COLORS.BALTIC_SEA}
                                 style={[!I18nManager.isRTL && Styles.transForm180]} />
-                        </TouchableOpacity> */}
+                        </TouchableOpacity>
 
                         {/* account delete section */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

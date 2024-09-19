@@ -389,4 +389,8 @@
     delete_account_question: 'Do you want to delete account?',
     delete_account_desc: "You won't able to learn new product info until you login again.",
     your_points: 'Your Points',
+    select_country: 'Select country',
+    answered: 'Answered',
+    questions: 'questions',
+    percentage_completed: 'Completed'
 }

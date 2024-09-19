@@ -11,6 +11,7 @@ import { View, Text, Modal, Image, TouchableWithoutFeedback, TouchableOpacity, F
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { I18n } from "../../../Navigator/router";
 
 export default function DropDownModal(props) {
 
@@ -54,15 +55,20 @@ export default function DropDownModal(props) {
             {/* name of the  dropdown and list*/}
             <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
                 <View style={[Styles.fullWidth, Styles.padding16, Styles.borderRadius4, Styles.backgroundColorWhite, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, { maxHeight: '80%' }]}>
-
-                    {/* close button */}
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.heightWidth32, Styles.center, Styles.borderRadius24, Styles.backgroundColorDawnPink, Styles.row, Styles.alignSelfFlexEnd]}
-                        onPress={() => _onClose()}>
-                        <Icon name={'close'}
-                            size={CONSTANTS.Width20}
-                            color={COLORS.BLACK} />
-                    </TouchableOpacity>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                        <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.notoSansRegular, Styles.fontSize16, Styles.colorBoulder]}>
+                            {I18n.t('select_country')}
+                        </Text>
+                        
+                        {/* close button */}
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.heightWidth32, Styles.center, Styles.borderRadius24, Styles.backgroundColorDawnPink, Styles.row, Styles.alignSelfFlexEnd]}
+                            onPress={() => _onClose()}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK} />
+                        </TouchableOpacity>
+                    </View>
 
                     <FlatList data={data}
                         vertical={true}
