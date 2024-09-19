@@ -94,7 +94,6 @@ export default function Home() {
         if (isFocused) {
             _getHomeData();
             _getNotificationId();
-            
             SplashScreen.hide();
         }
     }, [isFocused, refreshCounter]);
@@ -219,16 +218,17 @@ export default function Home() {
 
     // API Function - get home data
     async function _getHomeData() {
+        if (initialLoadRef.current == true) {       // showing the loader only on initial load and later just silently calling the api without loader
+            setPageLoading(true);
+        }
         let get = true;
         let api = "home/get";
         let params = null;
 
         try {
-            if (initialLoadRef.current == true) {       // showing the loader only on initial load and later just silently calling the api without loader
-                setPageLoading(true);
-            }
+        
             let response = await Service(get, api, params);
-            // console.log(api, 'response data ::=>', JSON.stringify(response));
+            
             initialLoadRef.current = false;             // updating the initial loader to false in order to not to show the loader on second time and onwards
             if (response.status_code == 200) {
                 setHomeData(response.data);
@@ -241,7 +241,6 @@ export default function Home() {
                 if (response.data.is_flash_quiz == true && flashQuizRef.current == true && FLASH_QUIZ_STATUS == false) {
                     _getFlashQuizData();
                 } else {
-                    // console.log('alarm status ::=>', ALARM_STATUS);
                     if (response.data.alarm_available && ALARM_STATUS == false) {
                         setAlarmData(response.data.alarm_data);
                         setShowAlarm(true);
@@ -266,7 +265,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', JSON.stringify(response));
+            
             if (response.status_code == 200) {
                 flashQuizRef.current = false;
                 setFlashQuizSummary(response.data);
@@ -314,11 +313,11 @@ export default function Home() {
             let response = await Service(get, api, params);
             // console.log('home language response  ===>', response, params);
             if (response.status_code == 200) {
-                await Store.dispatch({ type: 'LANGUAGE_SELECTION', payload: defaultLang.locale_name });
+                // await Store.dispatch({ type: 'LANGUAGE_SELECTION', payload: defaultLang.locale_name });
             } else if (response.status_code == 400) {
                 // Toast.show({ type: 'failure', text1: response.message });
             }
-            setPageLoading(false);
+            
         } catch (err) {
             console.log(api, 'catch error |', err);
         }
@@ -334,7 +333,7 @@ export default function Home() {
                 (pageLoading) ?
                     // page loader
                     <ActivityIndicators />
-                    :
+                :
                     <View style={[Styles.flexOne]}>
                         <ScrollView showsVerticalScrollIndicator={false}
                             bounces={false}
@@ -392,6 +391,7 @@ export default function Home() {
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorWhite]}>
                                             {I18n.t('your_points')}{' '}
                                         </Text>
+                                        
                                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorWhite]}>
                                             {homeData.progress.achieved}
                                         </Text>
