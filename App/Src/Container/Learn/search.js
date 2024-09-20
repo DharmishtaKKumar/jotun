@@ -8,7 +8,7 @@
  */
 
 import React, { Fragment, useEffect, useState, useContext } from "react";
-import { View, Text, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, I18nManager } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -265,7 +265,7 @@ export default function Search() {
                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                     onPress={() => _handleClearAll()}>
                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLogoRed]}>
-                                                       {I18n.t('clear_all')}
+                                                        {I18n.t('clear_all')}
                                                     </Text>
                                                 </TouchableOpacity>
                                             </View>
@@ -306,13 +306,16 @@ export default function Search() {
                                                 return (
                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                         key={index}
-                                                        style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart, Styles.paddingTop16]}
+                                                        style={[Styles.row, Styles.spaceBetween, Styles.alignItemsFlexStart,Styles.alignItemsCenter, Styles.paddingTop16]}
                                                         onPress={() => _handleLink(item)}>
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                            {item.resource_name}
-                                                        </Text>
+                                                        <View style={[Styles.width304]}>
+                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                                                {item.resource_name}
+                                                            </Text>
+                                                        </View>
                                                         <Icon name={'link'}
                                                             size={CONSTANTS.Width16}
+                                                            style={[I18nManager.isRTL && Styles.marginLeft12]}
                                                             color={COLORS.DARK_JUNGLE_GREEN} />
                                                     </TouchableOpacity>
                                                 )

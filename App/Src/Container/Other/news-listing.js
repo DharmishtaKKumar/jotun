@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect, useContext } from "react";
-import { View, Text, ScrollView, FlatList } from "react-native";
+import { View, Text, ScrollView, FlatList, I18nManager } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -124,7 +124,7 @@ export default function NewsListing() {
                 </View>
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingVertical24]}>
 
-                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack, Styles.paddingHorizontal16]}>
+                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, (I18nManager.isRTL ? Styles.lineHeight26 : Styles.lineHeight16), Styles.colorBlack, Styles.paddingHorizontal16]}>
                         {I18n.t('news_for_you')}
                     </Text>
 

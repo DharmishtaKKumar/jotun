@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Image, I18nManager } from 'react-native';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
@@ -36,11 +36,13 @@ export default function NewsCard(props) {
                     isDisabled={true} />
             </View>
 
-            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}
-                numberOfLines={3}
-                ellipsizeMode={'tail'}>
-                {data.title}
-            </Text>
+            <View style={[Styles.row]}>
+                <Text style={[ Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}
+                    numberOfLines={3}
+                    ellipsizeMode={'tail'}>
+                    {data.title}
+                </Text>
+            </View>
         </TouchableOpacity>
     )
 }

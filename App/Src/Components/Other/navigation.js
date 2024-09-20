@@ -41,7 +41,7 @@ export default function CustomNavigation(props) {
                         style={[I18nManager.isRTL && [Styles.transForm180]]} />
                 </TouchableOpacity>
 
-                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite]}>
+                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14,(I18nManager.isRTL ? Styles.lineHeight22 : Styles.lineHeight14), Styles.colorWhite]}>
                     {props.title}
                 </Text>
             </View>
@@ -52,7 +52,7 @@ export default function CustomNavigation(props) {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             style={[Styles.row, Styles.alignItemsCenter, Styles.marginRight8]}
                             onPress={() => _handleNavigation('favorites')}>
-                            <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite]}>
+                            <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14,(I18nManager.isRTL ? Styles.lineHeight22 : Styles.lineHeight14), Styles.colorWhite]}>
                                 {I18n.t('view_favorites')}
                             </Text>
                         </TouchableOpacity>

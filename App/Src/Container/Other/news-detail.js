@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect, useContext, Fragment } from "react";
-import { View, Text, ScrollView, Image, FlatList, TouchableOpacity } from "react-native";
+import { View, Text, ScrollView, Image, FlatList, TouchableOpacity, I18nManager } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
@@ -109,7 +109,7 @@ export default function NewsDetail(props) {
                                     data={newsData.description} />
 
                                 <View style={[Styles.marginVertical16]}>
-                                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorBlack]}>
+                                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, (I18nManager.isRTL ? Styles.lineHeight20 : Styles.lineHeight16), Styles.colorBlack]}>
                                         {I18n.t('more_related_news')}
                                     </Text>
                                 </View>

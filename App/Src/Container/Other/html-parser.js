@@ -100,7 +100,7 @@ export default function HtmlParsers(props) {
     };
 
     return (
-        <View style={[Styles.flexOne]}>
+        <View style={[Styles.flexOne, Styles.row]}>
             {/* html render view */}
             <RenderHtml contentWidth={CONSTANTS.Width}
                 defaultTextProps={{

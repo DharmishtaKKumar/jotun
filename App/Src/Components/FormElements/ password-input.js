@@ -76,7 +76,7 @@ export default function PasswordInput(props) {
             {/* error */}
             {props.hideError ?
                 null :
-                <View style={[Styles.height16, Styles.marginTop4, Styles.marginBottom16]}>
+                <View style={[(I18nManager.isRTL ? Styles.height18 : Styles.height16), Styles.marginTop4, Styles.marginBottom16]}>
                     {
                         (error != undefined && error.length != 0) &&
                         <View style={[Styles.row, Styles.alignItemsCenter]}>
@@ -86,7 +86,7 @@ export default function PasswordInput(props) {
                                 color={COLORS.LOGO_RED} />
 
                             {/* error message */}
-                            <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
+                            <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, (I18nManager.isRTL ? Styles.lineHeight16 : Styles.lineHeight12), Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
                                 numberOfLines={1}>
                                 {error}
                             </Text>
