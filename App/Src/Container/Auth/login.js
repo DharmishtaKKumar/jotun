@@ -226,7 +226,7 @@ export default function Login() {
             };
             setApiLoading(false);
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+            console.log('Something went wrong while fetching data.', err);
             setApiLoading(false);
         }
     }
