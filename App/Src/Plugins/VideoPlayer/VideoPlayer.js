@@ -1,6 +1,6 @@
 import React, { Component, createRef } from 'react';
 import Video from 'react-native-video';
-import { TouchableWithoutFeedback, TouchableHighlight, ImageBackground, PanResponder, StyleSheet, Animated, SafeAreaView, Easing, Image, View, Text, Dimensions, TouchableOpacity } from 'react-native';
+import { TouchableWithoutFeedback, TouchableHighlight, ImageBackground, PanResponder, StyleSheet, Animated, SafeAreaView, Easing, Image, View, Text, I18nManager, TouchableOpacity } from 'react-native';
 import padStart from 'lodash/padStart';
 import { CONSTANTS } from '../../../Theme';
 
@@ -1109,7 +1109,9 @@ export default class VideoPlayer extends Component {
       <Animated.View
         style={[
           styles.controls.bottom,
+
           {
+            
             opacity: this.animations.bottomControl.opacity,
             marginBottom: this.animations.bottomControl.marginBottom,
           },
@@ -1138,18 +1140,20 @@ export default class VideoPlayer extends Component {
           <View
             style={styles.seekbar.container}
             collapsable={false}
+
             {...this.player.seekPanResponder.panHandlers}
           // comment this to disable forward and reverse the video
           >
             <View
-              style={styles.seekbar.track}
+              style={[styles.seekbar.track, {flexDirection: I18nManager.isRTL ?  'row-reverse' :'row'}]}
               onLayout={event => {
                 if (this.player.seekerWidth == 0) {
                   this.props?.onChangeSeekLayout(event.nativeEvent.layout.width);
                 }
                 return (
+                  
                   // !this.props.fullScreen && (this.setSeekerPosition(event.nativeEvent.layout.width)),
-                  (this.player.seekerWidth = event.nativeEvent.layout.width)
+                  (this.player.seekerWidth = event.nativeEvent.layout.width) 
                 );
 
               }
@@ -1159,7 +1163,8 @@ export default class VideoPlayer extends Component {
                 style={[
                   styles.seekbar.fill,
                   {
-                    width: this.state.seekerFillWidth,
+                    
+                    width: this.state.seekerFillWidth ,
                     backgroundColor: this.props.seekColor || '#E02126',
                   },
                 ]}
@@ -1558,6 +1563,8 @@ const styles = {
       marginHorizontal: 8,
       borderRadius: 8,
       flexDirection: 'row',
+      
+      
       alignItems: 'center',
       height: 33,
       marginBottom: 20
@@ -1566,6 +1573,7 @@ const styles = {
       flex: 1,
       height: 33,
       marginLeft: 9,
+      // 
     },
     track: {
       backgroundColor: '#fff',
@@ -1573,11 +1581,16 @@ const styles = {
       position: 'relative',
       top: 16.5,
       width: '100%',
+      // flexDirection: I18nManager.isRTL ? 'row-reverse' :  'row',
+      // flexDirection: I18nManager.isRTL ?  'row':'row-reverse',
+      
     },
     fill: {
       backgroundColor: '#FFF',
       height: 3,
       width: '100%',
+      // flexDirection: I18nManager.isRTL ?  'row':'row-reverse',
+      
     },
     handle: {
       // position: 'absolute',
