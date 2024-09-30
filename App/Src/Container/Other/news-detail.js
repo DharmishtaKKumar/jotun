@@ -6,7 +6,7 @@
  * Version: 1.1
  */
 
-import React, { useState, useEffect, useContext, Fragment } from "react";
+import React, { useState, useEffect, useContext, Fragment, isFocused } from "react";
 import { View, Text, ScrollView, Image, FlatList, TouchableOpacity, I18nManager } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -17,9 +17,13 @@ import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
 import { HtmlParsers } from "../Other";
 import { AuthContext, I18n } from "../../../Navigator/router";
+import { useIsFocused } from '@react-navigation/native';
 
 
 export default function NewsDetail(props) {
+
+    //useIsFocused variable
+    const isFocused = useIsFocused();
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
@@ -33,8 +37,10 @@ export default function NewsDetail(props) {
 
     // initial get data
     useEffect(() => {
-        _getNewsDetail(props.route.params.id);
-    }, []);
+        if (isFocused) {
+            _getNewsDetail(props.route.params.id);
+        }
+    }, [isFocused,props.route.params.id ]);
 
     // Function - handling related news
     const _handleRelatedNews = (id) => {

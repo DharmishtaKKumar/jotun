@@ -66,7 +66,7 @@ export default function CourseDetails(props) {
     const scrollRef = useRef();
     const notesRef = useRef();
     const videoTimerRef = useRef(0);
-    const enrollIdRef = useRef(null);
+    const enrollIdRef = useRef(0);
     const lastVideoRef = useRef(true);
     const endRef = useRef(false);
 
@@ -91,8 +91,7 @@ export default function CourseDetails(props) {
     const [viewSeconds, setViewSeconds] = useState(0);
     const [quizData, setQuizData] = useState([]);
     const [favoriteLoading, setFavoriteLoading] = useState(false);
-
-
+    
     // notes section useState variables
     const [notesValue, setNotesValue] = useState('');
     const [noteError, setNoteError] = useState('');
@@ -193,7 +192,7 @@ export default function CourseDetails(props) {
 
     // Function - handle doc
     const _handleDoc = (data) => {
-        if (enrollIdRef.current == null) {
+        if (enrollIdRef.current == 0) {
             _enrollCourse(data);
         } else {
             _viewResource(data.resource_id);
@@ -364,8 +363,6 @@ export default function CourseDetails(props) {
                     temp_data.downloads[index].is_downloaded = true;
                 }
 
-
-
                 setCourseDetailData(temp_data);
 
             } else {
@@ -499,9 +496,10 @@ export default function CourseDetails(props) {
             progress: Math.round(videoTimerRef.current),
             is_completed: status
         };
+
         try {
             let response = await Service(get, api, params);
-            console.log(' response  training/course/update-progress ::=> ', JSON.stringify(response), params);
+            console.log(' response  training/course/update-progress ::=> ', JSON.stringify(response), typeof (params));
             if (response.status_code == 200) {
                 setIsPaused(true);
                 if (status == true) {
@@ -794,9 +792,11 @@ export default function CourseDetails(props) {
                                             </View>
                                             :
                                             (modules[module_ref.current].resource_type == 'DOC' || modules[module_ref.current].resource_type == 'PDF' || modules[module_ref.current].resource_type == 'PPT') ?
-                                                <Image source={{ uri: courseDetailData.thumbnail_url }}
-                                                    resizeMode={'cover'}
-                                                    style={[Styles.width328, Styles.height210, Styles.backgroundColorBlack, Styles.borderRadius8, Styles.marginBottom8]} />
+                                                <View>
+                                                    <Image source={{ uri: courseDetailData.thumbnail_url }}
+                                                        resizeMode={'cover'}
+                                                        style={[Styles.width328, Styles.height210, Styles.backgroundColorBlack, Styles.borderRadius8, Styles.marginBottom8]} />
+                                                </View>
                                                 :
 
 
@@ -838,7 +838,7 @@ export default function CourseDetails(props) {
                                                                 videoTimerRef.current = timer.currentTime;
                                                                 setIsPaused(false);
                                                                 lastVideoRef.current = false;
-                                                                if (enrollIdRef.current == null) {
+                                                                if (enrollIdRef.current == 0) {
                                                                     _enrollCourse();
                                                                 }
                                                             }}
@@ -1089,7 +1089,7 @@ export default function CourseDetails(props) {
                                                         // ------------------------------------------------ Downloads Tab ------------------------------------------------
                                                         <Fragment>
                                                             {
-                                                                (enrollIdRef.current == null) ?
+                                                                (enrollIdRef.current == 0) ?
                                                                     <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                                                                         {I18n.t('not_enrolled_desc')}
                                                                     </Text>
@@ -1113,7 +1113,7 @@ export default function CourseDetails(props) {
                                                                                                 color={item.is_downloaded ? COLORS.CARIBBEAN_GREEN : COLORS.BALTIC_SEA}
                                                                                                 style={[Styles.marginRight8]} />
 
-                                                                                            <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                                                            <View style={[Styles.row,Styles.width216, Styles.alignItemsCenter]}>
                                                                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
                                                                                                     {item.name}
                                                                                                 </Text>
@@ -1143,7 +1143,7 @@ export default function CourseDetails(props) {
                                                                                                 </TouchableOpacity>
                                                                                             )
                                                                                         }
-                                                                                    </View>
+                                                                                        </View>
 
                                                                                     <View style={[Styles.paddingRight24, Styles.paddingLeft32]}>
                                                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne, Styles.textAlignLeft]}
@@ -1185,7 +1185,7 @@ export default function CourseDetails(props) {
                                                                 renderContent={(section, index, is_active) => index == 0 ? (
                                                                     <View style={[Styles.paddingVertical16]}>
                                                                         {
-                                                                            (enrollIdRef.current == null) ?
+                                                                            (enrollIdRef.current == 0) ?
                                                                                 <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                                                                                     {I18n.t('not_enrolled_desc')}
                                                                                 </Text>

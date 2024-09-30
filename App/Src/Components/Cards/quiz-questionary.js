@@ -42,7 +42,7 @@ export default function QuizQuestionary(props) {
         points_earned: 0,
         correct_answers: 0
     });
-
+ 
     // type-2 variables
     const [isAnswered, setIsAnswered] = useState(false);
 
