@@ -91,11 +91,17 @@ export default function CourseDetails(props) {
     const [viewSeconds, setViewSeconds] = useState(0);
     const [quizData, setQuizData] = useState([]);
     const [favoriteLoading, setFavoriteLoading] = useState(false);
-    
+
     // notes section useState variables
     const [notesValue, setNotesValue] = useState('');
     const [noteError, setNoteError] = useState('');
-
+    
+    useEffect(() => {
+        if (isFocused) {
+            _enrollCourse();
+        }
+    }, [isFocused]);
+    
     // initial get course data
     useEffect(() => {
         if (!isFocused && modules.length != 0 && modules[module_ref.current].resource_type == 'VIDEO') {
@@ -499,7 +505,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(' response  training/course/update-progress ::=> ', JSON.stringify(response), typeof (params));
+            console.log(api,'response  training/course/update-progress ::=> ', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setIsPaused(true);
                 if (status == true) {
@@ -574,7 +580,7 @@ export default function CourseDetails(props) {
         try {
             setNoteDeleteLoader(true);
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', params, response);
+            console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 let arr = [...noteData];
                 arr.splice(index, 1);
@@ -625,6 +631,8 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
+            console.log(api, 'response =>', response, params);
+
             if (response.status_code == 200) {
                 enrollIdRef.current = response.data.enroll_id;
                 if (course_data != null && course_data.course_type_id == 2) {
@@ -951,7 +959,6 @@ export default function CourseDetails(props) {
                                                 {
                                                     (courseInfoSubTypeIndex == 0 && courseDetailData.course_type_id != 2) ? (
 
-
                                                         // ------------------------------------------------ Modules Tab ------------------------------------------------
                                                         <Fragment>
                                                             <View style={[Styles.marginBottom16]}>
@@ -1113,7 +1120,7 @@ export default function CourseDetails(props) {
                                                                                                 color={item.is_downloaded ? COLORS.CARIBBEAN_GREEN : COLORS.BALTIC_SEA}
                                                                                                 style={[Styles.marginRight8]} />
 
-                                                                                            <View style={[Styles.row,Styles.width216, Styles.alignItemsCenter]}>
+                                                                                            <View style={[Styles.row, Styles.width216, Styles.alignItemsCenter]}>
                                                                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
                                                                                                     {item.name}
                                                                                                 </Text>
@@ -1143,7 +1150,7 @@ export default function CourseDetails(props) {
                                                                                                 </TouchableOpacity>
                                                                                             )
                                                                                         }
-                                                                                        </View>
+                                                                                    </View>
 
                                                                                     <View style={[Styles.paddingRight24, Styles.paddingLeft32]}>
                                                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne, Styles.textAlignLeft]}
