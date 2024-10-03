@@ -39,7 +39,7 @@ function PendingCourseCard(props) {
 
                 <View style={[Styles.row, Styles.alignItemsCenter]}>
                     <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorGrey]}>
-                        {data.total_modules} {(data.total_modules == 1) ? I18n.t('module') : I18n.t('modules')}
+                        {data.total_modules} {(data.total_modules == 1) ? I18n.t('card_units') : I18n.t('card_units_plular')}
                     </Text>
 
                     <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorGrey, Styles.borderRadius4]} />

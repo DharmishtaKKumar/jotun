@@ -389,9 +389,9 @@ export default function Learn(props) {
 
                             {/* videos watched */}
                             <TrainingTracking icon={'video-watch'}
-                                title={I18n.t('videos_watched')}
+                                title={I18n.t('videos_watched_learn_card')}
                                 count={trainingData.video_watched}
-                                status={I18n.t((trainingData.video_watched <= 1) ? 'video_watched' : 'videos_sc_watched')}
+                                status={I18n.t((trainingData.video_watched <= 1) ? 'videos_watched' : 'videos_sc_watched')}
                                 navigation={'video-watched-status'} />
 
                             {/* flash quiz */}

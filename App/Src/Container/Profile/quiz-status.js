@@ -66,9 +66,17 @@ export default function QuizStatus() {
                             {props.data.quiz_name}
                         </Text>
                         {/* course start date */}
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4, Styles.textAlignLeft]}>
-                            {I18n.t('answered')} {props.data.answered_questions} {I18n.t('out_of')}  {props.data.total_questions}   {I18n.t('questions')}   // TODO: CONTEXT
-                        </Text>
+                        {
+                           I18nManager.isRTL ?
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4, Styles.textAlignLeft]}>
+                                    {/* {I18n.t('answered')} {props.data.answered_questions} {I18n.t('out_of')}  {props.data.total_questions} {I18n.t('questions')} */}
+                                    {props.data.answered_questions} {I18n.t('question_out')} {props.data.total_questions} {I18n.t('it_has_been_answered')}
+                                </Text>
+                                :
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4, Styles.textAlignLeft]}>
+                                    Answered {props.data.answered_questions} out of {props.data.total_questions} question 
+                                </Text>
+                        }
                     </View>
                     {/* course status */}
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
@@ -78,7 +86,7 @@ export default function QuizStatus() {
                             {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {I18n.t('points_earned')}
+                            {I18n.t('points_earned_quiz_file')}
                         </Text>
                     </View>
                 </View>
@@ -115,7 +123,7 @@ export default function QuizStatus() {
                     {/* course status */}
                     <View style={[Styles.flexOne, Styles.padding16]}>
                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.paddingBottom16]}>
-                            {completedQuiz.completed_quiz} {(completedQuiz.completed_quiz == 1) ? I18n.t('quiz_completed') : I18n.t('quizes_completed')}
+                            {completedQuiz.completed_quiz} {(completedQuiz.completed_quiz == 1) ? I18n.t('test_completed_status_file') : I18n.t('quizes_completed')}
                         </Text>
 
                         {/* learning status list */}

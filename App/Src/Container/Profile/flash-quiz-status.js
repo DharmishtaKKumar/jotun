@@ -70,7 +70,7 @@ export default function FlashQuizStatus() {
                         </Text>
                         {/* course start date */}
                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey, Styles.paddingTop4]}>
-                            Answered {props.data.answered_questions} out of {props.data.total_questions} question
+                            Answered {props.data.answered_questions} out of {props.data.total_questions} question 
                         </Text>
                     </View>
                     {/* course status */}
