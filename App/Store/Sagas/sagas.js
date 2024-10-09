@@ -83,6 +83,20 @@ function* _language(data) {
     }
 }
 
+// flash language selected 
+function* _selectedLang(data) {
+    console.log('language === ::=>',data);
+    try {
+        //Dispatch Action To Redux Store
+        yield put({
+            type: 'SELECTED_LANG_ID',
+            payload: data,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
 
 // Generator: Watch profile
 export function* watchProfile() {
@@ -113,6 +127,11 @@ export function* watchAlarm() {
 export function* watchLanguage() {
     // Take Every Action
     yield takeEvery('APP_LANGUAGE', _language);
+}
+
+export function* watchSelectedLang() {
+    // Take Every Action
+    yield takeEvery('LANG_SELECTED', _selectedLang);
 }
 
 

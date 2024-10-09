@@ -551,7 +551,7 @@ export default function App() {
 
         // Method for listening for notification clicks
         // await OneSignal.Notifications.addEventListener('click', (event) => {
-            // console.log('OneSignal: notification clicked:', event);
+        // console.log('OneSignal: notification clicked:', event);
         // });
     }
 
@@ -651,18 +651,19 @@ export default function App() {
             try {
                 const language = await EncryptedStorage.getItem('@SELECTED_LANGUAGE');
                 let rtl = await I18nManager.isRTL;
-                console.log('language |', language, I18nManager.isRTL);
+                
 
                 if (language == null || language == undefined) {
                     I18n.locale = 'en';
                     await Store.dispatch({ type: 'LANGUAGE_SELECTION', payload: 'en' });
                     await EncryptedStorage.setItem('@SELECTED_LANGUAGE', 'en');
+                    await Store.dispatch({ type: 'SELECTED_LANG_ID', payload: 2 });
                     I18nManager.forceRTL(false);
                     I18nManager.allowRTL(false);
                 } else {
                     I18n.locale = language;
                     await Store.dispatch({ type: 'LANGUAGE_SELECTION', payload: language });
-
+                    await Store.dispatch({ type: 'SELECTED_LANG_ID', payload: language === 'ar'? 1 :2 });
                     // restart the app if language is arabic and the format is not right to left
                     if (language == 'ar' && rtl == false) {
                         I18nManager.forceRTL(true);

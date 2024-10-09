@@ -22,6 +22,7 @@ import { CustomNavigation } from "../../Components/Other";
 import { TouchableOpacity } from "react-native";
 import { I18n } from "../../../Navigator/router";
 import Toast from "react-native-toast-message";
+import { Store } from "../../../Store";
 
 const LANGUAGE = [
     {
@@ -72,6 +73,7 @@ export default function AppLanguage() {
     const _storeData = async (locale) => {
         try {
             await EncryptedStorage.setItem('@SELECTED_LANGUAGE', locale);
+            await Store.dispatch({ type: 'SELECTED_LANG_ID', payload: locale === 'ar'? 1 :2 });
             if (locale === 'ar') {
                 I18nManager.forceRTL(true);
                 I18nManager.allowRTL(true);

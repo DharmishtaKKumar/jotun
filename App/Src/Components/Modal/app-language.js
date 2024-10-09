@@ -15,6 +15,7 @@ import { useSelector } from 'react-redux';
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Store } from "../../../Store";
 import { I18n } from "../../../Navigator/router";
 
 const LANGUAGE = [
@@ -76,6 +77,7 @@ export default function AppLanguageModal(props) {
     const _storeData = async (locale) => {
         try {
             await EncryptedStorage.setItem('@SELECTED_LANGUAGE', locale);
+            await Store.dispatch({ type: 'SELECTED_LANG_ID', payload: locale === 'ar'? 1 :2 });
             if (locale === 'ar') {
                 I18nManager.forceRTL(true);
                 I18nManager.allowRTL(true);

@@ -179,7 +179,7 @@ export default function VerifyOtp(props) {
                 Store.dispatch({ type: 'PROFILE', payload: response.data });
                 await EncryptedStorage.setItem('@ACCOUNT_STATUS', response.data.approval_status);
                 if (response.data.approval_status == "APPROVED") {
-                    signIn();           // user account approved by admin
+                    _setLanguage();         // user account approved by admin
                 } else {
                     verifyAccount();    // user not approved by admin (approval pending or on hold)
                 }
@@ -188,6 +188,29 @@ export default function VerifyOtp(props) {
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
+        }
+    }
+
+      // API - set the language
+      const _setLanguage = async () => {
+        let SELECTED_LANGUAGE_ID = Store.getState().Reducer.LANG_SELECTED;
+        let get = false;
+        let api = "profile/set-language";
+        let params = {
+            language_id: SELECTED_LANGUAGE_ID
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('home language response  ===>', response, params);
+            if (response.status_code == 200) {
+                // await Store.dispatch({ type: 'LANGUAGE_SELECTION', payload: defaultLang.locale_name });
+            } else if (response.status_code == 400) {
+                // Toast.show({ type: 'failure', text1: response.message });
+            }
+            signIn();  // Navigate to dashboard
+        } catch (err) {
+            console.log(api, 'catch error |', err);
         }
     }
 

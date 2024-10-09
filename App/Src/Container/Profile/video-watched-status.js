@@ -63,8 +63,8 @@ export default function VideoWatchedStatus(props) {
                 {/* course status card */}
                 <View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorEarlyDawn]} >
                     <View style={[Styles.row, Styles.spaceBetween]}>
-                        <View style={[Styles.Width164]}>
-                            {/* course title */}
+                        <View style={[Styles.width218]}>
+                        {/* course title */}
                             <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
                                 {props.data.video_name}
                             </Text>
@@ -78,6 +78,7 @@ export default function VideoWatchedStatus(props) {
                             {props.data.duration}
                         </Text>
                     </View>
+
                     {/* course status */}
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
                         <Image source={require('../../../Assets/images/lit.png')}
@@ -86,7 +87,7 @@ export default function VideoWatchedStatus(props) {
                             {props.data.points}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(props.data.points == 1) ? I18n.t('earned_point') : 'earned_points'}
+                            {(props.data.points == 1) ? I18n.t('earned_point') : I18n.t('earned_points')}
                         </Text>
                     </View>
                 </View>

@@ -12,6 +12,9 @@ import Config from 'react-native-config';
 import { Store } from '../Store';
 
 var Service = async function (isGet, api, params, auth_token = null) {
+    // let APP_LANGUAGE = Store.getState().Reducer.APP_LANGUAGE;
+    let SELECTED_LANGUAGE_ID = Store.getState().Reducer.LANG_SELECTED;
+    
     if (auth_token === null) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
@@ -24,6 +27,7 @@ var Service = async function (isGet, api, params, auth_token = null) {
                 headers: {
                     'Authorization': 'Bearer ' + auth_token,
                     'Content-Type': 'application/json',
+                    'language-id': SELECTED_LANGUAGE_ID
                 }
             })
                 .then(function (response) {
@@ -69,6 +73,7 @@ var Service = async function (isGet, api, params, auth_token = null) {
                 headers: {
                     'Authorization': "Bearer " + auth_token,
                     'Content-Type': 'application/json',
+                    'language-id': SELECTED_LANGUAGE_ID
                 }
             })
                 .then(function (response) {
@@ -95,7 +100,7 @@ var Service = async function (isGet, api, params, auth_token = null) {
                             'data': {'status_code' : 504},
                         };
                     } else if (error.response.status === 500) {
-                        // internal server error
+                        // internal server error    
                         return {
                             'status': 'error',
                             'message': 'We are facing issues with our third-party service providers. Please try again later.',

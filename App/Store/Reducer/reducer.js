@@ -13,6 +13,7 @@ const initialState = {
     FLASH_QUIZ_STATUS: false,
     ALARM_STATUS: false,
     APP_LANGUAGE: null,
+    LANG_SELECTED: null,
 };
 
 // Redux: Reducer
@@ -45,6 +46,11 @@ const Reducer = (state = initialState, action) => {
             return {
                 ...state,
                 APP_LANGUAGE: action.payload
+            };
+        } case 'SELECTED_LANG_ID': {
+            return{
+                ...state,
+                LANG_SELECTED: action.payload
             };
         }
         default: {

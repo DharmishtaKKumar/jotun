@@ -18,6 +18,7 @@ import NetInfo from '@react-native-community/netinfo';
 import SwiperFlatList from '../../Plugins/SwiperFlatlist';
 import { useSelector } from 'react-redux';
 import { OneSignal } from "react-native-onesignal";
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -29,7 +30,6 @@ import { Service } from "../../../Service";
 import { AuthContext, I18n } from "../../../Navigator/router";
 import { Store } from "../../../Store";
 import { MarketingBanner } from "../../Components/Banners";
-import Toast from "react-native-toast-message";
 
 const LANGUAGE = [
     {
@@ -76,7 +76,8 @@ export default function Home() {
     // useSelector variable
     const ALARM_STATUS = useSelector((state) => state.Reducer.ALARM_STATUS);
     const FLASH_QUIZ_STATUS = useSelector((state) => state.Reducer.FLASH_QUIZ_STATUS);
-    const APP_LANGUAGE = useSelector((state) => state.Reducer.APP_LANGUAGE);
+    const APP_LANGUAGE = useSelector((state) => state.Reducer.LANG_SELECTED);
+
 
     // app state listener
     useEffect(() => {
@@ -89,17 +90,23 @@ export default function Home() {
         };
     }, []);
 
-    // initial show quiz modal
     useEffect(() => {
         if (isFocused) {
-            _getHomeData();
-            _getNotificationId();
-            SplashScreen.hide();
+            if (defaultLang != null) {
+                _setLanguage();
+            }
         }
-    }, [isFocused, refreshCounter]);
+    }, [isFocused]);
+
+    // initial show quiz modal
+    useEffect(() => {
+        _getHomeData();
+        _getNotificationId();
+        SplashScreen.hide();
+    }, [refreshCounter]);
 
     useEffect(() => {
-        let filtered_default_lang = LANGUAGE.find((item) => item.locale_name == APP_LANGUAGE);
+        let filtered_default_lang = LANGUAGE.find((item) => item.id == APP_LANGUAGE);
         setDefaultLang(filtered_default_lang);
     }, [APP_LANGUAGE]);
 
@@ -166,11 +173,11 @@ export default function Home() {
 
     // Function - handle banner navigation
     const _handleBannerNavigation = async (data) => {
-        console.log('data banner :;=>', data);
+        // console.log('data banner :;=>', data);
         if (data.type == "EXTERNAL") {
             // Checking if the link is supported for links with custom URL scheme.
             const supported = await Linking.canOpenURL(data.redirection_url);
-            console.log('supported |', supported);
+            // console.log('supported |', supported);
             if (supported) {
                 // Opening the link with some app, if the URL scheme is "http" the web link should be opened
                 // by some browser in the mobile
@@ -226,10 +233,10 @@ export default function Home() {
         let params = null;
 
         try {
-        
+
             let response = await Service(get, api, params);
-            console.log(api,'response ', JSON.stringify(response));
-            
+            console.log(api, 'response ', JSON.stringify(response));
+
             initialLoadRef.current = false;             // updating the initial loader to false in order to not to show the loader on second time and onwards
             if (response.status_code == 200) {
                 setHomeData(response.data);
@@ -266,7 +273,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            
+
             if (response.status_code == 200) {
                 flashQuizRef.current = false;
                 setFlashQuizSummary(response.data);
@@ -303,7 +310,7 @@ export default function Home() {
     }
 
     // API - set the language
-    const _setLanguage = async () => {
+    async function _setLanguage() {
         let get = false;
         let api = "profile/set-language";
         let params = {
@@ -312,13 +319,14 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('home language response  ===>', response, params);
+            console.log('home language response  ===>', response, params);
             if (response.status_code == 200) {
-                // await Store.dispatch({ type: 'LANGUAGE_SELECTION', payload: defaultLang.locale_name });
+                // await EncryptedStorage.setItem('@SELECTED_LANG_ID', defaultLang.id);
+                await Store.dispatch({ type: 'SELECTED_LANG_ID', payload: defaultLang.id });
             } else if (response.status_code == 400) {
                 // Toast.show({ type: 'failure', text1: response.message });
             }
-            
+
         } catch (err) {
             console.log(api, 'catch error |', err);
         }
@@ -334,7 +342,7 @@ export default function Home() {
                 (pageLoading) ?
                     // page loader
                     <ActivityIndicators />
-                :
+                    :
                     <View style={[Styles.flexOne]}>
                         <ScrollView showsVerticalScrollIndicator={false}
                             bounces={false}
@@ -392,7 +400,7 @@ export default function Home() {
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorWhite]}>
                                             {I18n.t('your_points')}{' '}
                                         </Text>
-                                        
+
                                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorWhite]}>
                                             {homeData.progress.achieved}
                                         </Text>
