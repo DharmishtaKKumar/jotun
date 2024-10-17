@@ -6,8 +6,8 @@
  * Version: 1.1
  */
 
-import React, { useState, createRef } from "react";
-import { View, ScrollView, ActivityIndicator } from "react-native";
+import React, { useState, createRef, useEffect } from "react";
+import { View, ScrollView, ActivityIndicator, Text } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from 'react-native-webview';
@@ -18,6 +18,20 @@ import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
 
 
+const htmlContent = `
+ <!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+</head>
+<body>
+<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=https://jotun-dev.s3.ap-south-1.amazonaws.com/public/admin/master/JW_2.0_DURABILITY_DEFINED_-_Kanva.ppt" width="800" height="600" frameborder="0"></iframe>
+</body>
+</html>
+  `;
+
 export default function WebViews(props) {
 
     // useSafeAreaInsets variable
@@ -25,9 +39,14 @@ export default function WebViews(props) {
 
     // useState variable
     const [showLoader, setLoaderStatus] = useState(true);
+    const [resourceType, setResourceType] = useState(props.route.params.resourceType);
 
     // create ref variable
     const webViewRef = createRef();
+
+    useEffect(() => {
+        setResourceType(props.route.params.resourceType);
+    }, [props.route.params.resourceType]);
 
     // INLINE-COMPONENT - web loader
     const WebLoader = () => {
@@ -36,6 +55,29 @@ export default function WebViews(props) {
                 <ActivityIndicator color={COLORS.PRIMARY_COLOR}
                     size={'small'} />
             </View>
+        )
+    }
+
+    const PPTWebView = (props) => {
+        return (
+            <WebView
+                ref={webViewRef}
+                onLoadEnd={(syntheticEvent) => {
+                    const { nativeEvent } = syntheticEvent;
+                    if (nativeEvent.loading == false) {
+                        setLoaderStatus(nativeEvent.loading);
+                    }
+                    console.log('loading status :: ', nativeEvent);
+                }}
+                ignoreSslError={true}
+                javaScriptEnabled={true}
+                domStorageEnabled={true}
+                incognito={true}
+                originWhitelist={['*']}
+                source={{ html: htmlContent }}
+                // source= {{ uri : 'https://warm-kashata-06dc55.netlify.app'}}
+                // source={{ uri: `https://docs.google.com/gview?embedded=true&url=${props.route.params.url}` }}
+                style={[Styles.flexOne, Styles.backgroundColorWhite]} />
         )
     }
 
@@ -62,27 +104,35 @@ export default function WebViews(props) {
                     <View style={[Styles.height56]} />
                 </View>
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
-                    {/* <WebView source={{ uri: props.route.params.url}} style={{ flex: 1 }} /> */}
+                   
                     {
-                        (showLoader == true) &&
-                        < WebLoader />
+                        (resourceType == 'PPT') ?
+                            <PPTWebView />
+                            :
+                            <>
+                                {
+                                    (showLoader == true) &&
+                                        < WebLoader />
+                                }
+                                <WebView
+                                    ref={webViewRef}
+                                    onLoadEnd={(syntheticEvent) => {
+                                        const { nativeEvent } = syntheticEvent;
+                                        if (nativeEvent.loading == false) {
+                                            setLoaderStatus(nativeEvent.loading);
+                                        }
+                                        console.log('loading status :: ', nativeEvent);
+                                    }}
+                                    ignoreSslError={true}
+                                    javaScriptEnabled={true}
+                                    domStorageEnabled={true}
+                                    incognito={true}
+                                    // source={{ uri: `https://view.officeapps.live.com/op/embed.aspx?src=${props.route.params.url}` }}
+                                    source={{ uri: `https://docs.google.com/gview?embedded=true&url=${props.route.params.url}` }}
+                                    style={[Styles.flexOne, Styles.backgroundColorWhite]} />
+                            </>
                     }
-                    <WebView
-                        ref={webViewRef}
-                        onLoadEnd={(syntheticEvent) => {
-                            const { nativeEvent } = syntheticEvent;
-                            if (nativeEvent.loading == false) {
-                                setLoaderStatus(nativeEvent.loading);
-                            }
-                        }}
-                        ignoreSslError={true}
-                        javaScriptEnabled={true}
-                        domStorageEnabled={true}
-                        incognito={true}
-                        source={{ uri: `https://docs.google.com/gview?embedded=true&url=${props.route.params.url}` }}
-                        style={[Styles.flexOne, Styles.backgroundColorWhite]} />
-
-                    {/* for ppt check url ::=>  "https://docs.google.com/presentation/d/14HOC-3x97Jj2C7KSAVXnG_tCC3lOMz_j/edit?usp=drive_link&ouid=112631978530473603592&rtpof=true&sd=true" */}
+                   
                 </View>
             </ScrollView>
         </SafeAreaView>

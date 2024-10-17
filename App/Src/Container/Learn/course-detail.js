@@ -92,16 +92,17 @@ export default function CourseDetails(props) {
     const [quizData, setQuizData] = useState([]);
     const [favoriteLoading, setFavoriteLoading] = useState(false);
 
+
     // notes section useState variables
     const [notesValue, setNotesValue] = useState('');
     const [noteError, setNoteError] = useState('');
-    
+
     useEffect(() => {
         if (isFocused) {
             _enrollCourse();
         }
     }, [isFocused]);
-    
+
     // initial get course data
     useEffect(() => {
         if (!isFocused && modules.length != 0 && modules[module_ref.current].resource_type == 'VIDEO') {
@@ -203,7 +204,10 @@ export default function CourseDetails(props) {
         } else {
             _viewResource(data.resource_id);
         }
-        navigation.navigate('webviews', { url: data.resource_url });
+        navigation.navigate('webviews', {
+            url: data.resource_url,
+            resourceType: data.resource_type
+        });
     }
 
     // Function - permission check
@@ -505,7 +509,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api,'response  training/course/update-progress ::=> ', JSON.stringify(response), params);
+            console.log(api, 'response  training/course/update-progress ::=> ', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setIsPaused(true);
                 if (status == true) {
