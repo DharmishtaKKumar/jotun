@@ -17,29 +17,46 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
 
-
-const htmlContent = `
- <!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title></title>
-</head>
-<body>
-<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=https://jotun-dev.s3.ap-south-1.amazonaws.com/public/admin/master/JW_2.0_DURABILITY_DEFINED_-_Kanva.ppt" width="800" height="600" frameborder="0"></iframe>
-</body>
-</html>
-  `;
-
 export default function WebViews(props) {
 
+    let  htmlContent = `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+          body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+          }
+          iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+          }
+        </style>
+      </head>
+      <body>
+        <iframe 
+       
+        src="https://view.officeapps.live.com/op/embed.aspx?src=`+props.route.params.url+`"
+          frameborder="0" 
+          allowfullscreen
+        ></iframe>
+      </body>
+    </html>
+  `;
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
     // useState variable
     const [showLoader, setLoaderStatus] = useState(true);
     const [resourceType, setResourceType] = useState(props.route.params.resourceType);
+    const [isTimeoutTriggered, setIsTimeoutTriggered] = useState(true);
+
+    console.log('isTimeoutTriggered  ::', isTimeoutTriggered, props.route.params.url);
 
     // create ref variable
     const webViewRef = createRef();
@@ -47,6 +64,13 @@ export default function WebViews(props) {
     useEffect(() => {
         setResourceType(props.route.params.resourceType);
     }, [props.route.params.resourceType]);
+
+    useEffect(() => {
+            setTimeout(() => {
+                setIsTimeoutTriggered(false);
+                setLoaderStatus(false);
+            }, 2000);
+    }, []);
 
     // INLINE-COMPONENT - web loader
     const WebLoader = () => {
@@ -60,20 +84,21 @@ export default function WebViews(props) {
 
     const PPTWebView = (props) => {
         return (
-            <WebView
-                ref={webViewRef}
+            <WebView ref={webViewRef}
                 onLoadEnd={(syntheticEvent) => {
                     const { nativeEvent } = syntheticEvent;
                     if (nativeEvent.loading == false) {
-                        setLoaderStatus(nativeEvent.loading);
+                        setIsTimeoutTriggered(nativeEvent.loading);
                     }
                     console.log('loading status :: ', nativeEvent);
                 }}
+                // onLoadStart={() => setIsTimeoutTriggered(true)}
                 ignoreSslError={true}
                 javaScriptEnabled={true}
                 domStorageEnabled={true}
                 incognito={true}
                 originWhitelist={['*']}
+                setBuiltInZoomControls= {false}
                 source={{ html: htmlContent }}
                 // source= {{ uri : 'https://warm-kashata-06dc55.netlify.app'}}
                 // source={{ uri: `https://docs.google.com/gview?embedded=true&url=${props.route.params.url}` }}
@@ -104,21 +129,26 @@ export default function WebViews(props) {
                     <View style={[Styles.height56]} />
                 </View>
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
-                   
                     {
                         (resourceType == 'PPT') ?
-                            <PPTWebView />
+                            <>
+                                {
+                                    isTimeoutTriggered == true &&
+                                        <WebLoader />
+                                }
+                                <PPTWebView />
+                            </>
                             :
                             <>
                                 {
                                     (showLoader == true) &&
-                                        < WebLoader />
+                                    < WebLoader />
                                 }
                                 <WebView
                                     ref={webViewRef}
                                     onLoadEnd={(syntheticEvent) => {
                                         const { nativeEvent } = syntheticEvent;
-                                        if (nativeEvent.loading == false) {
+                                        if (nativeEvent.loading == true) {
                                             setLoaderStatus(nativeEvent.loading);
                                         }
                                         console.log('loading status :: ', nativeEvent);
@@ -132,7 +162,7 @@ export default function WebViews(props) {
                                     style={[Styles.flexOne, Styles.backgroundColorWhite]} />
                             </>
                     }
-                   
+
                 </View>
             </ScrollView>
         </SafeAreaView>
