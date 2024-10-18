@@ -6,7 +6,7 @@
  * Version: 1.1
  */
 
-import React, { useState, createRef, useEffect } from "react";
+import React, { useState, useRef, createRef, useEffect } from "react";
 import { View, ScrollView, ActivityIndicator, Text } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -19,7 +19,7 @@ import { CustomNavigation } from "../../Components/Other";
 
 export default function WebViews(props) {
 
-    let  htmlContent = `
+    let htmlContent = `
     <!DOCTYPE html>
     <html>
       <head>
@@ -41,7 +41,7 @@ export default function WebViews(props) {
       <body>
         <iframe 
        
-        src="https://view.officeapps.live.com/op/embed.aspx?src=`+props.route.params.url+`"
+        src="https://view.officeapps.live.com/op/embed.aspx?src=`+ props.route.params.url + `"
           frameborder="0" 
           allowfullscreen
         ></iframe>
@@ -55,21 +55,21 @@ export default function WebViews(props) {
     const [showLoader, setLoaderStatus] = useState(true);
     const [resourceType, setResourceType] = useState(props.route.params.resourceType);
     const [isTimeoutTriggered, setIsTimeoutTriggered] = useState(true);
-
-    console.log('isTimeoutTriggered  ::', isTimeoutTriggered, props.route.params.url);
+    const [date, setDate] = useState(new Date());
 
     // create ref variable
     const webViewRef = createRef();
+    const webviewStatusRef = useRef(true);
 
     useEffect(() => {
         setResourceType(props.route.params.resourceType);
     }, [props.route.params.resourceType]);
 
     useEffect(() => {
-            setTimeout(() => {
-                setIsTimeoutTriggered(false);
-                setLoaderStatus(false);
-            }, 2000);
+        setTimeout(() => {
+            setIsTimeoutTriggered(false);
+            // setLoaderStatus(false);
+        }, 2000);
     }, []);
 
     // INLINE-COMPONENT - web loader
@@ -98,10 +98,8 @@ export default function WebViews(props) {
                 domStorageEnabled={true}
                 incognito={true}
                 originWhitelist={['*']}
-                setBuiltInZoomControls= {false}
+                setBuiltInZoomControls={false}
                 source={{ html: htmlContent }}
-                // source= {{ uri : 'https://warm-kashata-06dc55.netlify.app'}}
-                // source={{ uri: `https://docs.google.com/gview?embedded=true&url=${props.route.params.url}` }}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]} />
         )
     }
@@ -128,13 +126,16 @@ export default function WebViews(props) {
                 <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
                     <View style={[Styles.height56]} />
                 </View>
+
+
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
+
                     {
                         (resourceType == 'PPT') ?
                             <>
                                 {
                                     isTimeoutTriggered == true &&
-                                        <WebLoader />
+                                    <WebLoader />
                                 }
                                 <PPTWebView />
                             </>
@@ -146,19 +147,28 @@ export default function WebViews(props) {
                                 }
                                 <WebView
                                     ref={webViewRef}
-                                    onLoadEnd={(syntheticEvent) => {
+                                    onLoad={(syntheticEvent) => {
                                         const { nativeEvent } = syntheticEvent;
-                                        if (nativeEvent.loading == true) {
-                                            setLoaderStatus(nativeEvent.loading);
+                                        console.log('onLoad:: ', nativeEvent.title);
+                                        if (nativeEvent.title == '') {
+                                            setLoaderStatus(true);
+                                            setDate(new Date());
+                                            webViewRef.current.reload();
                                         }
-                                        console.log('loading status :: ', nativeEvent);
+
+                                    }}
+                                    onLoadProgress={({ nativeEvent }) => {
+                                        if (nativeEvent.progress == 1) {
+                                            setLoaderStatus(false);
+                                        }
                                     }}
                                     ignoreSslError={true}
                                     javaScriptEnabled={true}
-                                    domStorageEnabled={true}
-                                    incognito={true}
+                                    domStorageEnabled={false}
+                                    incognito={false}
                                     // source={{ uri: `https://view.officeapps.live.com/op/embed.aspx?src=${props.route.params.url}` }}
-                                    source={{ uri: `https://docs.google.com/gview?embedded=true&url=${props.route.params.url}` }}
+                                    source={{ uri: `https://docs.google.com/gview?embedded=true&url=${props.route.params.url}` + '?' + date }}
+                                    // source={{ uri: props.route.params.url }}
                                     style={[Styles.flexOne, Styles.backgroundColorWhite]} />
                             </>
                     }
