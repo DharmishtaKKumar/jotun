@@ -22,6 +22,7 @@ import { _favorite } from "../../../Helper";
 import Toast from 'react-native-toast-message';
 import { AuthContext, I18n } from "../../../Navigator/router";
 
+
 // favorites tab data
 const TAB_DATA = [
     {
@@ -54,18 +55,29 @@ export default function Favourites() {
     const [favoriteData, setFavoriteData] = useState([]);
     const [favoriteLoading, setFavoriteLoading] = useState(false);
 
-
+    console.log('selected tab ::', selectedTab);
+    
     // initial get data
     useEffect(() => {
-        if (isFocused) {
+        // if (isFocused) {
+        //     console.log('selected tab :::', selectedTab);
+        //     setSelectedTab(0)
+        setScreenLoading(true);
             _getFavoriteData();
-        }
-    }, [isFocused, selectedTab]);
+        // }
+    }, [selectedTab]);
 
     // Function - handle selected tab
     function _handleSelectedTab(index) {
-        setScreenLoading(true);
         setSelectedTab(index);
+        // if (index != selectedTab ) {
+        //     setScreenLoading(true);
+        //     _getFavoriteData();
+        // } else {
+        //     setScreenLoading(false);
+        //     _getFavoriteData();
+        // }
+     
     }
 
     // Function - handle resource card
@@ -87,7 +99,7 @@ export default function Favourites() {
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', { params }, JSON.stringify(response));
+            console.log(api, 'response |', { params }, JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setFavoriteData(response.data);
             } else if (response.status_code == 401) {
@@ -98,6 +110,7 @@ export default function Favourites() {
             setScreenLoading(false);
         } catch (err) {
             console.log(api, 'catch error', err);
+            setScreenLoading(false);
         }
     }
 

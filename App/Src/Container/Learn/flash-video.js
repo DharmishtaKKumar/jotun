@@ -298,12 +298,16 @@ export default function FlashVideo(props) {
                                                             <View style={[Styles.borderRadius8, Styles.overFlow]}>
 
                                                                 {/* time */}
-                                                                <View style={[Styles.marginBottom3, Styles.marginRight6, Styles.center, Styles.borderRadius4, Styles.height20, Styles.alignSelfFlexEnd, Styles.paddingHorizontal6, { backgroundColor: '#0F0F0FCC' }]}>
-                                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
-                                                                        {/* {formatted_duration} */}
-                                                                        {item.duration_text}
-                                                                    </Text>
-                                                                </View>
+                                                                {
+                                                                    (item.duration_text != null) &&
+                                                                    <View style={[Styles.marginBottom3, Styles.marginRight6, Styles.center, Styles.borderRadius4, Styles.height20, Styles.alignSelfFlexEnd, Styles.paddingHorizontal6, { backgroundColor: '#0F0F0FCC' }]}>
+                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
+                                                                            {/* {formatted_duration} */}
+                                                                            {item.duration_text}
+                                                                        </Text>
+                                                                    </View>
+                                                                }
+
 
                                                                 {/* see bar */}
                                                                 {/* <View style={[Styles.fullWidth, Styles.height3, Styles.backgroundColorWhite40]}>
@@ -312,18 +316,20 @@ export default function FlashVideo(props) {
                                                             </View>
                                                         </ImageBackground>
 
-                                                        <View style={[Styles.marginTop6, Styles.marginBottom2]}>
+                                                        <View style={[Styles.marginTop6, Styles.marginBottom2, Styles.Width138]}>
                                                             <Text numberOfLines={1}
                                                                 ellipsizeMode={'tail'}
                                                                 style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
                                                                 {item.name}
                                                             </Text>
                                                         </View>
-                                                        <Text numberOfLines={1}
-                                                            ellipsizeMode={'tail'}
-                                                            style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.textAlignLeft]}>
-                                                            {item.description}
-                                                        </Text>
+                                                        <View style={[Styles.Width138]}>
+                                                            <Text numberOfLines={1}
+                                                                ellipsizeMode={'tail'}
+                                                                style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.textAlignLeft]}>
+                                                                {item.description}
+                                                            </Text>
+                                                        </View>
                                                     </TouchableOpacity>
                                                 )
                                             }} />

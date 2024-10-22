@@ -284,6 +284,7 @@
     course_completed: 'Course completed',
     cap_courses_completed: 'Courses completed',
     flash_quiz: 'Flash quiz',
+    points_sc_earned:'Points earned',
     dob: 'DOB',
     err_msg_one_lower: 'The old password must be at least one lower-case letter',
     err_msg_one_numberic: 'The old password must be at least one numeric',

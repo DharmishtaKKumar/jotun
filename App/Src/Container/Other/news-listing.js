@@ -10,6 +10,7 @@ import React, { useState, useEffect, useContext } from "react";
 import { View, Text, ScrollView, FlatList, I18nManager } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from 'react-native-toast-message';
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
