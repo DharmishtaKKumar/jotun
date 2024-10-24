@@ -61,7 +61,7 @@ export default function Update(props) {
     // API Function - handle update
     const _update = async () => {
         let android_url = 'https://play.google.com/store/apps/details?id=com.thejotunway';
-        let ios_url = 'https://apps.apple.com/app/the-jotun-way/id6667111817';
+        let ios_url = 'https://apps.apple.com/us/app/the-jotun-way-app/id6737190345';
         let url = Platform.OS == 'ios' ? ios_url : android_url;
 
         const supported = await Linking.canOpenURL(url);
