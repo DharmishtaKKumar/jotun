@@ -290,11 +290,11 @@ export default function Profile(props) {
                     </View>
 
                     {/* store name */}
-                    <View style={[Styles.row]}>
+                    <View style={[Styles.row, Styles.width224, Styles.justifyCenter]}>
                         <Icon name={'company'}
                             size={CONSTANTS.Width16}
                             color={COLORS.DARK_JUNGLE_GREEN} />
-                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen, Styles.marginLeft4]}>
+                        <Text style={[Styles.notoSansMedium, Styles.textAlignCenter, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen, Styles.marginLeft4]}>
                             {profileData.store}
                         </Text>
                     </View>

@@ -767,7 +767,6 @@ export default function App() {
                                     <Updation />
                                     :
                                     (state.userToken == null) ?
-
                                         <LoginStack />
                                         :
                                         (state.isVerify) ?

@@ -95,12 +95,12 @@ export default function Home() {
             if (defaultLang != null) {
                 _setLanguage();
             }
+            _getHomeData();
         }
     }, [isFocused]);
 
     // initial show quiz modal
     useEffect(() => {
-        _getHomeData();
         _getNotificationId();
         SplashScreen.hide();
     }, [refreshCounter]);

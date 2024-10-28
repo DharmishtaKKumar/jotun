@@ -218,9 +218,9 @@ export default function DrawerContent({ navigation }) {
                                 icon={null} />
 
                             {/* About us */}
-                            <DrawerItem label={I18n.t('faq')}
+                            {/* <DrawerItem label={I18n.t('faq')}
                                 navigationId={'faq'}
-                                icon={'faq'} /> 
+                                icon={'faq'} />  */}
 
                             {/* Support  */}
                             <DrawerItem label={I18n.t('logout_account')}
