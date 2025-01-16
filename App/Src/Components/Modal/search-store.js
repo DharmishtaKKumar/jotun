@@ -48,9 +48,9 @@ function SearchStore(props) {
     }
 
     // handle select item
-    function _handleSelect(store_id, id) {
-        console.log('store id ::=>', id);
-        props.onSelect(store_id, id);
+    function _handleSelect(store_id, name) {
+        console.log('store name ::=>', name);
+        props.onSelect(store_id, name);
         props.onClose();
     }
 
@@ -162,10 +162,10 @@ function SearchStore(props) {
                                             <View>
                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                     style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingBottom8]}
-                                                    onPress={() => _handleSelect(item.store_id, index)}>
-                                                    <View style={[Styles.flexOne, Styles.borderRadius4, Styles.padding8, Styles.marginRight8, (selectedId == index) && Styles.backgroundColorCyanBlue]}>
+                                                    onPress={() => _handleSelect(item.store_id, item.store_name)}>
+                                                    <View style={[Styles.flexOne, Styles.borderRadius4, Styles.padding8, Styles.marginRight8, (selectedId == item.store_id) && Styles.backgroundColorCyanBlue]}>
                                                         {/* Store  name */}
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.textAlignLeft, (selectedId == index) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}>
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.textAlignLeft, (selectedId == item.store_id) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}>
                                                             {item.store_name}
                                                         </Text>
                                                     </View>
