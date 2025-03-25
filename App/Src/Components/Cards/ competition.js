@@ -167,11 +167,6 @@ function CompetitionCard(props) {
                         </View>
 
                         <View style={[Styles.paddingHorizontal8, Styles.paddingBottom8]}>
-                            {/* sale target */}
-                            <Title type={1}
-                                title={I18n.t('sale_target')}
-                                value={data.target}
-                                unit={(data.target > 1) ? I18n.t('units') : I18n.t('unit')} />
 
                             {/* competition date */}
                             <View style={[Styles.row]}>
@@ -184,16 +179,39 @@ function CompetitionCard(props) {
                                     value={data.date_to} />
                             </View>
 
-                            {/* target */}
-                            <Title type={1}
-                                title={I18n.t('target_product')}
-                                value={data.product_name} />
-
                             {/* reward points */}
                             <Title type={2}
                                 title={I18n.t('reward_point')}
                                 value={data.point}
                                 unit={(data.point > 1) ? I18n.t('sc_points') : I18n.t('point')} />
+
+                            {
+                                (data.target != null) && (
+                                    <View style={[Styles.marginTop16]}>
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorDarkJungleGreen]}>
+                                            {I18n.t('products')}:
+                                        </Text>
+
+                                        <FlatList data={data.target}
+                                            vertical={true}
+                                            showsVerticalScrollIndicator={false}
+                                            keyExtractor={(item, i) => `key-${i}`}
+                                            contentContainerStyle={[Styles.flexOne]}
+                                            renderItem={({ item, index }) => {
+                                                return (
+                                                    <View style={[Styles.paddingVertical6, Styles.borderBottomColorGrey, Styles.borderBottomWidth1]}>
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.flexOne]}>
+                                                            {item.target_product}
+                                                        </Text>
+                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                                            {I18n.t('sales_target')}: <Text style={[Styles.notoSansSemiBold]}>{item.sales_target}</Text>{' '}{(item.sales_target > 1) ? I18n.t('units') : I18n.t('unit')}
+                                                        </Text>
+                                                    </View>
+                                                )
+                                            }} />
+                                    </View>
+                                )
+                            }
 
                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
                                 <Icon name={'rule'}

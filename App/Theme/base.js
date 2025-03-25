@@ -467,6 +467,9 @@ export default StyleSheet.create({
 	borderBottomColorLiteGrey: {
 		borderBottomColor: COLOURS.LITE_GREY
 	},
+	borderBottomColorGrey: {
+		borderBottomColor: COLOURS.GREY
+	},
 	borderTopColorTopaz: {
 		borderTopColor: COLOURS.TOPAZ
 	},

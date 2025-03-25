@@ -46,7 +46,7 @@ export default function CompleteProfile(props) {
     const [countryError, setCountryError] = useState('');
     const [showCountryModal, setShowCountryModal] = useState(false);
     const [storeData, setStoreData] = useState([]);
-    const [selectedStore, setSelectedStore] = useState(null);
+    const [selectedStoreName, setSelectedStoreName] = useState('');
     const [storeId, setStoreId] = useState(null);
     const [selectedStoreError, setSelectedStoreError] = useState('');
     const [focusId, setFocusId] = useState('');
@@ -75,7 +75,7 @@ export default function CompleteProfile(props) {
 
     useEffect(() => {
         setSelectedStoreError('');
-    }, [selectedStore]);
+    }, [selectedStoreName]);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -122,13 +122,15 @@ export default function CompleteProfile(props) {
     function _handleSelectCountry(item, index) {
         setSelectedCountry(index);
         setCountryId(item.country_id);
-        setSelectedStore(null);
+        setSelectedStoreName('');
         setStoreId(null);
     }
 
     // handle on select item
-    function _handleOnSelection(store_id, id) {
-        setSelectedStore(id);
+    function _handleOnSelection(store_id, name) {
+        console.log('ids |', store_id, name);
+        
+        setSelectedStoreName(name);
         setStoreId(store_id);
     }
 
@@ -160,7 +162,7 @@ export default function CompleteProfile(props) {
         } else if (dateOfBirth.length == 0) {
             setDateOfBirthError(I18n.t('dob_empty_error'));
             return false;
-        } else if (selectedStore == null) {
+        } else if (selectedStoreName == '') {
             setSelectedStoreError(I18n.t('store_empty_error'));
             return false;
         }
@@ -307,7 +309,7 @@ export default function CompleteProfile(props) {
                             onPress={() => _handleModal(1)} />
 
                         {/* store dropdown*/}
-                        <DropdownView value={storeData[selectedStore]?.store_name}
+                        <DropdownView value={selectedStoreName}
                             disabled={selectedCountry == null || storeData.length == 0}
                             label={I18n.t('select_your_store_must')}
                             placeholder={I18n.t('select_store')}
@@ -331,7 +333,7 @@ export default function CompleteProfile(props) {
                 (showStoreModal) &&
                 <SearchStore show={showStoreModal}
                     data={storeData}
-                    selectedId={selectedStore}
+                    selectedId={storeId}
                     onClose={() => _handleCloseModal(2)}
                     onSelect={_handleOnSelection} />
             }

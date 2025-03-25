@@ -27,6 +27,12 @@ const COUNTRY_DATA = [
         flag_image: require('../../../Assets/images/uae.png'),
         country_code: '+971'
     },
+    {
+        id: 2,
+        country_name: 'Saudi Arabia',
+        flag_image: require('../../../Assets/images/sa.png'),
+        country_code: '+966'
+    },
 ];
 
 export default function PhoneInput(props) {
