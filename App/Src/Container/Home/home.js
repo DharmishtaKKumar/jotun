@@ -153,6 +153,11 @@ export default function Home() {
         navigation.navigate('notification');
     }
 
+    // handle scan 
+    function _handleScan() {
+        navigation.navigate('scan-invoice');
+    }
+
     // Function - handle alert modal
     function _handleAlertModal(status) {
         setShowAlarm(false);
@@ -360,22 +365,35 @@ export default function Home() {
                                 {/* menu, logo and notifications */}
                                 <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.marginVertical16]}>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.flexThree]}
                                         onPress={() => _openDrawer()}>
                                         <Icon name={'menu'}
                                             size={CONSTANTS.Width20}
                                             color={COLORS.WHITE} />
                                     </TouchableOpacity>
 
-                                    <Image source={require('../../../Assets/images/logo.png')}
-                                        style={[Styles.width100, Styles.height30]}
-                                        resizeMode={'contain'} />
+                                    <View style={[Styles.flexThree]}>
+                                        <Image source={require('../../../Assets/images/logo.png')}
+                                            style={[Styles.width100, Styles.height30]}
+                                            resizeMode={'contain'} />
+                                    </View>
 
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => _handleNotification()}>
-                                        <Icon name={'notifications'}
-                                            size={CONSTANTS.Width20}
-                                            color={COLORS.WHITE} />
-                                    </TouchableOpacity>
+                                    <View style={[Styles.flexThree, Styles.row, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            style={[Styles.heightWidth44, Styles.borderRadius8, Styles.center, Styles.backgroundColorWhite, Styles.marginRight12]}
+                                            onPress={() => _handleScan()}>
+                                            <Icon name={'scan'}
+                                                size={CONSTANTS.Width20}
+                                                color={'#031E45'} />
+                                        </TouchableOpacity>
+
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => _handleNotification()}>
+                                            <Icon name={'notifications'}
+                                                size={CONSTANTS.Width20}
+                                                color={COLORS.WHITE} />
+                                        </TouchableOpacity>
+                                    </View>
                                 </View>
 
                                 {/* user info */}

@@ -85,6 +85,7 @@ var COLOUR = {
 	'DARK_ORANGE':'#FF8B00',
 	'CUSTARD':'#FFFF',
 	'VERY_LIGHT_PINK':'#FFF5EF',
+	'CHROME_YELLOW':'#F0AB00',
 }
 
 module.exports = COLOUR

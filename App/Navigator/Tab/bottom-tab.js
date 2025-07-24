@@ -22,12 +22,12 @@ export default function TabElement(props) {
         <View style={[Styles.alignItemsCenter, Styles.flexOne]}>
             {/* Icon */}
             <Icon name={ICONS[props.index]}
-                size={CONSTANTS.Width20}
-                color={(props.isFocused) ? COLORS.LOGO_RED : COLORS.DARK_GREY} />
+                size={CONSTANTS.Width24}
+                color={(props.isFocused) ? '#031E45' : '#808080'} />
 
             {/* name */}
             <View style={[Styles.marginTop4]}>
-                <Text style={[Styles.fontSize12, Styles.lineHeight20, (props.isFocused) ? [Styles.colorLogoRed, Styles.notoSansBold] : [Styles.colorDarkGrey, Styles.notoSansRegular]]}
+                <Text style={[Styles.fontSize12, Styles.lineHeight20, (props.isFocused) ? [{ color: '#031E45' }, Styles.notoSansBold] : [{ color: '#808080' }, Styles.notoSansRegular]]}
                     numberOfLines={1}>
                     {I18n.t(LABELS[props.index])}
                 </Text>

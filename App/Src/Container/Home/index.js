@@ -9,6 +9,8 @@
 // manual import
 import Home from "./home";
 import Update from "./update";
+import ScanInvoice from "./scan-invoice";
+import ScanUploadInvoice from "./scan-upload-invoice";
 
-export { Home, Update };
+export { Home, Update, ScanInvoice, ScanUploadInvoice };
 
