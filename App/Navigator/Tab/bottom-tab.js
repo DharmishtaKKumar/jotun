@@ -23,11 +23,11 @@ export default function TabElement(props) {
             {/* Icon */}
             <Icon name={ICONS[props.index]}
                 size={CONSTANTS.Width24}
-                color={(props.isFocused) ? '#031E45' : '#808080'} />
+                color={(props.isFocused) ? COLORS.NAVY : '#808080'} />
 
             {/* name */}
             <View style={[Styles.marginTop4]}>
-                <Text style={[Styles.fontSize12, Styles.lineHeight20, (props.isFocused) ? [{ color: '#031E45' }, Styles.notoSansBold] : [{ color: '#808080' }, Styles.notoSansRegular]]}
+                <Text style={[Styles.fontSize12, Styles.lineHeight20, (props.isFocused) ? [{ color: COLORS.NAVY }, Styles.notoSansBold] : [{ color: '#808080' }, Styles.notoSansRegular]]}
                     numberOfLines={1}>
                     {I18n.t(LABELS[props.index])}
                 </Text>

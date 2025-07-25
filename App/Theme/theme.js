@@ -263,6 +263,9 @@ export default StyleSheet.create({
 	fontSize24: {
 		...BASE.fontSize24
 	},
+	fontSize30: {
+		...BASE.fontSize30
+	},
 	fontSize32: {
 		...BASE.fontSize32
 	},
@@ -340,6 +343,9 @@ export default StyleSheet.create({
 	},
 	lineHeight36: {
 		...BASE.lineHeight36
+	},
+	lineHeight38: {
+		...BASE.lineHeight38
 	},
 	lineHeight48: {
 		...BASE.lineHeight48
@@ -548,6 +554,9 @@ export default StyleSheet.create({
 	},
 	colorPurplyBlue: {
 		...BASE.colorPurplyBlue
+	},
+	colorNavy: {
+		...BASE.colorNavy
 	},
 	colorCarminePink: {
 		...BASE.colorCarminePink

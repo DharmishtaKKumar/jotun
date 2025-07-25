@@ -252,6 +252,9 @@ export default StyleSheet.create({
 	fontSize24: {
 		fontSize: CONSTANTS.Width24
 	},
+	fontSize30: {
+		fontSize: CONSTANTS.Width30
+	},
 	fontSize32: {
 		fontSize: CONSTANTS.Width32
 	},
@@ -328,6 +331,9 @@ export default StyleSheet.create({
 	},
 	lineHeight36: {
 		lineHeight: CONSTANTS.Width36
+	},
+	lineHeight38: {
+		lineHeight: CONSTANTS.Width38
 	},
 	lineHeight48: {
 		lineHeight: CONSTANTS.Width48
@@ -557,6 +563,9 @@ export default StyleSheet.create({
 	},
 	colorPurplyBlue: {
 		color: COLOURS.PURPLY_BLUE
+	},
+	colorNavy: {
+		color: COLOURS.NAVY
 	},
 	colorCarminePink: {
 		color: COLOURS.CARMINE_PINK

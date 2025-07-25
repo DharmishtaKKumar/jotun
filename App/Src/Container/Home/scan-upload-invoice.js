@@ -6,17 +6,17 @@
 */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, Image, Linking, Platform, AppState } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { View, Text, Image, Linking, Platform, AppState, StatusBar } from "react-native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import SplashScreen from 'react-native-splash-screen';
-import NetInfo from '@react-native-community/netinfo';
+// import { Camera, useCameraDevice, useCameraPermission } from 'react-native-vision-camera';
+import { check, PERMISSIONS, request } from 'react-native-permissions';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
-import { Statusbar } from "../../Components/StatusBar";
-import { I18n } from "../../../Navigator/router";
+import { toastConfig } from "../../../Navigator/router";
 import { CustomNavigation } from "../../Components/Other";
 import { TouchableOpacity } from "react-native";
 
@@ -27,84 +27,139 @@ export default function ScanUploadInvoice(props) {
 
     // navigation declaration
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
+    // reference variables
+    const cameraRef = useRef();
+    // const device = useCameraDevice('back');
+    // const { hasPermission } = useCameraPermission();
+
+    const [activeTab, setActiveTab] = useState(props.route.params.type);
+
+    useEffect(() => {
+        if (activeTab == 2) {
+            //
+        }
+    }, [activeTab]);
+
+    const _handleGoBack = () => {
+        navigation.goBack();
+    }
+
+    // checking for camera permission
+    const _checkPermission = async () => {
+        let permission_check = await check(Platform.OS == 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA);
+        if (permission_check == 'granted') {
+            return true;
+        } else {
+            return _requestPermission();
+        }
+    }
+
+    // requesting for camera permission
+    const _requestPermission = async () => {
+        let permission_request = await request(Platform.OS == 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA);
+        if (permission_request == 'granted') {
+            return true;
+        } else {
+            Toast.show({ type: 'failure', text1: 'please allow camera permission' });
+            return false;
+        }
+    }
+
+    const _capturePhoto = async () => {
+        let have_permission = await _checkPermission();
+        if (have_permission) {
+
+        }
+    }
 
     return (
-
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexGrowOne, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <Statusbar barStyle={'light-content'}
-                backgroundColor={'transparent'} />
+            <StatusBar barStyle={activeTab == 1 ? 'light-content' : 'dark-content'}
+                backgroundColor={activeTab == 1 ? '#000000B8' : 'transparent'} />
 
-            {/* header tab */}
-            <CustomNavigation title={'Scan Invoice'} />
+            {
+                (activeTab == 1) ? (
+                    <View style={[Styles.flexOne, { backgroundColor: '#000000B8' }]}>
+                        <View style={[Styles.marginTop28, Styles.marginLeft20, Styles.marginRight21]}>
+                            <Text style={[Styles.notoSansBold, Styles.fontSize30, Styles.lineHeight38, Styles.colorWhite]}>
+                                Scan invoice
+                            </Text>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.marginTop8, { color: '#DBDBDB' }]}>
+                                Point your camera at invoice and capture it.
+                            </Text>
+                        </View>
 
-            <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
+                        <View style={[Styles.marginTop56, Styles.height336, Styles.borderRadius16, Styles.borderWidth2, { marginHorizontal: CONSTANTS.Width38, borderColor: COLORS.CHROME_YELLOW }]}>
+                            {/* {
+                                (isFocused && device) && (
+                                    <Camera device={device}
+                                        ref={cameraRef}
+                                        isActive={isFocused && device}
+                                        style={Styles.flexOne}
+                                        video={false}
+                                        audio={false}
+                                        onError={(err) => console.log('camera error |', err)} />
+                                )
+                            } */}
+                        </View>
 
-            <View style={[Styles.flexOne, Styles.spaceBetween, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
-                <View>
-                    <View style={[Styles.marginBottom24, Styles.padding16, Styles.borderRadius8, Styles.borderWidth2, Styles.row, Styles.alignItemsFlexStart, { backgroundColor: '#F3F4ED', borderColor: '#FBE6B3' }]}>
-                        <Icon name={'award-start'}
-                            color={COLORS.CHROME_YELLOW}
-                            size={CONSTANTS.Width16}
-                            style={[Styles.marginRight8]} />
+                        <View style={[Styles.position, Styles.bottom0, Styles.fullWidth, Styles.paddingVertical16, Styles.paddingHorizontal32, Styles.rowCenter, Styles.spaceBetween, { backgroundColor: COLORS.CHROME_YELLOW }]}>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.paddingVertical8, Styles.paddingHorizontal21, Styles.borderRadius16, { backgroundColor: '#EDBE46' }]}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorNavy]}>
+                                    Scan
+                                </Text>
+                            </TouchableOpacity>
 
-                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, { color: '#202020' }]}>
-                            Scan invoices and earn points based on the sale.
-                        </Text>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _capturePhoto()}
+                                style={[Styles.padding1, Styles.backgroundColorWhite, Styles.heightWidth64, Styles.borderRadius100]}>
+                                <View style={[Styles.flexOne, Styles.padding4, Styles.borderRadius100, { backgroundColor: COLORS.CHROME_YELLOW }]}>
+                                    <View style={[Styles.flexOne, Styles.borderRadius100, Styles.backgroundColorWhite]} />
+                                </View>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => setActiveTab(2)}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorNavy]}>
+                                    Upload
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
                     </View>
+                ) : (
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.spaceBetween]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop24]}>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _handleGoBack()}>
+                                <Icon name={'arrow-left'}
+                                    size={CONSTANTS.Width20}
+                                    color={'#202020'} />
+                            </TouchableOpacity>
+                        </View>
 
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.center, Styles.fullWidth, Styles.height210, Styles.borderRadius8, Styles.borderWidth2, Styles.borderDash, Styles.marginBottom16, { borderColor: COLORS.CHROME_YELLOW }]}>
-                        <Icon name={'doc-scan'}
-                            size={CONSTANTS.Width40}
-                            color={COLORS.CHROME_YELLOW}
-                            styl={[Styles.marginBottom8]} />
-
-                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, { color: COLORS.CHROME_YELLOW }]}>
-                            Tap to scan invoices
-                        </Text>
-                    </TouchableOpacity>
-
-                    <View style={[Styles.rowCenter, Styles.marginBottom12]}>
-                        <View style={[Styles.flexOne, Styles.height1, { backgroundColor: COLORS.PLATINUM }]} />
-                        <Text style={[Styles.marginHorizontal16, Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, { color: '#B3B3B3' }]}>
-                            OR
-                        </Text>
-                        <View style={[Styles.flexOne, Styles.height1, { backgroundColor: COLORS.PLATINUM }]} />
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.marginBottom32, Styles.height48, Styles.center, Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }, false && Styles.opacity50]}>
+                            <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.colorNavy]}>
+                                Upload Invoice
+                            </Text>
+                        </TouchableOpacity>
                     </View>
+                )
+            }
 
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.rowCenter, Styles.alignSelfCenter, Styles.paddingHorizontal24, Styles.paddingVertical10, Styles.borderRadius4, Styles.borderWidth2, Styles.borderDash, { borderColor: '#CCCCCC' }]}>
-                        <Icon name={'doc-scan'}
-                            size={CONSTANTS.Width16}
-                            color={'#031E45'}
-                            style={[Styles.marginRight6]} />
 
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, { color: '#031E45' }]}>
-                            Tap to scan invoices
-                        </Text>
-                    </TouchableOpacity>
-                </View>
-
-                <View>
-                    <View style={[Styles.rowCenter, Styles.alignSelfCenter, Styles.marginBottom8]}>
-                        <Icon name={'faq'}
-                            size={CONSTANTS.Width16}
-                            color={'#202020'}
-                            style={[Styles.marginRight4]} />
-
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, { color: '#031E45' }]}>
-                            Tap to scan invoices
-                        </Text>
-                    </View>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.marginHorizontal30, Styles.textAlignCenter, { color: '#031E45' }]}>
-                        Just tap Scan Invoice and upload a clear picture. and earn rewards
-                    </Text>
-                </View>
-            </View>
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                swipeable={false}
+                onPress={() => Toast.hide()} />
         </SafeAreaView>
     )
 }

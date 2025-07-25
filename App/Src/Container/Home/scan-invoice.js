@@ -85,10 +85,10 @@ export default function ScanInvoice(props) {
                         style={[Styles.rowCenter, Styles.alignSelfCenter, Styles.paddingHorizontal24, Styles.paddingVertical10, Styles.borderRadius4, Styles.borderWidth2, Styles.borderDash, { borderColor: '#CCCCCC' }]}>
                         <Icon name={'upload'}
                             size={CONSTANTS.Width16}
-                            color={'#031E45'}
+                            color={COLORS.NAVY}
                             style={[Styles.marginRight6]} />
 
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, { color: '#031E45' }]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorNavy]}>
                             Upload from local files
                         </Text>
                     </TouchableOpacity>
@@ -101,11 +101,11 @@ export default function ScanInvoice(props) {
                             color={'#202020'}
                             style={[Styles.marginRight4]} />
 
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, { color: '#031E45' }]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorNavy]}>
                             Tap to scan invoices
                         </Text>
                     </View>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.marginHorizontal30, Styles.textAlignCenter, { color: '#031E45' }]}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.marginHorizontal30, Styles.textAlignCenter, Styles.colorNavy]}>
                         Just tap Scan Invoice and upload a clear picture. and earn rewards
                     </Text>
                 </View>

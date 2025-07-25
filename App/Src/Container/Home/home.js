@@ -384,7 +384,7 @@ export default function Home() {
                                             onPress={() => _handleScan()}>
                                             <Icon name={'scan'}
                                                 size={CONSTANTS.Width20}
-                                                color={'#031E45'} />
+                                                color={COLORS.NAVY} />
                                         </TouchableOpacity>
 
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
