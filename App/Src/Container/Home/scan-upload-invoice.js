@@ -6,10 +6,10 @@
 */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, Image, Linking, Platform, AppState, StatusBar } from "react-native";
+import { View, Text, Image, Linking, Platform, AppState, StatusBar, Modal } from "react-native";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-// import { Camera, useCameraDevice, useCameraPermission } from 'react-native-vision-camera';
+import { Camera, useCameraDevice, useCameraPermission } from 'react-native-vision-camera';
 import { check, PERMISSIONS, request } from 'react-native-permissions';
 import Toast from 'react-native-toast-message';
 
@@ -31,14 +31,17 @@ export default function ScanUploadInvoice(props) {
 
     // reference variables
     const cameraRef = useRef();
-    // const device = useCameraDevice('back');
-    // const { hasPermission } = useCameraPermission();
+    const device = useCameraDevice('back');
+    const { hasPermission } = useCameraPermission();
 
     const [activeTab, setActiveTab] = useState(props.route.params.type);
+    const [showLoader, setShowLoader] = useState(false);
 
     useEffect(() => {
         if (activeTab == 2) {
             //
+        } else {
+            _checkPermission();
         }
     }, [activeTab]);
 
@@ -49,6 +52,8 @@ export default function ScanUploadInvoice(props) {
     // checking for camera permission
     const _checkPermission = async () => {
         let permission_check = await check(Platform.OS == 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA);
+        console.log('permission_check |', permission_check);
+
         if (permission_check == 'granted') {
             return true;
         } else {
@@ -70,7 +75,22 @@ export default function ScanUploadInvoice(props) {
     const _capturePhoto = async () => {
         let have_permission = await _checkPermission();
         if (have_permission) {
+            if (cameraRef.current) {
+                try {
+                    // const data = await cameraRef.current.takePictureAsync({ quality: 0.8, orientation: 'portrait', fixOrientation: true, forceUpOrientation: true, pauseAfterCapture: true });
+                    const data = await cameraRef.current?.takeSnapshot();
+                    console.log('photo |', data);
 
+                    const imageUri = data?.path.startsWith('file://') ? data.path : `file://${data.path}`;
+                    setShowLoader(true);
+                    setTimeout(() => {
+                        setShowLoader(false);
+                        navigation.goBack();
+                    }, 2000);
+                } catch (error) {
+                    console.error('Error cropping image:', error);
+                }
+            }
         }
     }
 
@@ -94,18 +114,18 @@ export default function ScanUploadInvoice(props) {
                             </Text>
                         </View>
 
-                        <View style={[Styles.marginTop56, Styles.height336, Styles.borderRadius16, Styles.borderWidth2, { marginHorizontal: CONSTANTS.Width38, borderColor: COLORS.CHROME_YELLOW }]}>
-                            {/* {
+                        <View style={[Styles.marginTop56, Styles.height336, Styles.borderWidth2, { marginHorizontal: CONSTANTS.Width38, borderColor: COLORS.CHROME_YELLOW }]}>
+                            {
                                 (isFocused && device) && (
                                     <Camera device={device}
                                         ref={cameraRef}
-                                        isActive={isFocused && device}
-                                        style={Styles.flexOne}
+                                        isActive={true}
+                                        style={[Styles.flexOne]}
                                         video={false}
                                         audio={false}
                                         onError={(err) => console.log('camera error |', err)} />
                                 )
-                            } */}
+                            }
                         </View>
 
                         <View style={[Styles.position, Styles.bottom0, Styles.fullWidth, Styles.paddingVertical16, Styles.paddingHorizontal32, Styles.rowCenter, Styles.spaceBetween, { backgroundColor: COLORS.CHROME_YELLOW }]}>
@@ -153,13 +173,34 @@ export default function ScanUploadInvoice(props) {
                 )
             }
 
-
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}
                 autoHide={true}
                 swipeable={false}
                 onPress={() => Toast.hide()} />
+
+            {
+                (showLoader) && (
+                    <Modal animationType={'fade'}
+                        transparent
+                        visible={showLoader}
+                        onRequestClose={() => null}>
+
+                        <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
+                            <View style={[Styles.width242, Styles.height123, Styles.center, Styles.borderRadius16, Styles.paddingHorizontal32, Styles.backgroundColorWhite]}>
+                                <Image source={require('../../../Assets/images/loader.gif')}
+                                    resizeMode={'contain'}
+                                    style={[Styles.heightWidth32]} />
+
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight18, Styles.textAlignCenter, { color: '#4D4D4D' }]}>
+                                    We are adding your invoice Please hang in there.
+                                </Text>
+                            </View>
+                        </View>
+                    </Modal>
+                )
+            }
         </SafeAreaView>
     )
 }

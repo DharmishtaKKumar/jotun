@@ -11,6 +11,7 @@ import Home from "./home";
 import Update from "./update";
 import ScanInvoice from "./scan-invoice";
 import ScanUploadInvoice from "./scan-upload-invoice";
+import InvoiceSalesQuantity from "./invoice-sales-quantity";
 
-export { Home, Update, ScanInvoice, ScanUploadInvoice };
+export { Home, Update, ScanInvoice, ScanUploadInvoice, InvoiceSalesQuantity };
 
