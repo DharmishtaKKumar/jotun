@@ -1,16 +1,16 @@
 /* File : invoice-sales-quantity.js
  * Description : invoice sales quantity page
  *  Author URI : https://evoqins.com
- * Integrations : NA
+ * Integrations : react-native-pdf-thumbnail
  * Version : v1.1
 */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, Image, Linking, Platform, AppState } from "react-native";
+import { View, Text, Image, Linking, Platform, AppState, ActivityIndicator, Modal } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import SplashScreen from 'react-native-splash-screen';
-import NetInfo from '@react-native-community/netinfo';
+import PdfThumbnail from "react-native-pdf-thumbnail";
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -18,7 +18,8 @@ import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/StatusBar";
 import { I18n } from "../../../Navigator/router";
 import { CustomNavigation } from "../../Components/Other";
-import { TouchableOpacity } from "react-native";
+import { AwsService, Service } from "../../../Service";
+import { InvoiceUplaodedModal } from "../../Components/Modal";
 
 export default function InvoiceSalesQuantity(props) {
 
@@ -28,9 +29,85 @@ export default function InvoiceSalesQuantity(props) {
     // navigation declaration
     const navigation = useNavigation();
 
-    // Function - handling scan and upload
-    const _handleScanUpload = (type) => {
-        navigation.navigate('scan-upload-invoice', { type });
+    // useState variables
+    const [navParams, setNavParams] = useState(props.route.params);
+    const [pdfData, setPdfData] = useState(null);
+    const [showLoader, setShowLoader] = useState(false);
+    const [showInvoiceUploaded, setShowInvoiceUploaded] = useState(false);
+
+    useEffect(() => {
+        if (navParams?.file_type == 'application/pdf') {
+            _generateThumbnail();
+        }
+    }, []);
+
+    // Function - generating pdf thumbnail
+    const _generateThumbnail = async () => {
+        const pdf_data = await PdfThumbnail.generate(navParams?.file_uri, 0);
+        setPdfData(pdf_data);
+    }
+
+    // API - api to upload the file to server
+    const _fileUpload = async () => {
+        let is_get = false;
+        let api = 'general/file-upload';
+        let params = {
+            file: navParams?.file_name,
+            is_public: true
+        }
+        try {
+            setShowLoader(true);
+            let response = await Service(is_get, api, params);
+            console.log(api, 'response |', response, params);
+
+            if (response.status_code == 200) {
+                let aws_fields = response.data.upload_info.fields;
+                let aws_url = response.data.upload_info.url;
+                try {
+                    let file = { name: navParams?.file_name, type: navParams?.file_type, uri: navParams?.file_uri };
+                    let awsResponse = await await AwsService(aws_fields, file, aws_url);
+                    if (awsResponse.status == 'ok') {
+                        _submitRequest(response.data.view_info);
+                    } else {
+                        Toast.show({ type: 'failure', text1: awsResponse.message });
+                        setShowLoader(false);
+                    }
+                } catch (error) {
+                    Toast.show({ type: 'failure', text1: error });
+                    setShowLoader(false);
+                }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setShowLoader(false);
+            }
+        } catch (error) {
+            console.log(api + ' error |', error);
+            setShowLoader(false);
+        }
+    }
+
+    // API - submiting image or pdf
+    const _submitRequest = async (uri) => {
+        let is_get = false;
+        let api = 'ocr/submit-request';
+        let params = {
+            file: uri
+        };
+
+        try {
+            let response = await Service(is_get, api, params);
+            console.log(api, 'response |', response, params);
+
+            if (response.status_code == 200) {
+                setShowInvoiceUploaded(true);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setShowLoader(false);
+        } catch (error) {
+            console.log(api, 'error |', error);
+            setShowLoader(false);
+        }
     }
 
     return (
@@ -47,9 +124,68 @@ export default function InvoiceSalesQuantity(props) {
 
             <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
 
-            <View style={[Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
+            <View style={[Styles.flexOne, Styles.spaceBetween, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
 
+                <View>
+                    {
+                        (navParams?.file_type == 'application/pdf') ? (
+                            <View style={[Styles.fullWidth, Styles.height156, Styles.borderRadius8, Styles.borderWidth4, { borderColor: '#343434' }]}>
+                                {
+                                    (pdfData == null) ? <ActivityIndicator size={'small'} style={[Styles.alignSelfCenter]} /> : (
+                                        <Image source={{ uri: pdfData?.uri }}
+                                            resizeMode={'cover'}
+                                            style={[Styles.fullWidth, Styles.fullHeight, Styles.borderRadius8]} />
+                                    )
+                                }
+                            </View>
+                        ) : (
+                            <Image source={{ uri: navParams?.file_uri }}
+                                resizeMode={'cover'}
+                                style={[Styles.fullWidth, Styles.height156, Styles.borderRadius8]} />
+                        )
+                    }
+                </View>
+
+                <PrimaryButton type={1}
+                    label={'Continue'}
+                    loading={false}
+                    buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                    buttonTextStyle={[Styles.colorNavy]}
+                    onPress={() => _fileUpload()} />
             </View>
+
+            {
+                (showLoader) && (
+                    <Modal animationType={'fade'}
+                        transparent
+                        visible={showLoader}
+                        onRequestClose={() => null}>
+
+                        <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
+                            <View style={[Styles.width242, Styles.height123, Styles.center, Styles.borderRadius16, Styles.paddingHorizontal32, Styles.backgroundColorWhite]}>
+                                <Image source={require('../../../Assets/images/loader.gif')}
+                                    resizeMode={'contain'}
+                                    style={[Styles.heightWidth32]} />
+
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight18, Styles.textAlignCenter, { color: '#4D4D4D' }]}>
+                                    We are adding your invoice Please hang in there.
+                                </Text>
+                            </View>
+                        </View>
+                    </Modal>
+                )
+            }
+
+            {/* invoice uploaded */}
+            {
+                (showInvoiceUploaded) && (
+                    <InvoiceUplaodedModal show={showInvoiceUploaded}
+                        onClose={() => {
+                            setShowInvoiceUploaded(false);
+                            navigation.popToTop();
+                        }} />
+                )
+            }
         </SafeAreaView>
     )
 }

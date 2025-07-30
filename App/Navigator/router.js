@@ -28,11 +28,11 @@ import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
 import { TabElement } from "./Tab";
-import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints, AccountVerification } from "../Src/Container/Other";
+import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints, AccountVerification, ScannedInvoiceDetails } from "../Src/Container/Other";
 import { Styles, CONSTANTS, COLORS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
-import { Home, ScanInvoice, ScanUploadInvoice, Update } from "../Src/Container/Home";
+import { Home, InvoiceSalesQuantity, ScanInvoice, ScanUploadInvoice, Update } from "../Src/Container/Home";
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail, ConnectivityError, WebViews, CompetitionList } from "../Src/Container/Other";
@@ -488,6 +488,20 @@ function SignIn() {
 
             <Stack.Screen name="scan-upload-invoice"
                 component={ScanUploadInvoice}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name="invoice-sales-quantity"
+                component={InvoiceSalesQuantity}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name="scanned-invoice-details"
+                component={ScannedInvoiceDetails}
                 options={{
                     headerShown: false,
                     gestureEnabled: false,

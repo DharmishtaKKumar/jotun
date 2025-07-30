@@ -82,6 +82,7 @@ export default function ScanInvoice(props) {
                     </View>
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={() => _handleScanUpload(2)}
                         style={[Styles.rowCenter, Styles.alignSelfCenter, Styles.paddingHorizontal24, Styles.paddingVertical10, Styles.borderRadius4, Styles.borderWidth2, Styles.borderDash, { borderColor: '#CCCCCC' }]}>
                         <Icon name={'upload'}
                             size={CONSTANTS.Width16}

@@ -21,9 +21,10 @@ import AccountVerification from "./account-verification";
 import WebViews from "./webviews";
 import HtmlParsers from "./html-parser";
 import CompetitionList from "./competition-list";
+import ScannedInvoiceDetails from "./scanned-invoice-details";
 
 export {
     DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail, MyPoints,
-    ConnectivityError, AccountVerification, WebViews, HtmlParsers, CompetitionList
+    ConnectivityError, AccountVerification, WebViews, HtmlParsers, CompetitionList, ScannedInvoiceDetails
 };
 

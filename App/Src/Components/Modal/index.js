@@ -18,9 +18,10 @@ import CompetitionConfirmation from "./competition-confirmation";
 import AppLanguageModal from "./app-language";
 import AccountDeleteModal from "./account-delete";
 import DropDownModal from "./drop-down";
+import InvoiceUplaodedModal from "./invoice-uploaded";
 
 export { CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal, 
-    JotunAlert,CompetitionConfirmation, AppLanguageModal, AccountDeleteModal, DropDownModal
+    JotunAlert,CompetitionConfirmation, AppLanguageModal, AccountDeleteModal, DropDownModal, InvoiceUplaodedModal
 };
 
 
