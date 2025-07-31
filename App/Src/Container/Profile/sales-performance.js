@@ -43,6 +43,8 @@ export default function SalesPerformance(props) {
         let params = null;
         try {
             let response = await Service(get, api, params);
+            console.log(api, 'response |', response);
+            
             if (response.status_code == 200) {
                 setSalesData(response.data);
             } else if (response.status_code == 401) {

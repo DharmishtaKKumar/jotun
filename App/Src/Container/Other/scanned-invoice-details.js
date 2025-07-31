@@ -12,17 +12,23 @@ import { View, ScrollView, Image, Text } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
-import { CONSTANTS, Styles } from "../../../Theme";
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { ActivityIndicators, CustomNavigation } from "../../Components/Other";
 import { I18n } from "../../../Navigator/router";
 import { err } from "react-native-svg";
 import { Service } from "../../../Service";
+import { PrimaryButton, SecondaryButton } from "../../Components/Button";
+import { TouchableOpacity } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 export default function ScannedInvoiceDetails(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+    
+    // navigation variables
+    const navigation = useNavigation();
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
@@ -31,6 +37,22 @@ export default function ScannedInvoiceDetails(props) {
     useEffect(() => {
         _getInvoiceDetails();
     }, []);
+
+    // Function - back to home
+    const _backToHome = () => {
+        navigation.popToTop();
+    }
+
+    // Function - back to my points
+    const _viewWallet = () => {
+        navigation.goBack();
+    }
+
+    // Function - scan new invoice
+    const _scanNewInvoice = () => {
+        navigation.popToTop();
+        navigation.navigate('scan-invoice');
+    }
 
     // API - invoice details
     const _getInvoiceDetails = async () => {
@@ -46,7 +68,7 @@ export default function ScannedInvoiceDetails(props) {
             console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {
-
+                setInvoiceData(response.data);
             }
             setScreenLoading(false);
         } catch (error) {
@@ -65,15 +87,11 @@ export default function ScannedInvoiceDetails(props) {
             {/* header tab */}
             <CustomNavigation title={'Scan invoice'} />
 
-
-
-            <View style={[Styles.height36, Styles.backgroundColorPrimary]} />
-
             {/* notification data */}
-            <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8, { marginTop: -32 }]}>
+            <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8]}>
                 {
                     (screenLoading) ? <ActivityIndicators /> : (
-                        <View>
+                        <View style={[Styles.flexOne]}>
                             <ScrollView showsVerticalScrollIndicator={false}
                                 bounces={false}
                                 keyboardShouldPersistTaps={'always'}
@@ -100,9 +118,100 @@ export default function ScannedInvoiceDetails(props) {
                                             Invoice details
                                         </Text>
                                     </View>
+
+                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical4, Styles.marginTop8, Styles.borderBottomWidth1, { borderBottomColor: '#F7F7F7' }]}>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                            Date:
+                                        </Text>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                            {invoiceData?.data?.date}
+                                        </Text>
+                                    </View>
+
+                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical4, Styles.borderBottomWidth1, { borderBottomColor: '#F7F7F7' }]}>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                            Invoice number:
+                                        </Text>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                            {invoiceData?.data?.invoice_no}
+                                        </Text>
+                                    </View>
+
+                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical4, Styles.borderBottomWidth1, { borderBottomColor: '#F7F7F7' }]}>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                            No items sold:
+                                        </Text>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                            {invoiceData?.data?.no_of_item_sold}
+                                        </Text>
+                                    </View>
+
+                                    <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.paddingVertical4, Styles.borderBottomWidth1, { borderBottomColor: '#F7F7F7' }]}>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                            Item name:
+                                        </Text>
+                                        <View style={[Styles.marginLeft20]}>
+                                            {
+                                                invoiceData?.data?.items?.map((item, index) => {
+                                                    return (
+                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight, { width: '80%' }]}
+                                                            key={index}>
+                                                            {item?.product_name}
+                                                        </Text>
+                                                    )
+                                                })
+                                            }
+                                        </View>
+                                    </View>
+
+                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical4]}>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                            Total sale amount:
+                                        </Text>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                            ${invoiceData?.data?.total_sale_amount}
+                                        </Text>
+                                    </View>
+                                </View>
+
+                                <View style={[Styles.margin16, Styles.padding16, Styles.borderRadius16, { backgroundColor: '#F3F4ED' }]}>
+                                    <View style={[Styles.row, Styles.center, Styles.marginBottom12]}>
+                                        <Image source={require('../../../Assets/images/lit.png')}
+                                            resizeMode="contain"
+                                            style={[Styles.heightWidth32]} />
+                                        <Text style={[Styles.notoSansSemiBold, Styles.fontSize32, Styles.colorCarminePink]}>
+                                            {invoiceData?.total_points}
+                                        </Text>
+                                    </View>
+
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginHorizontal16]}>
+                                        By scanning this invoice you have earned reward point
+                                    </Text>
                                 </View>
                             </ScrollView>
 
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.padding8, Styles.alignSelfCenter, Styles.marginBottom12]}
+                                onPress={() => _backToHome()}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorNavy, Styles.textAlignCenter]}>
+                                    Back to home
+                                </Text>
+                            </TouchableOpacity>
+
+                            <View style={[Styles.rowCenter, Styles.marginBottom16, Styles.marginHorizontal16]}>
+                                <SecondaryButton loading={false}
+                                    label={'Scan new invoice'}
+                                    buttonStyle={[Styles.flexTwo, Styles.borderRadius4, Styles.marginRight16]}
+                                    buttonTextStyle={[Styles.colorNavy]}
+                                    onPress={_scanNewInvoice} />
+
+                                <PrimaryButton type={1}
+                                    label={'View wallet'}
+                                    loading={false}
+                                    buttonStyle={[Styles.flexTwo, Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                    buttonTextStyle={[Styles.colorNavy]}
+                                    onPress={_viewWallet} />
+                            </View>
                         </View>
                     )
                 }

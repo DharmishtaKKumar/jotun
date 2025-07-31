@@ -30,3 +30,12 @@ export const _formatDuration = (duration) => {
     const seconds = duration - minutes * 60;
     return `${minutes}:${(seconds < 10) ? '0' + seconds : seconds}`;
 }
+
+export const _formatFileSize = (bytes) => {
+  if (bytes === 0) return '0 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  const size = (bytes / Math.pow(k, i)).toFixed(2);
+  return `${size} ${sizes[i]}`;
+};

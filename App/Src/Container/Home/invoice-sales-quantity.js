@@ -43,7 +43,7 @@ export default function InvoiceSalesQuantity(props) {
 
     // Function - generating pdf thumbnail
     const _generateThumbnail = async () => {
-        const pdf_data = await PdfThumbnail.generate(navParams?.file_uri, 0);
+        const pdf_data = await PdfThumbnail.generateAllPages(navParams?.file_uri);
         setPdfData(pdf_data);
     }
 
@@ -126,22 +126,44 @@ export default function InvoiceSalesQuantity(props) {
 
             <View style={[Styles.flexOne, Styles.spaceBetween, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
 
-                <View>
+                <View style={[Styles.fullWidth, Styles.height156, Styles.borderRadius8, Styles.padding4, { backgroundColor: '#343434' }]}>
                     {
                         (navParams?.file_type == 'application/pdf') ? (
-                            <View style={[Styles.fullWidth, Styles.height156, Styles.borderRadius8, Styles.borderWidth4, { borderColor: '#343434' }]}>
-                                {
-                                    (pdfData == null) ? <ActivityIndicator size={'small'} style={[Styles.alignSelfCenter]} /> : (
-                                        <Image source={{ uri: pdfData?.uri }}
-                                            resizeMode={'cover'}
-                                            style={[Styles.fullWidth, Styles.fullHeight, Styles.borderRadius8]} />
-                                    )
-                                }
-                            </View>
+                            (pdfData == null) ? <ActivityIndicator size={'small'} style={[Styles.alignSelfCenter]} /> : (
+                                <View>
+                                    <Image source={{ uri: pdfData[0]?.uri }}
+                                        resizeMode={'cover'}
+                                        style={[Styles.fullWidth, Styles.fullHeight, Styles.borderRadius8]} />
+
+                                    <View style={[Styles.fullWidth, Styles.borderRadius8, Styles.padding16, Styles.row, Styles.alignItemsFlexStart, Styles.position, Styles.bottom0, { backgroundColor: '#242324' }]}>
+                                        <Image source={require('../../../Assets/images/pdf.png')}
+                                            resizeMode={'contain'}
+                                            style={[Styles.heightWidth20]} />
+
+                                        <View style={[Styles.marginLeft8]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorWhite, Styles.flexOne]}
+                                                numberOfLines={1}
+                                                ellipsizeMode={'middle'}>
+                                                {navParams?.file_name}
+                                            </Text>
+
+                                            <View style={[Styles.marginTop4, Styles.rowCenter]}>
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#CFD0D0' }]}>
+                                                    {navParams?.file_size}
+                                                </Text>
+                                                <View style={[Styles.heightWidth2, Styles.borderRadius10, Styles.marginHorizontal8, { backgroundColor: '#BDBCBC' }]} />
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#CFD0D0' }]}>
+                                                    {pdfData?.length} page{pdfData?.length > 1 ? 's' : ''}
+                                                </Text>
+                                            </View>
+                                        </View>
+                                    </View>
+                                </View>
+                            )
                         ) : (
                             <Image source={{ uri: navParams?.file_uri }}
                                 resizeMode={'cover'}
-                                style={[Styles.fullWidth, Styles.height156, Styles.borderRadius8]} />
+                                style={[Styles.fullWidth, Styles.fullHeight, Styles.borderRadius8]} />
                         )
                     }
                 </View>

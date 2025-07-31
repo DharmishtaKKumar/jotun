@@ -17,8 +17,9 @@ import { types, pick, keepLocalCopy } from '@react-native-documents/picker';
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
-import { CustomNavigation } from "../../Components/Other";
+import { ActivityIndicators, CustomNavigation } from "../../Components/Other";
 import { TouchableOpacity } from "react-native";
+import { _formatFileSize } from "../../../Helper";
 
 export default function ScanUploadInvoice(props) {
 
@@ -34,7 +35,9 @@ export default function ScanUploadInvoice(props) {
     const device = useCameraDevice('back');
     const { hasPermission } = useCameraPermission();
 
+    // useState variables
     const [activeTab, setActiveTab] = useState(props.route.params.type);
+    const [screenLoading, setScreenLoading] = useState(true);
 
     useEffect(() => {
         if (activeTab == 2) {
@@ -54,6 +57,7 @@ export default function ScanUploadInvoice(props) {
         console.log('permission_check |', permission_check);
 
         if (permission_check == 'granted') {
+            setScreenLoading(false);
             return true;
         } else {
             return _requestPermission();
@@ -63,6 +67,7 @@ export default function ScanUploadInvoice(props) {
     // requesting for camera permission
     const _requestPermission = async () => {
         let permission_request = await request(Platform.OS == 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA);
+        setScreenLoading(false);
         if (permission_request == 'granted') {
             return true;
         } else {
@@ -94,6 +99,7 @@ export default function ScanUploadInvoice(props) {
     // Function - picking files
     const _pickFile = async () => {
         try {
+            setScreenLoading(true);
             const results = await pick({
                 allowMultiSelection: false,
                 type: [types.images, types.pdf],
@@ -103,13 +109,17 @@ export default function ScanUploadInvoice(props) {
                 files: [{ uri: results[0].uri, fileName: results[0].name ?? 'invoice' }],
                 destination: 'documentDirectory',
             });
+            setScreenLoading(false);
 
             if (copyResult.status === 'success') {
-                navigation.replace('invoice-sales-quantity', { file_type: results[0].type, file_name: results[0].name, file_uri: copyResult.localUri });
+                let file_size = _formatFileSize(results[0].size);
+                navigation.replace('invoice-sales-quantity', { file_type: results[0].type, file_name: results[0].name, file_uri: copyResult.localUri, file_size: file_size });
             } else {
                 navigation.goBack();
             }
         } catch (err) {
+            setScreenLoading(false);
+            navigation.goBack();
             console.error('picker catch error |', err);
         }
     }
@@ -122,54 +132,58 @@ export default function ScanUploadInvoice(props) {
             <StatusBar barStyle={'light-content'}
                 backgroundColor={'#000000B8'} />
 
-            <View style={[Styles.flexOne, { backgroundColor: '#000000B8' }]}>
-                <View style={[Styles.marginTop28, Styles.marginLeft20, Styles.marginRight21]}>
-                    <Text style={[Styles.notoSansBold, Styles.fontSize30, Styles.lineHeight38, Styles.colorWhite]}>
-                        Scan invoice
-                    </Text>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.marginTop8, { color: '#DBDBDB' }]}>
-                        Point your camera at invoice and capture it.
-                    </Text>
-                </View>
-
-                <View style={[Styles.marginTop56, Styles.height336, Styles.borderWidth2, { marginHorizontal: CONSTANTS.Width38, borderColor: COLORS.CHROME_YELLOW }]}>
-                    {
-                        (isFocused && device) && (
-                            <Camera device={device}
-                                ref={cameraRef}
-                                isActive={true}
-                                style={[Styles.flexOne]}
-                                video={false}
-                                audio={false}
-                                onError={(err) => console.log('camera error |', err)} />
-                        )
-                    }
-                </View>
-
-                <View style={[Styles.position, Styles.bottom0, Styles.fullWidth, Styles.paddingVertical16, Styles.paddingHorizontal32, Styles.rowCenter, Styles.spaceBetween, { backgroundColor: COLORS.CHROME_YELLOW }]}>
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.paddingVertical8, Styles.paddingHorizontal21, Styles.borderRadius16, { backgroundColor: '#EDBE46' }]}>
-                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorNavy]}>
-                            Scan
-                        </Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _capturePhoto()}
-                        style={[Styles.padding1, Styles.backgroundColorWhite, Styles.heightWidth64, Styles.borderRadius100]}>
-                        <View style={[Styles.flexOne, Styles.padding4, Styles.borderRadius100, { backgroundColor: COLORS.CHROME_YELLOW }]}>
-                            <View style={[Styles.flexOne, Styles.borderRadius100, Styles.backgroundColorWhite]} />
+            {
+                (screenLoading) ? (<ActivityIndicators />) : (
+                    <View style={[Styles.flexOne, { backgroundColor: '#000000B8' }]}>
+                        <View style={[Styles.marginTop28, Styles.marginLeft20, Styles.marginRight21]}>
+                            <Text style={[Styles.notoSansBold, Styles.fontSize30, Styles.lineHeight38, Styles.colorWhite]}>
+                                Scan invoice
+                            </Text>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.marginTop8, { color: '#DBDBDB' }]}>
+                                Point your camera at invoice and capture it.
+                            </Text>
                         </View>
-                    </TouchableOpacity>
 
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _pickFile()}>
-                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorNavy]}>
-                            Upload
-                        </Text>
-                    </TouchableOpacity>
-                </View>
-            </View>
+                        <View style={[Styles.marginTop56, Styles.height336, Styles.borderWidth2, { marginHorizontal: CONSTANTS.Width38, borderColor: COLORS.CHROME_YELLOW }]}>
+                            {
+                                (isFocused && device) && (
+                                    <Camera device={device}
+                                        ref={cameraRef}
+                                        isActive={true}
+                                        style={[Styles.flexOne]}
+                                        video={false}
+                                        audio={false}
+                                        onError={(err) => console.log('camera error |', err)} />
+                                )
+                            }
+                        </View>
+
+                        <View style={[Styles.position, Styles.bottom0, Styles.fullWidth, Styles.paddingVertical16, Styles.paddingHorizontal32, Styles.rowCenter, Styles.spaceBetween, { backgroundColor: COLORS.CHROME_YELLOW }]}>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.paddingVertical8, Styles.paddingHorizontal21, Styles.borderRadius16, { backgroundColor: '#EDBE46' }]}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorNavy]}>
+                                    Scan
+                                </Text>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _capturePhoto()}
+                                style={[Styles.padding1, Styles.backgroundColorWhite, Styles.heightWidth64, Styles.borderRadius100]}>
+                                <View style={[Styles.flexOne, Styles.padding4, Styles.borderRadius100, { backgroundColor: COLORS.CHROME_YELLOW }]}>
+                                    <View style={[Styles.flexOne, Styles.borderRadius100, Styles.backgroundColorWhite]} />
+                                </View>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _pickFile()}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorNavy]}>
+                                    Upload
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                )
+            }
         </SafeAreaView>
     )
 }

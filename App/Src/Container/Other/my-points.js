@@ -509,15 +509,15 @@ export default function MyPoints() {
                                                                         Invoice ID
                                                                     </Text>
                                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.marginTop4]}>
-                                                                        #{item?.invoice_id}
+                                                                        {item?.invoice_id}
                                                                     </Text>
                                                                 </View>
                                                                 <View style={[]}>
                                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                                        Sales amount
+                                                                        Sales unit
                                                                     </Text>
                                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.marginTop4]}>
-                                                                        $10,000
+                                                                        {item?.sales_quantity}
                                                                     </Text>
                                                                 </View>
                                                                 <View style={[]}>
