@@ -139,7 +139,7 @@ export default function ScannedInvoiceDetails(props) {
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical4, Styles.borderBottomWidth1, { borderBottomColor: '#F7F7F7' }]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            No items sold:
+                                            No. of items sold:
                                         </Text>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
                                             {invoiceData?.data?.no_of_item_sold}
