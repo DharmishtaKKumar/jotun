@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
+import { View, KeyboardAvoidingView, Image, Text, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Service } from "../../../Service";
@@ -15,7 +15,7 @@ import Toast from 'react-native-toast-message';
 import Config from 'react-native-config';
 
 // manual import
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
@@ -78,7 +78,7 @@ export default function ForgotPassword() {
             phoneRef.current.focus();
             setPhoneError(I18n.t('phone_empty_error'));
             return false;
-        } 
+        }
         // else if (phone.length != 10) {
         //     phoneRef.current.focus();
         //     setPhoneError('Phone number can be only ten digits');
@@ -134,38 +134,52 @@ export default function ForgotPassword() {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`${I18n.t('forgot_pass')} ${"\n"}${I18n.t('verify_your_number')} `} />
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
 
-                        {/* phone input */}
-                        <PhoneInput id={'phone'}
-                            label={I18n.t('verify_phone')}
-                            placeholder={'9834567890'}
-                            countryCode={countryCode}
-                            value={phone}
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={phoneRef}
-                            error={phoneError}
-                            returnKeyType={'done'}
-                            keyboardType={'number-pad'}
-                            onFocus={() => _onFocusAnimation('phone')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => _onBlurAnimation()}
-                            onChangeCountryCode={(code) => _handleCountryCode(code)}
-                            onChangeText={(value) => {
-                                setPhone(value);
-                            }} />
+                        <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
+                            <Image source={require('../../../Assets/images/logo.png')}
+                                resizeMode={'contain'}
+                                style={[Styles.fullHeight, Styles.fullWidth]} />
+                        </View>
+
+                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
+                            {`${I18n.t('forgot_pass')} ${"\n"}${I18n.t('verify_your_number')}`}
+                        </Text>
                     </View>
                 </ScrollView>
 
                 {/* Send code Button */}
                 <View style={[Styles.margin16]}>
-                    <PrimaryButton type={1}
-                        label={I18n.t('send_code')}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={_handleSendCode} />
+                    <PhoneInput id={'phone'}
+                        label={'Enter registered number'}
+                        placeholder={'9834567890'}
+                        countryCode={countryCode}
+                        value={phone}
+                        focusId={focusId}
+                        editable={true}
+                        inputRef={phoneRef}
+                        error={phoneError}
+                        returnKeyType={'done'}
+                        keyboardType={'number-pad'}
+                        onFocus={() => _onFocusAnimation('phone')}
+                        onEndEditing={() => _onBlurAnimation()}
+                        onSubmitEditing={() => _onBlurAnimation()}
+                        onChangeCountryCode={(code) => _handleCountryCode(code)}
+                        onChangeText={(value) => {
+                            setPhone(value);
+                        }} />
+
+                    <View style={[Styles.backgroundColorWhite, Styles.marginHorizondalMinus16]}>
+                        <View style={[Styles.marginHorizondalMinus16, Styles.marginTop24]}>
+                            <PrimaryButton type={1}
+                                label={I18n.t('continue')}
+                                loading={apiLoading}
+                                buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                buttonTextStyle={[Styles.colorNavy]}
+                                onPress={_handleSendCode} />
+                        </View>
+                    </View>
+
                 </View>
             </KeyboardAvoidingView>
         </SafeAreaView >

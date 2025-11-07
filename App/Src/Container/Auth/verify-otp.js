@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect, useRef, useContext } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
+import { View, Text, Image, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
@@ -15,11 +15,11 @@ import Config from 'react-native-config';
 import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual imports
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
-import { OTPInput } from "../../Components/FormElements";
+import { CustomTextInput, OTPInput, PasswordInput } from "../../Components/FormElements";
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
 import { AuthContext, I18n } from "../../../Navigator/router";
@@ -46,6 +46,7 @@ export default function VerifyOtp(props) {
     const [otpError, setOtpError] = useState('');
     const [second, setSecond] = useState(0);
     const [apiLoading, setApiLoading] = useState(false);
+    const [focusId, setFocusId] = useState('');
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
@@ -62,6 +63,17 @@ export default function VerifyOtp(props) {
             setTimeout(() => setSecond(second - 1), 1000);
         }
     }, [second]);
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    }
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
 
     // Function - handle update OTP
     const _handleUpdateOtp = (status, data) => {
@@ -191,8 +203,8 @@ export default function VerifyOtp(props) {
         }
     }
 
-      // API - set the language
-      const _setLanguage = async () => {
+    // API - set the language
+    const _setLanguage = async () => {
         let SELECTED_LANGUAGE_ID = Store.getState().Reducer.LANG_SELECTED;
         let get = false;
         let api = "profile/set-language";
@@ -234,40 +246,81 @@ export default function VerifyOtp(props) {
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`${I18n.t('enter_verification_code')}`}
-                        appLang={false} />
+                    {/* <AuthBanner bannerTitle={`${I18n.t('enter_verification_code')}`}
+                        appLang={false} /> */}
 
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+
+                        <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
+                            <Image source={require('../../../Assets/images/logo.png')}
+                                resizeMode={'contain'}
+                                style={[Styles.fullHeight, Styles.fullWidth]} />
+                        </View>
+
+                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
+                            {`${I18n.t('enter_verification_code')}`}
+                        </Text>
+                    </View>
+
+                    <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* otp input */}
                         <View style={[Styles.marginTop16]}>
-                            <OTPInput reference={otpRef}
+                            {/* <OTPInput reference={otpRef}
                                 error={otpError}
-                                onChangeOTP={_handleUpdateOtp} />
+                                onChangeOTP={_handleUpdateOtp} /> */}
+
+                            <CustomTextInput id={'otp'}
+                                label={'Enter verification code'}
+                                value={otp}
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={otpRef}
+                                returnKeyType={'done'}
+                                keyboardType={'number'}
+                                secureTextEntry={false}
+                                autoCompleteType={'off'}
+                                error={otpError}
+                                maxLength={6}
+                                onFocus={() => _onFocusAnimation('otp')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => _onBlurAnimation()}
+                                onChangeText={value => {
+                                    setOtp(value);
+                                }} />
                         </View>
 
                         {/* resend otp button */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _handleResendOtp()}
+                            style={[Styles.marginTopMinus16]}
                             disabled={second > 0}>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                {I18n.t('not_received_otp')}{' '}
-
-                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, (second != 0) ? [Styles.colorDarkJungleGreen] : [Styles.colorLogoRed, Styles.underLine]]}>
-                                    {(second == 0) ? I18n.t('resend_now') : (second > 1) ? second + ` ${I18n.t('seconds')}` : second + ` ${I18n.t('second')}`}
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+                                {'Don’t receive the code?'}{' '}
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+                                    {'Send again?'}
                                 </Text>
                             </Text>
+
+                            {/* <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, (second != 0) ? [Styles.colorDarkJungleGreen] : [Styles.colorLogoRed, Styles.underLine]]}>
+                                    {(second == 0) ? I18n.t('resend_now') : (second > 1) ? second + ` ${I18n.t('seconds')}` : second + ` ${I18n.t('second')}`}
+                                </Text> */}
+
                         </TouchableOpacity>
                     </View>
                 </ScrollView>
 
                 {/* verify code  Button */}
-                <View style={[Styles.marginHorizontal16, Styles.marginBottom16]}>
-                    <PrimaryButton type={1}
-                        label={I18n.t('verify_code')}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={_handleVerifyCode} />
+
+                <View style={[Styles.backgroundColorWhite]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom24, Styles.marginTop24]}>
+                        <PrimaryButton type={1}
+                            label={I18n.t('verify_code')}
+                            loading={apiLoading}
+                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                            buttonTextStyle={[Styles.colorNavy]}
+                            onPress={_handleVerifyCode} />
+                    </View>
                 </View>
             </KeyboardAvoidingView>
         </SafeAreaView>

@@ -7,14 +7,14 @@
  */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
+import { View, Text, Image, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
 import Config from 'react-native-config';
 
 // manual import
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
@@ -139,11 +139,21 @@ export default function SignUp() {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`${I18n.t('enter_the_gateway_to_possibilities')}`}
-                        appLang={false} />
+                    {/* <AuthBanner bannerTitle={`${I18n.t('enter_the_gateway_to_possibilities')}`}
+                        appLang={false} /> */}
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
 
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
+                        <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
+                            <Image source={require('../../../Assets/images/logo.png')}
+                                resizeMode={'contain'}
+                                style={[Styles.fullHeight, Styles.fullWidth]} />
+                        </View>
 
+                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingVertical12, Styles.paddingHorizontal24, Styles.textAlignCenter, Styles.paddingTop64]}>
+                            {`${I18n.t('enter_the_gateway_to_possibilities')}`}
+                        </Text>
+                    </View>
+                    <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
                         {/* phone input */}
                         <PhoneInput id={'phone'}
                             label={I18n.t('phone_number_must')}
@@ -166,17 +176,22 @@ export default function SignUp() {
                         />
 
                         {/* receive an otp text */}
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDavyGrey]}>
+                        {/* <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDavyGrey]}>
                             {I18n.t('otp_received_desc')}
-                        </Text>
+                        </Text> */}
 
                         {/* primary  sign up button */}
-                        <View style={[Styles.marginTop135]}>
-                            <PrimaryButton type={1}
-                                label={I18n.t('signup_with_phone')}
-                                loading={apiLoading}
-                                isDisabled={false}
-                                onPress={_handleSingUp} />
+
+
+                        <View style={[Styles.backgroundColorWhite, Styles.marginHorizondalMinus16, Styles.marginTopMinus8]}>
+                            <View style={[Styles.marginHorizondalMinus16, Styles.marginTopMinus8]}>
+                                <PrimaryButton type={1}
+                                    label={I18n.t('signup_with_phone')}
+                                    loading={apiLoading}
+                                    buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                    buttonTextStyle={[Styles.colorNavy]}
+                                    onPress={_handleSingUp} />
+                            </View>
                         </View>
 
                         {/* or text */}
@@ -197,7 +212,7 @@ export default function SignUp() {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => navigation.navigate('login')}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
-                                {I18n.t('have_account')}{' '}
+                                {'Already have an account?'}{' '}
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
                                     {I18n.t('login')}
                                 </Text>

@@ -29,7 +29,7 @@ export default function CustomTextInput(props) {
             }
 
             {/* text input */}
-            <View style={[Styles.height48, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorSilverSand], props.inputStyle && props.inputStyle]}>
+            <View style={[Styles.height48, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorDarkGray, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorDarkGray], props.inputStyle && props.inputStyle]}>
                 <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48]}
                     autoCorrect={false}
                     spellCheck={false}

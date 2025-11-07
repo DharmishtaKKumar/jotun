@@ -335,6 +335,9 @@ export default StyleSheet.create({
 	lineHeight38: {
 		lineHeight: CONSTANTS.Width38
 	},
+		lineHeight40: {
+		lineHeight: CONSTANTS.Width40
+	},
 	lineHeight48: {
 		lineHeight: CONSTANTS.Width48
 	},
@@ -407,6 +410,9 @@ export default StyleSheet.create({
 	// border color
 	borderColorMercury: {
 		borderColor: COLOURS.MERCURY
+	},
+	borderColorDarkGray: {
+			borderColor: COLOURS.DARK_GRAY
 	},
 	borderColorSilverSand: {
 		borderColor: COLOURS.SILVER_SAND
@@ -989,6 +995,11 @@ export default StyleSheet.create({
 		marginTop: CONSTANTS.WidthMinus60
 	},
 
+	//margin horizondal minus 
+	marginHorizondalMinus16: {
+		marginTop: -CONSTANTS.Width16
+	},
+
 	// margin bottom
 	marginBottomMinus4: {
 		marginBottom: CONSTANTS.WidthMinus4
@@ -1370,6 +1381,9 @@ export default StyleSheet.create({
 	paddingTop56: {
 		paddingTop: CONSTANTS.Width56
 	},
+		paddingTop64: {
+		paddingTop: CONSTANTS.Width64
+	},
 	paddingTop66: {
 		paddingTop: CONSTANTS.Width66
 	},
@@ -1384,6 +1398,9 @@ export default StyleSheet.create({
 	},
 	paddingTop156: {
 		paddingTop: CONSTANTS.Width156
+	},
+		paddingTop207: {
+		paddingTop: CONSTANTS.Width207
 	},
 
 	// padding left

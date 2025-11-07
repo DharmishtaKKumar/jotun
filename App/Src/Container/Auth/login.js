@@ -8,7 +8,7 @@
  */
 
 import React, { useState, useRef, useEffect, useContext } from "react";
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform, AppState } from "react-native";
+import { View, Text, Image, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard, Platform, AppState } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
@@ -19,7 +19,7 @@ import NetInfo from '@react-native-community/netinfo';
 // import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
 
 // manual imports
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
@@ -73,7 +73,7 @@ export default function Login() {
         });
         return () => {
             subscription.remove();
-          };
+        };
     }, []);
 
     // initial set screen position
@@ -143,10 +143,10 @@ export default function Login() {
             phoneRef.current.focus();
             setPhoneError(I18n.t('phone_empty_error'));
             return false;
-        // } else if (phone.length != 10) {
-        //     phoneRef.current.focus();
-        //     setPhoneError('Phone number can only be ten digits');
-        //     return false;
+            // } else if (phone.length != 10) {
+            //     phoneRef.current.focus();
+            //     setPhoneError('Phone number can only be ten digits');
+            //     return false;
         } else if (!password) {
             passwordRef.current.focus();
             setPasswordError(I18n.t('password_empty_error'));
@@ -256,7 +256,7 @@ export default function Login() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, { paddingTop: -insets.top, paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexGrowOne]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -276,32 +276,42 @@ export default function Login() {
                     ref={scrollRef}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`${I18n.t('welcome_back')} ${"\n"}${I18n.t('youve_been_missed')}`}
+                    {/* <AuthBanner bannerTitle={`${I18n.t('welcome_back')} ${"\n"}${I18n.t('youve_been_missed')}`}
                         canGoBack={false}
-                        appLang={true} />
+                        appLang={true} /> */}
 
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
 
-                        {/* phone input */}
-                        <PhoneInput id={'phone'}
-                            label={I18n.t('phone_number_must')}
-                            placeholder={'9834567890'}
-                            countryCode={countryCode}
-                            value={phone}
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={phoneRef}
-                            error={phoneError}
-                            returnKeyType={'done'}
-                            keyboardType={'number-pad'}
-                            onFocus={() => _onFocusAnimation('phone')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => passwordRef.current.focus()}
-                            onChangeCountryCode={(code) => _handleCountryCode(code)}
-                            onChangeText={(value) => {
-                                setPhone(value);
-                            }} />
+                        <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
+                            <Image source={require('../../../Assets/images/logo.png')}
+                                resizeMode={'contain'}
+                                style={[Styles.fullHeight, Styles.fullWidth]} />
+                        </View>
 
+                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
+                            {`${I18n.t('welcome_back')} ${"\n"}${I18n.t('youve_been_missed')}`}
+                        </Text>
+                        <View style={[Styles.paddingTop207]}>
+                            {/* phone input */}
+                            <PhoneInput id={'phone'}
+                                label={I18n.t('phone_number_must')}
+                                placeholder={'9834567890'}
+                                countryCode={countryCode}
+                                value={phone}
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={phoneRef}
+                                error={phoneError}
+                                returnKeyType={'done'}
+                                keyboardType={'number-pad'}
+                                onFocus={() => _onFocusAnimation('phone')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => passwordRef.current.focus()}
+                                onChangeCountryCode={(code) => _handleCountryCode(code)}
+                                onChangeText={(value) => {
+                                    setPhone(value);
+                                }} />
+                        </View>
                         {/* password input */}
                         <PasswordInput id={'password'}
                             label={I18n.t('enter_password_must')}
@@ -322,42 +332,37 @@ export default function Login() {
 
                         {/* forgot password text */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.marginTopMinus24]}
                             onPress={_handleForgotPassword}>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                {I18n.t('forgot_password')}
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
+                                {I18n.t('forgot_pass')}
                             </Text>
                         </TouchableOpacity>
 
                         {/* primary  login button */}
-                        <View style={[Styles.marginTop57]}>
+                        {/* <View style={[Styles.marginTop24]}>
                             <PrimaryButton type={1}
                                 label={I18n.t('login')}
                                 loading={apiLoading}
                                 isDisabled={false}
                                 onPress={_handleLogin} />
-                        </View>
-
-                        {/* or text */}
-                        {/* <View style={[Styles.row, Styles.justifyCenter, Styles.paddingVertical16]}>
-                            <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginRight4, Styles.marginTop4]} />
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDavyGrey]}>
-                                {I18n.t('or')}
-                            </Text>
-                            <View style={[Styles.width25, Styles.height2, Styles.backgroundColorMercury, Styles.marginLeft4, Styles.marginTop4]} />
                         </View> */}
-
-                        {/* login with email Button */}
-                        {/* <SocialLoginButton label={'Login with gmail'}
-                            loading={false}
-                            imageSource={require('../../../Assets/images/gmail.png')}
-                            onPress={_handleGmailLogin} /> */}
-
+                           <View style={[Styles.backgroundColorWhite,Styles.marginHorizondalMinus16, Styles.marginTop12]}>
+                                            <View style={[Styles.marginHorizondalMinus16, Styles.marginTop12]}>
+                                                <PrimaryButton type={1}
+                                                    label={I18n.t('login')}
+                                                    loading={false}
+                                                    buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                                    buttonTextStyle={[Styles.colorNavy]}
+                                                    onPress={_handleLogin} />
+                                            </View>
+                                        </View>
                         {/* register button */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleRegister} >
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
                                 {I18n.t('dont_have_account')}{' '}
-                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.underLine, Styles.marginLeft2]}>
                                     {I18n.t('register')}
                                 </Text>
                             </Text>

@@ -8,7 +8,7 @@
 
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, KeyboardAvoidingView, ScrollView, Keyboard, FlatList, Platform } from "react-native";
+import { View, Text, KeyboardAvoidingView, Image, ScrollView, Keyboard, FlatList, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
@@ -208,8 +208,21 @@ export default function SetPassword(props) {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={(flowType == 'SIGNUP') ? `${I18n.t('you_need_to_set_password')}` : `${I18n.t('create_new_password_here')}`} />
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
+                    {/* <AuthBanner bannerTitle={(flowType == 'SIGNUP') ? `${I18n.t('you_need_to_set_password')}` : `${I18n.t('create_new_password_here')}`} /> */}
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+
+                        <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
+                            <Image source={require('../../../Assets/images/logo.png')}
+                                resizeMode={'contain'}
+                                style={[Styles.fullHeight, Styles.fullWidth]} />
+                        </View>
+
+                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingHorizontal38, Styles.textAlignCenter, Styles.paddingTop64]}>
+                            {(flowType == 'SIGNUP') ? `${I18n.t('you_need_to_set_password')}` : `${I18n.t('create_new_password_here')}`}
+                        </Text>
+                    </View>
+
+                    <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
 
                         {/* password input */}
                         <PasswordInput id={'password'}
@@ -249,7 +262,7 @@ export default function SetPassword(props) {
                         />
 
                         {/* password hints */}
-                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTopMinus32]}>
                             {/* hint icon */}
                             <Icon name={'shield-tick'}
                                 size={CONSTANTS.Width16}
@@ -282,12 +295,15 @@ export default function SetPassword(props) {
                 </ScrollView>
 
                 {/* Continue Button */}
-                <View style={[Styles.padding16]}>
-                    <PrimaryButton type={1}
-                        label={I18n.t('continue')}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={_handleContinue} />
+                <View style={[Styles.backgroundColorWhite]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom24, Styles.marginTop24]}>
+                        <PrimaryButton type={1}
+                            label={I18n.t('continue')}
+                            loading={apiLoading}
+                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                            buttonTextStyle={[Styles.colorNavy]}
+                            onPress={_handleContinue} />
+                    </View>
                 </View>
             </KeyboardAvoidingView>
         </SafeAreaView>

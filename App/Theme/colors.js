@@ -92,6 +92,7 @@ var COLOUR = {
    'GAINSBORO':'DDDDDD',
   'ISABELLINE' :'#F3F4ED',
   'DARK_LIVER':'#4D4D4D',
+  'DARK_GRAY':'#808080'
 }
 
 module.exports = COLOUR

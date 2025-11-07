@@ -7,13 +7,13 @@
  */
 
 import React, { useState, useRef, useEffect, useLayoutEffect } from "react";
-import { View, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from "react-native";
+import { View, KeyboardAvoidingView, ScrollView,Image,Text, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
 
 // manual imports
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton } from "../../Components/Button";
@@ -267,9 +267,21 @@ export default function CompleteProfile(props) {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner bannerTitle={`${I18n.t('add_additional_info')}`}
-                        appLang={false} />
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
+                    {/* <AuthBanner bannerTitle={`${I18n.t('add_additional_info')}`}
+                        appLang={false} /> */}
+                         <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+                        
+                                                <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
+                                                    <Image source={require('../../../Assets/images/logo.png')}
+                                                        resizeMode={'contain'}
+                                                        style={[Styles.fullHeight, Styles.fullWidth]} />
+                                                </View>
+                        
+                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingVertical12,Styles.paddingHorizontal24, Styles.textAlignCenter, Styles.paddingTop64]}>
+                                                    {`${I18n.t('add_additional_info')}`}
+                                                </Text>
+                                            </View>
+                    <View style={[ Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
 
                         {/* name input */}
                         <CustomTextInput id={'name'}
@@ -301,31 +313,36 @@ export default function CompleteProfile(props) {
                             onConfirm={_handleDate} />
 
                         {/* country dropdown*/}
-                        <DropdownView value={countriesList[selectedCountry]?.country_name}
+                        {/* <DropdownView value={countriesList[selectedCountry]?.country_name}
                             disabled={countriesList.length == 0}
                             label={I18n.t('select_your_country_must')}
                             placeholder={I18n.t('select_country')}
                             error={countryError}
-                            onPress={() => _handleModal(1)} />
+                            onPress={() => _handleModal(1)} /> */}
 
                         {/* store dropdown*/}
-                        <DropdownView value={selectedStoreName}
+                        {/* <DropdownView value={selectedStoreName}
                             disabled={selectedCountry == null || storeData.length == 0}
                             label={I18n.t('select_your_store_must')}
                             placeholder={I18n.t('select_store')}
                             error={selectedStoreError}
-                            onPress={() => _handleModal(2)} />
+                            onPress={() => _handleModal(2)} /> */}
                     </View>
                 </ScrollView>
 
                 {/* continue button */}
-                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                    <PrimaryButton type={1}
-                        label={I18n.t('continue')}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={_handleContinue} />
-                </View>
+         
+
+                   <View style={[Styles.backgroundColorWhite]}>
+                                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom24, Styles.marginTopMinus16]}>
+                                        <PrimaryButton type={1}
+                                            label={'Create account'}
+                                            loading={apiLoading}
+                                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                            buttonTextStyle={[Styles.colorNavy]}
+                                            onPress={_handleContinue} />
+                                    </View>
+                                </View>
             </KeyboardAvoidingView>
 
             {/* store modal */}

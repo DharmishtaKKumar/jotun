@@ -71,7 +71,7 @@ export default function DatePicker(props) {
             }
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _openCalendar(true)}>
-                <View style={[I18nManager.isRTL ? [Styles.rowReverse] : [Styles.row], Styles.height48, Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16]}>
+                <View style={[I18nManager.isRTL ? [Styles.rowReverse] : [Styles.row], Styles.height48, Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorDarkGray, Styles.paddingHorizontal16]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, selectedDate ? Styles.colorDarkJungleGreen : Styles.colorBoulder]}>
                         {selectedDate ? selectedDate : 'DD - MM - YYYY'}
                     </Text>
