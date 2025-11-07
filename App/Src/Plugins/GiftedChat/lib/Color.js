@@ -14,5 +14,8 @@ export default {
     midnightBlue: '#2c3e50',
     optionTintColor: '#007AFF',
     timeTextColor: '#aaa',
+    raisinBlack:'#202020',
+   spanishYellow :'#F5B01A',
+   gainsBoro:'#DDDDDD',
 };
 //# sourceMappingURL=Color.js.map

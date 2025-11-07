@@ -16,7 +16,7 @@ import Toast from 'react-native-toast-message';
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { ActivityIndicators, CustomNavigation, Tab } from "../../Components/Other";
-import { CouponCard, EmptyList, RedemptionHistoryCard } from "../../Components/Cards";
+import { CouponCard, EmptyList, GiftCard, RedemptionHistoryCard } from "../../Components/Cards";
 import { RedeemStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { AuthContext, I18n } from "../../../Navigator/router";
@@ -52,16 +52,16 @@ export default function CouponsRedemptionsListing() {
     }, [selectedTab, pageNum]);
 
     // Function - handling tab
-    const _handleTab = (id) => {
-        if (screenLoading || id == selectedTab) return;      // when already calling api or same tab pressed
-        setSelectedTab(id);
-        setScreenLoading(true);
-        if (id == 2) {                  // for history tab
-            setPageNum(1);
-            setHistoryEndReached(false);
-            setHistoryData([]);
-        }
-    }
+    // const _handleTab = (id) => {
+    //     if (screenLoading || id == selectedTab) return;      // when already calling api or same tab pressed
+    //     setSelectedTab(id);
+    //     setScreenLoading(true);
+    //     if (id == 2) {                  // for history tab
+    //         setPageNum(1);
+    //         setHistoryEndReached(false);
+    //         setHistoryData([]);
+    //     }
+    // }
 
     // Function - handling page numbers for history listing
     const _handlePagination = () => {
@@ -83,28 +83,34 @@ export default function CouponsRedemptionsListing() {
         navigation.navigate('home');
     }
 
-    // API Function - get reward data
-    async function _getRewardsData() {
-        let get = true;
-        let api = "reward/get";
-        let params = null;
-
-        try {
-            let response = await Service(get, api, params);
-            console.log('reward data  ::>', JSON.stringify(response));
-
-            if (response.status_code == 200) {
-                setRewardData(response.data);
-            } else if (response.status_code == 401) {
-                signOut();
-            } else {
-                console.log('api response error');
-            }
-            setScreenLoading(false);
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-        }
+    //Function to handle the gift detail 
+    const _handleGiftDetail = (id) => {
+        let filter_detail = rewardData.brands.filter((item) => item.brand_id == id);
+        navigation.navigate('gift-detail', { data_id: id, data: filter_detail })
     }
+
+    // API Function - get reward data
+    // async function _getRewardsData() {
+    //     let get = true;
+    //     let api = "reward/get";
+    //     let params = null;
+
+    //     try {
+    //         let response = await Service(get, api, params);
+    //         console.log('reward data  ::>', JSON.stringify(response));
+
+    //         if (response.status_code == 200) {
+    //             setRewardData(response.data);
+    //         } else if (response.status_code == 401) {
+    //             signOut();
+    //         } else {
+    //             console.log('api response error');
+    //         }
+    //         setScreenLoading(false);
+    //     } catch (err) {
+    //         console.log('Something went wrong while fetching data. ', err);
+    //     }
+    // }
 
     // API Function -get rewards history
     async function _getHistoryData() {
@@ -160,6 +166,28 @@ export default function CouponsRedemptionsListing() {
 
     }
 
+    async function _getRewardsData() {
+        let get = true;
+        let api = "reward/ygg-brands/list";
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'reward data  ::>', JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                setRewardData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
+            }
+            setScreenLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
@@ -185,7 +213,7 @@ export default function CouponsRedemptionsListing() {
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
 
-                    <View style={[Styles.rowCenter, Styles.marginBottom24]}>
+                    {/* <View style={[Styles.rowCenter, Styles.marginBottom24]}>
                         <Tab type={2}
                             icon={'redeem-ticket'}
                             item={I18n.t('redeem')}
@@ -197,9 +225,9 @@ export default function CouponsRedemptionsListing() {
                             item={I18n.t('history')}
                             isActive={selectedTab == 2}
                             onPress={() => _handleTab(2)} />
-                    </View>
+                    </View> */}
 
-                    {
+                    {/* {
                         screenLoading == true ? (
                             <ActivityIndicators />
                         ) : (
@@ -262,6 +290,50 @@ export default function CouponsRedemptionsListing() {
                                     }} />
                             )
                         )
+                    } */}
+
+                    {
+                        screenLoading == true ? (
+                            <ActivityIndicators />
+                        ) :
+                            (
+                                <>
+                                    <View style={[Styles.rowCenter, Styles.alignSelfCenter]}>
+                                        <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
+                                            You have
+                                        </Text>
+                                        <View style={[Styles.rowCenter]}>
+                                            <Image source={require('../../../Assets/images/lit.png')}
+                                                resizeMode="contain"
+                                                style={[Styles.heightWidth16]} />
+                                            <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
+                                                {rewardData.points}{' '}
+                                            </Text>
+                                        </View><Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
+                                            points to redeem
+                                        </Text>
+                                    </View>
+
+                                    <FlatList data={rewardData.brands}
+                                        bounces={false}
+                                        overScrollMode={'never'}
+                                        keyboardShouldPersistTaps={'always'}
+                                        showsVerticalScrollIndicator={false}
+                                        key={'-'}
+                                        keyExtractor={(item, index) => `key_${index}`}
+                                        ItemSeparatorComponent={() => <View style={[Styles.marginBottom18]} />}
+                                        ListEmptyComponent={() => <EmptyList type={1} />}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <View style={[Styles.paddingTop16]}>
+
+                                                    <GiftCard data={item} onPress={(id) => _handleGiftDetail(id)} />
+                                                </View>
+                                            )
+                                        }} />
+                                </>
+                            )
+
                     }
                 </View>
             </ScrollView>

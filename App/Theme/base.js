@@ -432,6 +432,9 @@ export default StyleSheet.create({
 	borderColorBlue: {
 		borderColor: COLOURS.BLUE
 	},
+	borderColorGainsBoro: {
+		borderColor: COLOURS.GAINSBORO
+	},
 	borderColorDarkPastelBlue: {
 		borderColor: COLOURS.DARK_PASTEL_BLUE
 	},
@@ -490,7 +493,7 @@ export default StyleSheet.create({
 		borderColor: COLOURS.BLUE_VIOLET
 	},
 
-	
+
 
 
 	// letter spacing
@@ -567,6 +570,12 @@ export default StyleSheet.create({
 	colorNavy: {
 		color: COLOURS.NAVY
 	},
+	colorSpanishYellow: {
+		color: COLOURS.SPANISH_YELLOW
+	},
+	colorRaisinBlack: {
+		color: COLOURS.RAISIN_BLACK
+	},
 	colorCarminePink: {
 		color: COLOURS.CARMINE_PINK
 	},
@@ -578,6 +587,9 @@ export default StyleSheet.create({
 	},
 	colorThunder: {
 		color: COLOURS.THUNDER
+	},
+	colorDarkLiver: {
+		color: COLOURS.DARK_LIVER
 	},
 	colorDune: {
 		color: COLOURS.DUNE
@@ -601,8 +613,14 @@ export default StyleSheet.create({
 	backgroundColorBlack: {
 		backgroundColor: COLOURS.BLACK
 	},
+	backgroundColorIsabelline: {
+		backgroundColor: COLOURS.ISABELLINE
+	},
 	backgroundColorPrimary: {
 		backgroundColor: COLOURS.PRIMARY_COLOR
+	},
+	backgroundColorSpanishYellow: {
+		backgroundColor: COLOURS.SPANISH_YELLOW
 	},
 	backgroundColorLogoRed: {
 		backgroundColor: COLOURS.LOGO_RED
@@ -742,19 +760,19 @@ export default StyleSheet.create({
 	backgroundColorFloralWhite: {
 		backgroundColor: COLOURS.FLORAL_WHITE
 	},
-	backgroundColorDairyGreen:{
-		backgroundColor:COLOURS.DAIRY_GREEN
+	backgroundColorDairyGreen: {
+		backgroundColor: COLOURS.DAIRY_GREEN
 	},
-	backgroundColorEggShell:{
-		backgroundColor:COLOURS.EGG_SHELL
+	backgroundColorEggShell: {
+		backgroundColor: COLOURS.EGG_SHELL
 	},
-	backgroundColorVeryLightPink:{
-		backgroundColor:COLOURS.VERY_LIGHT_PINK
+	backgroundColorVeryLightPink: {
+		backgroundColor: COLOURS.VERY_LIGHT_PINK
 	},
-	backgroundColorCarminePink:{
-		backgroundColor:COLOURS.CARMINE_PINK
+	backgroundColorCarminePink: {
+		backgroundColor: COLOURS.CARMINE_PINK
 	},
-	
+
 	//margin 
 	margin2: {
 		margin: CONSTANTS.Width2
@@ -1890,6 +1908,12 @@ export default StyleSheet.create({
 	},
 	width312: {
 		width: CONSTANTS.Width312
+	},
+	width326: {
+		width: CONSTANTS.Width326
+	},
+		Width327: {
+		width: CONSTANTS.Width327
 	},
 	Width328: {
 		width: CONSTANTS.Width328

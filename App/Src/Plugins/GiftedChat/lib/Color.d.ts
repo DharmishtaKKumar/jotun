@@ -1,3 +1,5 @@
+import { string } from "prop-types";
+
 declare const _default: {
     defaultColor: string;
     backgroundTransparent: string;
@@ -14,5 +16,7 @@ declare const _default: {
     midnightBlue: string;
     optionTintColor: string;
     timeTextColor: string;
+    raisinBlack: string;
+    spanishYellow:string;
 };
 export default _default;

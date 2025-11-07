@@ -19,9 +19,11 @@ import AppLanguageModal from "./app-language";
 import AccountDeleteModal from "./account-delete";
 import DropDownModal from "./drop-down";
 import InvoiceUplaodedModal from "./invoice-uploaded";
+import RedeemSuccessModal from "./redeem-success";
 
-export { CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal, 
-    JotunAlert,CompetitionConfirmation, AppLanguageModal, AccountDeleteModal, DropDownModal, InvoiceUplaodedModal
+export {
+    CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal,
+    JotunAlert, CompetitionConfirmation, AppLanguageModal, AccountDeleteModal, DropDownModal, InvoiceUplaodedModal, RedeemSuccessModal
 };
 
 

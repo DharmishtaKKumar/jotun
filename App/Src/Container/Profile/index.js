@@ -19,7 +19,8 @@ import VideoWatchedStatus from "./video-watched-status";
 import OnGoingCourseStatus from "./on-going-course-status";
 import EditDOB from "./edit-dob";
 import AppLanguage from "./app-language";
+import GiftDetail from "./gift-detail";
 
 export { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus,
-     QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage };
+     QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage, GiftDetail };
 

@@ -18,5 +18,6 @@ import NewsCard from "./news";
 import ProductCard from "./product-card";
 import EmptyList from "./empty-list";
 import CompetitionCard from "./ competition";
+import GiftCard from './gift';
 
-export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, VideoCard, NotificationCard, CouponCard, RedemptionHistoryCard, NewsCard, ProductCard, EmptyList, CompetitionCard };
+export { SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, VideoCard, NotificationCard, CouponCard, RedemptionHistoryCard, NewsCard, ProductCard, EmptyList, CompetitionCard, GiftCard };
