@@ -99,7 +99,7 @@ export default function GiftDetail(props) {
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-            <CustomNavigation />
+            <CustomNavigation back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

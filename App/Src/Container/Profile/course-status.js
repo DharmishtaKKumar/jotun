@@ -114,7 +114,7 @@ export default function CourseStatus() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('noof_courses_completed')} />
+            <CustomNavigation title={I18n.t('noof_courses_completed')}  back_navigation={true}/>
             {/*<CustomNavigation title={I18n.t('no_course_completed')} />*/}
 
             <ScrollView showsVerticalScrollIndicator={false}

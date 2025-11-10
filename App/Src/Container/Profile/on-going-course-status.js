@@ -121,7 +121,7 @@ export default function OnGoingCourseStatus(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('on_going_courses')} />
+            <CustomNavigation title={I18n.t('on_going_courses')} back_navigation={true}/>
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

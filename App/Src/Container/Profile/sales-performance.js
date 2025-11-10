@@ -60,7 +60,7 @@ export default function SalesPerformance(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -69,7 +69,7 @@ export default function SalesPerformance(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('master_painter_performance')} />
+            <CustomNavigation title={I18n.t('master_painter_performance')}  back_navigation={true}/>
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -78,7 +78,7 @@ export default function SalesPerformance(props) {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
+                <View style={[Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16]}>
                     <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
                 </View>
 

@@ -422,7 +422,7 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-   <Stack.Screen name='gift-detail'
+            <Stack.Screen name='gift-detail'
                 component={GiftDetail}
                 options={{
                     headerShown: false,
@@ -689,7 +689,7 @@ export default function App() {
             try {
                 const language = await EncryptedStorage.getItem('@SELECTED_LANGUAGE');
                 let rtl = await I18nManager.isRTL;
-                
+
 
                 if (language == null || language == undefined) {
                     I18n.locale = 'en';
@@ -701,7 +701,7 @@ export default function App() {
                 } else {
                     I18n.locale = language;
                     await Store.dispatch({ type: 'LANGUAGE_SELECTION', payload: language });
-                    await Store.dispatch({ type: 'SELECTED_LANG_ID', payload: language === 'ar'? 1 :2 });
+                    await Store.dispatch({ type: 'SELECTED_LANG_ID', payload: language === 'ar' ? 1 : 2 });
                     // restart the app if language is arabic and the format is not right to left
                     if (language == 'ar' && rtl == false) {
                         I18nManager.forceRTL(true);

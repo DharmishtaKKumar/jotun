@@ -39,7 +39,7 @@ export default function NotificationDetail(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={I18n.t('notification_detail')} />
+            <CustomNavigation title={I18n.t('notification_detail')} back_navigation={true}/>
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

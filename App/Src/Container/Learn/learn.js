@@ -409,7 +409,7 @@ export default function Learn(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -417,8 +417,8 @@ export default function Learn(props) {
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
 
-            <CustomNavigation title={I18n.t('train_yourself')}
-                isFavorite={true} />
+            <CustomNavigation title={'Upskill yourself'}
+                back_navigation={false} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -426,10 +426,10 @@ export default function Learn(props) {
                 style={[Styles.fullHeight]}
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
-                <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorPrimary, Styles.paddingTop2, Styles.paddingBottom2]}>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorNavyBlue, Styles.paddingTop2, Styles.paddingBottom2]}>
                     <View style={[Styles.width280]}>
                         <SearchInput type={2}
-                            placeholder={I18n.t('search_for_courses_videos')}
+                            placeholder={'Search for resources, mcq quiz'}
                             value={''}
                             editable={false}
                             onPress={_handleSearch} />
@@ -437,7 +437,7 @@ export default function Learn(props) {
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _handleFilterModal(true)}
-                        style={[Styles.marginLeft8, Styles.padding8, Styles.borderRadius32, Styles.backgroundColorGulfBlue]}>
+                        style={[Styles.marginLeft8, Styles.padding8, Styles.borderRadius4, Styles.backgroundColorCromeYellow]}>
                         <Icon name={'filter'}
                             size={CONSTANTS.Width24}
                             color={COLORS.WHITE} />
@@ -448,13 +448,13 @@ export default function Learn(props) {
                     </TouchableOpacity>
                 </View>
 
-                <View style={[Styles.height62, Styles.backgroundColorPrimary]} />
+                <View style={[Styles.height62, Styles.backgroundColorNavyBlue]} />
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, Styles.marginTopMinus32]}>
 
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _handleDropdown(true)}
-                        style={[Styles.row, Styles.alignItemsCenter, Styles.height32, Styles.paddingHorizontal16, Styles.backgroundColorDune, Styles.borderRadius24, Styles.alignSelfFlexStart, Styles.marginTop8, Styles.marginBottom16]}>
+                        style={[Styles.row, Styles.alignItemsCenter, Styles.height32, Styles.paddingHorizontal16, Styles.backgroundColorDune, Styles.borderRadius4, Styles.alignSelfFlexStart, Styles.marginTop8, Styles.marginBottom16]}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorPorcelain]}>
                             {I18n.t(UP_SKILL_TYPES[selectedTypeIndex])}
                         </Text>

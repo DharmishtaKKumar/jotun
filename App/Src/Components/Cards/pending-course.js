@@ -28,10 +28,10 @@ function PendingCourseCard(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={() => props.onPress(data.course_id)}
-            style={[Styles.width283, Styles.backgroundColorEggSour, Styles.borderRadius16, Styles.padding8, props.cardStyle && props.cardStyle]}>
+            style={[Styles.width283, Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding8, props.cardStyle && props.cardStyle]}>
 
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom8]}>
-                <View style={[Styles.paddingVertical4, Styles.paddingHorizontal10, Styles.borderRadius16, Styles.backgroundColorBananaMania]}>
+                <View style={[Styles.paddingVertical4, Styles.paddingHorizontal10, Styles.borderRadius16, Styles.backgroundColorIsabelline]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                         {I18n.t(data.status_text == 'Completed' ? 'completed' : data.status_text == 'In progress' ? 'in_progress' : 'new')}
                     </Text>
@@ -69,7 +69,7 @@ function PendingCourseCard(props) {
             {/* progress bar */}
             <ProgressBar progress={data.completed_modules / data.total_modules}
                 selectedColor={COLORS.LOGO_YELLOW}
-                unSelectedColor={COLORS.DUST_STORM} />
+                unSelectedColor={COLORS.BANANA_MAINA} />
 
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop16]}>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorDarkJungleGreen]}>

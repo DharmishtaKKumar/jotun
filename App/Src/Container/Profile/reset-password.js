@@ -189,7 +189,7 @@ export default function ResetPassword(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('reset_password')} />
+            <CustomNavigation title={I18n.t('reset_password')}  back_navigation={true}/>
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}>

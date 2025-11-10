@@ -124,7 +124,7 @@ export default function AppLanguage() {
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-            <CustomNavigation title={I18n.t('app_language')} />
+            <CustomNavigation title={I18n.t('app_language')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

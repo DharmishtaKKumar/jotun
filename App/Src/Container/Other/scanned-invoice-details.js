@@ -85,7 +85,7 @@ export default function ScannedInvoiceDetails(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Scan invoice'} />
+            <CustomNavigation title={'Scan invoice'}back_navigation={true} />
 
             {/* notification data */}
             <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8]}>

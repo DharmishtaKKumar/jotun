@@ -80,7 +80,7 @@ export default function NewsDetail(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={I18n.t('news_details')} />
+            <CustomNavigation title={I18n.t('news_details')} back_navigation={true}/>
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

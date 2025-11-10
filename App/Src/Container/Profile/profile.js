@@ -209,7 +209,7 @@ export default function Profile(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -217,7 +217,7 @@ export default function Profile(props) {
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
 
-            <CustomNavigation title={I18n.t('profile')} />
+            <CustomNavigation title={I18n.t('profile')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -295,20 +295,20 @@ export default function Profile(props) {
 
                     {/* store name */}
                     <View style={[Styles.row, Styles.width224, Styles.justifyCenter]}>
-                        <Icon name={'company'}
+                        <Icon name={'trading'}
                             size={CONSTANTS.Width16}
                             color={COLORS.DARK_JUNGLE_GREEN} />
-                        <Text style={[Styles.notoSansMedium, Styles.textAlignCenter, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen, Styles.marginLeft4]}>
+                        <Text style={[Styles.notoSansMedium, Styles.textAlignCenter, Styles.fontSize12, Styles.lineHeight17, Styles.colorRaisinBlack, Styles.marginLeft4]}>
                             {profileData.store}
                         </Text>
                     </View>
                 </View>
                 <TouchableOpacity onPress={() => _handleCoupon()}>
-                <View>
-                    <Text>
-                        coupon
-                    </Text>
-                </View>
+                    <View>
+                        <Text>
+                            coupon
+                        </Text>
+                    </View>
                 </TouchableOpacity>
             </ScrollView>
         </SafeAreaView >

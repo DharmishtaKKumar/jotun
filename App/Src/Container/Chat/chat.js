@@ -175,7 +175,7 @@ export default function Chat() {
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             {/* header tab */}
-            <CustomNavigation title={I18n.t('chat')} />
+            <CustomNavigation title={I18n.t('chat')} back_navigation={true} />
 
             <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
 
