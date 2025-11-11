@@ -332,7 +332,7 @@ export default function Login() {
 
                         {/* forgot password text */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.marginTopMinus24]}
+                            style={[Styles.marginTopMinus24]}
                             onPress={_handleForgotPassword}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
                                 {I18n.t('forgot_pass')}
@@ -347,16 +347,16 @@ export default function Login() {
                                 isDisabled={false}
                                 onPress={_handleLogin} />
                         </View> */}
-                           <View style={[Styles.backgroundColorWhite,Styles.marginHorizondalMinus16, Styles.marginTop12]}>
-                                            <View style={[Styles.marginHorizondalMinus16, Styles.marginTop12]}>
-                                                <PrimaryButton type={1}
-                                                    label={I18n.t('login')}
-                                                    loading={false}
-                                                    buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                                                    buttonTextStyle={[Styles.colorNavy]}
-                                                    onPress={_handleLogin} />
-                                            </View>
-                                        </View>
+                        <View style={[Styles.backgroundColorWhite, Styles.marginHorizondalMinus16, Styles.marginTop12]}>
+                            <View style={[Styles.marginHorizondalMinus16, Styles.marginTop12]}>
+                                <PrimaryButton type={1}
+                                    label={I18n.t('login')}
+                                    loading={false}
+                                    buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                    buttonTextStyle={[Styles.colorNavy]}
+                                    onPress={_handleLogin} />
+                            </View>
+                        </View>
                         {/* register button */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleRegister} >
