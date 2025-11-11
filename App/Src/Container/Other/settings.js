@@ -68,7 +68,7 @@ export default function Settings(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -77,7 +77,7 @@ export default function Settings(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('settings')} />
+            <CustomNavigation title={I18n.t('settings')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -86,8 +86,8 @@ export default function Settings(props) {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
-                    <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
+                <View style={[Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.height32, Styles.backgroundColorNavyBlue]} />
                 </View>
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
@@ -133,7 +133,7 @@ export default function Settings(props) {
                                 color={COLORS.BALTIC_SEA}
                                 style={[!I18nManager.isRTL && Styles.transForm180]} />
                         </TouchableOpacity>
-                        
+
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom16]}
                             onPress={() => _handleAppLang()}>

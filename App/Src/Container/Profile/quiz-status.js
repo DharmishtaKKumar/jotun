@@ -104,7 +104,7 @@ export default function QuizStatus() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('quiz_completed')} />
+            <CustomNavigation title={I18n.t('quiz_completed')} back_navigation={true}/>
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

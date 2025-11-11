@@ -599,6 +599,11 @@ export default StyleSheet.create({
 	backgroundColorSpanishYellow: {
 		...BASE.backgroundColorSpanishYellow
 	},
+		backgroundColorCromeYellow: {
+		...BASE.backgroundColorCromeYellow
+	},		backgroundColorMaximumYellowreD: {
+		...BASE.backgroundColorMaximumYellowRed
+	},
 	backgroundColorBlack: {
 		...BASE.backgroundColorBlack
 	},
@@ -607,6 +612,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorWhite: {
 		...BASE.backgroundColorWhite
+	},
+	backgroundColorCultured: {
+		...BASE.backgroundColorCultured
 	},
 	backgroundColorUCLAblueSolid: {
 		...BASE.backgroundColorUCLAblueSolid
@@ -631,6 +639,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorDavyGrey: {
 		...BASE.backgroundColorDavyGrey
+	},
+		backgroundColorNavyBlue: {
+		...BASE.backgroundColorNavyBlue
 	},
 	backgroundColorGhost: {
 		...BASE.backgroundColorGhost
@@ -1506,6 +1517,9 @@ paddingTop207: {
 	},
 	heightWidth72: {
 		...BASE.heightWidth72
+	},
+	heightWidth80: {
+		...BASE.heightWidth80
 	},
 	heightWidth85: {
 		...BASE.heightWidth85
@@ -2469,6 +2483,9 @@ paddingTop207: {
 	},
 	borderRadius48: {
 		...BASE.borderRadius48
+	},
+	borderRadius64: {
+		...BASE.borderRadius64
 	},
 	borderRadius100: {
 		...BASE.borderRadius100

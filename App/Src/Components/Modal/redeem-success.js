@@ -1,5 +1,5 @@
 /*
- *   File : redeem-=success.js
+ *   File : redeem-success.js
  *   Author URI : https://evoqins.com
  *   Description : redeem success modal
  *   Integrations : NA

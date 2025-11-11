@@ -125,13 +125,13 @@ export default function EditDOB(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-            <CustomNavigation title={I18n.t('edit_date_of_birth')} />
+            <CustomNavigation title={I18n.t('edit_date_of_birth')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -140,7 +140,7 @@ export default function EditDOB(props) {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
+                <View style={[Styles.height32, Styles.backgroundColorNavyBlue]} />
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, { marginTop: -32 }]}>
 
@@ -179,10 +179,20 @@ export default function EditDOB(props) {
                                     error={dateOfBirthError}
                                     onConfirm={_handleDate} />
 
-                                <PrimaryButton type={1}
+                                {/* <PrimaryButton type={1}
                                     label={I18n.t('send_request')}
                                     loading={apiLoading}
-                                    onPress={_sendRequest} />
+                                    onPress={_sendRequest} /> */}
+                                <View style={[Styles.backgroundColorWhite, Styles.marginlBottom24]}>
+                                    <View style={[Styles.marginBottom24]}>
+                                        <PrimaryButton type={1}
+                                            label={I18n.t('send_request')}
+                                            loading={false}
+                                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                            buttonTextStyle={[Styles.colorNavy]}
+                                            onPress={_sendRequest} />
+                                    </View>
+                                </View>
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={() => _handleCancel()}

@@ -194,7 +194,7 @@ export default function Notification() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={I18n.t('notifications')} />
+            <CustomNavigation title={I18n.t('notifications')} back_navigation={true}/>
 
             <View style={[Styles.flexOne]}>
                 <View style={[Styles.backgroundColorPrimary]}>

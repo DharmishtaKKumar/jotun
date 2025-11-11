@@ -191,14 +191,14 @@ export default function MyPoints() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-            <CustomNavigation title={I18n.t('my_points')} />
+            <CustomNavigation title={I18n.t('my_points')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -207,7 +207,7 @@ export default function MyPoints() {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
+                <View style={[Styles.height32, Styles.backgroundColorNavyBlue]} />
 
 
                 {/* my points  data  */}

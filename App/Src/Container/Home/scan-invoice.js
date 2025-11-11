@@ -43,7 +43,7 @@ export default function ScanInvoice(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Scan Invoice'} />
+            <CustomNavigation title={'Scan Invoice'} back_navigation={true}/>
 
             <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
 

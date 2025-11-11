@@ -104,7 +104,7 @@ export default function DrawerContent({ navigation }) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}>
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
@@ -112,7 +112,7 @@ export default function DrawerContent({ navigation }) {
             <View style={[Styles.flexOne, Styles.width310]}>
 
                 {/* <View style={[{ height: insets.top }]} /> */}
-                <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorPrimary, Styles.padding24]}>
+                <View style={[Styles.row, Styles.spaceBetween, Styles.backgroundColorNavyBlue, Styles.padding24]}>
                     <View style={[Styles.row, Styles.alignContentCenter]}>
                         {/* user profile image */}
                         <View style={[Styles.heightWidth48, Styles.borderRadius8, Styles.backgroundColorWhite, Styles.overFlow]}>
@@ -130,7 +130,7 @@ export default function DrawerContent({ navigation }) {
                                 </Text>
                                 {
                                     profileData.email != null && (
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorGreyNickel, Styles.marginTop4]}>
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorGreyNickel, Styles.marginTop4]}>
                                             {profileData.email}
                                         </Text>
                                     )
@@ -188,7 +188,7 @@ export default function DrawerContent({ navigation }) {
                                 icon={'sales'} />
 
                             {/* Jotun news  */}
-                            <DrawerItem label={I18n.t('news')}
+                            <DrawerItem label={I18n.t('jotun_news')}
                                 navigationId={'news-listing'}
                                 icon={'jotun-news'} />
 
@@ -211,21 +211,21 @@ export default function DrawerContent({ navigation }) {
                         <View style={[Styles.marginTop32]}>
 
                             {/* terms and conditions */}
-                            <DrawerItem label={I18n.t('terms_and_conditions')}
+                            {/* <DrawerItem label={I18n.t('terms_and_conditions')}
                                 navigationId={Config.TERMS_AND_CONDITIONS}
                                 link={true}
-                                icon={null} />
+                                icon={null} /> */}
 
                             {/* privacy policy */}
-                            <DrawerItem label={I18n.t('privacy_policy')}
+                            {/* <DrawerItem label={I18n.t('privacy_policy')}
                                 navigationId={Config.PRIVACY_POLICY}
                                 link={true}
-                                icon={null} />
+                                icon={null} /> */}
 
-                            {/* About us */}
-                            {/* <DrawerItem label={I18n.t('faq')}
+                            {/* faq */}
+                            <DrawerItem label={I18n.t('faq')}
                                 navigationId={'faq'}
-                                icon={'faq'} />  */}
+                                icon={'faq'} />
 
                             {/* Support  */}
                             <DrawerItem label={I18n.t('logout_account')}

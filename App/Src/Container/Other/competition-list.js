@@ -45,7 +45,7 @@ export default function CompetitionList() {
         setEnrollId(data.competition_id);
         setConfirmModalVisible(true);
     }
-    
+
     // function handle confirm
     function _handleConfirm() {
         _handleEnroll();
@@ -107,7 +107,7 @@ export default function CompetitionList() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -116,7 +116,7 @@ export default function CompetitionList() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('competitions')} />
+            <CustomNavigation title={I18n.t('competitions')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -125,7 +125,7 @@ export default function CompetitionList() {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.backgroundColorPrimary]}>
+                <View style={[Styles.backgroundColorNavyBlue]}>
                     <View style={[Styles.height40]} />
                 </View>
 

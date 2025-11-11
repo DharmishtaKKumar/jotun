@@ -42,13 +42,13 @@ function SalesPerformanceCard(props) {
                 rightLabel={type == 1 ? I18n.t('see_all') : null}
                 onPressRightLabel={_handleSeeAll} />
 
-            <View style={[Styles.backgroundColorSoftPeach, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
+            <View style={[Styles.backgroundColorIsabelline, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                 <View style={[Styles.center]}>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkLiver]}>
                         {I18n.t('painters_visited')}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
-                        <Icon name={'profile-group'}
+                        <Icon name={'group_person'}
                             size={CONSTANTS.Width16}
                             color={COLORS.LOGO_RED}
                             style={[Styles.marginRight4]} />
@@ -62,7 +62,7 @@ function SalesPerformanceCard(props) {
                         {I18n.t('sales_done')}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
-                        <Icon name={'chart-up'}
+                        <Icon name={'low_high'}
                             size={CONSTANTS.Width16}
                             color={COLORS.LOGO_RED}
                             style={[Styles.marginRight4]} />
@@ -76,7 +76,7 @@ function SalesPerformanceCard(props) {
                         {I18n.t('premium_sales')}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
-                        <Icon name={'chart-favourite'}
+                        <Icon name={'premium_sale'}
                             size={CONSTANTS.Width16}
                             color={COLORS.LOGO_RED}
                             style={[Styles.marginRight4]} />

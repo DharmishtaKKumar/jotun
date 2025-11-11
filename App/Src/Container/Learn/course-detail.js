@@ -694,7 +694,7 @@ export default function CourseDetails(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, (screenLoading) ? Styles.backgroundColorWhite : (fullScreenEnabled) ? Styles.backgroundColorBlack : Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, (screenLoading) ? Styles.backgroundColorWhite : (fullScreenEnabled) ? Styles.backgroundColorBlack : Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -709,7 +709,7 @@ export default function CourseDetails(props) {
                     <View style={[Styles.flexOne]}>
                         {   // hide the ui above the video player when full screen is enabled
                             !fullScreenEnabled &&
-                            <CustomNavigation title={I18n.t('course_details')} />
+                            <CustomNavigation title={I18n.t('course_details')} back_navigation={true}/>
                         }
 
                         <KeyboardAvoidingView behavior={Platform.OS == 'ios' ? 'padding' : null}

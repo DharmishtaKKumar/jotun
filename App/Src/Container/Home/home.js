@@ -356,9 +356,10 @@ export default function Home() {
                             contentContainerStyle={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
                             overScrollMode={'never'}>
                             {/* background image */}
-                            <ImageBackground source={require('../../../Assets/images/home-bg.png')}
+                            {/* <ImageBackground source={require('../../../Assets/images/home-bg.png')}
                                 style={[Styles.fullWidth]}
-                                imageStyle={[Styles.borderBottomRadius32, Styles.padding16]}>
+                                imageStyle={[Styles.borderBottomRadius32, Styles.padding16]}> */}
+                            <View style={[Styles.backgroundColorNavyBlue, Styles.borderBottomRadius32, Styles.padding16]}>
 
                                 <View style={{ height: insets.top }} />
 
@@ -400,7 +401,7 @@ export default function Home() {
                                 <View style={[Styles.center, Styles.marginVertical8]}>
 
                                     {/* user image */}
-                                    <View style={[Styles.heightWidth56, Styles.borderRadius16, Styles.backgroundColorBlueChalk, Styles.overFlow, Styles.marginBottom8]}>
+                                    <View style={[Styles.heightWidth80, Styles.borderRadius64, Styles.backgroundColorBlueChalk, Styles.overFlow, Styles.marginBottom8]}>
                                         <Image source={{ uri: homeData.customer_image }}
                                             style={[Styles.heightWidth56]}
                                             resizeMode={'cover'} />
@@ -416,10 +417,10 @@ export default function Home() {
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12]}>
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorWhite]}>
-                                            {I18n.t('your_points')}{' '}
+                                            {I18n.t('your_points')}:{' '}
                                         </Text>
 
-                                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorWhite]}>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorWhite]}>
                                             {homeData.progress.achieved}
                                         </Text>
                                     </View>
@@ -428,55 +429,55 @@ export default function Home() {
                                         selectedColor={COLORS.LOGO_YELLOW}
                                         unSelectedColor={COLORS.MID_NIGHT} />
 
-                                    <View style={[Styles.marginTop8, Styles.paddingHorizontal14, Styles.paddingVertical6, Styles.borderRadius8, Styles.backgroundColorBlueZodiac, Styles.row, Styles.alignItemsCenter, Styles.spaceAround]}>
+                                    <View style={[Styles.marginTop8, Styles.paddingHorizontal14, Styles.paddingVertical6, Styles.borderRadius8, Styles.row, Styles.alignItemsCenter, Styles.spaceAround]}>
                                         {/* courses completed */}
                                         <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                            <Icon name={'book'}
+                                            {/* <Icon name={'book'}
                                                 size={CONSTANTS.Width24}
-                                                color={COLORS.LOGO_YELLOW} />
+                                                color={COLORS.LOGO_YELLOW} /> */}
 
                                             <View style={[Styles.marginLeft4]}>
-                                                <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                    <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorLogoYellow]}>
+                                                <View style={[Styles.alignItemsCenter]}>
+
+                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite]}>
+                                                        {I18n.t('course')}
+                                                    </Text>
+                                                    <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
                                                         {homeData.total_completion?.course}
                                                     </Text>
-                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorWhite]}>
-                                                        {' '}{I18n.t('courses')}
-                                                    </Text>
                                                 </View>
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
+
+                                                {/* <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
                                                     {I18n.t('completed')}
-                                                </Text>
+                                                </Text> */}
                                             </View>
                                         </View>
 
                                         {/* videos watched */}
-                                        <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                            <Icon name={'video-play'}
+                                        {/* <Icon name={'video-play'}
                                                 size={CONSTANTS.Width24}
-                                                color={COLORS.LOGO_YELLOW} />
+                                                color={COLORS.LOGO_YELLOW} /> */}
 
-                                            <View style={[Styles.marginLeft4]}>
-                                                <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                    <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorLogoYellow]}>
-                                                        {homeData.total_completion?.videos}
-                                                    </Text>
-                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorWhite]}>
-                                                        {' '}{I18n.t('videos')}
-                                                    </Text>
-                                                </View>
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
-                                                    {I18n.t('watched')}
+                                        <View style={[Styles.marginLeft4]}>
+                                            <View style={[Styles.alignItemsCenter]}>
+
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite]}>
+                                                    {I18n.t('videos')}
+                                                </Text>
+                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
+                                                    {homeData.total_completion?.videos}
                                                 </Text>
                                             </View>
+
                                         </View>
                                     </View>
                                 </View>
 
-                                <View style={[Styles.marginBottom32]} />
-                            </ImageBackground>
+                                <View style={[Styles.marginBottom16]} />
+                                {/* </ImageBackground> */}
+                            </View>
 
-                            <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
+                            <View style={[Styles.backgroundColorCultured, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                                 <View>
                                     <SwiperFlatList index={2}
@@ -501,12 +502,12 @@ export default function Home() {
                                 {/* sales performance */}
                                 <View style={[Styles.padding16, Styles.marginBottom8, Styles.marginTop8]}>
                                     <SalesPerformanceCard data={homeData.sales}
-                                        label={I18n.t('my_sales_performance')}
+                                        label={`${I18n.t('master_painter_performance')}`}
                                         type={1} />
                                 </View>
 
 
-                                <SectionTitle leftLabel={I18n.t('training')}
+                                <SectionTitle leftLabel={'Upskill yourself   '}
                                     rightLabel={(homeData.upskill.length != 0) ? I18n.t('see_all') : null}
                                     sectionStyle={[Styles.paddingHorizontal16]}
                                     onPressRightLabel={_handleSeeAllUpSkill} />

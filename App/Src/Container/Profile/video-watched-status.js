@@ -105,7 +105,7 @@ export default function VideoWatchedStatus(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('videos_watched')} />
+            <CustomNavigation title={I18n.t('videos_watched')} back_navigation={true}/>
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

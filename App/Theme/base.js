@@ -619,6 +619,9 @@ export default StyleSheet.create({
 	backgroundColorBlack: {
 		backgroundColor: COLOURS.BLACK
 	},
+	backgroundColorCultured: {
+		backgroundColor: COLOURS.CULTURED
+	},
 	backgroundColorIsabelline: {
 		backgroundColor: COLOURS.ISABELLINE
 	},
@@ -627,6 +630,12 @@ export default StyleSheet.create({
 	},
 	backgroundColorSpanishYellow: {
 		backgroundColor: COLOURS.SPANISH_YELLOW
+	},
+		backgroundColorCromeYellow: {
+		backgroundColor: COLOURS.CHROME_YELLOW
+	},
+		backgroundColorMaximumYellowRed: {
+		backgroundColor: COLOURS.MAXIMUM_YELLOW_RED
 	},
 	backgroundColorLogoRed: {
 		backgroundColor: COLOURS.LOGO_RED
@@ -645,6 +654,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorDavyGrey: {
 		backgroundColor: COLOURS.DAVY_GREY
+	},
+		backgroundColorNavyBlue: {
+		backgroundColor: COLOURS.NAVY
 	},
 	backgroundColorGhost: {
 		backgroundColor: COLOURS.GHOST
@@ -2510,6 +2522,9 @@ export default StyleSheet.create({
 	},
 	borderRadius48: {
 		borderRadius: CONSTANTS.Width48
+	},
+		borderRadius64: {
+		borderRadius: CONSTANTS.Width64
 	},
 	borderRadius100: {
 		borderRadius: CONSTANTS.Width100

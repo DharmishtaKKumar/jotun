@@ -26,7 +26,7 @@ export default function SearchInput(props) {
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             disabled={editable}
             onPress={() => props.onPress && props.onPress()}
-            style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderColorMercury, Styles.overFlow, (type == 1) ? [Styles.borderRadius8] : [Styles.borderRadius32], focusId == id && [Styles.borderColorSilverSand]]} >
+            style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderColorMercury, Styles.overFlow, (type == 1) ? [Styles.borderRadius8] : [Styles.borderRadius4], focusId == id && [Styles.borderColorSilverSand]]} >
             {/* search input icon */}
             <Icon name={'search-normal'}
                 size={CONSTANTS.Width16}

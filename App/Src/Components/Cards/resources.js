@@ -48,7 +48,7 @@ function ResourcesCard(props) {
                     (type == 1) ?
                     <Chip type={3}
                         item={I18n.t(data.status_text == 'Completed' ? 'completed' : data.status_text == 'In progress' ? 'in_progress' : 'new')}
-                        chipStyle={[Styles.alignSelfFlexStart, Styles.top10, Styles.left10, Styles.maxWidth114, (data.status_text == "Completed") ? Styles.backgroundColorCaribbeanGreen : data.status_text == "In progress" ? Styles.backgroundColorNeonBlue : Styles.backgroundColorLogoYellow]}
+                        chipStyle={[Styles.alignSelfFlexStart, Styles.borderRadius4, Styles.top10, Styles.left10, Styles.maxWidth114, (data.status_text == "Completed") ? Styles.backgroundColorCaribbeanGreen : data.status_text == "In progress" ? Styles.backgroundColorNeonBlue : Styles.backgroundColorMaximumYellowreD]}
                         isDisabled={true} />
                     :
                     <View/>
@@ -61,7 +61,7 @@ function ResourcesCard(props) {
                     disabled={active}
                     onPress={() => _handleFavorite(data)}
                     style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
-                    <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'favorites'}
+                    <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'pin_star'}
                         size={CONSTANTS.Width16}
                         color={(data.is_favourite == true || type == 2) ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                 </TouchableOpacity>

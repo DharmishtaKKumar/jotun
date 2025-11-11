@@ -271,9 +271,9 @@ export default function VerifyOtp(props) {
                                 onChangeOTP={_handleUpdateOtp} /> */}
 
                             <CustomTextInput id={'otp'}
-                                label={'Enter verification code'}
+                                label={`${I18n.t('enter_verification_code')}`}
                                 value={otp}
-                                focusId={focusId}
+                                focusId={focusId}   
                                 editable={true}
                                 inputRef={otpRef}
                                 returnKeyType={'done'}
