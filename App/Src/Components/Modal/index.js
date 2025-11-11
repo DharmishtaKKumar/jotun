@@ -20,10 +20,12 @@ import AccountDeleteModal from "./account-delete";
 import DropDownModal from "./drop-down";
 import InvoiceUplaodedModal from "./invoice-uploaded";
 import RedeemSuccessModal from "./redeem-success";
+import RedeemPointsModal from "./redeem-point";
 
 export {
     CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal,
-    JotunAlert, CompetitionConfirmation, AppLanguageModal, AccountDeleteModal, DropDownModal, InvoiceUplaodedModal, RedeemSuccessModal
+    JotunAlert, CompetitionConfirmation, AppLanguageModal, AccountDeleteModal, DropDownModal, InvoiceUplaodedModal,
+    RedeemSuccessModal, RedeemPointsModal
 };
 
 

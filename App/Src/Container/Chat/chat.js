@@ -165,7 +165,7 @@ export default function Chat() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -177,7 +177,7 @@ export default function Chat() {
             {/* header tab */}
             <CustomNavigation title={I18n.t('chat')} back_navigation={true} />
 
-            <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
+            <View style={[Styles.height40, Styles.backgroundColorNavyBlue]} />
 
             <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
 
