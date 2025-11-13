@@ -31,7 +31,7 @@ export default function NotificationDetail(props) {
     }, [props.route.params.data]);
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -48,10 +48,10 @@ export default function NotificationDetail(props) {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.height36, Styles.backgroundColorPrimary]} />
+                <View style={[Styles.height36, Styles.backgroundColorNavyBlue]} />
 
                 {/* notification data */}
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8, { marginTop: -32 }]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorCultured, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8, { marginTop: -32 }]}>
 
                     {/* notification card  */}
                     <View style={[Styles.flexOne, Styles.padding16]}>

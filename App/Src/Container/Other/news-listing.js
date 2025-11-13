@@ -13,7 +13,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import Toast from 'react-native-toast-message';
 
 // manual imports
-import { CONSTANTS, Styles } from "../../../Theme";
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
 import { NewsCard, EmptyList } from "../../Components/Cards";
@@ -139,6 +139,7 @@ export default function NewsListing() {
                             renderItem={({ item, index }) => {
                                 return (
                                     <Tab type={2}
+                                    background_color={COLORS.LOGO_RED}
                                         icon={item.icon}
                                         item={I18n.t(item.title)}
                                         chipStyle={[(index == 0) && Styles.marginLeft16, (index == NEWS_TYPES.length - 1) && Styles.marginRight16]}

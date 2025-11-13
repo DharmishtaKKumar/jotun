@@ -35,7 +35,7 @@ export default function ScanInvoice(props) {
 
     return (
 
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -45,7 +45,7 @@ export default function ScanInvoice(props) {
             {/* header tab */}
             <CustomNavigation title={'Scan Invoice'} back_navigation={true}/>
 
-            <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
+            <View style={[Styles.height40, Styles.backgroundColorNavyBlue]} />
 
             <View style={[Styles.flexOne, Styles.spaceBetween, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
                 <View>
@@ -97,16 +97,16 @@ export default function ScanInvoice(props) {
 
                 <View>
                     <View style={[Styles.rowCenter, Styles.alignSelfCenter, Styles.marginBottom8]}>
-                        <Icon name={'faq'}
+                        <Icon name={'circle-question'}
                             size={CONSTANTS.Width16}
                             color={'#202020'}
                             style={[Styles.marginRight4]} />
 
                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorNavy]}>
-                            Tap to scan invoices
+                       How its works
                         </Text>
                     </View>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.marginHorizontal30, Styles.textAlignCenter, Styles.colorNavy]}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.marginHorizontal30, Styles.textAlignCenter, Styles.colorBlack]}>
                         Just tap Scan Invoice and upload a clear picture. and earn rewards
                     </Text>
                 </View>

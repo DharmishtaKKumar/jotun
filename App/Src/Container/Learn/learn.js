@@ -33,6 +33,7 @@ import { Service } from "../../../Service";
 import { _favorite } from "../../../Helper";
 import { AuthContext, I18n } from "../../../Navigator/router";
 import Toast from 'react-native-toast-message';
+import COLOUR from "../../../Theme/colors";
 
 // upskill type data
 const UP_SKILL_TYPES = ['courses', 'videos'];
@@ -487,6 +488,7 @@ export default function Learn(props) {
                                     return (
                                         <Tab key={index}
                                             type={3}
+                                            background_color={COLOUR.CHROME_YELLOW}
                                             item={I18n.t(item)}
                                             isActive={is_active}
                                             onPress={() => _handleResourceSubType(index)} />

@@ -61,7 +61,7 @@ function ResourcesCard(props) {
                     disabled={active}
                     onPress={() => _handleFavorite(data)}
                     style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
-                    <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'pin_star'}
+                    <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'pin-star'}
                         size={CONSTANTS.Width16}
                         color={(data.is_favourite == true || type == 2) ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                 </TouchableOpacity>

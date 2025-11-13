@@ -72,7 +72,7 @@ export default function NewsDetail(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -89,7 +89,7 @@ export default function NewsDetail(props) {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
+                <View style={[Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16]}>
                     <Text style={[Styles.playfairDisplayMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite, Styles.textAlignLeft]}>
                         {newsData.title}
                     </Text>

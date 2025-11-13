@@ -159,7 +159,7 @@ export default function MyPoints() {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log(api, 'response |', JSON.stringify(response));
+            console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {
                 setCustomKPIData(response.data);
@@ -488,55 +488,61 @@ export default function MyPoints() {
                                         </View>
                                     ) : (
                                         <View>
-                                            <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginVertical16]}>
-                                                Scanned activity
-                                            </Text>
-
                                             {
-                                                scannedInvoicesList?.map((item, index) => {
-                                                    return (
-                                                        <TouchableOpacity key={index}
-                                                            activeOpacity={CONSTANTS.activeOpacity}
-                                                            onPress={() => _invoiceDetails(item?.ocr_id)}
-                                                            style={[Styles.paddingHorizontal14, Styles.paddingVertical8, Styles.borderRadius16, Styles.borderWidth2, Styles.borderColorMercury]}>
-                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorDarkJungleGreen]}>
-                                                                Added on: {item?.date}
-                                                            </Text>
-
-                                                            <View style={[Styles.marginTop4, Styles.rowCenter, Styles.spaceBetween]}>
-                                                                <View style={[]}>
-                                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                                        Invoice ID
-                                                                    </Text>
-                                                                    <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.marginTop4]}>
-                                                                        {item?.invoice_id}
-                                                                    </Text>
-                                                                </View>
-                                                                <View style={[]}>
-                                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                                        Sales unit
-                                                                    </Text>
-                                                                    <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.marginTop4]}>
-                                                                        {item?.sales_quantity}
-                                                                    </Text>
-                                                                </View>
-                                                                <View style={[]}>
-                                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                                        Reward points
-                                                                    </Text>
-                                                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
-                                                                        <Image source={require('../../../Assets/images/lit.png')}
-                                                                            resizeMode="contain"
-                                                                            style={[Styles.heightWidth16]} />
-                                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
-                                                                            {item?.points}
+                                                scannedInvoicesList.length != 0 &&
+                                                <>
+                                                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginVertical16]}>
+                                                        Scanned activity
+                                                    </Text>
+                                                    <>
+                                                        {
+                                                            scannedInvoicesList?.map((item, index) => {
+                                                                return (
+                                                                    <TouchableOpacity key={index}
+                                                                        activeOpacity={CONSTANTS.activeOpacity}
+                                                                        onPress={() => _invoiceDetails(item?.ocr_id)}
+                                                                        style={[Styles.paddingHorizontal14, Styles.paddingVertical8, Styles.borderRadius16, Styles.borderWidth2, Styles.borderColorMercury]}>
+                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorDarkJungleGreen]}>
+                                                                            Added on: {item?.date}
                                                                         </Text>
-                                                                    </View>
-                                                                </View>
-                                                            </View>
-                                                        </TouchableOpacity>
-                                                    )
-                                                })
+
+                                                                        <View style={[Styles.marginTop4, Styles.rowCenter, Styles.spaceBetween]}>
+                                                                            <View style={[]}>
+                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                                                                    Invoice ID
+                                                                                </Text>
+                                                                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.marginTop4]}>
+                                                                                    {item?.invoice_id}
+                                                                                </Text>
+                                                                            </View>
+                                                                            <View style={[]}>
+                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                                                                    Sales unit
+                                                                                </Text>
+                                                                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.marginTop4]}>
+                                                                                    {item?.sales_quantity}
+                                                                                </Text>
+                                                                            </View>
+                                                                            <View style={[]}>
+                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                                                                    Reward points
+                                                                                </Text>
+                                                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
+                                                                                    <Image source={require('../../../Assets/images/lit.png')}
+                                                                                        resizeMode="contain"
+                                                                                        style={[Styles.heightWidth16]} />
+                                                                                    <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
+                                                                                        {item?.points}
+                                                                                    </Text>
+                                                                                </View>
+                                                                            </View>
+                                                                        </View>
+                                                                    </TouchableOpacity>
+                                                                )
+                                                            })
+                                                        }
+                                                    </>
+                                                </>
                                             }
                                         </View>
                                     )

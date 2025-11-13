@@ -96,6 +96,8 @@ var COLOUR = {
   'CULTURED':'#F7F7F7',
   'BANANA_MAINA':'#FBE6B3',
   'MAXIMUM_YELLOW_RED':'#EDBE46',
+  'PEARL':'#E7DFCD',
+   'MAASTRICHT_BLUE':'#00193D',
 }
 
 module.exports = COLOUR

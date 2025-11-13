@@ -13,7 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
-import { CONSTANTS, Styles } from "../../../Theme";
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { NotificationCard, EmptyList } from "../../Components/Cards";
 import { SearchInput } from "../../Components/FormElements";
@@ -241,6 +241,8 @@ export default function ProductCatalogueListing() {
                                             renderItem={({ item, index }) => {
                                                 return (
                                                     <Tab type={1}
+                                                    background_color={COLORS.PALE_PEACH}
+                                                    is_border={false}
                                                         item={item.label}
                                                         isActive={item.value == selectedTab}
                                                         isDisabled={item.value == selectedTab}

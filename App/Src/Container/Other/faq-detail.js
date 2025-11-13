@@ -25,7 +25,7 @@ export default function FAQDetail(props) {
     const [data, setData] = useState(props.route.params.data);
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -43,10 +43,10 @@ export default function FAQDetail(props) {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
-                    <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
+                <View style={[Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.height32, Styles.backgroundColorNavyBlue]} />
                 </View>
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorCultured, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
 
                     <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
                         {data.question}
@@ -59,12 +59,10 @@ export default function FAQDetail(props) {
                     </View>
 
 
-                    <ImageBackground source={require('../../../Assets/images/quiz-bg.png')}
-                        style={[Styles.fullWidth]}
-                        imageStyle={[Styles.borderRadius16, Styles.backgroundColorSoftPeach, { tintColor: COLORS.GEYSER, opacity: 0.66 }]}>
+                    <View style= {[Styles.borderRadius16, Styles.backgroundColorWhite]}>
                         <View style={[Styles.padding16]}>
-                            <View style={[Styles.rowCenter, Styles.backgroundColorPeriwinkleGrey, Styles.paddingHorizontal10, Styles.paddingVertical5, Styles.borderRadius42, Styles.alignSelfFlexStart, Styles.marginBottom16]}>
-                                <Icon name={'message-question'}
+                            <View style={[Styles.rowCenter, Styles.backgroundColorPearl, Styles.paddingHorizontal10, Styles.paddingVertical5, Styles.borderRadius42, Styles.alignSelfFlexStart, Styles.marginBottom16]}>
+                                <Icon name={'left-question-mark'}
                                     size={CONSTANTS.Width16}
                                     color={COLORS.BALTIC_SEA}
                                     style={[Styles.marginRight4]} />
@@ -78,8 +76,8 @@ export default function FAQDetail(props) {
                             </Text>
 
                             <View style={[Styles.rowCenter, Styles.marginTop16]}>
-                                <View style={[Styles.heightWidth24, Styles.center, Styles.borderRadius5, Styles.backgroundColorFog, Styles.marginRight8]}>
-                                    <Icon name={'sms'}
+                                <View style={[Styles.heightWidth24, Styles.center, Styles.borderRadius5, Styles.backgroundColorIsabelline, Styles.marginRight8]}>
+                                    <Icon name={'square-mail'}
                                         size={CONSTANTS.Width18}
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
@@ -96,8 +94,8 @@ export default function FAQDetail(props) {
                             </View>
 
                             <View style={[Styles.rowCenter, Styles.marginTop4]}>
-                                <View style={[Styles.heightWidth24, Styles.center, Styles.borderRadius5, Styles.backgroundColorFog, Styles.marginRight8]}>
-                                    <Icon name={'call-calling'}
+                                <View style={[Styles.heightWidth24, Styles.center, Styles.borderRadius5, Styles.backgroundColorIsabelline, Styles.marginRight8]}>
+                                    <Icon name={'support'}
                                         size={CONSTANTS.Width18}
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
@@ -112,7 +110,7 @@ export default function FAQDetail(props) {
 
                             </View>
                         </View>
-                    </ImageBackground>
+                    </View>
                 </View>
             </ScrollView>
         </SafeAreaView>

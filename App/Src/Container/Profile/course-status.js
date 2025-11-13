@@ -105,7 +105,7 @@ export default function CourseStatus() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -125,7 +125,7 @@ export default function CourseStatus() {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
+                <View style={[Styles.height40, Styles.noof_courses_completed]} />
 
 
                 {/* courses data */}

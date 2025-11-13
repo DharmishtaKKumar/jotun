@@ -13,7 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
-import { CONSTANTS, Styles } from "../../../Theme";
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { NotificationCard, EmptyList } from "../../Components/Cards";
 import { SearchInput } from "../../Components/FormElements";
@@ -186,7 +186,7 @@ export default function Notification() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -197,7 +197,7 @@ export default function Notification() {
             <CustomNavigation title={I18n.t('notifications')} back_navigation={true}/>
 
             <View style={[Styles.flexOne]}>
-                <View style={[Styles.backgroundColorPrimary]}>
+                <View style={[Styles.backgroundColorNavyBlue]}>
 
                     {/* search input */}
                     <View style={[Styles.marginHorizontal16]}>
@@ -219,7 +219,7 @@ export default function Notification() {
                 </View>
 
                 {/* notification data */}
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop16, Styles.marginTopMinus32]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorCultured, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop16, Styles.marginTopMinus32]}>
 
                     {
                         (screenLoading) ?
@@ -242,6 +242,8 @@ export default function Notification() {
                                                 return (
                                                     <Tab type={1}
                                                         item={item.label}
+                                                        is_border={false}
+                                                        background_color={COLORS.PEARL}
                                                         isActive={item.value == selectedTab}
                                                         isDisabled={item.value == selectedTab}
                                                         chipStyle={[(index == 0) && Styles.marginLeft16, (index == tabData.length - 1) && Styles.marginRight16]}

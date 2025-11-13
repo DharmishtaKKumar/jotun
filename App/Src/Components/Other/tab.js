@@ -25,9 +25,9 @@ export default function Tab(props) {
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             disabled={props.isDisabled}
             style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.borderRadius4,
-            props.type == 1 && [Styles.marginLeft8,(props.isActive ? [Styles.backgroundColorPalePeach, Styles.borderWidth2, Styles.borderColorPalePeach] : [Styles.borderWidth2, Styles.borderColorDarkPastelBlue])],        // notifications, FAQ, profile screens
-            props.type == 2 && [Styles.marginRight8, Styles.paddingVertical10, (props.isActive ? [Styles.backgroundColorLogoRed, Styles.borderWidth2, Styles.borderColorLogoRed] : [Styles.borderWidth2, Styles.borderColorDarkPastelBlue])],        // favorite courses, jotun news, redemption request screens
-            props.type == 3 && [Styles.padding8, (props.isActive && [Styles.backgroundColorCromeYellow])],       // course details, resource tab in learn screen
+            props.type == 1 && [Styles.marginLeft8,(props.isActive ? [{backgroundColor:props.background_color},props.is_border ==true &&[ Styles.borderWidth2, Styles.borderColorPalePeach]] : [props.is_border && [Styles.borderWidth2, Styles.borderColorDarkPastelBlue]])],        // notifications, FAQ, profile screens
+            props.type == 2 && [Styles.marginRight8, Styles.paddingVertical10, (props.isActive ? [{backgroundColor:props.background_color}, Styles.borderWidth2, Styles.borderColorLogoRed] : [Styles.borderWidth2, Styles.borderColorDarkPastelBlue])],        // favorite courses, jotun news, redemption request screens
+            props.type == 3 && [Styles.padding8, (props.isActive && {backgroundColor:props.background_color})],       // course details, resource tab in learn screen
             props.chipStyle && props.chipStyle]}
             onPress={() => _handlePress()}>
             {

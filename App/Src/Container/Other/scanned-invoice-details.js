@@ -77,7 +77,7 @@ export default function ScannedInvoiceDetails(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -88,7 +88,7 @@ export default function ScannedInvoiceDetails(props) {
             <CustomNavigation title={'Scan invoice'}back_navigation={true} />
 
             {/* notification data */}
-            <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8]}>
+            <View style={[Styles.flexOne, Styles.backgroundColorCultured, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8]}>
                 {
                     (screenLoading) ? <ActivityIndicators /> : (
                         <View style={[Styles.flexOne]}>

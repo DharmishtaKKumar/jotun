@@ -180,7 +180,7 @@ export default function ResetPassword(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -189,7 +189,7 @@ export default function ResetPassword(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('reset_password')}  back_navigation={true}/>
+            <CustomNavigation title={I18n.t('reset_password')} back_navigation={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}>
@@ -200,8 +200,8 @@ export default function ResetPassword(props) {
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
 
-                    <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
-                        <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
+                    <View style={[Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16]}>
+                        <View style={[Styles.height32, Styles.backgroundColorNavyBlue]} />
                     </View>
 
                     <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingTop46]}>
@@ -224,6 +224,7 @@ export default function ResetPassword(props) {
                                 setOldPassword(value);
                             }} />
 
+                        <View style={[Styles.marginTopMinus14]} />
                         {/* password input */}
                         <PasswordInput id={'newPassword'}
                             label={I18n.t('enter_new_pass_must')}
@@ -241,7 +242,7 @@ export default function ResetPassword(props) {
                             onChangeText={(value) => {
                                 setNewPassword(value);
                             }} />
-
+                        <View style={[Styles.marginTopMinus14]} />
                         {/* password input */}
                         <PasswordInput id={'confirmNewPassword'}
                             label={I18n.t('confirm_new_pass_must')}
@@ -259,7 +260,7 @@ export default function ResetPassword(props) {
                             onChangeText={(value) => {
                                 setConfirmNewPassword(value);
                             }} />
-
+                        <View style={[Styles.marginTopMinus16]} />
                         {/* hint list */}
                         <FlatList data={PASSWORD_HINT_DATA}
                             bounces={false}
@@ -277,7 +278,7 @@ export default function ResetPassword(props) {
 
                                     {/* hint title */}
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                                       {I18n.t('password_hints')}
+                                        {I18n.t('password_hints')}
                                     </Text>
                                 </View>
                             )}
@@ -293,10 +294,13 @@ export default function ResetPassword(props) {
                             }} />
                     </View>
                 </ScrollView>
+
                 <View style={[Styles.padding16]}>
                     <PrimaryButton type={1}
                         label={I18n.t('continue')}
-                        loading={apiLoading}
+                        loading={false}
+                        buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                        buttonTextStyle={[Styles.colorNavy]}
                         onPress={_handleContinue} />
                 </View>
             </KeyboardAvoidingView>

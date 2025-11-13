@@ -279,7 +279,7 @@ export default function Profile(props) {
                     </View>
 
                     {/* date of birth */}
-                    <View style={[Styles.rowCenter, Styles.marginBottom8]}>
+                    <View style={[Styles.rowCenter, Styles.marginBottom24]}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorDavyGrey]}>
                             {I18n.t('dob')}:{' '}<Text style={[Styles.colorDarkJungleGreen]}>{(profileData?.dob_text != undefined && profileData?.dob_text != null) ? profileData?.dob_text : ''}</Text>
                         </Text>

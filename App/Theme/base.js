@@ -610,6 +610,9 @@ export default StyleSheet.create({
 	backgroundColorWhite: {
 		backgroundColor: COLOURS.WHITE
 	},
+		backgroundColorMaastrichtBlue: {
+		backgroundColor: COLOURS.MAASTRICHT_BLUE
+	},
 	backgroundColorUCLAblueSolid: {
 		backgroundColor: COLOURS.UCLA_BLUE_SOLD
 	},
@@ -669,6 +672,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorSoftPeach: {
 		backgroundColor: COLOURS.SOFT_PEACH
+	},
+		backgroundColorPearl: {
+		backgroundColor: COLOURS.PEARL
 	},
 	backgroundColorPalePeach: {
 		backgroundColor: COLOURS.PALE_PEACH

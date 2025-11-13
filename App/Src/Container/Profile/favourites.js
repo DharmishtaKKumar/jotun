@@ -161,6 +161,7 @@ export default function Favourites() {
                                 return (
                                     <Tab key={index}
                                         type={2}
+                                                    background_color={COLORS.LOGO_RED}
                                         icon={item.icon}
                                         item={I18n.t(item.name)}
                                         isActive={index == selectedTab}

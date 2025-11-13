@@ -29,7 +29,7 @@ export default function NotificationCard(props) {
     return (
         <Fragment>
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.paddingLeft10, Styles.paddingTop10, Styles.paddingRight4, Styles.paddingBottom8, Styles.marginHorizontal16]}
+                style={[Styles.paddingLeft10, Styles.paddingTop10, Styles.paddingRight4, Styles.paddingBottom8, Styles.marginHorizontal16, Styles.backgroundColorWhite, Styles.borderRadius20]}
                 onPress={() => _handleSelect(data)}>
 
                 {/* title and icon */}
@@ -40,7 +40,7 @@ export default function NotificationCard(props) {
                     <Icon name={'arrow'}
                         size={CONSTANTS.Width16}
                         color={COLORS.BALTIC_SEA}
-                        style={[!I18nManager.isRTL && [Styles.transForm180]]} />
+                        style={[!I18nManager.isRTL && [Styles.transForm180], Styles.marginRight8]} />
                 </View>
 
                 {/* description and image */}
@@ -61,7 +61,7 @@ export default function NotificationCard(props) {
             {
                 (!props.lastItem) &&
                 // card bottom border
-                <View style={[Styles.fullWidth, Styles.height1, Styles.backgroundColorLinkWater, Styles.marginTop4]} />
+                <View style={[Styles.fullWidth, Styles.height1, Styles.backgroundColorLinkWater, Styles.marginTop12, Styles.marginBottom12]} />
             }
         </Fragment>
 

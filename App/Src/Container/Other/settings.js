@@ -90,13 +90,13 @@ export default function Settings(props) {
                     <View style={[Styles.height32, Styles.backgroundColorNavyBlue]} />
                 </View>
 
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorCultured, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
 
-                    <View style={[Styles.paddingVertical16, Styles.paddingHorizontal12, Styles.borderRadius16, Styles.backgroundColorSpringWood]}>
+                    <View style={[Styles.paddingVertical16, Styles.paddingHorizontal12, Styles.borderRadius16, Styles.backgroundColorWhite]}>
 
                         <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom16]}>
                             <View style={[Styles.rowCenter]}>
-                                <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorFog, Styles.marginRight16]}>
+                                <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorIsabelline, Styles.marginRight16]}>
                                     <Icon name={'notifications'}
                                         size={CONSTANTS.Width24}
                                         color={COLORS.BALTIC_SEA} />
@@ -118,8 +118,8 @@ export default function Settings(props) {
                             style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom16]}
                             onPress={() => _handleNavigation()}>
                             <View style={[Styles.rowCenter]}>
-                                <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorFog, Styles.marginRight16]}>
-                                    <Icon name={'security-safe'}
+                                <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorIsabelline, Styles.marginRight16]}>
+                                    <Icon name={'password-key'}
                                         size={CONSTANTS.Width24}
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
@@ -138,8 +138,8 @@ export default function Settings(props) {
                             style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom16]}
                             onPress={() => _handleAppLang()}>
                             <View style={[Styles.rowCenter]}>
-                                <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorFog, Styles.marginRight16]}>
-                                    <Icon name={'global'}
+                                <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorIsabelline, Styles.marginRight16]}>
+                                    <Icon name={'language-app-transalate'}
                                         size={CONSTANTS.Width24}
                                         color={COLORS.BALTIC_SEA} />
                                 </View>
@@ -159,8 +159,8 @@ export default function Settings(props) {
                             style={[Styles.rowCenter, Styles.spaceBetween]}
                             onPress={() => _toggleDeleteModal(true)}>
                             <View style={[Styles.rowCenter]}>
-                                <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorFog, Styles.marginRight16]}>
-                                    <Icon name={'delete'}
+                                <View style={[Styles.heightWidth36, Styles.center, Styles.borderRadius8, Styles.backgroundColorIsabelline, Styles.marginRight16]}>
+                                    <Icon name={'cross-delete'}
                                         size={CONSTANTS.Width24}
                                         color={COLORS.BALTIC_SEA} />
                                 </View>

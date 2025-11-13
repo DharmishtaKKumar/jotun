@@ -17,6 +17,7 @@ import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation, Tab } from "../../Components/Other";
 import { SearchInput } from "../../Components/FormElements";
 import { I18n } from "../../../Navigator/router";
+import COLOUR from "../../../Theme/colors";
 
 const FAQS = [
     {
@@ -135,7 +136,7 @@ export default function FAQ(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -153,7 +154,7 @@ export default function FAQ(props) {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
+                <View style={[Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16]}>
 
                     {/* search input */}
                     <SearchInput type={2}
@@ -181,6 +182,8 @@ export default function FAQ(props) {
                             renderItem={({ item, index }) => {
                                 return (
                                     <Tab type={1}
+                                    background_color={COLOUR.PALE_PEACH}
+                                    is_border={true}
                                         item={I18n.t(item.title)}
                                         isActive={item.id == selectedType}
                                         chipStyle={[(index == 0) && Styles.marginLeft16, (index == FAQ_TYPES.length - 1) && Styles.marginRight16]}

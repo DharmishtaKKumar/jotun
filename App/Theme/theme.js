@@ -613,6 +613,9 @@ export default StyleSheet.create({
 	backgroundColorWhite: {
 		...BASE.backgroundColorWhite
 	},
+		backgroundColorMaastrichtBlue: {
+		...BASE.backgroundColorMaastrichtBlue
+	},
 	backgroundColorCultured: {
 		...BASE.backgroundColorCultured
 	},
@@ -654,6 +657,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorSoftPeach: {
 		...BASE.backgroundColorSoftPeach
+	},
+		backgroundColorPearl: {
+		...BASE.backgroundColorPearl
 	},
 	backgroundColorPalePeach: {
 		...BASE.backgroundColorPalePeach

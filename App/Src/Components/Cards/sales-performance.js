@@ -48,9 +48,9 @@ function SalesPerformanceCard(props) {
                         {I18n.t('painters_visited')}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
-                        <Icon name={'group_person'}
+                        <Icon name={'group-person'}
                             size={CONSTANTS.Width16}
-                            color={COLORS.LOGO_RED}
+                            color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
                             {data.painters_visited}
@@ -62,9 +62,9 @@ function SalesPerformanceCard(props) {
                         {I18n.t('sales_done')}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
-                        <Icon name={'low_high'}
+                        <Icon name={'low-high'}
                             size={CONSTANTS.Width16}
-                            color={COLORS.LOGO_RED}
+                            color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
                             {data.sales_done}
@@ -76,9 +76,9 @@ function SalesPerformanceCard(props) {
                         {I18n.t('premium_sales')}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
-                        <Icon name={'premium_sale'}
+                        <Icon name={'premium-sale'}
                             size={CONSTANTS.Width16}
-                            color={COLORS.LOGO_RED}
+                            color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
                             {(type == 1) ? data.premium_sales : data.premium_sale}

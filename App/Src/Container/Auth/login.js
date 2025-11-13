@@ -261,7 +261,7 @@ export default function Login() {
 
             {/* status bar */}
             <Statusbar barStyle={'light-content'}
-                backgroundColor={'transparent'} />
+                backgroundColor={COLORS.WHITE} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne]}>

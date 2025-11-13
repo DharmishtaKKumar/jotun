@@ -429,38 +429,35 @@ export default function Home() {
                                         selectedColor={COLORS.LOGO_YELLOW}
                                         unSelectedColor={COLORS.MID_NIGHT} />
 
-                                    <View style={[Styles.marginTop8, Styles.paddingHorizontal14, Styles.paddingVertical6, Styles.borderRadius8, Styles.row, Styles.alignItemsCenter, Styles.spaceAround]}>
-                                        {/* courses completed */}
-                                        <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                            {/* <Icon name={'book'}
-                                                size={CONSTANTS.Width24}
-                                                color={COLORS.LOGO_YELLOW} /> */}
+                                    <View style={[Styles.marginTop8, Styles.paddingVertical6, Styles.borderRadius8, Styles.row, Styles.flexThree]}>
+                                        <View style={[Styles.flexOne]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite]}>
+                                                Quizzes
+                                            </Text>
+                                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
+                                                {homeData.total_completion?.quiz}
+                                            </Text>
 
-                                            <View style={[Styles.marginLeft4]}>
-                                                <View style={[Styles.alignItemsCenter]}>
-
-                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite]}>
-                                                        {I18n.t('course')}
-                                                    </Text>
-                                                    <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
-                                                        {homeData.total_completion?.course}
-                                                    </Text>
-                                                </View>
-
-                                                {/* <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
-                                                    {I18n.t('completed')}
-                                                </Text> */}
-                                            </View>
                                         </View>
 
-                                        {/* videos watched */}
-                                        {/* <Icon name={'video-play'}
-                                                size={CONSTANTS.Width24}
-                                                color={COLORS.LOGO_YELLOW} /> */}
+                                        {/* courses completed */}
 
-                                        <View style={[Styles.marginLeft4]}>
+                                        <View style={[Styles.flexOne]}>
                                             <View style={[Styles.alignItemsCenter]}>
 
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite]}>
+                                                    {I18n.t('course')}
+                                                </Text>
+                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
+                                                    {homeData.total_completion?.course}
+                                                </Text>
+                                            </View>
+
+                                        </View>
+
+
+                                        <View style={[Styles.flexOne, Styles.alignItemsFlexEnd]}>
+                                            <View style={[Styles.alignItemsCenter]}>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite]}>
                                                     {I18n.t('videos')}
                                                 </Text>
@@ -468,7 +465,6 @@ export default function Home() {
                                                     {homeData.total_completion?.videos}
                                                 </Text>
                                             </View>
-
                                         </View>
                                     </View>
                                 </View>
