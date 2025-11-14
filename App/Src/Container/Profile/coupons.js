@@ -77,7 +77,7 @@ export default function CouponsRedemptionsListing() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -96,7 +96,7 @@ export default function CouponsRedemptionsListing() {
                 overScrollMode={'never'}>
 
                 <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
-                    <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
+                    <View style={[Styles.height32, Styles.backgroundColorNavyBlue]} />
                 </View>
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
