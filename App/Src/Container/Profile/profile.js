@@ -162,10 +162,6 @@ export default function Profile(props) {
         }
     }
 
-    const _handleCoupon = () => {
-        navigation.navigate('coupons-redemptions');
-    }
-
     // INLINE COMPONENT - TRAINING TRACKING
     function MemoizedTrainingTracking(tt_props) {
         return (
@@ -303,13 +299,6 @@ export default function Profile(props) {
                         </Text>
                     </View>
                 </View>
-                <TouchableOpacity onPress={() => _handleCoupon()}>
-                    <View>
-                        <Text>
-                            coupon
-                        </Text>
-                    </View>
-                </TouchableOpacity>
             </ScrollView>
         </SafeAreaView >
     )

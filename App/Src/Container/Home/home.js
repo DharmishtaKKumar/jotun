@@ -178,6 +178,8 @@ export default function Home() {
 
     // Function - handle banner navigation
     const _handleBannerNavigation = async (data) => {
+        console.log('data:::', data);
+        
         // console.log('data banner :;=>', data);
         if (data.type == "EXTERNAL") {
             // Checking if the link is supported for links with custom URL scheme.

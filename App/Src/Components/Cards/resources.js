@@ -55,7 +55,7 @@ function ResourcesCard(props) {
                 }
 
 
-                <View style={[Styles.backgroundCololrBlur, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
+                <View style={[ Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
 
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     disabled={active}
