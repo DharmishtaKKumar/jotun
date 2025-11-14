@@ -31,7 +31,6 @@ import { EmptyList, ProductCard, QuizCard } from "../../Components/Cards";
 import { _favorite } from "../../../Helper";
 import { HtmlParsers } from "../Other";
 import { AuthContext, I18n } from "../../../Navigator/router";
-import COLOUR from "../../../Theme/colors";
 
 // section data
 const SECTION_DATA = [
@@ -658,7 +657,7 @@ export default function CourseDetails(props) {
     // INLINE COMPONENT - accordion header
     const RenderHeader = React.useCallback((section, index, is_active, type) => {
         return (
-            <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, (type == 1) ? [Styles.padding16, Styles.backgroundColorWhite, (is_active) ? [Styles.borderTopRightRadius8, Styles.borderTopLeftRadius8] : Styles.borderRadius8] : (type == 1 && is_active == false) ? [Styles.borderRadius8] : [Styles.paddingVertical8]]}
+            <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, (type == 1) ? [Styles.padding16, Styles.backgroundColorRoseWhite, (is_active) ? [Styles.borderTopRightRadius8, Styles.borderTopLeftRadius8] : Styles.borderRadius8] : (type == 1 && is_active == false) ? [Styles.borderRadius8] : [Styles.paddingVertical8]]}
                 activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _handleAccordionHeader(index, is_active, type)}>
                 <View style={[Styles.row, Styles.alignItemsCenter]}>
@@ -695,7 +694,7 @@ export default function CourseDetails(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, (screenLoading) ? Styles.backgroundColorWhite : (fullScreenEnabled) ? Styles.backgroundColorBlack : Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, (screenLoading) ? Styles.backgroundColorWhite : (fullScreenEnabled) ? Styles.backgroundColorBlack : Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
@@ -710,7 +709,7 @@ export default function CourseDetails(props) {
                     <View style={[Styles.flexOne]}>
                         {   // hide the ui above the video player when full screen is enabled
                             !fullScreenEnabled &&
-                            <CustomNavigation title={I18n.t('course_details')} back_navigation={true} />
+                            <CustomNavigation title={I18n.t('course_details')} />
                         }
 
                         <KeyboardAvoidingView behavior={Platform.OS == 'ios' ? 'padding' : null}
@@ -728,7 +727,7 @@ export default function CourseDetails(props) {
 
                                     // ------------------------------------ course info and progress section ------------------------------------
                                     !fullScreenEnabled && (
-                                        <View style={[Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16]}>
+                                        <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTop14, Styles.marginBottom4]}>
                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite]}>
                                                     {courseDetailData.name}
@@ -746,7 +745,7 @@ export default function CourseDetails(props) {
                                                 {courseDetailData.description}
                                             </Text>
 
-                                            <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorMaastrichtBlue, Styles.marginTop16, { marginBottom: 16 }]}>
+                                            <View style={[Styles.padding12, Styles.borderRadius22, Styles.backgroundColorCloudBurst, Styles.marginTop16, { marginBottom: 16 }]}>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
                                                     {I18n.t('course_progress')}
                                                 </Text>
@@ -764,8 +763,8 @@ export default function CourseDetails(props) {
 
                                                 {/* progress bar */}
                                                 <ProgressBar progress={(courseDetailData.progress.total_modules - courseDetailData.progress.remaining_modules) / courseDetailData.progress.total_modules}
-                                                    selectedColor={COLORS.CHROME_YELLOW}
-                                                    unSelectedColor={COLORS.BANANA_MAINA} />
+                                                    selectedColor={COLORS.LOGO_RED}
+                                                    unSelectedColor={COLORS.PASTEL_PINK} />
 
                                                 {/* show remaining module count  */}
                                                 {
@@ -786,7 +785,7 @@ export default function CourseDetails(props) {
                                                     </View>
                                                 }
                                             </View>
-                                            <View style={[Styles.height56, Styles.backgroundColorNavyBlue]} />
+                                            <View style={[Styles.height56, Styles.backgroundColorPrimary]} />
                                         </View>
                                     )
                                 }
@@ -907,7 +906,7 @@ export default function CourseDetails(props) {
                                                 renderHeader={(section, index, is_active) => RenderHeader(section, index, is_active, 1)}
                                                 onChange={_handleCourseInfo}
                                                 renderContent={(section, index, is_active) => (
-                                                    <View style={[Styles.backgroundColorWhite, Styles.borderBottomRightRadius8, Styles.borderBottomLeftRadius8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                                                    <View style={[Styles.backgroundColorRoseWhite, Styles.borderBottomRightRadius8, Styles.borderBottomLeftRadius8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorIridium]}>
                                                             {I18n.t('created_by')} {''}
                                                             <Text style={[Styles.notoSansMedium, Styles.fontSize8, Styles.lineHeight9, Styles.colorPrimary]}>
@@ -952,7 +951,6 @@ export default function CourseDetails(props) {
                                                             if (index == 0 && courseDetailData.course_type_id == 2) return;
                                                             return (
                                                                 <Tab key={index}
-                                                                    background_color={COLOUR.MAXIMUM_YELLOW_RED}
                                                                     type={3}
                                                                     item={I18n.t(item)}
                                                                     isActive={index == courseInfoSubTypeIndex}
@@ -983,19 +981,9 @@ export default function CourseDetails(props) {
                                                                 keyExtractor={(item, index) => `key_${index}`}
                                                                 ListFooterComponent={() => (
                                                                     courseDetailData.progress.remaining_modules != 0 && (
-                                                                        // <PrimaryButton type={1}
-                                                                        //     label={I18n.t('resume_course')}
-                                                                        //     loading={false}
-                                                                        //     onPress={() => {
-                                                                        //         setIsPaused(false);
-                                                                        //         _scrollToVideoPlayer();
-                                                                        //     }} />
-
                                                                         <PrimaryButton type={1}
                                                                             label={I18n.t('resume_course')}
                                                                             loading={false}
-                                                                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                                                                            buttonTextStyle={[Styles.colorNavy]}
                                                                             onPress={() => {
                                                                                 setIsPaused(false);
                                                                                 _scrollToVideoPlayer();

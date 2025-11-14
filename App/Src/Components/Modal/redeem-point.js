@@ -6,56 +6,222 @@
  *   Version : v1.1
  */
 
-import React from "react";
-import { View, Text, Modal, Image } from 'react-native';
+import React, { useRef, useEffect } from "react";
+import { View, Text, Modal, Image, TouchableOpacity, KeyboardAvoidingView } from 'react-native';
 
-import { COLORS, Styles } from "../../../Theme";
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";
+import { I18n } from "../../../Navigator/router";
+import { useState } from "react";
+import { CustomTextInput } from "../FormElements";
 
 export default function RedeemPointsModal(props) {
 
-    // Function - handling secondary button
-    const _handlePrimaryButton = () => {
+    // useRef variables
+    const redeemPointRef = useRef();
+
+    const [selectedValue, setSelectedValue] = useState(null);
+    const [redeemPoint, setRedeemPoint] = useState('');
+    const [redeemPointError, setRedeemPointError] = useState('');
+    const [focusId, setFocusId] = useState('');
+    const [apiLoading, setApiLoading] = useState(props.loading);
+
+    useEffect(()=> {
+        setApiLoading(props.loading);
+    }, [props.loading])
+
+    useEffect(() => {
+        setRedeemPointError('');
+    }, [redeemPoint]);
+
+    // Function - handling close button
+    const _onClose = () => {
         props.onClose();
     }
 
+    //Function to handle the primary button 
+    const _handleRedeemButton = () => {
+        if (props.variable_amount === false) {
+            props.onPress(selectedValue);
+        } else {
+            let is_valid = _handleValidation();
+            if (is_valid == true) {
+                props.onPress(redeemPoint);
+            }
+        }
+    };
+
+    //Function to handel the validation 
+    const _handleValidation = () => {
+        if (redeemPoint.length == 0) {
+            redeemPointRef.current.focus();
+            setRedeemPointError('Please enter the value');
+            return false;
+        } else if (redeemPoint < props.min_value || redeemPoint > props.max_value) {
+            setRedeemPointError('Please enter a valid value');
+            return false;
+        }
+
+        return true;
+    }
+
+    //Function to select the item 
+    const _handlePress = (value) => {
+        setSelectedValue(value);
+    };
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    }
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
     return (
         <Modal animationType={'fade'}
             statusBarTranslucent
             transparent
             visible={props.show}
-            onRequestClose={() => null}>
+            onRequestClose={() => _onClose()}>
+            <KeyboardAvoidingView KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                style={Styles.flexOne}>
+                <View style={[Styles.flexOne, Styles.justifyCenter, Styles.backgroundColorBlur, Styles.justifyFlexEnd]}>
+                    <View style={[Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.padding16, Styles.backgroundColorWhite]}>
 
-            <View style={[Styles.flexOne, Styles.justifyCenter, Styles.paddingHorizontal10, Styles.backgroundColorBlur]}>
-                <View style={[Styles.borderRadius16, Styles.padding16, Styles.backgroundColorWhite]}>
+                        {props.variable_amount == false ?
+                            <View>
+                                <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorBlack]}>
+                                        Pick your redemption point
+                                    </Text>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.heightWidth20, Styles.center, Styles.borderRadius100, Styles.backgroundColorDawnPink]}
+                                        onPress={() => _onClose()}>
+                                        <Icon name={'close'}
+                                            size={CONSTANTS.Width18}
+                                            color={COLORS.BALTIC_SEA} />
+                                    </TouchableOpacity>
+                                </View>
+                                <View style={[Styles.row, Styles.paddingTop16, Styles.paddingBottom64, Styles.flexWrap]}>
+                                    {
+                                        props?.point_chip_data?.map((item, index) => {
+                                            console.log('item:', item);
+
+                                            return (
+                                                <TouchableOpacity
+                                                    key={index}
+                                                    activeOpacity={CONSTANTS.activeOpacity}
+                                                    disabled={props.isDisabled}
+                                                    style={[
+                                                        Styles.row,
+                                                        Styles.alignItemsCenter,
+                                                        Styles.borderRadius8,
+                                                        selectedValue === item
+                                                            ? Styles.backgroundColorPalePeach
+                                                            : [Styles.borderWidth1, Styles.borderColorAmericanSilver],
+                                                        Styles.paddingHorizontal8,
+                                                        Styles.paddingVertical8,
+                                                        Styles.marginRight8,
+                                                        Styles.marginBottom8,
+                                                        props.chipStyle && props.chipStyle,
+                                                    ]}
+                                                    onPress={() => _handlePress(item)}
+                                                >
+                                                    {/* <View style={[Styles.rowCenter, Styles.paddingTop4, Styles.paddingBottom12]}> */}
+                                                    <Image source={require('../../../Assets/images/lit.png')}
+                                                        resizeMode="contain"
+                                                        style={[Styles.heightWidth12, Styles.marginRight4]} />
 
 
-                    <Image source={require('../../../Assets/images/celebration.png')}
-                        style={[Styles.heightWidth32, Styles.alignSelfCenter, Styles.marginTop16, Styles.marginBottom16]}
-                        resizeMode={'contain'} />
+                                                    <Text
+                                                        style={[Styles.notoSansSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorCarminePink]}>
+                                                        {item}{' '}
+                                                    </Text>
 
+                                                    <Text
+                                                        style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorRaisinBlack]}>
+                                                        points
+                                                    </Text>
+                                                </TouchableOpacity>
 
-                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize18, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter]}>
-                        Redemption request received
-                    </Text>
+                                            )
+                                        })
+                                    }
+                                </View>
+                                <View style={[Styles.backgroundColorWhite]}>
+                                    <View style={[Styles.marginBottom24]}>
+                                        <PrimaryButton type={1}
+                                            label={I18n.t('redeem_now')}
+                                            isDisabled={selectedValue == null ? true : false}
+                                            // isDisabled={true}
+                                            loading={apiLoading}
+                                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                            buttonTextStyle={[Styles.colorNavy]}
+                                            onPress={() => _handleRedeemButton()} />
+                                    </View>
+                                </View>
 
-                    <View style={[Styles.marginTop8, Styles.marginBottom24]}>
-                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter]}>
-                            Your redeemed voucher will be sent to your registered email address.
-                        </Text>
-                    </View>
-                    <View style={[Styles.backgroundColorWhite, Styles.marginHorizolntal16, Styles.marginlBottom24]}>
-                        <View style={[Styles.marginHorizontal16, Styles.marginBottom24]}>
-                            <PrimaryButton type={1}
-                                label={'Ok, understood'}
-                                loading={false}
-                                buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                                buttonTextStyle={[Styles.colorNavy]}
-                                onPress={() => _handlePrimaryButton()} />
-                        </View>
+                            </View>
+                            :
+                            <View>
+                                <View style={[Styles.rowCenter, Styles.spaceBetween]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorBlack]}>
+                                        Enter a custom redemption point
+                                    </Text>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.heightWidth20, Styles.center, Styles.borderRadius100, Styles.backgroundColorDawnPink]}
+                                        onPress={() => _onClose()}>
+                                        <Icon name={'close'}
+                                            size={CONSTANTS.Width18}
+                                            color={COLORS.BALTIC_SEA} />
+                                    </TouchableOpacity>
+                                </View>
+                                <View style={[Styles.paddingTop24]}>
+                                    <CustomTextInput id={'redeemPoint'}
+                                        label={'Enter point'}
+                                        placeholder={'Enter the value'}
+                                        value={redeemPoint}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        editable={true}
+                                        inputRef={redeemPointRef}
+                                        returnKeyType={'done'}
+                                        keyboardType={'number-pad'}
+                                        secureTextEntry={false}
+                                        autoCompleteType={'off'}
+                                        error={redeemPointError}
+                                        maxLength={null}
+                                        onFocus={() => _onFocusAnimation('redeemPoint')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => _onBlurAnimation()}
+                                        onChangeText={value => {
+                                            setRedeemPoint(value);
+                                        }} />
+                                    <View style={[(redeemPointError.length != 0) ? Styles.marginTopMinus16 : Styles.marginTopMinus32, Styles.paddingBottom56]}>
+                                        <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorJetBlack]}>
+                                            You can redeem from {props?.min_value} to {props?.max_value} points
+                                        </Text>
+                                    </View>
+                                </View>
+                                <View style={[Styles.backgroundColorWhite]}>
+                                    <View style={[Styles.marginBottom24]}>
+                                        <PrimaryButton type={1}
+                                            label={I18n.t('redeem_now')}
+                                            loading={apiLoading}
+                                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                            buttonTextStyle={[Styles.colorNavy]}
+                                            onPress={() => _handleRedeemButton()} />
+                                    </View>
+                                </View>
+
+                            </View>
+                        }
+
                     </View>
                 </View>
-            </View>
+            </KeyboardAvoidingView>
         </Modal>
     )
 }
