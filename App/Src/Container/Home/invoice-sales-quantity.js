@@ -112,7 +112,7 @@ export default function InvoiceSalesQuantity(props) {
 
     return (
 
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -122,7 +122,7 @@ export default function InvoiceSalesQuantity(props) {
             {/* header tab */}
             <CustomNavigation title={'Scan Invoice'}back_navigation={true} />
 
-            <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
+            <View style={[Styles.height40, Styles.backgroundColorNavyBlue]} />
 
             <View style={[Styles.flexOne, Styles.spaceBetween, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
 

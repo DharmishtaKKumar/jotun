@@ -186,7 +186,7 @@ export default function ProductCatalogueListing() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -197,7 +197,7 @@ export default function ProductCatalogueListing() {
             <CustomNavigation title={I18n.t('notifications')} />
 
             <View style={[Styles.flexOne]}>
-                <View style={[Styles.backgroundColorPrimary]}>
+                <View style={[Styles.backgroundColorNavyBlue]}>
 
                     {/* search input */}
                     <View style={[Styles.marginHorizontal16]}>

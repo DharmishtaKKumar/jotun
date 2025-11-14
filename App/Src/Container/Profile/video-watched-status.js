@@ -96,7 +96,7 @@ export default function VideoWatchedStatus(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -114,7 +114,7 @@ export default function VideoWatchedStatus(props) {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
+                <View style={[Styles.height40, Styles.backgroundColorNavyBlue]} />
 
                 {/* courses data */}
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>

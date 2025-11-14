@@ -98,7 +98,7 @@ export default function ConnectivityError(props) {
 
     return (
 
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -113,7 +113,7 @@ export default function ConnectivityError(props) {
 
 
 
-            <View style={[Styles.height95, Styles.backgroundColorPrimary]} />
+            <View style={[Styles.height95, Styles.backgroundColorNavyBlue]} />
 
             {/* chat container */}
             <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>

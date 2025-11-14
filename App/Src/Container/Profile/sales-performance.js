@@ -79,7 +79,7 @@ export default function SalesPerformance(props) {
                 overScrollMode={'never'}>
 
                 <View style={[Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16]}>
-                    <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
+                    <View style={[Styles.height32, Styles.backgroundColorNavyBlue]} />
                 </View>
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>

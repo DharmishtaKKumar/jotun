@@ -61,7 +61,7 @@ export default function CourseStatus() {
         return (
             <Fragment>
                 {/* course status card */}
-                <View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorEarlyDawn]} >
+                <View style={[Styles.borderRadius16, Styles.padding8, Styles.marginBottom8, Styles.backgroundColorIsabelline]} >
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <View style={[Styles.Width164]}>
 

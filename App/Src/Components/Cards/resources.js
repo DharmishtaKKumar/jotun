@@ -46,16 +46,16 @@ function ResourcesCard(props) {
                 {/* new tag */}
                 {
                     (type == 1) ?
-                    <Chip type={3}
-                        item={I18n.t(data.status_text == 'Completed' ? 'completed' : data.status_text == 'In progress' ? 'in_progress' : 'new')}
-                        chipStyle={[Styles.alignSelfFlexStart, Styles.borderRadius4, Styles.top10, Styles.left10, Styles.maxWidth114, (data.status_text == "Completed") ? Styles.backgroundColorCaribbeanGreen : data.status_text == "In progress" ? Styles.backgroundColorNeonBlue : Styles.backgroundColorMaximumYellowreD]}
-                        isDisabled={true} />
-                    :
-                    <View/>
+                        <Chip type={3}
+                            item={I18n.t(data.status_text == 'Completed' ? 'completed' : data.status_text == 'In progress' ? 'in_progress' : 'new')}
+                            chipStyle={[Styles.alignSelfFlexStart, Styles.borderRadius4, Styles.top10, Styles.left10, Styles.maxWidth114, (data.status_text == "Completed") ? Styles.backgroundColorCaribbeanGreen : data.status_text == "In progress" ? Styles.backgroundColorNeonBlue : Styles.backgroundColorMaximumYellowreD]}
+                            isDisabled={true} />
+                        :
+                        <View />
                 }
 
 
-                <View style={[Styles.backgroundColorBlur, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
+                <View style={[Styles.backgroundCololrBlur, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
 
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     disabled={active}
@@ -86,6 +86,6 @@ function ResourcesCard(props) {
                     {data.duration_in_text}
                 </Text>
             </View>
-        </TouchableOpacity> 
+        </TouchableOpacity>
     )
 }

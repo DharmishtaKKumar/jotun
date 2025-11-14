@@ -73,14 +73,14 @@ export default function Update(props) {
 
     return (
 
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-            <View style={[Styles.height100, Styles.backgroundColorPrimary]} />
+            <View style={[Styles.height100, Styles.backgroundColorNavyBlue]} />
 
             {/* chat container */}
             <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>

@@ -710,7 +710,7 @@ export default function CourseDetails(props) {
                     <View style={[Styles.flexOne]}>
                         {   // hide the ui above the video player when full screen is enabled
                             !fullScreenEnabled &&
-                            <CustomNavigation title={I18n.t('course_details')} back_navigation={true}/>
+                            <CustomNavigation title={I18n.t('course_details')} back_navigation={true} />
                         }
 
                         <KeyboardAvoidingView behavior={Platform.OS == 'ios' ? 'padding' : null}
@@ -952,7 +952,7 @@ export default function CourseDetails(props) {
                                                             if (index == 0 && courseDetailData.course_type_id == 2) return;
                                                             return (
                                                                 <Tab key={index}
-                                                                background_color={COLOUR.CHROME_YELLOW}
+                                                                    background_color={COLOUR.MAXIMUM_YELLOW_RED}
                                                                     type={3}
                                                                     item={I18n.t(item)}
                                                                     isActive={index == courseInfoSubTypeIndex}
@@ -983,9 +983,19 @@ export default function CourseDetails(props) {
                                                                 keyExtractor={(item, index) => `key_${index}`}
                                                                 ListFooterComponent={() => (
                                                                     courseDetailData.progress.remaining_modules != 0 && (
+                                                                        // <PrimaryButton type={1}
+                                                                        //     label={I18n.t('resume_course')}
+                                                                        //     loading={false}
+                                                                        //     onPress={() => {
+                                                                        //         setIsPaused(false);
+                                                                        //         _scrollToVideoPlayer();
+                                                                        //     }} />
+
                                                                         <PrimaryButton type={1}
                                                                             label={I18n.t('resume_course')}
                                                                             loading={false}
+                                                                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                                                            buttonTextStyle={[Styles.colorNavy]}
                                                                             onPress={() => {
                                                                                 setIsPaused(false);
                                                                                 _scrollToVideoPlayer();

@@ -180,7 +180,7 @@ export default function GiftDetail(props) {
                 overScrollMode={'never'}>
 
                 <View style={[Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16]}>
-                    <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
+                    <View style={[Styles.height32, Styles.backgroundColorNavyBlue]} />
                 </View>
 
                 {

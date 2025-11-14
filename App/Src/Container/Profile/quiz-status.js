@@ -95,7 +95,7 @@ export default function QuizStatus() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -114,7 +114,7 @@ export default function QuizStatus() {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.height40, Styles.backgroundColorPrimary]} />
+                <View style={[Styles.height40, Styles.backgroundColorNavyBlue]} />
 
 
                 {/* courses data */}

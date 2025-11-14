@@ -163,7 +163,7 @@ export default function Search() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -180,7 +180,7 @@ export default function Search() {
                 style={[Styles.fullHeight]}
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
-                <View style={[Styles.backgroundColorPrimary]}>
+                <View style={[Styles.backgroundColorNavyBlue]}>
 
                     {/* search input */}
                     <View style={[Styles.marginHorizontal16]}>

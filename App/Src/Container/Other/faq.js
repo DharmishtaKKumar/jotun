@@ -145,7 +145,7 @@ export default function FAQ(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('faq')}back_navigation={true} />
+            <CustomNavigation title={I18n.t('faq')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -170,7 +170,7 @@ export default function FAQ(props) {
 
                     <View style={[Styles.height56]} />
                 </View>
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32,  Styles.paddingVertical24]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingVertical24]}>
 
                     <View style={[Styles.marginBottom24]}>
                         <FlatList data={FAQ_TYPES}
@@ -182,8 +182,8 @@ export default function FAQ(props) {
                             renderItem={({ item, index }) => {
                                 return (
                                     <Tab type={1}
-                                    background_color={COLOUR.PALE_PEACH}
-                                    is_border={true}
+                                        background_color={COLOUR.PALE_PEACH}
+                                        is_border={true}
                                         item={I18n.t(item.title)}
                                         isActive={item.id == selectedType}
                                         chipStyle={[(index == 0) && Styles.marginLeft16, (index == FAQ_TYPES.length - 1) && Styles.marginRight16]}

@@ -459,10 +459,10 @@ export default function Learn(props) {
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorPorcelain]}>
                             {I18n.t(UP_SKILL_TYPES[selectedTypeIndex])}
                         </Text>
-                        <Icon name={'drop-down-arrow'}
-                            size={CONSTANTS.Width6}
+                        <Icon name={'arrow'}
+                            size={CONSTANTS.Width14}
                             color={COLORS.WHITE}
-                            style={[Styles.marginLeft8]} />
+                            style={[Styles.marginLeft8, Styles.transForm270]} />
                     </TouchableOpacity>
 
                     <Dropdown visible={resourceTypeVisible}
@@ -488,7 +488,7 @@ export default function Learn(props) {
                                     return (
                                         <Tab key={index}
                                             type={3}
-                                            background_color={COLOUR.CHROME_YELLOW}
+                                            background_color={COLOUR.MAXIMUM_YELLOW_RED}
                                             item={I18n.t(item)}
                                             isActive={is_active}
                                             onPress={() => _handleResourceSubType(index)} />
