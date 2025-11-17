@@ -18,7 +18,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
-import { PhoneInput } from "../../Components/FormElements";
+import { CustomTextInput, PhoneInput } from "../../Components/FormElements";
 import { Service } from "../../../Service";
 import { I18n } from "../../../Navigator/router";
 
@@ -30,15 +30,24 @@ export default function SignUp() {
     // navigation declaration
     const navigation = useNavigation();
 
-    // useRef and navigation  variables
+    // useRef and navigation  variables   
+    const emailRef = useRef();
     const phoneRef = useRef();
 
     // useState variable
+    const [emailId, setEmailId] = useState('');
+    const [emailIdError, setEmailIdError] = useState('');
     const [countryCode, setCountryCode] = useState('+20');
     const [phone, setPhone] = useState('');
     const [phoneError, setPhoneError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
+
+
+    //clear the email input error 
+    useEffect(() => {
+        setEmailIdError('');
+    }, [emailId]);
 
     // clear phone input error 
     useEffect(() => {
@@ -75,6 +84,18 @@ export default function SignUp() {
 
     // Function - validate input field 
     function _validate() {
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
+
+        if (emailId.length === 0) {
+            emailRef.current.focus();
+            setEmailIdError('Please enter your email id');
+            return false;
+
+        } else if (!emailRegex.test(emailId.trim())) {
+            emailRef.current.focus();
+            setEmailIdError('Please enter a valid email address');
+            return false;
+        }
         if (!phone) {
             phoneRef.current.focus();
             setPhoneError(I18n.t('phone_empty_error'));
@@ -154,6 +175,27 @@ export default function SignUp() {
                         </Text>
                     </View>
                     <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+                        <CustomTextInput id={'email_id'}
+                            label={'Enter your email address*'}
+                            placeholder={'Please enter the email id'}
+                            value={emailId}
+                            autoCapitalize='words'
+                            focusId={focusId}
+                            editable={true}
+                            inputRef={emailRef}
+                            returnKeyType={'next'}
+                            keyboardType={'email-address'}
+                            secureTextEntry={false}
+                            autoCompleteType={'off'}
+                            error={emailIdError}
+                            maxLength={null}
+                            onFocus={() => _onFocusAnimation('emailId')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={() => _onBlurAnimation()}
+                            onChangeText={value => {
+                                setEmailId(value);
+                            }} />
+
                         {/* phone input */}
                         <PhoneInput id={'phone'}
                             label={I18n.t('phone_number_must')}
