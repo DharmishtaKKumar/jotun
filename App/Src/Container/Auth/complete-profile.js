@@ -91,6 +91,8 @@ export default function CompleteProfile(props) {
     function _handleContinue() {
         setFocusId('');
         let valid = _validate();
+        console.log('valid::', valid);
+        
         if (valid == true) {
             Keyboard.dismiss();
             _saveUserInfo();
@@ -197,6 +199,8 @@ export default function CompleteProfile(props) {
 
     // API Function - get store data
     async function _getStoreData() {
+        console.log('countryId:', countryId);
+        
         let get = false;
         let api = 'auth/get-store-data';
         let token = null;
@@ -232,6 +236,8 @@ export default function CompleteProfile(props) {
         };
         try {
             let response = await Service(get, api, params, token);
+            console.log(api, 'resposnse:', response, params);
+            
             if (response.status_code == 200) {
                 let temp_token = response.data.temp_token;
                 navigation.navigate('setPassword', { flow_type: 'SIGNUP', temp_token: temp_token });
@@ -313,26 +319,24 @@ export default function CompleteProfile(props) {
                             onConfirm={_handleDate} />
 
                         {/* country dropdown*/}
-                        {/* <DropdownView value={countriesList[selectedCountry]?.country_name}
+                        <DropdownView value={countriesList[selectedCountry]?.country_name}
                             disabled={countriesList.length == 0}
                             label={I18n.t('select_your_country_must')}
                             placeholder={I18n.t('select_country')}
                             error={countryError}
-                            onPress={() => _handleModal(1)} /> */}
+                            onPress={() => _handleModal(1)} />
 
                         {/* store dropdown*/}
-                        {/* <DropdownView value={selectedStoreName}
+                        <DropdownView value={selectedStoreName}
                             disabled={selectedCountry == null || storeData.length == 0}
                             label={I18n.t('select_your_store_must')}
                             placeholder={I18n.t('select_store')}
                             error={selectedStoreError}
-                            onPress={() => _handleModal(2)} /> */}
+                            onPress={() => _handleModal(2)} />
                     </View>
                 </ScrollView>
 
                 {/* continue button */}
-         
-
                    <View style={[Styles.backgroundColorWhite]}>
                                     <View style={[Styles.paddingHorizontal16, Styles.marginBottom24, Styles.marginTopMinus16]}>
                                         <PrimaryButton type={1}

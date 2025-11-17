@@ -69,7 +69,7 @@ export default function SalesPerformance(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('master_painter_performance')}  back_navigation={true}/>
+            <CustomNavigation title={I18n.t('sales_performance')}  back_navigation={true}/>
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}

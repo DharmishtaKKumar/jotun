@@ -197,7 +197,7 @@ export default function DrawerContent({ navigation }) {
                                 icon={'competitions'} />
 
                             {/* Rewards  */}
-                            <DrawerItem label={I18n.t('rewards')}
+                            <DrawerItem label={'You got a gift'}
                                 navigationId={'coupons-redemptions'}
                                 icon={'redemption'} />
 

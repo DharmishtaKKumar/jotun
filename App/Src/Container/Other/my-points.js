@@ -119,7 +119,7 @@ export default function MyPoints() {
         try {
             setScreenLoading(true);
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', JSON.stringify(response));
+            console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {
                 setEarnPointData(response.data.data);

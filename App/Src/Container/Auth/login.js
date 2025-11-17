@@ -409,7 +409,7 @@ export default function Login() {
                                 onPress={_handleRegister} >
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
                                     {I18n.t('dont_have_account')}{' '}
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.underLine, Styles.marginLeft2]}>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorPrimary, Styles.underLine, Styles.marginLeft2]}>
                                         {I18n.t('register')}
                                     </Text>
                                 </Text>

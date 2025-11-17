@@ -281,7 +281,7 @@ export default function VerifyOtp(props) {
                                 secureTextEntry={false}
                                 autoCompleteType={'off'}
                                 error={otpError}
-                                maxLength={6}
+                                maxLength={4}
                                 onFocus={() => _onFocusAnimation('otp')}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onSubmitEditing={() => _onBlurAnimation()}
@@ -297,7 +297,7 @@ export default function VerifyOtp(props) {
                             disabled={second > 0}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                 {'Don’t receive the code?'}{' '}
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorPrimary]}>
                                     {'Send again?'}
                                 </Text>
                             </Text>
