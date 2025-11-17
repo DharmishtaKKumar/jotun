@@ -23,7 +23,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { AuthBanner } from "../../Components/Banners";
 import { PrimaryButton, SocialLoginButton } from "../../Components/Button";
-import { PhoneInput, PasswordInput } from "../../Components/FormElements";
+import { PhoneInput, PasswordInput, CustomTextInput } from "../../Components/FormElements";
 import { AuthContext, I18n } from "../../../Navigator/router";
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
@@ -42,12 +42,15 @@ export default function Login() {
     // useRef variables
     const appStateRef = useRef(AppState.currentState);
     const scrollRef = useRef(null);
+    const emailRef = useRef();
     const phoneRef = useRef();
     const passwordRef = useRef();
 
     // useState variable
     const [appState, setAppState] = useState(AppState.currentState);
     const [countryCode, setCountryCode] = useState('+20');
+    const [emailId, setEmailId] = useState('');
+    const [emailIdError, setEmailIdError] = useState('');
     const [phone, setPhone] = useState('');
     const [phoneError, setPhoneError] = useState('');
     const [password, setPassword] = useState('');
@@ -100,6 +103,11 @@ export default function Login() {
         return unsubscribe;
     }, [appState]);
 
+    //clear the email input error 
+    useEffect(() => {
+        setEmailIdError('');
+    }, [emailId]);
+
     // clear phone input error 
     useEffect(() => {
         setPhoneError('');
@@ -139,6 +147,18 @@ export default function Login() {
 
     //  Function - validate input field
     function _validate() {
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
+
+        if (emailId.length === 0) {
+            emailRef.current.focus();
+            setEmailIdError('Please enter your email id');
+            return false;
+
+        } else if (!emailRegex.test(emailId.trim())) {
+            emailRef.current.focus();
+            setEmailIdError('Please enter a valid email address');
+            return false;
+        }
         if (!phone) {
             phoneRef.current.focus();
             setPhoneError(I18n.t('phone_empty_error'));
@@ -161,6 +181,7 @@ export default function Login() {
 
     // Function - handle forgot password
     function _handleForgotPassword() {
+        setEmailId('');
         setPhone('');
         setPassword('');
         navigation.navigate('forgotPassword');
@@ -168,6 +189,7 @@ export default function Login() {
 
     // Function - handle register user
     function _handleRegister() {
+        setEmailId('');
         setPhone('');
         setPassword('');
         navigation.navigate('signUp');
@@ -291,82 +313,108 @@ export default function Login() {
                         <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
                             {`${I18n.t('welcome_back')} ${"\n"}${I18n.t('youve_been_missed')}`}
                         </Text>
-                        <View style={[Styles.paddingTop207]}>
-                            {/* phone input */}
-                            <PhoneInput id={'phone'}
-                                label={I18n.t('phone_number_must')}
-                                placeholder={'9834567890'}
-                                countryCode={countryCode}
-                                value={phone}
+
+                        <View style={[Styles.paddingTop36, Styles.flexOne, Styles.justifyFlexEnd]}>
+                            {/* email input */}
+                            <CustomTextInput id={'email_id'}
+                                label={'Enter your email address*'}
+                                placeholder={'Please enter the email id'}
+                                value={emailId}
+                                autoCapitalize='words'
                                 focusId={focusId}
                                 editable={true}
-                                inputRef={phoneRef}
-                                error={phoneError}
-                                returnKeyType={'done'}
-                                keyboardType={'number-pad'}
-                                onFocus={() => _onFocusAnimation('phone')}
+                                inputRef={emailRef}
+                                returnKeyType={'next'}
+                                keyboardType={'email-address'}
+                                secureTextEntry={false}
+                                autoCompleteType={'off'}
+                                error={emailIdError}
+                                maxLength={null}
+                                onFocus={() => _onFocusAnimation('emailId')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => passwordRef.current.focus()}
-                                onChangeCountryCode={(code) => _handleCountryCode(code)}
-                                onChangeText={(value) => {
-                                    setPhone(value);
+                                onSubmitEditing={() => _onBlurAnimation()}
+                                onChangeText={value => {
+                                    setEmailId(value);
                                 }} />
-                        </View>
-                        {/* password input */}
-                        <PasswordInput id={'password'}
-                            label={I18n.t('enter_password_must')}
-                            placeholder={I18n.t('enter_your_password')}
-                            value={password}
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={passwordRef}
-                            error={passwordError}
-                            returnKeyType={'done'}
-                            keyboardType={'default'}
-                            onFocus={() => _onFocusAnimation('password')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => _onBlurAnimation()}
-                            onChangeText={(value) => {
-                                setPassword(value);
-                            }} />
 
-                        {/* forgot password text */}
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.marginTopMinus24]}
-                            onPress={_handleForgotPassword}>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                {I18n.t('forgot_pass')}
-                            </Text>
-                        </TouchableOpacity>
+                            {/* phone input */}
+                            <View style={[Styles.marginTopMinus14]}>
+                                <PhoneInput id={'phone'}
+                                    label={I18n.t('phone_number_must')}
+                                    placeholder={'9834567890'}
+                                    countryCode={countryCode}
+                                    value={phone}
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={phoneRef}
+                                    error={phoneError}
+                                    returnKeyType={'done'}
+                                    keyboardType={'number-pad'}
+                                    onFocus={() => _onFocusAnimation('phone')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => passwordRef.current.focus()}
+                                    onChangeCountryCode={(code) => _handleCountryCode(code)}
+                                    onChangeText={(value) => {
+                                        setPhone(value);
+                                    }} />
+                            </View>
+                            {/* password input */}
+                            <View style={[Styles.marginTopMinus14]}>
+                                <PasswordInput id={'password'}
+                                    label={I18n.t('enter_password_must')}
+                                    placeholder={I18n.t('enter_your_password')}
+                                    value={password}
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={passwordRef}
+                                    error={passwordError}
+                                    returnKeyType={'done'}
+                                    keyboardType={'default'}
+                                    onFocus={() => _onFocusAnimation('password')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => _onBlurAnimation()}
+                                    onChangeText={(value) => {
+                                        setPassword(value);
+                                    }} /></View>
 
-                        {/* primary  login button */}
-                        {/* <View style={[Styles.marginTop24]}>
+                            {/* forgot password text */}
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.marginTopMinus24]}
+                                onPress={_handleForgotPassword}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
+                                    {I18n.t('forgot_pass')}
+                                </Text>
+                            </TouchableOpacity>
+
+                            {/* primary  login button */}
+                            {/* <View style={[Styles.marginTop24]}>
                             <PrimaryButton type={1}
                                 label={I18n.t('login')}
                                 loading={apiLoading}
                                 isDisabled={false}
                                 onPress={_handleLogin} />
                         </View> */}
-                        <View style={[Styles.backgroundColorWhite, Styles.marginHorizondalMinus16, Styles.marginTop12]}>
-                            <View style={[Styles.marginHorizondalMinus16, Styles.marginTop12]}>
-                                <PrimaryButton type={1}
-                                    label={I18n.t('login')}
-                                    loading={false}
-                                    buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                                    buttonTextStyle={[Styles.colorNavy]}
-                                    onPress={_handleLogin} />
+                            <View style={[Styles.backgroundColorWhite, Styles.marginHorizondalMinus16, Styles.marginTop12]}>
+                                <View style={[Styles.marginHorizondalMinus16, Styles.marginTop12]}>
+                                    <PrimaryButton type={1}
+                                        label={I18n.t('login')}
+                                        loading={false}
+                                        buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                        buttonTextStyle={[Styles.colorNavy]}
+                                        onPress={_handleLogin} />
+                                </View>
                             </View>
-                        </View>
-                        {/* register button */}
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleRegister} >
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
-                                {I18n.t('dont_have_account')}{' '}
-                                <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.underLine, Styles.marginLeft2]}>
-                                    {I18n.t('register')}
+                            {/* register button */}
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={_handleRegister} >
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
+                                    {I18n.t('dont_have_account')}{' '}
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.underLine, Styles.marginLeft2]}>
+                                        {I18n.t('register')}
+                                    </Text>
                                 </Text>
-                            </Text>
-                        </TouchableOpacity>
+                            </TouchableOpacity>
+                        </View>
                     </View>
                 </ScrollView>
             </KeyboardAvoidingView>
