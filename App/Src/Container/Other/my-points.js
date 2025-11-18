@@ -231,7 +231,7 @@ export default function MyPoints() {
                                     <TouchableOpacity key={index}
                                         activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={() => setActiveTab(item.id)}
-                                        style={[Styles.padding8, Styles.borderRadius4, Styles.marginRight8, is_selected ? [{ backgroundColor: '#EDBE46' }] : {borderColor: 'rgba(134, 150, 187, 1)', borderRadius: 8, borderWidth: 1}]}>
+                                        style={[Styles.padding8, Styles.borderRadius4, Styles.marginRight8, is_selected ? [{ backgroundColor: '#EDBE46' }] : { borderColor: 'rgba(134, 150, 187, 1)', borderRadius: 8, borderWidth: 1 }]}>
                                         <Text style={[Styles.notoSansSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                             {item.label}
                                         </Text>
@@ -362,7 +362,7 @@ export default function MyPoints() {
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                       Completed quizzes
+                                                            Completed quizzes
                                                         </Text>
                                                     </View>
 
@@ -390,7 +390,7 @@ export default function MyPoints() {
                                     }
 
 
-                                     {
+                                    {
                                         (activeTab == 2) && (
                                             <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop13, Styles.paddingHorizontal16]}>
 
@@ -405,7 +405,7 @@ export default function MyPoints() {
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.flexWrap]}>
-                                                           OCR
+                                                            {/* OCR */}Premium sales
                                                         </Text>
                                                     </View>
 
@@ -424,7 +424,7 @@ export default function MyPoints() {
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                            Milestone sales
+                                                            Normal sales
                                                         </Text>
                                                     </View>
 
@@ -432,12 +432,10 @@ export default function MyPoints() {
 
                                                 <View style={[Styles.width20]} />
 
-                                                <View style={[Styles.marginBottom16, Styles.flexOne]}>
+                                                {/* <View style={[Styles.marginBottom16, Styles.flexOne]}>
                                                     <View style={[Styles.alignItemsCenter, Styles.height62]}>
                                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                            {/* <Image source={require('../../../Assets/images/lit.png')}
-                                                                resizeMode="contain"
-                                                                style={[Styles.heightWidth16]} /> */}
+                                              
                                                             <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
                                                                 {earnPointData.completed_quiz}
                                                             </Text>
@@ -446,7 +444,7 @@ export default function MyPoints() {
                                                             Others
                                                         </Text>
                                                     </View>
-                                                </View>
+                                                </View> */}
                                             </View>
                                         )
                                     }
@@ -721,7 +719,7 @@ export default function MyPoints() {
             {
                 (showScannedDoc) &&
                 <PreviewInvoiceModal show={showScannedDoc}
-                    onClose= {()=> setShowScannedDoc(false)}/>
+                    onClose={() => setShowScannedDoc(false)} />
             }
         </SafeAreaView >
     )
