@@ -443,7 +443,7 @@ export default function MyPoints() {
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                            {I18n.t('other')}
+                                                            Others
                                                         </Text>
                                                     </View>
                                                 </View>
