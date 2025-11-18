@@ -218,13 +218,13 @@ export default function QuizQuestionary(props) {
                             </View>
 
                             <View style={[Styles.row, Styles.center]}>
-                                {
+                                {/* {
                                     (props.type == 2 && resultStatus) && (
                                         <Image source={require('../../../Assets/images/lit.png')}
                                             style={[Styles.heightWidth40]}
                                             resizeMode={'contain'} />
                                     )
-                                }
+                                } */}
                                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize40, Styles.lineHeight56, Styles.textAlignCenter, props.type == 1 ? [Styles.colorLogoYellow] : [Styles.colorCarminePink]]}>
                                     {quizResult.points_earned}
                                 </Text>
@@ -244,10 +244,16 @@ export default function QuizQuestionary(props) {
 
 
                 <View style={[Styles.marginHorizontal8, Styles.marginBottom16]}>
-                    <PrimaryButton type={1}
+                    {/* <PrimaryButton type={1}
                         label={I18n.t('view_points')}
                         loading={false}
-                        onPress={_handleViewPoints} />
+                        onPress={_handleViewPoints} /> */}
+                                                                     <PrimaryButton type={1}
+                                                            label={I18n.t('view_points')}
+                                                                        loading={false}
+                                                                        buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                                                        buttonTextStyle={[Styles.colorNavy]}
+                                                                    onPress={_handleViewPoints} />
                 </View>
 
                 <View style={[Styles.marginHorizontal8]}>
@@ -282,9 +288,9 @@ export default function QuizQuestionary(props) {
                             </View>
 
                             <View style={[Styles.paddingVertical4, Styles.paddingHorizontal8, Styles.borderRadius16, Styles.backgroundColorLogoYellow, Styles.row, Styles.alignItemsCenter]}>
-                                <Image source={require('../../../Assets/images/lit.png')}
+                                {/* <Image source={require('../../../Assets/images/lit.png')}
                                     style={[Styles.heightWidth16]}
-                                    resizeMode={'contain'} />
+                                    resizeMode={'contain'} /> */}
                                 <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
                                     {totalPoints} <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>{I18n.t('sc_points')}</Text>
                                 </Text>
@@ -419,10 +425,16 @@ export default function QuizQuestionary(props) {
                                     </View>
                                 ) : (
                                     <View style={[Styles.marginTop16]}>
-                                        <PrimaryButton type={1}
+                                        {/* <PrimaryButton type={1}
                                             label={I18n.t('submit_and_view_score')}
                                             loading={false}
-                                            onPress={() => handlePrimaryButton(true)} />
+                                            onPress={() => handlePrimaryButton(true)} /> */}
+                                              <PrimaryButton type={1}
+                                                           label={I18n.t('submit_and_view_score')}
+                                                                        loading={false}
+                                                                        buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                                                        buttonTextStyle={[Styles.colorNavy]}
+                                                                  onPress={() => handlePrimaryButton(true)} />
                                     </View>
                                 )
                             )

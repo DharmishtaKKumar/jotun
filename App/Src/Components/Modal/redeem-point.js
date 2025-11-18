@@ -130,9 +130,9 @@ export default function RedeemPointsModal(props) {
                                                     onPress={() => _handlePress(item)}
                                                 >
                                                     {/* <View style={[Styles.rowCenter, Styles.paddingTop4, Styles.paddingBottom12]}> */}
-                                                    <Image source={require('../../../Assets/images/lit.png')}
+                                                    {/* <Image source={require('../../../Assets/images/lit.png')}
                                                         resizeMode="contain"
-                                                        style={[Styles.heightWidth12, Styles.marginRight4]} />
+                                                        style={[Styles.heightWidth12, Styles.marginRight4]} /> */}
 
 
                                                     <Text

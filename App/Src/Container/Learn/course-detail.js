@@ -902,7 +902,7 @@ export default function CourseDetails(props) {
                                         // ------------------------------------ quiz card ------------------------------------
                                         !fullScreenEnabled && (
                                             <Accordion activeSections={showCourseInfo}
-                                                sections={['course_info']}
+                                                sections={['Course Information']}
                                                 touchableComponent={View}
                                                 renderHeader={(section, index, is_active) => RenderHeader(section, index, is_active, 1)}
                                                 onChange={_handleCourseInfo}

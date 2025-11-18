@@ -112,9 +112,9 @@ export default function CouponsRedemptionsListing() {
                                         <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
                                             You have
                                         </Text>
-                                        <Image source={require('../../../Assets/images/lit.png')}
+                                        {/* <Image source={require('../../../Assets/images/lit.png')}
                                             resizeMode="contain"
-                                            style={[Styles.heightWidth16, Styles.marginTopMinus2]} />
+                                            style={[Styles.heightWidth16, Styles.marginTopMinus2]} /> */}
                                         <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
                                             {rewardData.total_points}{' '}
                                         </Text>

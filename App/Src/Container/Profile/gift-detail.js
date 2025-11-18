@@ -269,9 +269,9 @@ export default function GiftDetail(props) {
                                         </Text>
 
                                         <View style={[Styles.rowCenter, Styles.paddingTop4, Styles.paddingBottom12]}>
-                                            <Image source={require('../../../Assets/images/lit.png')}
+                                            {/* <Image source={require('../../../Assets/images/lit.png')}
                                                 resizeMode="contain"
-                                                style={[Styles.heightWidth16]} />
+                                                style={[Styles.heightWidth16]} /> */}
                                             <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.notoSansSemiBold, Styles.colorCarminePink]}>
                                                 {giftDetail?.points}{' '}<Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansMedium, Styles.colorBlack]}>
                                                     {I18n.t('points')}

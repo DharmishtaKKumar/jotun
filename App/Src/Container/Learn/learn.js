@@ -430,7 +430,7 @@ export default function Learn(props) {
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.backgroundColorNavyBlue, Styles.paddingTop2, Styles.paddingBottom2]}>
                     <View style={[Styles.width280]}>
                         <SearchInput type={2}
-                            placeholder={'Search for resources, mcq quiz'}
+                            placeholder={'Search for resources'}
                             value={''}
                             editable={false}
                             onPress={_handleSearch} />

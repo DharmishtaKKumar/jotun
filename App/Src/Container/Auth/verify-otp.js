@@ -36,12 +36,17 @@ export default function VerifyOtp(props) {
     const navigation = useNavigation();
 
     // useRef variables
+    const emailOtpRef = useRef();
     const otpRef = useRef();
 
     // useState variable
     const [flowType, setFlowType] = useState(props.route.params?.flow_type);
     const [countryCode, setCountryCode] = useState(props.route.params.country_code);
     const [phoneNumber, setPhoneNumber] = useState(props.route.params.phone_number);
+
+    const [emailId, setEmailId] = useState(props.route.params.email_id);
+    const [emailOtp, setEmailOtp] = useState('');
+    const [emailOtpError, setEmailOtpError] = useState('');
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
     const [second, setSecond] = useState(0);
@@ -63,6 +68,14 @@ export default function VerifyOtp(props) {
             setTimeout(() => setSecond(second - 1), 1000);
         }
     }, [second]);
+
+    useEffect(() => {
+        setOtpError('');
+    }, [otp]);
+
+    useEffect(() => {
+        setEmailOtpError('');
+    }, [emailOtp]);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -86,6 +99,7 @@ export default function VerifyOtp(props) {
         Keyboard.dismiss();
         let valid = _validateFields();
         if (valid == true) {
+            setEmailOtp([]);
             setOtp([]);
             setApiLoading(true);
             Keyboard.dismiss();
@@ -99,10 +113,23 @@ export default function VerifyOtp(props) {
 
     // Function - otp validation function
     function _validateFields() {
-        if (otp.length != 4) {
-            setOtpError(I18n.t('invalid_otp'));
-            return false;
+        if (flowType == 'SIGNUP') {
+            if (emailOtp.length != 4) {
+                setEmailOtpError(I18n.t('invalid_otp'));
+                return false;
+            }
+            if (otp.length != 4) {
+                setOtpError(I18n.t('invalid_otp'));
+                return false;
+            }
+        } else {
+            if (otp.length != 4) {
+                setOtpError(I18n.t('invalid_otp'));
+                return false;
+            }
         }
+
+
         return true;
     }
 
@@ -115,6 +142,7 @@ export default function VerifyOtp(props) {
             country_code: countryCode,
             mobile: phoneNumber,
             otp: otp,
+            ...(flowType === 'SIGNUP' && emailOtp ? { emailOtp: emailOtp } : {}),
             type: (flowType == 'SIGNUP') ? "SIGNUP" : flowType == 'FORGOT_PASSWORD' ? "FORGET_PASSWORD" : 'LOGIN'
         };
         // console.log('params ::=>', params);
@@ -153,6 +181,8 @@ export default function VerifyOtp(props) {
 
     // API Function - resend otp 
     async function _handleResendOtp() {
+        setEmailOtp('');
+        setOtp('');
         setSecond(30); // set time 
         let get = false;
         let api = 'auth/get-reg-otp';
@@ -160,7 +190,8 @@ export default function VerifyOtp(props) {
         let params = {
             country_code: countryCode,
             mobile: phoneNumber,
-            type: "RESEND"
+            type: "RESEND",
+            ...(emailId ? { email: emailId } : {})
         };
         try {
             let response = await Service(get, api, params, token);
@@ -270,10 +301,33 @@ export default function VerifyOtp(props) {
                                 error={otpError}
                                 onChangeOTP={_handleUpdateOtp} /> */}
 
+                            {
+                                flowType == 'SIGNUP' &&
+                                <CustomTextInput id={'emailOtp'}
+                                    label={'Enter Email verification code'}
+                                    value={emailOtp}
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={emailOtpRef}
+                                    returnKeyType={'done'}
+                                    keyboardType={'number'}
+                                    secureTextEntry={false}
+                                    autoCompleteType={'off'}
+                                    error={emailOtpError}
+                                    maxLength={4}
+                                    onFocus={() => _onFocusAnimation('otp')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => _onBlurAnimation()}
+                                    onChangeText={value => {
+                                        setEmailOtp(value);
+                                    }} />
+                            }
+
+
                             <CustomTextInput id={'otp'}
-                                label={`${I18n.t('enter_verification_code')}`}
+                                label={`Enter Phone verification code`}
                                 value={otp}
-                                focusId={focusId}   
+                                focusId={focusId}
                                 editable={true}
                                 inputRef={otpRef}
                                 returnKeyType={'done'}

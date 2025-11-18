@@ -206,6 +206,10 @@ export default function DrawerContent({ navigation }) {
                                 navigationId={'settings'}
                                 icon={'setting'} />
 
+                                     <DrawerItem label={I18n.t('faq')}
+                                navigationId={'faq'}
+                                icon={'faq'} />
+
                         </View>
 
                         <View style={[Styles.marginTop32]}>
@@ -223,9 +227,7 @@ export default function DrawerContent({ navigation }) {
                                 icon={null} /> */}
 
                             {/* faq */}
-                            <DrawerItem label={I18n.t('faq')}
-                                navigationId={'faq'}
-                                icon={'faq'} />
+                       
 
                             {/* Support  */}
                             <DrawerItem label={I18n.t('logout_account')}

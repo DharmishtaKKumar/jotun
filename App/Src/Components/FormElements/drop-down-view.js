@@ -37,7 +37,7 @@ export default function DropdownView(props) {
             }
 
             {/* drop down input */}
-            <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.paddingHorizontal16]}
+            <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorDarkGray, Styles.paddingHorizontal16]}
                 disabled={props.disabled ? props.disabled : false}
                 onPress={() => _handleDropDown()}>
                 <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48, Styles.textAlignRTL]}

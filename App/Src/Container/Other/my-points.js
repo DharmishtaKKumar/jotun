@@ -362,7 +362,7 @@ export default function MyPoints() {
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                            {I18n.t('completed_quiz')}
+                                                       Completed quizzes
                                                         </Text>
                                                     </View>
 
@@ -463,7 +463,7 @@ export default function MyPoints() {
                                         //     onPress={_handleRedeem} />
                                         <View style={[Styles.marginHorizontal16]}>
                                             <PrimaryButton type={1}
-                                                label={I18n.t('redeem_points')}
+                                                label={I18n.t('redeem')}
                                                 loading={false}
                                                 buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                                                 buttonTextStyle={[Styles.colorNavy]}
@@ -557,13 +557,13 @@ export default function MyPoints() {
                                                             </View>
 
                                                             <View style={[Styles.rowCenter]}>
-                                                                {
+                                                                {/* {
                                                                     customKPIData?.points > 0 && (
                                                                         <Image source={require('../../../Assets/images/lit.png')}
                                                                             resizeMode={'contain'}
                                                                             style={[Styles.heightWidth16]} />
                                                                     )
-                                                                }
+                                                                } */}
                                                                 <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                                                                     {customKPIData?.points} <Text style={[Styles.notoSansRegular, Styles.fontSize12]}>{I18n.t('points')}</Text>
                                                                 </Text>

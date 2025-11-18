@@ -53,9 +53,9 @@ function QuizCard(props) {
                         isDisabled={true} /> */}
 
                     <View style={[Styles.row, Styles.alignItemsCenter]}>
-                        <Image source={require('../../../Assets/images/lit.png')}
+                        {/* <Image source={require('../../../Assets/images/lit.png')}
                             style={[Styles.heightWidth16]}
-                            resizeMode={'contain'} />
+                            resizeMode={'contain'} /> */}
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
                             {data.points}{' '}
                         </Text>

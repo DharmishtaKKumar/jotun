@@ -84,8 +84,8 @@ export default function OnGoingCourseStatus(props) {
                     </View>
                     {/* course status */}
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop8]}>
-                        <Image source={require('../../../Assets/images/lit.png')}
-                            style={[Styles.heightWidth16]} />
+                        {/* <Image source={require('../../../Assets/images/lit.png')}
+                            style={[Styles.heightWidth16]} /> */}
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.paddingHorizontal4]}>
                             {props.data.points}
                         </Text>

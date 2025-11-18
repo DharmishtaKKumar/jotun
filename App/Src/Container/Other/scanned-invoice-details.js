@@ -22,22 +22,25 @@ import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { PreviewInvoiceModal } from "../../Components/Modal";
+import { Store } from "../../../Store";
 
 export default function ScannedInvoiceDetails(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
-    
+
     // navigation variables
     const navigation = useNavigation();
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [invoiceData, setInvoiceData] = useState({});
-        const [showScannedDoc, setShowScannedDoc] = useState(false);
+    const [showScannedDoc, setShowScannedDoc] = useState(false);
+    const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
 
     useEffect(() => {
         _getInvoiceDetails();
+        setUserData(Store.getState().Reducer.USER_DATA);
     }, []);
 
     // Function - back to home
@@ -57,7 +60,7 @@ export default function ScannedInvoiceDetails(props) {
     }
 
 
-//function to handle the invoice modal 
+    //function to handle the invoice modal 
     function _showInvoice(data) {
         console.log("DATA :: ", data)
         setShowScannedDoc(true);
@@ -94,7 +97,7 @@ export default function ScannedInvoiceDetails(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Scan invoice'}back_navigation={true} />
+            <CustomNavigation title={'Scan invoice'} back_navigation={true} />
 
             {/* notification data */}
             <View style={[Styles.flexOne, Styles.backgroundColorCultured, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8]}>
@@ -157,72 +160,59 @@ export default function ScannedInvoiceDetails(props) {
 
                                     <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.paddingVertical4, Styles.borderBottomWidth1, { borderBottomColor: '#F7F7F7' }]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                    products sold:
+                                            Products sold:
                                         </Text>
                                         <View style={[Styles.marginLeft20]}>
-                                            {/* {
+                                            {
                                                 invoiceData?.data?.items?.map((item, index) => {
+                                                    console.log('item:::', item);
+
                                                     return (
-                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight, { width: '80%' }]}
-                                                            key={index}>
-                                                            {item?.product_name}
+                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight,]}
+                                                        >
+                                                            {item.product_name}{' '}<Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorDavyGrey, Styles.textAlignRight,]}
+                                                            > {item.quantity} Units</Text>
                                                         </Text>
                                                     )
                                                 })
-                                            } */}
-                                               <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight,]}
-                                                         >
-                                                     Fenomastic LUX{' '}<Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorDavyGrey, Styles.textAlignRight,]}
-                                                         > 10 Units</Text>
-                                                        </Text>
-                                                           <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight]}
-                                                        >Fenomastic Shield{' '}<Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorDavyGrey, Styles.textAlignRight,]}
-                                                         > 01 Units</Text>
-                                                        </Text>
-                                                           <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight]}
-                                                     >LUX{' '}<Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorDavyGrey, Styles.textAlignRight,]}
-                                                         > 05 Units</Text>
-                                                        </Text>
-                                                           <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight]}
-                                                       >Jota Shield{' '}<Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorDavyGrey, Styles.textAlignRight,]}
-                                                         > 05 Units</Text>
-                                                        </Text>
-
+                                            }
                                         </View>
 
                                     </View>
-                                                                             
+
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical4]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                        Total sales quantity:
+                                            Total sales quantity:
                                         </Text>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            {/* ${invoiceData?.data?.total_sale_amount} */} 21 units
+                                            {/* ${invoiceData?.data?.total_sale_amount} */} 21 ({userData.country_admin_id == 3 ? 'unit' : 'Ltrs'})
                                         </Text>
                                     </View>
 
-                                      <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                                                                    style={[Styles.paddingTop24, Styles.alignItemsCenter]}
-                                                                                                                    onPress={() => _showInvoice(invoiceData)}>
-                                                                                                                    <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
-                                                                                                                     View invoice
-                                                                                                                    </Text>
-                                                                                                                </TouchableOpacity>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.paddingTop24, Styles.alignItemsCenter]}
+                                        onPress={() => _showInvoice(invoiceData)}>
+                                        <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
+                                            View invoice
+                                        </Text>
+                                    </TouchableOpacity>
                                 </View>
 
                                 <View style={[Styles.margin16, Styles.padding16, Styles.borderRadius16, { backgroundColor: '#F3F4ED' }]}>
-                                    <View style={[Styles.alignContentCenter, Styles.marginlBottom12]}>
+                                    <View style={[Styles.rowCenter, Styles.alignSelfCenter]}>
 
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginHorizontal16]}>
-                                  You have earned{' '}<Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorCarminePink]}>
-                                            {invoiceData?.total_points}
-                                        </Text>{' '}points on this sale
-                                    </Text>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                            You have earned{' '}</Text>
+                                        <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorCarminePink]}>{invoiceData?.total_points}{' '}
+                                        </Text>
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>points on this sale
+                                        </Text>
+
                                         {/* <Image source={require('../../../Assets/images/lit.png')}
                                             resizeMode="contain"
                                             style={[Styles.heightWidth32]} /> */}
-                                 
+
                                     </View>
 
                                     {/* <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginHorizontal16]}>
@@ -258,11 +248,11 @@ export default function ScannedInvoiceDetails(props) {
                 }
             </View>
 
-                        {
-                            (showScannedDoc) &&
-                            <PreviewInvoiceModal show={showScannedDoc}
-                                onClose= {()=> setShowScannedDoc(false)}/>
-                        }
+            {
+                (showScannedDoc) &&
+                <PreviewInvoiceModal show={showScannedDoc}
+                    onClose={() => setShowScannedDoc(false)} />
+            }
         </SafeAreaView>
     )
 }

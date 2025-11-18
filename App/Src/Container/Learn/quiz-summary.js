@@ -131,9 +131,9 @@ export default function QuizSummary(props) {
                                 <View style={[Styles.padding16, Styles.borderRadius16, Styles.backgroundColorEggSour, Styles.marginTop24]}>
                                     <View style={[Styles.rowCenter]}>
                                         <View style={[Styles.rowCenter]}>
-                                            <Image source={require('../../../Assets/images/lit.png')}
+                                            {/* <Image source={require('../../../Assets/images/lit.png')}
                                                 resizeMode="contain"
-                                                style={[Styles.heightWidth16]} />
+                                                style={[Styles.heightWidth16]} /> */}
                                             <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
                                                 {data.points}
                                             </Text>

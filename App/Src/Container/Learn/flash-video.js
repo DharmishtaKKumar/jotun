@@ -240,9 +240,9 @@ export default function FlashVideo(props) {
                                             resizeMode={'contain'} />
 
                                         <View style={[Styles.marginBottom8, Styles.row, Styles.center]}>
-                                            <Image source={require('../../../Assets/images/lit.png')}
+                                            {/* <Image source={require('../../../Assets/images/lit.png')}
                                                 style={[Styles.heightWidth40]}
-                                                resizeMode={'contain'} />
+                                                resizeMode={'contain'} /> */}
                                             <Text style={[Styles.notoSansSemiBold, Styles.fontSize40, Styles.colorCarminePink]}>
                                                 {pointsEarned}
                                             </Text>

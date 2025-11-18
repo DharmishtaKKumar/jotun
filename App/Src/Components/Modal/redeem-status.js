@@ -51,9 +51,9 @@ export default function RedeemStatusModal(props) {
                     </Text>
 
                     <View style={[Styles.marginTop24, Styles.row, Styles.center]}>
-                        <Image source={require('../../../Assets/images/lit.png')}
+                        {/* <Image source={require('../../../Assets/images/lit.png')}
                             resizeMode="contain"
-                            style={[Styles.heightWidth24]} />
+                            style={[Styles.heightWidth24]} /> */}
                         <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.colorCarminePink]}>
                             {props.redeemPoints}
                         </Text>

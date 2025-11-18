@@ -17,6 +17,7 @@ import { ActivityIndicators, CustomNavigation } from "../../Components/Other";
 import { EmptyList, SalesPerformanceCard } from "../../Components/Cards";
 import { Service } from "../../../Service";
 import { AuthContext, I18n } from "../../../Navigator/router";
+import { Store } from "../../../Store";
 
 export default function SalesPerformance(props) {
 
@@ -44,7 +45,7 @@ export default function SalesPerformance(props) {
         try {
             let response = await Service(get, api, params);
             console.log(api, 'response |', JSON.stringify(response));
-            
+
             if (response.status_code == 200) {
                 setSalesData(response.data);
             } else if (response.status_code == 401) {
@@ -69,7 +70,7 @@ export default function SalesPerformance(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('sales_performance')}  back_navigation={true}/>
+            <CustomNavigation title={I18n.t('sales_performance')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -90,6 +91,7 @@ export default function SalesPerformance(props) {
                             <ActivityIndicators />
                             :
                             <Fragment>
+                                 
                                 {/* sales performance */}
                                 <View style={[Styles.marginBottom24]}>
                                     <SalesPerformanceCard data={salesData.sale_summary}
@@ -116,15 +118,15 @@ export default function SalesPerformance(props) {
                                     renderItem={({ item, index }) => {
                                         return (
                                             <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>
-<View style={[Styles.rowCenter]}><Text>
-    Invoice uploaded on{' '}
-</Text>
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                                    {item.date}
+                                                <View style={[Styles.rowCenter]}><Text>
+                                                    Invoice uploaded on{' '}
                                                 </Text>
+                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+                                                        {item.date}
+                                                    </Text>
 
-    </View>
-                                               
+                                                </View>
+
                                                 <View style={[Styles.rowCenter, Styles.marginTop4]}>
 
                                                     {/* Painters visited */}

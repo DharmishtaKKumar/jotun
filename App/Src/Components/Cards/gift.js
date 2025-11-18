@@ -57,9 +57,9 @@ function GiftCard(props) {
                             <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.notoSansBold, Styles.colorWhite, Styles.paddkingTop4]}>
                                 {data.min_points_required}{' '}
                             </Text>
-                            <Image source={require('../../../Assets/images/lit.png')}
+                            {/* <Image source={require('../../../Assets/images/lit.png')}
                                 resizeMode="contain"
-                                style={[Styles.heightWidth16]} />
+                                style={[Styles.heightWidth16]} /> */}
                         </View>
 
                     </View>

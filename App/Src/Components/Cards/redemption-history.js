@@ -27,9 +27,9 @@ function RedemptionHistoryCard(props) {
         <View style={[Styles.padding8, Styles.backgroundColorWater, Styles.borderRadius16]}>
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom8]}>
                 <View style={[Styles.row, Styles.alignItemsCenter]}>
-                    <Image source={require('../../../Assets/images/lit.png')}
+                    {/* <Image source={require('../../../Assets/images/lit.png')}
                         resizeMode="contain"
-                        style={[Styles.heightWidth16]} />
+                        style={[Styles.heightWidth16]} /> */}
                     <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
                         {data.points}{' '}
                     </Text>

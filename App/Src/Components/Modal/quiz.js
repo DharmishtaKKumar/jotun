@@ -102,9 +102,9 @@ export default function QuizModal(props) {
                                     {I18n.t('play_earn')}
                                 </Text>
 
-                                <Image source={require('../../../Assets/images/lit.png')}
+                                {/* <Image source={require('../../../Assets/images/lit.png')}
                                     style={[Styles.heightWidth16, Styles.marginLeft4]}
-                                    resizeMode={'contain'} />
+                                    resizeMode={'contain'} /> */}
                                 <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
                                     {quizSummary.points} <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17]}>{I18n.t('sc_points')}</Text>
                                 </Text>

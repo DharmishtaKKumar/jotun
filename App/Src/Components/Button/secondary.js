@@ -16,7 +16,7 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 export default function SecondaryButton(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            style={[Styles.height48, Styles.borderRadius48, Styles.alignItemsCenter, Styles.justifyCenter, Styles.borderWidth3, Styles.borderColorMercury, props.buttonStyle && props.buttonStyle]}
+            style={[Styles.height48, Styles.borderRadius4, Styles.alignItemsCenter, Styles.justifyCenter, Styles.borderWidth3, Styles.borderColorMercury, props.buttonStyle && props.buttonStyle]}
             onPress={() => props.onPress()}
             disabled={props.isDisabled || props.loading}>
             {(props.loading) ?

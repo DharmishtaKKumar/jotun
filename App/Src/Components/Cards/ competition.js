@@ -34,12 +34,12 @@ function CompetitionCard(props) {
                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                     {props.title}:{' '}
                 </Text>
-                {
+                {/* {
                     (props.type == 2) &&
                     <Image source={require('../../../Assets/images/lit.png')}
                         resizeMode="contain"
                         style={[Styles.heightWidth16]} />
-                }
+                } */}
 
                 {/* value */}
                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>

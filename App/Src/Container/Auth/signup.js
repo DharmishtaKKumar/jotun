@@ -122,13 +122,14 @@ export default function SignUp() {
         let params = {
             country_code: countryCode,
             mobile: phone,
-            type: null
+            type: null, 
+            email:emailId
         };
         try {
             let response = await Service(get, api, params, token);
-            // console.log('get otp response :;=>',response); 
+            console.log(api,'get otp response :;=>',response, params); 
             if (response.status_code == 200) {
-                navigation.navigate('verifyOtp', { flow_type: 'SIGNUP', phone_number: phone, country_code: countryCode });
+                navigation.navigate('verifyOtp', { flow_type: 'SIGNUP', phone_number: phone, country_code: countryCode, email_id:emailId });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
