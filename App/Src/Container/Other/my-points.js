@@ -65,11 +65,11 @@ const POINT_EARN = [
 const TABS = [
     {
         id: 1,
-        label: 'Training reward'
+        label: 'Training points'
     },
     {
         id: 2,
-        label: 'Sales rewards'
+        label: 'Sales points'
     }
 ];
 
