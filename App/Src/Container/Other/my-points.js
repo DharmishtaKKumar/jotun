@@ -231,7 +231,7 @@ export default function MyPoints() {
                                     <TouchableOpacity key={index}
                                         activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={() => setActiveTab(item.id)}
-                                        style={[Styles.padding8, Styles.borderRadius4, is_selected && [{ backgroundColor: '#EDBE46' }]]}>
+                                        style={[Styles.padding8, Styles.borderRadius4, Styles.marginRight8, is_selected ? [{ backgroundColor: '#EDBE46' }] : {borderColor: 'rgba(134, 150, 187, 1)', borderRadius: 8, borderWidth: 1}]}>
                                         <Text style={[Styles.notoSansSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                             {item.label}
                                         </Text>
@@ -268,7 +268,7 @@ export default function MyPoints() {
                                         </View>
 
                                         {
-                                            (activeTab == 1) && (
+                                            (activeTab == 1 || true) && (
                                                 <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginTop14]}>
                                                     {I18n.t('achievements')}
                                                 </Text>
@@ -384,6 +384,68 @@ export default function MyPoints() {
                                                     }
 
 
+                                                </View>
+                                            </View>
+                                        )
+                                    }
+
+
+                                     {
+                                        (activeTab == 2) && (
+                                            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop13, Styles.paddingHorizontal16]}>
+
+                                                <View style={[Styles.marginBottom16, Styles.flexOne]}>
+                                                    <View style={[Styles.alignItemsCenter, Styles.height62]}>
+                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
+                                                            {/* <Image source={require('../../../Assets/images/lit.png')}
+                                                                resizeMode="contain"
+                                                                style={[Styles.heightWidth16]} /> */}
+                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
+                                                                {earnPointData.completed_course}
+                                                            </Text>
+                                                        </View>
+                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.flexWrap]}>
+                                                           OCR
+                                                        </Text>
+                                                    </View>
+
+                                                </View>
+
+                                                <View style={[Styles.width20]} />
+
+                                                <View style={[Styles.marginBottom16, Styles.flexOne]}>
+                                                    <View style={[Styles.alignItemsCenter, Styles.height62]}>
+                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
+                                                            {/* <Image source={require('../../../Assets/images/lit.png')}
+                                                                resizeMode="contain"
+                                                                style={[Styles.heightWidth16]} /> */}
+                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
+                                                                {earnPointData.video_watched}
+                                                            </Text>
+                                                        </View>
+                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                                            Milestone sales
+                                                        </Text>
+                                                    </View>
+
+                                                </View>
+
+                                                <View style={[Styles.width20]} />
+
+                                                <View style={[Styles.marginBottom16, Styles.flexOne]}>
+                                                    <View style={[Styles.alignItemsCenter, Styles.height62]}>
+                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
+                                                            {/* <Image source={require('../../../Assets/images/lit.png')}
+                                                                resizeMode="contain"
+                                                                style={[Styles.heightWidth16]} /> */}
+                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
+                                                                {earnPointData.completed_quiz}
+                                                            </Text>
+                                                        </View>
+                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                                            Others
+                                                        </Text>
+                                                    </View>
                                                 </View>
                                             </View>
                                         )
@@ -623,9 +685,9 @@ export default function MyPoints() {
                                                                                     Reward points
                                                                                 </Text>
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
-                                                                                    <Image source={require('../../../Assets/images/lit.png')}
+                                                                                    {/* <Image source={require('../../../Assets/images/lit.png')}
                                                                                         resizeMode="contain"
-                                                                                        style={[Styles.heightWidth16]} />
+                                                                                        style={[Styles.heightWidth16]} /> */}
                                                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
                                                                                         {item?.points}
                                                                                     </Text>

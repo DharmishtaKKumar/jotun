@@ -51,7 +51,7 @@ function SalesPerformanceCard(props) {
 
             <View style={[Styles.backgroundColorIsabelline, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                 <View style={[Styles.center,Styles.flexOne]}>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkLiver]}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkLiver]}>
                         {/* {I18n.t('painters_visited')} */}Customers served
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
@@ -59,13 +59,13 @@ function SalesPerformanceCard(props) {
                             size={CONSTANTS.Width16}
                             color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
-                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
                             {data.painters_visited}
                         </Text>
                     </View>
                 </View>
                     <View style={[Styles.center,Styles.flexOne]}>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                         {/* {I18n.t('sales_done')} */}Premium sold (Ltrs)
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
@@ -73,13 +73,13 @@ function SalesPerformanceCard(props) {
                             size={CONSTANTS.Width16}
                             color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
-                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
                             {data.sales_done}
                         </Text>
                     </View>
                 </View>
                           <View style={[Styles.center,Styles.flexOne]}>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                         {/* {I18n.t('premium_sales')} */}Total sold (Ltrs)
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
@@ -87,7 +87,7 @@ function SalesPerformanceCard(props) {
                             size={CONSTANTS.Width16}
                             color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
-                        <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.colorDarkJungleGreen]}>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
                             {(type == 1) ? data.premium_sales : data.premium_sale}
                         </Text>
                     </View>
