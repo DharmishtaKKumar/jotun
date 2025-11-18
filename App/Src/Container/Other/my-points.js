@@ -19,6 +19,7 @@ import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
 import { AuthContext, I18n } from "../../../Navigator/router";
 import { TouchableOpacity } from "react-native";
+import { PreviewInvoiceModal } from "../../Components/Modal";
 
 // point earn data
 const POINT_EARN = [
@@ -92,6 +93,7 @@ export default function MyPoints() {
     const [activeTab, setActiveTab] = useState(1);
     const [scannedInvoicesData, setScannedInvoicesData] = useState({});
     const [scannedInvoicesList, setScannedInvoicesList] = useState([]);
+    const [showScannedDoc, setShowScannedDoc] = useState(false);
 
     useEffect(() => {
         if (activeTab == 1) {
@@ -109,6 +111,11 @@ export default function MyPoints() {
     // Function - invoice details
     function _invoiceDetails(id) {
         navigation.navigate('scanned-invoice-details', { id: id });
+    }
+
+    function _showInvoice(data) {
+        console.log("DATA :: ", data)
+        setShowScannedDoc(true);
     }
 
     // API - handling favourite
@@ -586,9 +593,9 @@ export default function MyPoints() {
                                                         {
                                                             scannedInvoicesList?.map((item, index) => {
                                                                 return (
-                                                                    <View
-                                                                        // activeOpacity={CONSTANTS.activeOpacity}
-                                                                        // onPress={() => _invoiceDetails(item?.ocr_id)}
+                                                                    <TouchableOpacity
+                                                                        activeOpacity={CONSTANTS.activeOpacity}
+                                                                        onPress={() => _invoiceDetails(item?.ocr_id)}
                                                                         style={[Styles.paddingHorizontal14, Styles.paddingVertical8, Styles.borderRadius16, Styles.borderWidth2, Styles.borderColorMercury, Styles.marginBottom16]}>
                                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorDarkJungleGreen]}>
                                                                             Added on: {item?.date}
@@ -629,12 +636,12 @@ export default function MyPoints() {
                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                             key={index}
                                                                             style={[Styles.paddingTop12]}
-                                                                            onPress={() => _invoiceDetails(item?.ocr_id)}>
+                                                                            onPress={() => _showInvoice(item)}>
                                                                             <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
                                                                                 View scanned invoice
                                                                             </Text>
                                                                         </TouchableOpacity>
-                                                                    </View>
+                                                                    </TouchableOpacity>
                                                                 )
                                                             })
                                                         }
@@ -648,6 +655,12 @@ export default function MyPoints() {
                     }
                 </View>
             </ScrollView >
+
+            {
+                (showScannedDoc) &&
+                <PreviewInvoiceModal show={showScannedDoc}
+                    onClose= {()=> setShowScannedDoc(false)}/>
+            }
         </SafeAreaView >
     )
 }
