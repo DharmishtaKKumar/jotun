@@ -148,10 +148,10 @@ export default function ScannedInvoiceDetails(props) {
 
                                     <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.paddingVertical4, Styles.borderBottomWidth1, { borderBottomColor: '#F7F7F7' }]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            Item name:
+                                    products sold:
                                         </Text>
                                         <View style={[Styles.marginLeft20]}>
-                                            {
+                                            {/* {
                                                 invoiceData?.data?.items?.map((item, index) => {
                                                     return (
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight, { width: '80%' }]}
@@ -160,16 +160,34 @@ export default function ScannedInvoiceDetails(props) {
                                                         </Text>
                                                     )
                                                 })
-                                            }
+                                            } */}
+                                               <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight,]}
+                                                         >
+                                                     Fenomastic LUX{' '}<Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorDavyGrey, Styles.textAlignRight,]}
+                                                         > 10 Units</Text>
+                                                        </Text>
+                                                           <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight]}
+                                                        >Fenomastic Shield{' '}<Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorDavyGrey, Styles.textAlignRight,]}
+                                                         > 01 Units</Text>
+                                                        </Text>
+                                                           <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight]}
+                                                     >LUX{' '}<Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorDavyGrey, Styles.textAlignRight,]}
+                                                         > 05 Units</Text>
+                                                        </Text>
+                                                           <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight]}
+                                                       >Jota Shield{' '}<Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorDavyGrey, Styles.textAlignRight,]}
+                                                         > 05 Units</Text>
+                                                        </Text>
+
                                         </View>
                                     </View>
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical4]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            Total sale amount:
+                                        Total sales quantity:
                                         </Text>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            ${invoiceData?.data?.total_sale_amount}
+                                            {/* ${invoiceData?.data?.total_sale_amount} */} 21 units
                                         </Text>
                                     </View>
                                 </View>

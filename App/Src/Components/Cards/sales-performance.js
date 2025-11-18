@@ -69,7 +69,7 @@ function SalesPerformanceCard(props) {
                         {/* {I18n.t('sales_done')} */}Premium sold (Ltrs)
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
-                        <Icon name={'low-high'}
+                        <Icon name={'premium'}
                             size={CONSTANTS.Width16}
                             color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
@@ -83,7 +83,7 @@ function SalesPerformanceCard(props) {
                         {/* {I18n.t('premium_sales')} */}Total sold (Ltrs)
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
-                        <Icon name={'premium-sale'}
+                        <Icon name={'total-sold'}
                             size={CONSTANTS.Width16}
                             color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
