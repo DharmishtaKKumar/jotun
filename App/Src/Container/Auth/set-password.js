@@ -262,7 +262,7 @@ export default function SetPassword(props) {
                         />
 
                         {/* password hints */}
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTopMinus32, Styles.paddingTop4]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, confirmPasswordError.length == 0 ? Styles.marginTopMinus32: Styles.marginTopMinus8, Styles.paddingTop4]}>
                             {/* hint icon */}
                             <Icon name={'shield-tick'}
                                 size={CONSTANTS.Width16}

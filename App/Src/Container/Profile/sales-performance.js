@@ -43,7 +43,7 @@ export default function SalesPerformance(props) {
         let params = null;
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', response);
+            console.log(api, 'response |', JSON.stringify(response));
             
             if (response.status_code == 200) {
                 setSalesData(response.data);
@@ -94,6 +94,7 @@ export default function SalesPerformance(props) {
                                 <View style={[Styles.marginBottom24]}>
                                     <SalesPerformanceCard data={salesData.sale_summary}
                                         label={I18n.t('sales_summary')}
+                                        label_size_difference={true}
                                         type={2} />
                                 </View>
 
@@ -115,12 +116,15 @@ export default function SalesPerformance(props) {
                                     renderItem={({ item, index }) => {
                                         return (
                                             <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>
-
-                                                {/* date */}
+<View style={[Styles.rowCenter]}><Text>
+    Invoice uploaded on{' '}
+</Text>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                                     {item.date}
                                                 </Text>
 
+    </View>
+                                               
                                                 <View style={[Styles.rowCenter, Styles.marginTop4]}>
 
                                                     {/* Painters visited */}

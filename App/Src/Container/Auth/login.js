@@ -147,18 +147,18 @@ export default function Login() {
 
     //  Function - validate input field
     function _validate() {
-        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
+        // const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
 
-        if (emailId.length === 0) {
-            emailRef.current.focus();
-            setEmailIdError('Please enter your email id');
-            return false;
+        // if (emailId.length === 0) {
+        //     emailRef.current.focus();
+        //     setEmailIdError('Please enter your email id');
+        //     return false;
 
-        } else if (!emailRegex.test(emailId.trim())) {
-            emailRef.current.focus();
-            setEmailIdError('Please enter a valid email address');
-            return false;
-        }
+        // } else if (!emailRegex.test(emailId.trim())) {
+        //     emailRef.current.focus();
+        //     setEmailIdError('Please enter a valid email address');
+        //     return false;
+        // }
         if (!phone) {
             phoneRef.current.focus();
             setPhoneError(I18n.t('phone_empty_error'));
@@ -316,7 +316,7 @@ export default function Login() {
 
                         <View style={[Styles.paddingTop36, Styles.flexOne, Styles.justifyFlexEnd]}>
                             {/* email input */}
-                            <CustomTextInput id={'email_id'}
+                            {/* <CustomTextInput id={'email_id'}
                                 label={'Enter your email address*'}
                                 placeholder={'Please enter the email id'}
                                 value={emailId}
@@ -335,7 +335,7 @@ export default function Login() {
                                 onSubmitEditing={() => _onBlurAnimation()}
                                 onChangeText={value => {
                                     setEmailId(value);
-                                }} />
+                                }} /> */}
 
                             {/* phone input */}
                             <View style={[Styles.marginTopMinus14]}>

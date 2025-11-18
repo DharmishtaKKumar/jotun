@@ -13,7 +13,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Service } from "../../../Service";
 
 // manual imports
-import { CONSTANTS, Styles } from "../../../Theme";
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, ActivityIndicators } from "../../Components/Other";
 import { PrimaryButton } from "../../Components/Button";
@@ -68,7 +68,7 @@ const TABS = [
     },
     {
         id: 2,
-        label: 'Scanned invoices'
+        label: 'Sales rewards'
     }
 ];
 
@@ -219,13 +219,12 @@ export default function MyPoints() {
                     <View style={[Styles.rowCenter, Styles.marginTop16, Styles.marginBottom24]}>
                         {
                             TABS.map((item, index) => {
-
                                 let is_selected = item.id == activeTab;
                                 return (
                                     <TouchableOpacity key={index}
                                         activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={() => setActiveTab(item.id)}
-                                        style={[Styles.padding8, Styles.borderRadius4, is_selected && [{ backgroundColor: '#E7DFCD' }]]}>
+                                        style={[Styles.padding8, Styles.borderRadius4, is_selected && [{ backgroundColor: '#EDBE46' }]]}>
                                         <Text style={[Styles.notoSansSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                             {item.label}
                                         </Text>
@@ -240,19 +239,22 @@ export default function MyPoints() {
                             <ActivityIndicators />
                             :
                             <View>
-                                <ImageBackground source={require('../../../Assets/images/profile-bg.png')}
+                                <ImageBackground source={require('../../../Assets/images/game_score_image.png')}
                                     // resizeMode="contain"
                                     style={[Styles.width328, Styles.paddingVertical16]}
                                     imageStyle={[Styles.borderRadius16]}>
 
-                                    <View style={[Styles.center, Styles.marginTop30]}>
+                                    <Image source={require('../../../Assets/images/stars_three.png')} resizeMode="contain"
+                                        style={[Styles.height20, Styles.Width59, Styles.alignSelfCenter]} />
+
+                                    <View style={[Styles.center, Styles.marginTop16]}>
                                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
                                             {I18n.t('total_earned_points')}
                                         </Text>
                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
-                                            <Image source={require('../../../Assets/images/lit.png')}
+                                            {/* <Image source={require('../../../Assets/images/lit.png')}
                                                 resizeMode="contain"
-                                                style={[Styles.heightWidth24]} />
+                                                style={[Styles.heightWidth24]} /> */}
                                             <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.colorCarminePink]}>
                                                 {activeTab == 1 ? earnPointData.total_points : scannedInvoicesData?.total_points}
                                             </Text>
@@ -275,9 +277,9 @@ export default function MyPoints() {
                                                 <View style={[Styles.marginBottom16, Styles.flexOne, Styles.flexWrap]}>
                                                     <View style={[Styles.alignItemsCenter, Styles.height62]}>
                                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                            <Image source={require('../../../Assets/images/lit.png')}
+                                                            {/* <Image source={require('../../../Assets/images/lit.png')}
                                                                 resizeMode="contain"
-                                                                style={[Styles.heightWidth16]} />
+                                                                style={[Styles.heightWidth16]} /> */}
                                                             <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
                                                                 {earnPointData.completed_course}
                                                             </Text>
@@ -286,19 +288,23 @@ export default function MyPoints() {
                                                             {I18n.t('completed_courses')}
                                                         </Text>
                                                     </View>
-                                                    <View style={[Styles.alignItemsCenter]}>
-                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                            <Image source={require('../../../Assets/images/lit.png')}
+                                                    {
+                                                        earnPointData.birthday != 0 &&
+                                                        <View style={[Styles.alignItemsCenter]}>
+                                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
+                                                                {/* <Image source={require('../../../Assets/images/lit.png')}
                                                                 resizeMode="contain"
-                                                                style={[Styles.heightWidth16]} />
-                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                                {earnPointData.birthday}
+                                                                style={[Styles.heightWidth16]} /> */}
+                                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
+                                                                    {earnPointData.birthday}
+                                                                </Text>
+                                                            </View>
+                                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                                                {I18n.t('milestone_birthday')}
                                                             </Text>
                                                         </View>
-                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                            {I18n.t('milestone_birthday')}
-                                                        </Text>
-                                                    </View>
+                                                    }
+
                                                 </View>
 
                                                 <View style={[Styles.width20]} />
@@ -306,9 +312,9 @@ export default function MyPoints() {
                                                 <View style={[Styles.marginBottom16, Styles.flexOne, Styles.flexWrap]}>
                                                     <View style={[Styles.alignItemsCenter, Styles.height62]}>
                                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                            <Image source={require('../../../Assets/images/lit.png')}
+                                                            {/* <Image source={require('../../../Assets/images/lit.png')}
                                                                 resizeMode="contain"
-                                                                style={[Styles.heightWidth16]} />
+                                                                style={[Styles.heightWidth16]} /> */}
                                                             <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
                                                                 {earnPointData.video_watched}
                                                             </Text>
@@ -318,19 +324,22 @@ export default function MyPoints() {
                                                         </Text>
                                                     </View>
 
-                                                    <View style={[Styles.alignItemsCenter]}>
-                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                            <Image source={require('../../../Assets/images/lit.png')}
+                                                    {earnPointData.sales != 0 &&
+                                                        <View style={[Styles.alignItemsCenter]}>
+                                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
+                                                                {/* <Image source={require('../../../Assets/images/lit.png')}
                                                                 resizeMode="contain"
-                                                                style={[Styles.heightWidth16]} />
-                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                                {earnPointData.sales}
+                                                                style={[Styles.heightWidth16]} /> */}
+                                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
+                                                                    {earnPointData.sales}
+                                                                </Text>
+                                                            </View>
+                                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                                                {I18n.t('milestone_sales')}
                                                             </Text>
                                                         </View>
-                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                            {I18n.t('milestone_sales')}
-                                                        </Text>
-                                                    </View>
+                                                    }
+
                                                 </View>
 
                                                 <View style={[Styles.width20]} />
@@ -338,9 +347,9 @@ export default function MyPoints() {
                                                 <View style={[Styles.marginBottom16, Styles.flexOne, Styles.flexWrap]}>
                                                     <View style={[Styles.alignItemsCenter, Styles.height62]}>
                                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                            <Image source={require('../../../Assets/images/lit.png')}
+                                                            {/* <Image source={require('../../../Assets/images/lit.png')}
                                                                 resizeMode="contain"
-                                                                style={[Styles.heightWidth16]} />
+                                                                style={[Styles.heightWidth16]} /> */}
                                                             <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
                                                                 {earnPointData.completed_quiz}
                                                             </Text>
@@ -349,19 +358,25 @@ export default function MyPoints() {
                                                             {I18n.t('completed_quiz')}
                                                         </Text>
                                                     </View>
-                                                    <View style={[Styles.alignItemsCenter]}>
-                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
-                                                            <Image source={require('../../../Assets/images/lit.png')}
+
+                                                    {earnPointData.other != 0 &&
+                                                        <View style={[Styles.alignItemsCenter]}>
+                                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
+                                                                {/* <Image source={require('../../../Assets/images/lit.png')}
                                                                 resizeMode="contain"
-                                                                style={[Styles.heightWidth16]} />
-                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                                {earnPointData.other}
+                                                                style={[Styles.heightWidth16]} /> */}
+                                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
+                                                                    {earnPointData.other}
+                                                                </Text>
+
+                                                            </View>
+                                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                                                {I18n.t('other')}
                                                             </Text>
                                                         </View>
-                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                            {I18n.t('other')}
-                                                        </Text>
-                                                    </View>
+                                                    }
+
+
                                                 </View>
                                             </View>
                                         )
@@ -370,15 +385,88 @@ export default function MyPoints() {
                                     {/* redeem button */}
                                     {
                                         ((activeTab == 1 && earnPointData.total_points != 0) || (activeTab == 2 && scannedInvoicesData?.total_points != 0)) &&
-                                        <PrimaryButton
-                                            type={1}
-                                            label={I18n.t('redeem_points')}
-                                            loading={false}
-                                            buttonStyle={[Styles.height40, Styles.marginHorizontal24, activeTab == 2 && [Styles.marginTop32]]}
-                                            buttonTextStyle={[Styles.fontSize16, Styles.lineHeight16]}
-                                            onPress={_handleRedeem} />
+                                        // <PrimaryButton
+                                        //     type={1}
+                                        //     label={I18n.t('redeem_points')}
+                                        //     loading={false}
+                                        //     buttonStyle={[Styles.height40, Styles.marginHorizontal24, activeTab == 2 && [Styles.marginTop32]]}
+                                        //     buttonTextStyle={[Styles.fontSize16, Styles.lineHeight16]}
+                                        //     onPress={_handleRedeem} />
+                                        <View style={[Styles.marginHorizontal16]}>
+                                            <PrimaryButton type={1}
+                                                label={I18n.t('redeem_points')}
+                                                loading={false}
+                                                buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                                buttonTextStyle={[Styles.colorNavy]}
+                                                onPress={_handleRedeem} />
+                                        </View>
                                     }
                                 </ImageBackground>
+
+                                {
+                                    activeTab == 1 &&
+                                    <View style={[Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorVeryLightPink, Styles.padding8]}>
+                                        <View style={[Styles.rowCenter, Styles.flexTwo]}>
+                                            <View style={[Styles.rowCenter, Styles.flexOne]}>
+                                                <Image source={require('../../../Assets/images/star.png')}
+                                                    resizeMode={'contain'}
+                                                    style={[Styles.heightWidth28, Styles.marginRight8]} />
+                                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorRaisinBlack]}>
+
+                                                    Current competitions
+                                                </Text>
+                                            </View>
+                                            <View style={[Styles.rowCenter, Styles.textAlignFlexEnd]}>
+
+                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorRaisinBlack]}>
+
+                                                    500
+                                                </Text>
+
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorRaisinBlack]}>
+
+                                                    points
+                                                </Text>
+                                            </View>
+                                        </View>
+
+                                        <View style={[Styles.paddingTop6, Styles.rowCenter]}>
+                                            <View style={[Styles.flexOne]}>
+                                                <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
+                                                    Color splash challenge
+                                                </Text>
+                                            </View>
+                                            <View style={[Styles.textAlignFlexEnd, Styles.rowCenter]}>
+                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                    From:{' '}<Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                        19 Apr{' '}
+                                                    </Text>
+                                                </Text>
+                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                    To:{' '}<Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                        24 Apr
+                                                    </Text>
+                                                </Text>
+                                            </View>
+                                        </View>
+                                        <View style={[Styles.paddingTop12, Styles.rowCenter, Styles.marginBottom8]}>
+                                            <View style={[Styles.flexOne]}>
+                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                    Target product:{''}   <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
+                                                        Juta shield
+                                                    </Text>
+                                                </Text>
+                                            </View>
+                                            <View style={[Styles.textAlignFlexEnd, Styles.rowCenter]}>
+                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                    Sales target:{' '}<Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                        100
+                                                    </Text>
+                                                </Text>
+                                            </View>
+                                        </View>
+                                    </View>
+                                }
 
                                 {
                                     (activeTab == 1) ? (
@@ -498,10 +586,10 @@ export default function MyPoints() {
                                                         {
                                                             scannedInvoicesList?.map((item, index) => {
                                                                 return (
-                                                                    <TouchableOpacity key={index}
-                                                                        activeOpacity={CONSTANTS.activeOpacity}
-                                                                        onPress={() => _invoiceDetails(item?.ocr_id)}
-                                                                        style={[Styles.paddingHorizontal14, Styles.paddingVertical8, Styles.borderRadius16, Styles.borderWidth2, Styles.borderColorMercury]}>
+                                                                    <View
+                                                                        // activeOpacity={CONSTANTS.activeOpacity}
+                                                                        // onPress={() => _invoiceDetails(item?.ocr_id)}
+                                                                        style={[Styles.paddingHorizontal14, Styles.paddingVertical8, Styles.borderRadius16, Styles.borderWidth2, Styles.borderColorMercury, Styles.marginBottom16]}>
                                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorDarkJungleGreen]}>
                                                                             Added on: {item?.date}
                                                                         </Text>
@@ -537,7 +625,16 @@ export default function MyPoints() {
                                                                                 </View>
                                                                             </View>
                                                                         </View>
-                                                                    </TouchableOpacity>
+
+                                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                            key={index}
+                                                                            style={[Styles.paddingTop12]}
+                                                                            onPress={() => _invoiceDetails(item?.ocr_id)}>
+                                                                            <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
+                                                                                View scanned invoice
+                                                                            </Text>
+                                                                        </TouchableOpacity>
+                                                                    </View>
                                                                 )
                                                             })
                                                         }

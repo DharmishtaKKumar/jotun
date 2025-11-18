@@ -393,7 +393,7 @@ export default function CourseDetails(props) {
         };
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', { params }, JSON.stringify(response.data));
+            console.log(api, 'response |', { params }, JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
                 setCourseDetailData(data);

@@ -38,14 +38,21 @@ function SalesPerformanceCard(props) {
 
     return (
         <Fragment>
-            <SectionTitle leftLabel={props.label}
-                rightLabel={type == 1 ? I18n.t('see_all') : null}
-                onPressRightLabel={_handleSeeAll} />
+            {props.label_size_difference == true ?
+                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorRaisinBlack, Styles.marginBottom14]}>
+                    {props.label}
+                </Text>
+                :
+                <SectionTitle leftLabel={props.label}
+                    rightLabel={type == 1 ? I18n.t('see_all') : null}
+                    onPressRightLabel={_handleSeeAll} />
+            }
+
 
             <View style={[Styles.backgroundColorIsabelline, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                <View style={[Styles.center]}>
+                <View style={[Styles.center,Styles.flexOne]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkLiver]}>
-                        {I18n.t('painters_visited')}
+                        {/* {I18n.t('painters_visited')} */}Customers served
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
                         <Icon name={'group-person'}
@@ -57,9 +64,9 @@ function SalesPerformanceCard(props) {
                         </Text>
                     </View>
                 </View>
-                <View style={[Styles.center]}>
+                    <View style={[Styles.center,Styles.flexOne]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                        {I18n.t('sales_done')}
+                        {/* {I18n.t('sales_done')} */}Premium sold (Ltrs)
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
                         <Icon name={'low-high'}
@@ -71,9 +78,9 @@ function SalesPerformanceCard(props) {
                         </Text>
                     </View>
                 </View>
-                <View style={[Styles.center]}>
+                          <View style={[Styles.center,Styles.flexOne]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                        {I18n.t('premium_sales')}
+                        {/* {I18n.t('premium_sales')} */}Total sold (Ltrs)
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
                         <Icon name={'premium-sale'}

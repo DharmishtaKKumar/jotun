@@ -179,7 +179,7 @@ export default function Home() {
     // Function - handle banner navigation
     const _handleBannerNavigation = async (data) => {
         console.log('data:::', data);
-        
+
         // console.log('data banner :;=>', data);
         if (data.type == "EXTERNAL") {
             // Checking if the link is supported for links with custom URL scheme.
@@ -434,10 +434,10 @@ export default function Home() {
                                     <View style={[Styles.marginTop8, Styles.paddingVertical6, Styles.borderRadius8, Styles.row, Styles.flexThree]}>
                                         <View style={[Styles.flexOne]}>
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite]}>
-                                                Quizzes
+                                                Sales points
                                             </Text>
                                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
-                                                {homeData.total_completion?.quiz}
+                                                {/* {homeData.total_completion?.quiz} */} 1100
                                             </Text>
 
                                         </View>
@@ -448,10 +448,10 @@ export default function Home() {
                                             <View style={[Styles.alignItemsCenter]}>
 
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite]}>
-                                                    {I18n.t('course')}
+                                                    Training points
                                                 </Text>
                                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
-                                                    {homeData.total_completion?.course}
+                                                    {/* {homeData.total_completion?.course} */}450
                                                 </Text>
                                             </View>
 
@@ -461,10 +461,10 @@ export default function Home() {
                                         <View style={[Styles.flexOne, Styles.alignItemsFlexEnd]}>
                                             <View style={[Styles.alignItemsCenter]}>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite]}>
-                                                    {I18n.t('videos')}
+                                                    Bonus points
                                                 </Text>
                                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
-                                                    {homeData.total_completion?.videos}
+                                                    {/* {homeData.total_completion?.videos} */}200
                                                 </Text>
                                             </View>
                                         </View>

@@ -232,7 +232,8 @@ export default function CompleteProfile(props) {
             name: name.replace(/\s+/g, ' '),
             store_id: storeId,
             date_of_birth: date,
-            temp_token: tempToken
+            temp_token: tempToken,
+            
         };
         try {
             let response = await Service(get, api, params, token);
