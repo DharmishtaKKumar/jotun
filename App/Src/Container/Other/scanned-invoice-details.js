@@ -21,6 +21,7 @@ import { Service } from "../../../Service";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { PreviewInvoiceModal } from "../../Components/Modal";
 
 export default function ScannedInvoiceDetails(props) {
 
@@ -33,6 +34,7 @@ export default function ScannedInvoiceDetails(props) {
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [invoiceData, setInvoiceData] = useState({});
+        const [showScannedDoc, setShowScannedDoc] = useState(false);
 
     useEffect(() => {
         _getInvoiceDetails();
@@ -52,6 +54,13 @@ export default function ScannedInvoiceDetails(props) {
     const _scanNewInvoice = () => {
         navigation.popToTop();
         navigation.navigate('scan-invoice');
+    }
+
+
+//function to handle the invoice modal 
+    function _showInvoice(data) {
+        console.log("DATA :: ", data)
+        setShowScannedDoc(true);
     }
 
     // API - invoice details
@@ -180,7 +189,9 @@ export default function ScannedInvoiceDetails(props) {
                                                         </Text>
 
                                         </View>
+
                                     </View>
+                                                                             
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical4]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
@@ -190,21 +201,33 @@ export default function ScannedInvoiceDetails(props) {
                                             {/* ${invoiceData?.data?.total_sale_amount} */} 21 units
                                         </Text>
                                     </View>
+
+                                      <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                                                    style={[Styles.paddingTop24, Styles.alignItemsCenter]}
+                                                                                                                    onPress={() => _showInvoice(invoiceData)}>
+                                                                                                                    <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
+                                                                                                                     View invoice
+                                                                                                                    </Text>
+                                                                                                                </TouchableOpacity>
                                 </View>
 
                                 <View style={[Styles.margin16, Styles.padding16, Styles.borderRadius16, { backgroundColor: '#F3F4ED' }]}>
-                                    <View style={[Styles.row, Styles.center, Styles.marginBottom12]}>
-                                        <Image source={require('../../../Assets/images/lit.png')}
-                                            resizeMode="contain"
-                                            style={[Styles.heightWidth32]} />
-                                        <Text style={[Styles.notoSansSemiBold, Styles.fontSize32, Styles.colorCarminePink]}>
+                                    <View style={[Styles.alignContentCenter, Styles.marginlBottom12]}>
+
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginHorizontal16]}>
+                                  You have earned{' '}<Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorCarminePink]}>
                                             {invoiceData?.total_points}
-                                        </Text>
+                                        </Text>{' '}points on this sale
+                                    </Text>
+                                        {/* <Image source={require('../../../Assets/images/lit.png')}
+                                            resizeMode="contain"
+                                            style={[Styles.heightWidth32]} /> */}
+                                 
                                     </View>
 
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginHorizontal16]}>
+                                    {/* <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginHorizontal16]}>
                                         By scanning this invoice you have earned reward point
-                                    </Text>
+                                    </Text> */}
                                 </View>
                             </ScrollView>
 
@@ -234,6 +257,12 @@ export default function ScannedInvoiceDetails(props) {
                     )
                 }
             </View>
+
+                        {
+                            (showScannedDoc) &&
+                            <PreviewInvoiceModal show={showScannedDoc}
+                                onClose= {()=> setShowScannedDoc(false)}/>
+                        }
         </SafeAreaView>
     )
 }
