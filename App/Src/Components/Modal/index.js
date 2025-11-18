@@ -21,11 +21,12 @@ import DropDownModal from "./drop-down";
 import InvoiceUplaodedModal from "./invoice-uploaded";
 import RedeemSuccessModal from "./redeem-success";
 import RedeemPointsModal from "./redeem-point";
+import PreviewInvoiceModal from "./preview-invoice";
 
 export {
     CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal,
     JotunAlert, CompetitionConfirmation, AppLanguageModal, AccountDeleteModal, DropDownModal, InvoiceUplaodedModal,
-    RedeemSuccessModal, RedeemPointsModal
+    RedeemSuccessModal, RedeemPointsModal, PreviewInvoiceModal
 };
 
 
