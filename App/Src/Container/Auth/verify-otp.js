@@ -142,7 +142,7 @@ export default function VerifyOtp(props) {
             country_code: countryCode,
             mobile: phoneNumber,
             otp: otp,
-            ...(flowType === 'SIGNUP' && emailOtp ? { emailOtp: emailOtp } : {}),
+            ...(flowType === 'SIGNUP' && emailOtp ? { emailOtp: emailOtp, email: emailId }:{}) ,
             type: (flowType == 'SIGNUP') ? "SIGNUP" : flowType == 'FORGOT_PASSWORD' ? "FORGET_PASSWORD" : 'LOGIN'
         };
         // console.log('params ::=>', params);

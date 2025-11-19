@@ -72,7 +72,7 @@ function SalesPerformanceCard(props) {
                         {/* {I18n.t('sales_done')} */}Premium sold ({userData.country_admin_id == 3 ? 'unit':'Ltrs'})
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
-                        <Icon name={'premium'}
+                        <Icon name={userData.country_admin_id == 3 ?'premium-units':'premium'}
                             size={CONSTANTS.Width16}
                             color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
