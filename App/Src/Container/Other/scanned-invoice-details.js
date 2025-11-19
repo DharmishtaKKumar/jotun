@@ -186,7 +186,7 @@ export default function ScannedInvoiceDetails(props) {
                                             Total sales quantity:
                                         </Text>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            {/* ${invoiceData?.data?.total_sale_amount} */} 21 ({userData.country_admin_id == 3 ? 'unit' : 'Ltrs'})
+                                            {/* ${invoiceData?.data?.total_sale_amount} */} 21 ({userData.country_id == 3 ? 'unit' : 'Ltrs'})
                                         </Text>
                                     </View>
 

@@ -384,7 +384,7 @@ export default function Home() {
 
                                     <View style={[Styles.flexThree, Styles.row, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
                                        {
-                                        userData.country_admin_id != 3 &&
+                                        userData.country_id != 3 &&
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             style={[Styles.heightWidth44, Styles.borderRadius8, Styles.center, Styles.backgroundColorWhite, Styles.marginRight12]}
                                             onPress={() => _handleScan()}>

@@ -654,7 +654,7 @@ export default function MyPoints() {
                                     ) : (
                                         <View>
                                             {
-                                               (userData.country_admin_id != 3 && scannedInvoicesList.length != 0) &&
+                                               (userData.country_id != 3 && scannedInvoicesList.length != 0) &&
                                                 <>
                                                     <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginVertical16]}>
                                                         Scanned activity
@@ -667,7 +667,7 @@ export default function MyPoints() {
                                                                         activeOpacity={CONSTANTS.activeOpacity}
                                                                         onPress={() => _invoiceDetails(item?.ocr_id)}
                                                                         style={[Styles.paddingHorizontal14, Styles.paddingVertical8, Styles.borderRadius16, Styles.borderWidth2, Styles.borderColorMercury, Styles.marginBottom16]}>
-                                                                        {userData.country_admin_id != 3 && <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorDarkJungleGreen]}>
+                                                                        {userData.country_id != 3 && <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorDarkJungleGreen]}>
                                                                             Added on: {item?.date}
                                                                         </Text>}
 
@@ -705,7 +705,7 @@ export default function MyPoints() {
                                                                         </View>
 
                                                                         {
-                                                                            userData.country_admin_id != 3 &&
+                                                                            userData.country_id != 3 &&
                                                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                                 key={index}
                                                                                 style={[Styles.paddingTop12]}
