@@ -419,7 +419,8 @@ export default function Home() {
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12]}>
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorWhite]}>
-                                            {I18n.t('your_points')}:{' '}
+                                            {/* {I18n.t('your_points')}:{' '} */}
+                                            Total points:{' '}
                                         </Text>
 
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorWhite]}>
@@ -500,7 +501,7 @@ export default function Home() {
                                 {/* sales performance */}
                                 <View style={[Styles.padding16, Styles.marginBottom8, Styles.marginTop8]}>
                                     <SalesPerformanceCard data={homeData.sales}
-                                        label={`${I18n.t('master_painter_performance')}`}
+                                        label={`${I18n.t('sales_performance')}`}
                                         type={1} />
                                 </View>
 
