@@ -251,6 +251,7 @@ export default function ScannedInvoiceDetails(props) {
             {
                 (showScannedDoc) &&
                 <PreviewInvoiceModal show={showScannedDoc}
+                    url= {invoiceData?.data?.file ?? ''}
                     onClose={() => setShowScannedDoc(false)} />
             }
         </SafeAreaView>

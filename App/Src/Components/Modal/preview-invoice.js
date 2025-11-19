@@ -15,6 +15,12 @@ import { I18n } from "../../../Navigator/router";
 
 export default function PreviewInvoiceModal(props) {
 
+    const [url, setUrl] = useState('');
+
+    useEffect(()=>{
+        setUrl(props.url);
+    }, [props.url])
+
     // Function - handling close modal
     const _onClose = () => {
         props.onClose();
@@ -44,7 +50,7 @@ export default function PreviewInvoiceModal(props) {
                         </TouchableOpacity>
     
                     </View>
-                    <Image source={require('../../../Assets/images/doc-sample.png')}
+                    <Image source={{uri: url}}
                         style={[ {height: 375, width: '100%'}, Styles.marginTop16, Styles.marginBottom8]}
                         resizeMode={'contain'} />
                 </View>

@@ -94,6 +94,7 @@ export default function MyPoints() {
     const [scannedInvoicesData, setScannedInvoicesData] = useState({});
     const [scannedInvoicesList, setScannedInvoicesList] = useState([]);
     const [showScannedDoc, setShowScannedDoc] = useState(false);
+    const [invoiceUrl, setInvoiceUrl] = useState('');
 
     useEffect(() => {
         if (activeTab == 1) {
@@ -115,6 +116,7 @@ export default function MyPoints() {
 
     function _showInvoice(data) {
         console.log("DATA :: ", data)
+        setInvoiceUrl(data?.invoice_url ?? '');
         setShowScannedDoc(true);
     }
 
@@ -185,7 +187,7 @@ export default function MyPoints() {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
-            console.log(api, 'response |', JSON.stringify(response));
+            console.log(api, 'response ===============|', JSON.stringify(response));
 
             if (response.status_code == 200) {
                 setScannedInvoicesData(response.data);
@@ -719,6 +721,7 @@ export default function MyPoints() {
             {
                 (showScannedDoc) &&
                 <PreviewInvoiceModal show={showScannedDoc}
+                    url= {invoiceUrl}
                     onClose={() => setShowScannedDoc(false)} />
             }
         </SafeAreaView >
