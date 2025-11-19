@@ -495,7 +495,7 @@ export default function MyPoints() {
                                                         <View style={[Styles.rowCenter, Styles.textAlignFlexEnd]}>
 
                                                             <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorRaisinBlack]}>
-                                                                {item.points}
+                                                                {item.points}{' '}
                                                             </Text>
 
                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorRaisinBlack]}>
@@ -531,7 +531,7 @@ export default function MyPoints() {
                                                                 </Text>
                                                             </Text>
                                                         </View>
-                                                        <View style={[Styles.textAlignFlexEnd, Styles.rowCenter]}>
+                                                        <View style={[Styles.textAlignFlexEnd, Styles.rowCenter, Styles.marginLeft4]}>
                                                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
                                                                 Sales target:{' '}<Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
                                                                     {item.sales_target}
