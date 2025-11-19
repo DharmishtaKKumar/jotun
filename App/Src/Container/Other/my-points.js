@@ -704,14 +704,18 @@ export default function MyPoints() {
                                                                             </View>
                                                                         </View>
 
-                                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                            key={index}
-                                                                            style={[Styles.paddingTop12]}
-                                                                            onPress={() => _showInvoice(item)}>
-                                                                            <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
-                                                                                View scanned invoice
-                                                                            </Text>
-                                                                        </TouchableOpacity>
+                                                                        {
+                                                                            userData.country_admin_id != 3 &&
+                                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                key={index}
+                                                                                style={[Styles.paddingTop12]}
+                                                                                onPress={() => _showInvoice(item)}>
+                                                                                <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
+                                                                                    View scanned invoice
+                                                                                </Text>
+                                                                            </TouchableOpacity>
+                                                                        }
+
                                                                     </TouchableOpacity>
                                                                 )
                                                             })
