@@ -407,7 +407,7 @@ export default function MyPoints() {
                                                                 resizeMode="contain"
                                                                 style={[Styles.heightWidth16]} /> */}
                                                             <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                                {earnPointData.completed_course}
+                                                                {earnPointData.premium_sales}
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.flexWrap]}>
@@ -426,7 +426,7 @@ export default function MyPoints() {
                                                                 resizeMode="contain"
                                                                 style={[Styles.heightWidth16]} /> */}
                                                             <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                                {earnPointData.video_watched}
+                                                                {earnPointData.normal_sales}
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
@@ -654,7 +654,7 @@ export default function MyPoints() {
                                     ) : (
                                         <View>
                                             {
-                                                scannedInvoicesList.length != 0 &&
+                                               (userData.country_admin_id != 3 && scannedInvoicesList.length != 0) &&
                                                 <>
                                                     <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginVertical16]}>
                                                         Scanned activity

@@ -93,7 +93,7 @@ export default function DrawerContent({ navigation }) {
                         }
 
                         {/* label */}
-                        <Text style={[Styles.notoSansRegular, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, (props.navigationId == 'logout') ? Styles.colorLogoRed : Styles.colorBlack]}>
+                        <Text style={[Styles.notoSansRegular, Styles.height20,Styles.width304, Styles.fontSize14, Styles.lineHeight20, (props.navigationId == 'logout') ? Styles.colorLogoRed : Styles.colorBlack]}>
                             {props.label}
                         </Text>
                     </View>
