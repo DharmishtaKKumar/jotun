@@ -20,6 +20,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { AuthContext, I18n } from "../../../Navigator/router";
 import { TouchableOpacity } from "react-native";
 import { PreviewInvoiceModal } from "../../Components/Modal";
+import { Store } from "../../../Store";
 
 // point earn data
 const POINT_EARN = [
@@ -87,6 +88,7 @@ export default function MyPoints() {
     // useSate variable
     const [screenLoading, setScreenLoading] = useState(true);
     const [earnPointData, setEarnPointData] = useState([]);
+    const [competitionData, setCompetitionData] = useState([]);
     const [firstItem, setFirstItem] = useState(null);
     const [lastItem, setLastItem] = useState(null);
     const [customKPIData, setCustomKPIData] = useState({});
@@ -95,6 +97,7 @@ export default function MyPoints() {
     const [scannedInvoicesList, setScannedInvoicesList] = useState([]);
     const [showScannedDoc, setShowScannedDoc] = useState(false);
     const [invoiceUrl, setInvoiceUrl] = useState('');
+    const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
 
     useEffect(() => {
         if (activeTab == 1) {
@@ -132,6 +135,7 @@ export default function MyPoints() {
 
             if (response.status_code == 200) {
                 setEarnPointData(response.data.data);
+                setCompetitionData(response.data.competition);
                 const breakdown_point = response.data.data.points_breakdown;
 
                 Object.values(breakdown_point).forEach((value, index) => {
@@ -472,69 +476,73 @@ export default function MyPoints() {
                                     }
                                 </ImageBackground>
 
+                                {/* competition card data */}
                                 {
                                     activeTab == 1 &&
-                                    <View style={[Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorVeryLightPink, Styles.padding8]}>
-                                        <View style={[Styles.rowCenter, Styles.flexTwo]}>
-                                            <View style={[Styles.rowCenter, Styles.flexOne]}>
-                                                <Image source={require('../../../Assets/images/star.png')}
-                                                    resizeMode={'contain'}
-                                                    style={[Styles.heightWidth28, Styles.marginRight8]} />
-                                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorRaisinBlack]}>
+                                    competitionData.map((item, index) => {
+                                        return (
+                                            <>
+                                                <View style={[Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorVeryLightPink, Styles.padding8, Styles.marginBottom8]}>
+                                                    <View style={[Styles.rowCenter, Styles.flexTwo]}>
+                                                        <View style={[Styles.rowCenter, Styles.flexOne]}>
+                                                            <Image source={{ uri: item.image_url }}
+                                                                resizeMode={'contain'}
+                                                                style={[Styles.heightWidth24, Styles.marginRight8]} />
+                                                            <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorRaisinBlack]}>
+                                                                Current competitions
+                                                            </Text>
+                                                        </View>
+                                                        <View style={[Styles.rowCenter, Styles.textAlignFlexEnd]}>
 
-                                                    Current competitions
-                                                </Text>
-                                            </View>
-                                            <View style={[Styles.rowCenter, Styles.textAlignFlexEnd]}>
+                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorRaisinBlack]}>
+                                                                {item.points}
+                                                            </Text>
 
-                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorRaisinBlack]}>
+                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorRaisinBlack]}>
+                                                                points
+                                                            </Text>
+                                                        </View>
+                                                    </View>
 
-                                                    500
-                                                </Text>
-
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorRaisinBlack]}>
-
-                                                    points
-                                                </Text>
-                                            </View>
-                                        </View>
-
-                                        <View style={[Styles.paddingTop6, Styles.rowCenter]}>
-                                            <View style={[Styles.flexOne]}>
-                                                <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
-                                                    Color splash challenge
-                                                </Text>
-                                            </View>
-                                            <View style={[Styles.textAlignFlexEnd, Styles.rowCenter]}>
-                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
-                                                    From:{' '}<Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
-                                                        19 Apr{' '}
-                                                    </Text>
-                                                </Text>
-                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
-                                                    To:{' '}<Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
-                                                        24 Apr
-                                                    </Text>
-                                                </Text>
-                                            </View>
-                                        </View>
-                                        <View style={[Styles.paddingTop12, Styles.rowCenter, Styles.marginBottom8]}>
-                                            <View style={[Styles.flexOne]}>
-                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
-                                                    Target product:{''}   <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
-                                                        Juta shield
-                                                    </Text>
-                                                </Text>
-                                            </View>
-                                            <View style={[Styles.textAlignFlexEnd, Styles.rowCenter]}>
-                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
-                                                    Sales target:{' '}<Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
-                                                        100
-                                                    </Text>
-                                                </Text>
-                                            </View>
-                                        </View>
-                                    </View>
+                                                    <View style={[Styles.paddingTop6, Styles.rowCenter]}>
+                                                        <View style={[Styles.flexOne]}>
+                                                            <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
+                                                                {item.name}
+                                                            </Text>
+                                                        </View>
+                                                        <View style={[Styles.textAlignFlexEnd, Styles.rowCenter]}>
+                                                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                                From:{' '}<Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                                    {item.start_date}{' '}
+                                                                </Text>
+                                                            </Text>
+                                                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                                To:{' '}<Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                                    {item.end_date}
+                                                                </Text>
+                                                            </Text>
+                                                        </View>
+                                                    </View>
+                                                    <View style={[Styles.paddingTop12, Styles.rowCenter, Styles.marginBottom8]}>
+                                                        <View style={[Styles.flexOne]}>
+                                                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                                Target product:{''}   <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
+                                                                    {item.target_product}
+                                                                </Text>
+                                                            </Text>
+                                                        </View>
+                                                        <View style={[Styles.textAlignFlexEnd, Styles.rowCenter]}>
+                                                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                                Sales target:{' '}<Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                                    {item.sales_target}
+                                                                </Text>
+                                                            </Text>
+                                                        </View>
+                                                    </View>
+                                                </View>
+                                            </>
+                                        )
+                                    })
                                 }
 
                                 {
@@ -659,9 +667,10 @@ export default function MyPoints() {
                                                                         activeOpacity={CONSTANTS.activeOpacity}
                                                                         onPress={() => _invoiceDetails(item?.ocr_id)}
                                                                         style={[Styles.paddingHorizontal14, Styles.paddingVertical8, Styles.borderRadius16, Styles.borderWidth2, Styles.borderColorMercury, Styles.marginBottom16]}>
-                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorDarkJungleGreen]}>
+                                                                        {userData.country_admin_id != 3 && <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorDarkJungleGreen]}>
                                                                             Added on: {item?.date}
-                                                                        </Text>
+                                                                        </Text>}
+
 
                                                                         <View style={[Styles.marginTop4, Styles.rowCenter, Styles.spaceBetween]}>
                                                                             <View style={[]}>
@@ -695,14 +704,18 @@ export default function MyPoints() {
                                                                             </View>
                                                                         </View>
 
-                                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                            key={index}
-                                                                            style={[Styles.paddingTop12]}
-                                                                            onPress={() => _showInvoice(item)}>
-                                                                            <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
-                                                                                View scanned invoice
-                                                                            </Text>
-                                                                        </TouchableOpacity>
+                                                                        {
+                                                                            userData.country_admin_id != 3 &&
+                                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                key={index}
+                                                                                style={[Styles.paddingTop12]}
+                                                                                onPress={() => _showInvoice(item)}>
+                                                                                <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
+                                                                                    View scanned invoice
+                                                                                </Text>
+                                                                            </TouchableOpacity>
+                                                                        }
+
                                                                     </TouchableOpacity>
                                                                 )
                                                             })
@@ -721,7 +734,7 @@ export default function MyPoints() {
             {
                 (showScannedDoc) &&
                 <PreviewInvoiceModal show={showScannedDoc}
-                    url= {invoiceUrl}
+                    url={invoiceUrl}
                     onClose={() => setShowScannedDoc(false)} />
             }
         </SafeAreaView >

@@ -72,6 +72,7 @@ export default function Home() {
     const [showAlarm, setShowAlarm] = useState(false);
     const [refreshCounter, setRefreshCounter] = useState(0);
     const [defaultLang, setDefaultLang] = useState(null);
+                const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
 
     // useSelector variable
     const ALARM_STATUS = useSelector((state) => state.Reducer.ALARM_STATUS);
@@ -382,6 +383,8 @@ export default function Home() {
                                     </View>
 
                                     <View style={[Styles.flexThree, Styles.row, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
+                                       {
+                                        userData.country_admin_id != 3 &&
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             style={[Styles.heightWidth44, Styles.borderRadius8, Styles.center, Styles.backgroundColorWhite, Styles.marginRight12]}
                                             onPress={() => _handleScan()}>
@@ -389,6 +392,7 @@ export default function Home() {
                                                 size={CONSTANTS.Width20}
                                                 color={COLORS.NAVY} />
                                         </TouchableOpacity>
+                                       } 
 
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             onPress={() => _handleNotification()}>
