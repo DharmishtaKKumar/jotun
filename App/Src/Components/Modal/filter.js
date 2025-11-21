@@ -108,13 +108,13 @@ export default function LearnFilterModal(props) {
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.rowCenter]}
                 onPress={() => _handleSelections(type, item_data.id, is_selected)}>
-                {
+                {/* {
                     (item_data.active_icon != undefined && item_data.inactive_icon != undefined) && (
                         <Image tintColor={is_selected ? COLORS.LOGO_RED : COLORS.DARK_GREY}
                             source={{ uri: is_selected ? item_data.active_icon : item_data.inactive_icon }}
                             style={[Styles.heightWidth16, Styles.marginRight4]} />
                     )
-                }
+                } */}
                 <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight24, (is_selected) ? Styles.colorLogoRed : Styles.colorDavyGrey]}>
                     {item_data.name}
                 </Text>

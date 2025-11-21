@@ -63,10 +63,10 @@ export default function FAQDetail(props) {
                         <View style={[Styles.padding16]}>
                             <View style={[Styles.rowCenter, Styles.backgroundColorPearl, Styles.paddingHorizontal10, Styles.paddingVertical5, Styles.borderRadius42, Styles.alignSelfFlexStart, Styles.marginBottom16]}>
                                 <Icon name={'left-question-mark'}
-                                    size={CONSTANTS.Width16}
+                                    size={CONSTANTS.Width8}
                                     color={COLORS.BALTIC_SEA}
                                     style={[Styles.marginRight4]} />
-                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
+                                <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
                                     {I18n.t('need_more_help')}?
                                 </Text>
                             </View>

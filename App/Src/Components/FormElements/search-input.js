@@ -33,7 +33,7 @@ export default function SearchInput(props) {
                 style={[I18nManager.isRTL ? [Styles.paddingRight16] : [Styles.paddingLeft16]]}
                 color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.WHITE} />
 
-            <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.paddingLeft16, Styles.alignItemsCenter, Styles.height40, Styles.textAlignRTL, (type == 1) ? [Styles.fontSize14, Styles.colorDarkJungleGreen] : [Styles.fontSize12, Styles.colorWhite]]}
+            <TextInput style={[Styles.flexOne, Styles.notoSansMedium, Styles.paddingLeft16, Styles.alignItemsCenter, Styles.height40, Styles.textAlignRTL, (type == 1) ? [Styles.fontSize14, Styles.colorDarkJungleGreen] : [Styles.fontSize12, Styles.colorWhite]]}
                 placeholder={placeholder}
                 autoCorrect={false}
                 spellCheck={false}

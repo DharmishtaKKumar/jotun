@@ -82,10 +82,17 @@ function CompetitionConfirmation(props) {
                     {/* confirm or close  and back button */}
                     <View style={[Styles.marginTop16, Styles.paddingHorizontal8]}>
 
-                        <PrimaryButton loading={false}
+                        {/* <PrimaryButton loading={false}
                             type={1}
                             label={(props.type == 1) ? I18n.t('confirm') : I18n.t('close')}
                             buttonStyle={[Styles.marginBottom16]}
+                            onPress={(props.type == 1) ? _handleConfirm : _handleBack} /> */}
+
+                        <PrimaryButton type={1}
+                            loading={false}
+                            label={(props.type == 1) ? I18n.t('confirm') : I18n.t('close')}
+                            buttonStyle={[Styles.borderRadius4, Styles.marginBottom16, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                            buttonTextStyle={[Styles.colorNavy]}
                             onPress={(props.type == 1) ? _handleConfirm : _handleBack} />
 
                         {

@@ -46,7 +46,7 @@ const SECTION_DATA = [
 ];
 
 // course info sub type data
-const COURSE_INFO_SUB_TYPES = ['modules', 'products', 'downloads', 'more'];
+const COURSE_INFO_SUB_TYPES = ['capital_m_modules', 'products', 'downloads', 'more'];
 
 export default function CourseDetails(props) {
 
@@ -671,7 +671,7 @@ export default function CourseDetails(props) {
                         )
                     }
                     <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, (type == 1) ? [Styles.fontSize12] : Styles.fontSize14]}>
-                        {(type == 1) ? I18n.t(section) : I18n.t(section.title)}
+                        {(type == 1) ? 'Course Information' : I18n.t(section.title)}
                     </Text>
                 </View>
                 <Icon name={'arrow'}
@@ -710,7 +710,7 @@ export default function CourseDetails(props) {
                     <View style={[Styles.flexOne]}>
                         {   // hide the ui above the video player when full screen is enabled
                             !fullScreenEnabled &&
-                            <CustomNavigation title={I18n.t('course_details')} />
+                            <CustomNavigation title={I18n.t('course_details')} back_navigation={true} />
                         }
 
                         <KeyboardAvoidingView behavior={Platform.OS == 'ios' ? 'padding' : null}
@@ -991,12 +991,12 @@ export default function CourseDetails(props) {
                                                                         //         _scrollToVideoPlayer();
                                                                         //     }} />
 
-                                                                               <PrimaryButton type={1}
-                                                                                                        label={I18n.t('resume_course')}
-                                                                                                          loading={false}
-                                                                                                        buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                                                                                                        buttonTextStyle={[Styles.colorNavy]}
-                                                                                                        onPress={() => {
+                                                                        <PrimaryButton type={1}
+                                                                            label={I18n.t('resume_course')}
+                                                                            loading={false}
+                                                                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                                                            buttonTextStyle={[Styles.colorNavy]}
+                                                                            onPress={() => {
                                                                                 setIsPaused(false);
                                                                                 _scrollToVideoPlayer();
                                                                             }} />
@@ -1214,8 +1214,10 @@ export default function CourseDetails(props) {
                                                                                 </Text>
                                                                                 :
                                                                                 <View>
-                                                                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
-                                                                                        <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.textAlignVerticalCenter, Styles.textAlignRTL]}
+                                                                                    <View style={[Styles.row, Styles.marginTopMinus14, Styles.marginBottomMinus16, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
+                                                                                        <TextInput style={[Styles.flexOne, notesValue === ""
+                                                                                            ? { fontSize: 14 }
+                                                                                            : { fontSize: 16 }, Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.textAlignVerticalCenter, Styles.textAlignRTL]}
                                                                                             placeholder={I18n.t('notes_placeholder')}
                                                                                             value={notesValue}
                                                                                             ref={notesRef}

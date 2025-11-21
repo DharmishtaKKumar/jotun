@@ -41,6 +41,7 @@
     skills_services: 'Skills & Services',
     tracking: 'Tracking',
     modules: 'modules',
+      capital_m_modules: 'Modules',
     min: 'min',
     completed: 'Completed',
     new: 'New',

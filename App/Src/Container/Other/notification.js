@@ -269,7 +269,7 @@ export default function Notification() {
                                                     <Fragment>
                                                         {
                                                             (searchActive) ?
-                                                                <EmptyList description={`${I18n.t('could_not_find_notification')}${searchValue}.`} />
+                                                                <EmptyList description={`${I18n.t('could_not_find_notification ')}${searchValue}.`} />
                                                                 :
                                                                 <EmptyList type={8} />
                                                         }

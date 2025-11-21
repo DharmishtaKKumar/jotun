@@ -42,7 +42,7 @@ export default function QuizQuestionary(props) {
         points_earned: 0,
         correct_answers: 0
     });
- 
+
     // type-2 variables
     const [isAnswered, setIsAnswered] = useState(false);
 
@@ -248,12 +248,12 @@ export default function QuizQuestionary(props) {
                         label={I18n.t('view_points')}
                         loading={false}
                         onPress={_handleViewPoints} /> */}
-                                                                     <PrimaryButton type={1}
-                                                            label={I18n.t('view_points')}
-                                                                        loading={false}
-                                                                        buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                                                                        buttonTextStyle={[Styles.colorNavy]}
-                                                                    onPress={_handleViewPoints} />
+                    <PrimaryButton type={1}
+                        label={I18n.t('view_points')}
+                        loading={false}
+                        buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                        buttonTextStyle={[Styles.colorNavy]}
+                        onPress={_handleViewPoints} />
                 </View>
 
                 <View style={[Styles.marginHorizontal8]}>
@@ -429,12 +429,12 @@ export default function QuizQuestionary(props) {
                                             label={I18n.t('submit_and_view_score')}
                                             loading={false}
                                             onPress={() => handlePrimaryButton(true)} /> */}
-                                              <PrimaryButton type={1}
-                                                           label={I18n.t('submit_and_view_score')}
-                                                                        loading={false}
-                                                                        buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                                                                        buttonTextStyle={[Styles.colorNavy]}
-                                                                  onPress={() => handlePrimaryButton(true)} />
+                                        <PrimaryButton type={1}
+                                            label={props.data[0].is_completed ? 'View score' : I18n.t('submit_and_view_score')}
+                                            loading={false}
+                                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                            buttonTextStyle={[Styles.colorNavy]}
+                                            onPress={() => handlePrimaryButton(true)} />
                                     </View>
                                 )
                             )

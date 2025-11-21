@@ -174,7 +174,8 @@ export default function InvoiceSalesQuantity(props) {
                 <View>
                     <View style= {[Styles.marginBottom16]}>
                         <SecondaryButton type={2}
-                            label={'Retake'}
+                            // label={'Retake'}
+                            label={'Re-upload'}
                             loading={false}
                             buttonTextStyle={[Styles.colorNavy]}
                             onPress={() => _retake()} />

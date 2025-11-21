@@ -66,7 +66,7 @@ export default function EmptyList(props) {
             default:
                 setImage(require('../../../Assets/images/no-sales.png'));
                 setTitle(I18n.t('no_data_found'));
-                setDescription((props.description) ? props.description : I18n.t('no_data_found'));
+                setDescription((props.description) ? props.description : null);
                 break;
         }
 

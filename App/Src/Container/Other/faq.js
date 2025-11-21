@@ -7,7 +7,7 @@
  */
 
 import React, { useState } from "react";
-import { View, Text, StatusBar, ScrollView, TouchableOpacity, FlatList, I18nManager } from "react-native";
+import { View, Text, StatusBar, ScrollView, TouchableOpacity, FlatList, I18nManager, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -111,14 +111,30 @@ export default function FAQ(props) {
     };
 
     // Function - handle search
-    async function _handleSearch() {
-        if (searchActive) {
-            setSearchValue('');
-        } else {
-            console.log('call api');
+    // async function _handleSearch() {
+    //     if (searchActive) {
+    //         setSearchValue('');
+    //     } else {
+    //         console.log('call api');
+    //     }
+    //     setSearchActive(!searchActive);
+    // }
+    const _handleSearch = () => {
+        const text = searchValue.trim().toLowerCase();
+
+        if (text === "") {
+            // If search empty → show full list
+            setFaqsData(FAQS);
+            return;
         }
-        setSearchActive(!searchActive);
-    }
+
+        const filtered = FAQS.filter(item =>
+            item.question.toLowerCase().includes(text) ||
+            item.answer.toLowerCase().includes(text)
+        );
+
+        setFaqsData(filtered);
+    };
 
     // Function - handling faq detail navigation
     const _handleFaqDetail = (index) => {
@@ -166,7 +182,12 @@ export default function FAQ(props) {
                         onFocus={() => _onFocusAnimation('search')}
                         onEndEditing={() => _onBlurAnimation()}
                         onSubmitEditing={_handleSearch}
-                        onChangeText={value => setSearchValue(value)} />
+                        // onChangeText={value => setSearchValue(value)} 
+                        onChangeText={(value) => {
+                            setSearchValue(value);
+                            _handleSearch();
+                        }}
+                    />
 
                     <View style={[Styles.height56]} />
                 </View>
@@ -191,31 +212,40 @@ export default function FAQ(props) {
                                 )
                             }} />
                     </View>
+                    {
+                        faqsData.length === 0 ? (
 
-                    <FlatList data={faqsData}
-                        bounces={false}
-                        overScrollMode={'never'}
-                        keyboardShouldPersistTaps={'always'}
-                        showsVerticalScrollIndicator={false}
-                        keyExtractor={(item, index) => `key_${index}`}
-                        contentContainerStyle={[Styles.paddingHorizontal16]}
-                        ItemSeparatorComponent={() => <View style={[Styles.marginBottom8]} />}
-                        renderItem={({ item, index }) => {
-                            return (
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => _handleFaqDetail(index)}
-                                    style={[Styles.borderRadius8, Styles.borderWidth1, Styles.borderColorLightGrey, Styles.padding10, Styles.rowCenter, Styles.spaceBetween]}>
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                        {item.question}
-                                    </Text>
+                            <View style={[Styles.center, Styles.marginTop32]}>
+                           <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
+                                    No result found
+                                </Text>
+                            </View>
+                        ) : (
+                            <FlatList data={faqsData}
+                                bounces={false}
+                                overScrollMode={'never'}
+                                keyboardShouldPersistTaps={'always'}
+                                showsVerticalScrollIndicator={false}
+                                keyExtractor={(item, index) => `key_${index}`}
+                                contentContainerStyle={[Styles.paddingHorizontal16]}
+                                ItemSeparatorComponent={() => <View style={[Styles.marginBottom8]} />}
+                                renderItem={({ item, index }) => {
+                                    return (
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => _handleFaqDetail(index)}
+                                            style={[Styles.borderRadius8, Styles.borderWidth1, Styles.borderColorLightGrey, Styles.padding10, Styles.rowCenter, Styles.spaceBetween]}>
+                                            <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
+                                                {item.question}
+                                            </Text>
 
-                                    <Icon name={'arrow'}
-                                        size={CONSTANTS.Width16}
-                                        color={COLORS.BALTIC_SEA}
-                                        style={[!I18nManager.isRTL && Styles.transForm180]} />
-                                </TouchableOpacity>
-                            )
-                        }} />
+                                            <Icon name={'arrow'}
+                                                size={CONSTANTS.Width16}
+                                                color={COLORS.BALTIC_SEA}
+                                                style={[!I18nManager.isRTL && Styles.transForm180]} />
+                                        </TouchableOpacity>
+                                    )
+                                }} />
+                        )}
                 </View>
             </ScrollView>
         </SafeAreaView>

@@ -29,10 +29,10 @@ function CompetitionCard(props) {
     // inline Component
     function Title(props) {
         return (
-            <View style={[Styles.row, Styles.marginTop8, Styles.alignItemsCenter]}>
+            <View style={[Styles.row, Styles.flexTwo, Styles.marginTop8, Styles.alignItelmsCenter]}>
                 {/* title */}
                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                    {props.title}:{' '}
+                    {props.title}:
                 </Text>
                 {/* {
                     (props.type == 2) &&
@@ -42,6 +42,7 @@ function CompetitionCard(props) {
                 } */}
 
                 {/* value */}
+
                 <Text style={[Styles.notoSansSemiBold, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                     {props.value}{' '}
                 </Text>
@@ -170,15 +171,18 @@ function CompetitionCard(props) {
 
                             {/* competition date */}
                             <View style={[Styles.row]}>
-                                <Title type={1}
-                                    title={I18n.t('from')}
-                                    value={data.date_from} />
+                                <View style={[Styles.flexOne]}>
+                                    <Title type={1}
+                                        title={I18n.t('from')}
+                                        value={data.date_from} />
+                                </View>
+                                <View style={[Styles.flexOne, Styles.alignItemsFlexEnd]}>
+                                    <Title type={1}
+                                        title={I18n.t('to')}
+                                        value={data.date_to} />
+                                </View>
 
-                                <Title type={1}
-                                    title={I18n.t('to')}
-                                    value={data.date_to} />
                             </View>
-
                             {/* reward points */}
                             <Title type={2}
                                 title={I18n.t('reward_point')}

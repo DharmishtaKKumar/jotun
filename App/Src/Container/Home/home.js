@@ -251,7 +251,10 @@ export default function Home() {
                 let progress = response.data.progress;
                 if (progress.max_point != 0) {
                     let progress_percentage = (progress.achieved / progress.max_point);
-                    setPointsProgress(progress_percentage);
+                    console.log('progress_percentage:', progress_percentage);
+                    const safeProgress = Math.min(Math.max(progress_percentage, 0), 1);
+                    setPointsProgress(safeProgress);
+                    // setPointsProgress(progress_percentage);
                 }
                 //  showing  flash quiz or alarm
                 if (response.data.is_flash_quiz == true && flashQuizRef.current == true && FLASH_QUIZ_STATUS == false) {
@@ -375,17 +378,17 @@ export default function Home() {
                                             color={COLORS.WHITE} />
                                     </TouchableOpacity>
 
-                                     { 
+                                    {
                                         userData?.country_id == 3 &&
-                                        <View style={[ Styles.flexThree, Styles.center]}>
+                                        <View style={[Styles.flexThree, Styles.center]}>
                                             <Image source={require('../../../Assets/images/logo.png')}
                                                 style={[Styles.width100, Styles.height30]}
                                                 resizeMode={'contain'} />
                                         </View>
                                     }
 
-                                    <View style={[ userData?.country_id != 3 && Styles.flexThree, Styles.row, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
-                                        { 
+                                    <View style={[userData?.country_id != 3 && Styles.flexThree, Styles.row, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
+                                        {
                                             userData?.country_id != 3 &&
                                             <View style={[Styles.marginRight24]}>
                                                 <Image source={require('../../../Assets/images/logo.png')}
@@ -394,15 +397,15 @@ export default function Home() {
                                             </View>
                                         }
                                         {
-                                        userData?.country_id != 3 &&
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            style={[Styles.heightWidth44, Styles.borderRadius8, Styles.center, Styles.backgroundColorWhite, Styles.marginRight12]}
-                                            onPress={() => _handleScan()}>
-                                            <Icon name={'scan'}
-                                                size={CONSTANTS.Width20}
-                                                color={COLORS.NAVY} />
-                                        </TouchableOpacity>
-                                       } 
+                                            userData?.country_id != 3 &&
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                style={[Styles.heightWidth44, Styles.borderRadius8, Styles.center, Styles.backgroundColorWhite, Styles.marginRight12]}
+                                                onPress={() => _handleScan()}>
+                                                <Icon name={'scan'}
+                                                    size={CONSTANTS.Width20}
+                                                    color={COLORS.NAVY} />
+                                            </TouchableOpacity>
+                                        }
 
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             onPress={() => _handleNotification()}>
