@@ -16,7 +16,7 @@ import { createStackNavigator, TransitionPresets } from '@react-navigation/stack
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import EncryptedStorage from 'react-native-encrypted-storage';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { LogLevel, OneSignal } from 'react-native-onesignal';
 import Config from "react-native-config";
 import Toast, { BaseToast } from 'react-native-toast-message';
@@ -36,7 +36,7 @@ import { Home, InvoiceSalesQuantity, ScanInvoice, ScanUploadInvoice, Update } fr
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail, ConnectivityError, WebViews, CompetitionList } from "../Src/Container/Other";
-import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage, GiftDetail } from "../Src/Container/Profile";
+import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage, GiftDetail, CouponsNormalRedemptionsListing } from "../Src/Container/Profile";
 import { _checkAppUpdateStatus, _profile } from "../Helper/api";
 
 import en from '../Locales/en.json';
@@ -151,7 +151,7 @@ function Tabs() {
                 tabBarVisible: false,
                 tabBarStyle: {
                     height: CONSTANTS.Width62,
-                    paddingTop: CONSTANTS.Width16,
+                    paddingTop: CONSTANTS.Width8,
                     paddingBottom: CONSTANTS.Width8,
                 }
             }}>
@@ -421,6 +421,15 @@ function SignIn() {
                     gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+
+            <Stack.Screen name='coupons-listing'
+                component={CouponsNormalRedemptionsListing}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
 
             <Stack.Screen name='gift-detail'
                 component={GiftDetail}
@@ -797,23 +806,25 @@ export default function App() {
         <SafeAreaProvider>
             <ReduxProvider store={Store}>
                 <AuthContext.Provider value={authContext}>
-                    <NavigationContainer>
-                        {
-                            (state.isLoading == false) &&
-                            (
-                                (state.isUpdation) ?
-                                    <Updation />
-                                    :
-                                    (state.userToken == null) ?
-                                        <LoginStack />
+                    <SafeAreaView style= {{flexGrow: 1, backgroundColor: 'black'}} edges={['bottom']}>
+                        <NavigationContainer>
+                            {
+                                (state.isLoading == false) &&
+                                (
+                                    (state.isUpdation) ?
+                                        <Updation />
                                         :
-                                        (state.isVerify) ?
-                                            <SignIn />
+                                        (state.userToken == null) ?
+                                            <LoginStack />
                                             :
-                                            <Verification />
-                            )
-                        }
-                    </NavigationContainer>
+                                            (state.isVerify) ?
+                                                <SignIn />
+                                                :
+                                                <Verification />
+                                )
+                            }
+                        </NavigationContainer>
+                    </SafeAreaView>
 
                     <Toast position='bottom'
                         bottomOffset={20}

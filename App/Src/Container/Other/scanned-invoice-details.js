@@ -171,7 +171,7 @@ export default function ScannedInvoiceDetails(props) {
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight,]}
                                                         >
                                                             {item.product_name}{' '}<Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorDavyGrey, Styles.textAlignRight,]}
-                                                            > {item.quantity} Units</Text>
+                                                            > {item.quantity} {userData?.country_id == 3 ? 'Units' : 'Ltrs'}</Text>
                                                         </Text>
                                                     )
                                                 })
@@ -186,7 +186,7 @@ export default function ScannedInvoiceDetails(props) {
                                             Total sales quantity:
                                         </Text>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            {/* ${invoiceData?.data?.total_sale_amount} */} 21 ({userData.country_admin_id == 3 ? 'unit' : 'Ltrs'})
+                                            {/* ${invoiceData?.data?.total_sale_amount} */} 21 ({userData?.country_id == 3 ? 'units' : 'Ltrs'})
                                         </Text>
                                     </View>
 

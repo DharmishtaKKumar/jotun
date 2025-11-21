@@ -22,9 +22,10 @@ import InvoiceUplaodedModal from "./invoice-uploaded";
 import RedeemSuccessModal from "./redeem-success";
 import RedeemPointsModal from "./redeem-point";
 import PreviewInvoiceModal from "./preview-invoice";
+import FileSelector from "./file-picker";
 
 export {
-    CountryModal, SearchStore, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal,
+    CountryModal, SearchStore, FileSelector, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal,
     JotunAlert, CompetitionConfirmation, AppLanguageModal, AccountDeleteModal, DropDownModal, InvoiceUplaodedModal,
     RedeemSuccessModal, RedeemPointsModal, PreviewInvoiceModal
 };

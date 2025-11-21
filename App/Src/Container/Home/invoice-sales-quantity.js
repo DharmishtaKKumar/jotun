@@ -14,7 +14,7 @@ import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { PrimaryButton } from "../../Components/Button";
+import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/StatusBar";
 import { I18n } from "../../../Navigator/router";
 import { CustomNavigation } from "../../Components/Other";
@@ -45,6 +45,10 @@ export default function InvoiceSalesQuantity(props) {
     const _generateThumbnail = async () => {
         const pdf_data = await PdfThumbnail.generateAllPages(navParams?.file_uri);
         setPdfData(pdf_data);
+    }
+
+    function _retake() {
+        navigation.replace('scan-upload-invoice', { type: 1 });
     }
 
     // API - api to upload the file to server
@@ -167,13 +171,21 @@ export default function InvoiceSalesQuantity(props) {
                         )
                     }
                 </View>
-
+                <View>
+                    <View style= {[Styles.marginBottom16]}>
+                        <SecondaryButton type={2}
+                            label={'Retake'}
+                            loading={false}
+                            buttonTextStyle={[Styles.colorNavy]}
+                            onPress={() => _retake()} />
+                    </View>
                 <PrimaryButton type={1}
                     label={'Continue'}
                     loading={false}
                     buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                     buttonTextStyle={[Styles.colorNavy]}
                     onPress={() => _fileUpload()} />
+                </View>
             </View>
 
             {

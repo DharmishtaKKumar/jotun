@@ -20,6 +20,8 @@ import { PrimaryButton } from "../../Components/Button";
 import { ActivityIndicators, CustomNavigation } from "../../Components/Other";
 import { TouchableOpacity } from "react-native";
 import { _formatFileSize } from "../../../Helper";
+import { FileSelector } from "../../Components/Modal";
+import { launchImageLibrary } from 'react-native-image-picker';
 
 export default function ScanUploadInvoice(props) {
 
@@ -38,14 +40,31 @@ export default function ScanUploadInvoice(props) {
     // useState variables
     const [activeTab, setActiveTab] = useState(props.route.params.type);
     const [screenLoading, setScreenLoading] = useState(true);
-
+    const [fileSelector, setFileSelector] = useState(false);
     useEffect(() => {
         if (activeTab == 2) {
+            //setFileSelector(true);
             _pickFile();
         } else {
             _checkPermission();
         }
     }, [activeTab]);
+
+    const _handleFile = (status, data) =>{
+        // if (status) {
+        //     console.log("DATA :: ", data)
+        //     if (data == 1) {
+        //         _handleImagePicker();
+        //     } else {
+        //          _pickFile();
+        //     }
+        // } else {
+        //      navigation.goBack();
+        // }
+        _pickFile();
+        setFileSelector(false);
+       
+    }
 
     const _handleGoBack = () => {
         navigation.goBack();
@@ -96,8 +115,39 @@ export default function ScanUploadInvoice(props) {
         }
     }
 
+    const _handleImagePicker = async () => {
+        const options = {
+            saveToPhotos: true,
+            mediaType: 'photo',
+            includeBase64: false,
+        };
+        if (props.docType == 'image') {
+            try {
+                let document = await launchImageLibrary(options);
+                let file = {
+                    name: document.assets[0].fileName,
+                    uri: document.assets[0].uri,
+                    type: document.assets[0].type,
+                    size: document.assets[0].fileSize
+                }
+
+                console.log(" hjfhkjgfkjlkfhjkgfhfl")
+
+                const [copyResult] = await keepLocalCopy({
+                    files: [{ uri: file.uri, fileName: file.name ?? 'invoice' }],
+                    destination: 'documentDirectory',
+                });
+                let file_size = _formatFileSize(file.size);
+                navigation.replace('invoice-sales-quantity', { file_type: file.type, file_name: file.name, file_uri: copyResult.localUri, file_size: file_size });
+            } catch (error) {
+                //navigation.goBack();
+                console.log('error filePicker || catch ||', error);
+            }
+        } 
+    }
+
     // Function - picking files
-    const _pickFile = async () => {
+    const _pickFile = async (type) => {
         try {
             setScreenLoading(true);
             const results = await pick({
@@ -144,6 +194,16 @@ export default function ScanUploadInvoice(props) {
                             </Text>
                         </View>
 
+                        <View style= {[Styles.position, {top: 16, right: 16}]}>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style= {[Styles.borderRadius100, Styles.borderWidth2, {borderColor: COLORS.WHITE}]}
+                                onPress={() => _handleGoBack()}>
+                                <Icon name={'close'}
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.WHITE} />
+                            </TouchableOpacity>
+                        </View>
+
                         <View style={[Styles.marginTop56, Styles.height336, Styles.borderWidth2, { marginHorizontal: CONSTANTS.Width38, borderColor: COLORS.CHROME_YELLOW }]}>
                             {
                                 (isFocused && device) && (
@@ -158,13 +218,16 @@ export default function ScanUploadInvoice(props) {
                             }
                         </View>
 
-                        <View style={[Styles.position, Styles.bottom0, Styles.fullWidth, Styles.paddingVertical16, Styles.paddingHorizontal32, Styles.rowCenter, Styles.spaceBetween, { backgroundColor: COLORS.CHROME_YELLOW }]}>
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        <View style={[Styles.position, Styles.bottom0, Styles.center, Styles.fullWidth, Styles.paddingVertical16, Styles.paddingHorizontal32, Styles.rowCenter, Styles.spaceBetween, { backgroundColor: COLORS.CHROME_YELLOW }]}>
+
+                            {/* commented as per figma comment and design team feedback */}
+                            {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 style={[Styles.paddingVertical8, Styles.paddingHorizontal21, Styles.borderRadius16, { backgroundColor: '#EDBE46' }]}>
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorNavy]}>
                                     Scan
                                 </Text>
-                            </TouchableOpacity>
+                            </TouchableOpacity> */}
+                            <View/>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _capturePhoto()}
@@ -173,16 +236,23 @@ export default function ScanUploadInvoice(props) {
                                     <View style={[Styles.flexOne, Styles.borderRadius100, Styles.backgroundColorWhite]} />
                                 </View>
                             </TouchableOpacity>
-
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            
+                            {/* commented as per figma comment and design team feedback */}
+                            {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _pickFile()}>
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorNavy]}>
                                     Upload
                                 </Text>
-                            </TouchableOpacity>
+                            </TouchableOpacity> */}
+                            <View/>
                         </View>
                     </View>
                 )
+            }
+            {
+                (fileSelector) &&
+                <FileSelector show= {fileSelector}
+                    onClose= {_handleFile}/>
             }
         </SafeAreaView>
     )

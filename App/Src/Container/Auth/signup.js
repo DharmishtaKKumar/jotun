@@ -149,7 +149,7 @@ export default function SignUp() {
                 backgroundColor={'transparent'}
                 translucent={true} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={[Styles.flexOne]}>
 
                 <ScrollView

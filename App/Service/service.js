@@ -11,7 +11,7 @@ import axios from 'axios';
 import Config from 'react-native-config';
 import { Store } from '../Store';
 
-var Service = async function (isGet, api, params, auth_token = null) {
+var Service = async function (isGet, api, params, auth_token = null, isV2) {
     // let APP_LANGUAGE = Store.getState().Reducer.APP_LANGUAGE;
     let SELECTED_LANGUAGE_ID = Store.getState().Reducer.LANG_SELECTED;
     
@@ -22,6 +22,11 @@ var Service = async function (isGet, api, params, auth_token = null) {
 
     try {
         var API_URL = Config.API_URL_AUTH + api;
+
+        if (isV2 == true) {
+            API_URL = API_URL.replace('api/', 'api/v2/');
+            console.log('API_URL |', API_URL, auth_token);
+        }
         if (isGet) {  // get request
             return await await axios.get(API_URL, {
                 headers: {

@@ -148,7 +148,7 @@ export default function GiftDetail(props) {
             id: brandId,
         };
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, null, true);
             console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 setGiftDetail(response.data);
@@ -174,7 +174,7 @@ export default function GiftDetail(props) {
             points: Number(points)
         };
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, null, true);
             console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 setRedeemPointModalVisible(false);

@@ -69,10 +69,10 @@ function SalesPerformanceCard(props) {
                 </View>
                     <View style={[Styles.center,Styles.flexOne]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                        {/* {I18n.t('sales_done')} */}Premium sold ({userData.country_admin_id == 3 ? 'unit':'Ltrs'})
+                        {/* {I18n.t('sales_done')} */}Premium sold ({userData?.country_id == 3 ? 'units':'Ltrs'})
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
-                        <Icon name={userData.country_admin_id == 3 ?'premium-units':'premium'}
+                        <Icon name={userData?.country_id == 3 ?'premium-units':'premium'}
                             size={CONSTANTS.Width16}
                             color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
@@ -83,7 +83,7 @@ function SalesPerformanceCard(props) {
                 </View>
                           <View style={[Styles.center,Styles.flexOne]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                        {/* {I18n.t('premium_sales')} */}Total sold ({userData.country_admin_id == 3 ? 'unit':'Ltrs'})
+                        {/* {I18n.t('premium_sales')} */}Total sold ({userData?.country_id == 3 ? 'units':'Ltrs'})
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
                         <Icon name={'total-sold'}

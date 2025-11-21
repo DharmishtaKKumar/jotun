@@ -197,9 +197,20 @@ export default function DrawerContent({ navigation }) {
                                 icon={'competitions'} />
 
                             {/* Rewards  */}
-                            <DrawerItem label={'You got a gift'}
-                                navigationId={'coupons-redemptions'}
-                                icon={'redemption'} />
+                            {
+                                (profileData?.country_id != 1) &&
+                                <DrawerItem label={I18n.t('rewards')}
+                                    navigationId={'coupons-listing'}
+                                    icon={'redemption'} />
+                            }
+
+                            {/* Rewards  */}
+                            {
+                                (profileData?.country_id == 1) &&
+                                <DrawerItem label={'You got a gift'}
+                                    navigationId={'coupons-redemptions'}
+                                    icon={'redemption'} />
+                            }
 
                             {/* Settings  */}
                             <DrawerItem label={I18n.t('settings')}

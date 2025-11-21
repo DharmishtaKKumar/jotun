@@ -60,7 +60,7 @@ export default function CouponsRedemptionsListing() {
         let params = null;
 
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, null, true);
             console.log(api, 'reward data  ::>', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
@@ -95,7 +95,7 @@ export default function CouponsRedemptionsListing() {
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
-                <View style={[Styles.backgroundColorPrimary, Styles.paddingHorizontal16]}>
+                <View style={[Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16]}>
                     <View style={[Styles.height32, Styles.backgroundColorNavyBlue]} />
                 </View>
 
@@ -116,7 +116,7 @@ export default function CouponsRedemptionsListing() {
                                             resizeMode="contain"
                                             style={[Styles.heightWidth16, Styles.marginTopMinus2]} /> */}
                                         <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
-                                            {rewardData.total_points}{' '}
+                                            {' '}{rewardData.total_points}{' '}
                                         </Text>
                                         <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
                                             points to redeem

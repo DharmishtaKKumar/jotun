@@ -107,7 +107,7 @@ export default function ScanInvoice(props) {
                         </Text>
                     </View>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.marginHorizontal30, Styles.textAlignCenter, Styles.colorBlack]}>
-                        Just tap Scan Invoice and upload a clear picture. and earn rewards
+                        Select from local files or use the camera to scan an invoice to upload and earn points.
                     </Text>
                 </View>
             </View>

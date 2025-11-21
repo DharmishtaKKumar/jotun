@@ -11,18 +11,21 @@ import { View, Text, ScrollView, FlatList } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // manual imports
-import { CONSTANTS, Styles } from "../../../Theme";
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { ActivityIndicators, CustomNavigation } from "../../Components/Other";
 import { EmptyList, SalesPerformanceCard } from "../../Components/Cards";
 import { Service } from "../../../Service";
 import { AuthContext, I18n } from "../../../Navigator/router";
 import { Store } from "../../../Store";
+import { TouchableOpacity } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 export default function SalesPerformance(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
+    const navigation = useNavigation();
 
     // useContext variable
     const { signOut } = useContext(AuthContext);
@@ -30,12 +33,18 @@ export default function SalesPerformance(props) {
     // useState variable
     const [salesData, setSalesData] = useState([]);
     const [pageLoading, setPageLoading] = useState(true);
+    const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
 
     // initial get data
     useEffect(() => {
         _getSalesDetail();
     }, []);
 
+
+    // handle scan 
+    function _handleScan() {
+        navigation.navigate('scan-invoice');
+    }
 
     // API Function - get sales detail data
     async function _getSalesDetail() {
@@ -71,6 +80,7 @@ export default function SalesPerformance(props) {
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             <CustomNavigation title={I18n.t('sales_performance')} back_navigation={true} />
+
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -118,7 +128,7 @@ export default function SalesPerformance(props) {
                                     renderItem={({ item, index }) => {
                                         return (
                                             <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>
-                                                <View style={[Styles.rowCenter]}><Text>
+                                                <View style={[Styles.rowCenter]}><Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                                     Invoice uploaded on{' '}
                                                 </Text>
                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
@@ -130,16 +140,19 @@ export default function SalesPerformance(props) {
                                                 <View style={[Styles.rowCenter, Styles.marginTop4]}>
 
                                                     {/* Painters visited */}
-                                                    <View style={[Styles.flexOne]}>
-                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                            {I18n.t('painters_visited')}
-                                                        </Text>
-                                                        <View style={[Styles.marginTop4]}>
-                                                            <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                                {item.painters_visited}
+                                                    {
+                                                        (userData?.country_id != 3) &&
+                                                        <View style={[Styles.flexOne]}>
+                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                                                {I18n.t('painters_visited')}
                                                             </Text>
+                                                            <View style={[Styles.marginTop4]}>
+                                                                <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                                                    {item.painters_visited}
+                                                                </Text>
+                                                            </View>
                                                         </View>
-                                                    </View>
+                                                    }
 
                                                     {/* Sales done */}
                                                     <View style={[Styles.flexOne]}>
@@ -174,6 +187,23 @@ export default function SalesPerformance(props) {
 
                 </View>
             </ScrollView>
+            <View style= {[Styles.backgroundColorWhite, Styles.padding16]}>
+                {
+                    (userData?.country_id != 3) &&
+                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.height48, Styles.borderRadius4, Styles.alignItemsCenter, Styles.row, Styles.backgroundColorLogoYellow, Styles.center]}
+                        onPress={() => _handleScan()}>
+                            <Icon name={'scan'}
+                                size={CONSTANTS.Width16}
+                                color={COLORS.PRIMARY_COLOR} />
+                            <View style= {[Styles.marginLeft6]}>
+                                <Text style={[Styles.colorPrimary, Styles.notoSansMedium, Styles.fontSize16]}>
+                                Scan invoice
+                                </Text>
+                            </View>
+                    </TouchableOpacity>
+                } 
+            </View>
         </SafeAreaView>
     )
 }

@@ -35,13 +35,13 @@ export default function InvoiceUplaodedModal(props) {
 
                     <View style={[Styles.paddingHorizontal8, Styles.marginBottom24]}>
                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter]}>
-                            Sometimes, it might take a little longer than expected to process. Don't worry we'll notify you as soon as your points are added to your wallet.
+                            Sometimes, it may take a little longer for us to process the invoice. We'll notify you as soon as your points are added to your wallet.
                         </Text>
                     </View>
 
                     <PrimaryButton loading={false}
                         type={1}
-                        label={'Ok, understood'}
+                        label={'Okay'}
                         buttonStyle={[Styles.height40, Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                         buttonTextStyle={[Styles.colorNavy]}
                         onPress={_onClose} />

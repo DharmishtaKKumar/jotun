@@ -20,7 +20,8 @@ import OnGoingCourseStatus from "./on-going-course-status";
 import EditDOB from "./edit-dob";
 import AppLanguage from "./app-language";
 import GiftDetail from "./gift-detail";
+import CouponsNormalRedemptionsListing from './coupons-normal';
 
-export { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus,
+export { Profile, CouponsNormalRedemptionsListing, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus,
      QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage, GiftDetail };
 

@@ -266,7 +266,7 @@ export default function VerifyOtp(props) {
                 backgroundColor={'transparent'}
                 translucent={true} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
                 <ScrollView
@@ -306,11 +306,12 @@ export default function VerifyOtp(props) {
                                 <CustomTextInput id={'emailOtp'}
                                     label={'Enter Email verification code'}
                                     value={emailOtp}
+                                    placeholder= {'0000'}
                                     focusId={focusId}
                                     editable={true}
                                     inputRef={emailOtpRef}
                                     returnKeyType={'done'}
-                                    keyboardType={'number'}
+                                    keyboardType={'number-pad'}
                                     secureTextEntry={false}
                                     autoCompleteType={'off'}
                                     error={emailOtpError}
@@ -329,9 +330,10 @@ export default function VerifyOtp(props) {
                                 value={otp}
                                 focusId={focusId}
                                 editable={true}
+                                placeholder= {'0000'}
                                 inputRef={otpRef}
                                 returnKeyType={'done'}
-                                keyboardType={'number'}
+                                keyboardType={'number-pad'}
                                 secureTextEntry={false}
                                 autoCompleteType={'off'}
                                 error={otpError}

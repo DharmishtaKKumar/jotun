@@ -72,7 +72,7 @@ export default function Home() {
     const [showAlarm, setShowAlarm] = useState(false);
     const [refreshCounter, setRefreshCounter] = useState(0);
     const [defaultLang, setDefaultLang] = useState(null);
-                const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
+    const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
 
     // useSelector variable
     const ALARM_STATUS = useSelector((state) => state.Reducer.ALARM_STATUS);
@@ -369,22 +369,32 @@ export default function Home() {
                                 {/* menu, logo and notifications */}
                                 <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.marginVertical16]}>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.flexThree]}
                                         onPress={() => _openDrawer()}>
                                         <Icon name={'menu'}
                                             size={CONSTANTS.Width20}
                                             color={COLORS.WHITE} />
                                     </TouchableOpacity>
 
-                                    <View style={[Styles.flexThree]}>
-                                        <Image source={require('../../../Assets/images/logo.png')}
-                                            style={[Styles.width100, Styles.height30]}
-                                            resizeMode={'contain'} />
-                                    </View>
+                                     { 
+                                        userData?.country_id == 3 &&
+                                        <View style={[ Styles.flexThree, Styles.center]}>
+                                            <Image source={require('../../../Assets/images/logo.png')}
+                                                style={[Styles.width100, Styles.height30]}
+                                                resizeMode={'contain'} />
+                                        </View>
+                                    }
 
-                                    <View style={[Styles.flexThree, Styles.row, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
-                                       {
-                                        userData.country_admin_id != 3 &&
+                                    <View style={[ userData?.country_id != 3 && Styles.flexThree, Styles.row, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
+                                        { 
+                                            userData?.country_id != 3 &&
+                                            <View style={[Styles.marginRight24]}>
+                                                <Image source={require('../../../Assets/images/logo.png')}
+                                                    style={[Styles.width100, Styles.height30]}
+                                                    resizeMode={'contain'} />
+                                            </View>
+                                        }
+                                        {
+                                        userData?.country_id != 3 &&
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             style={[Styles.heightWidth44, Styles.borderRadius8, Styles.center, Styles.backgroundColorWhite, Styles.marginRight12]}
                                             onPress={() => _handleScan()}>

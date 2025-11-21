@@ -28,37 +28,43 @@ const POINT_EARN = [
         id: 1,
         name: 'quiz',
         percentage: 0,
-        color: '#718AD1'
+        color: '#718AD1',
+        points: 0
     },
     {
         id: 2,
         name: 'course',
         percentage: 0,
-        color: '#4A6AC5'
+        color: '#4A6AC5',
+        points: 0
     },
     {
         id: 3,
         name: 'video',
         percentage: 0,
-        color: '#324D99'
+        color: '#324D99',
+        points: 0
     },
     {
         id: 4,
         name: 'sale',
         percentage: 0,
-        color: '#718BF2'
+        color: '#718BF2',
+        points: 0
     },
     {
         id: 5,
         name: 'birthday',
         percentage: 0,
-        color: '#4A6BD6'
+        color: '#4A6BD6',
+        points: 0
     },
     {
         id: 6,
         name: 'other',
         percentage: 0,
-        color: '#324D78'
+        color: '#324D78',
+        points: 0
     },
 ];
 
@@ -137,6 +143,7 @@ export default function MyPoints() {
                 setEarnPointData(response.data.data);
                 setCompetitionData(response.data.competition);
                 const breakdown_point = response.data.data.points_breakdown;
+                console.log("breakdown_point ", breakdown_point)
 
                 Object.values(breakdown_point).forEach((value, index) => {
                     POINT_EARN[index].percentage = value;
@@ -225,9 +232,11 @@ export default function MyPoints() {
 
                 {/* my points  data  */}
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.padding16, { marginTop: -32 }]}>
-                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+
+                    {/* as per figma comment */}
+                    {/* <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                         Rewards
-                    </Text>
+                    </Text> */}
 
                     <View style={[Styles.rowCenter, Styles.marginTop16, Styles.marginBottom24]}>
                         {
@@ -287,7 +296,7 @@ export default function MyPoints() {
                                         (activeTab == 1) && (
                                             <View style={[Styles.width272, Styles.row, Styles.spaceAround, Styles.paddingTop13, Styles.alignSelfCenter]}>
 
-                                                <View style={[Styles.marginBottom16, Styles.flexOne, Styles.flexWrap]}>
+                                                <View style={[Styles.marginBottom16]}>
                                                     <View style={[Styles.alignItemsCenter, Styles.height62]}>
                                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
                                                             {/* <Image source={require('../../../Assets/images/lit.png')}
@@ -302,7 +311,7 @@ export default function MyPoints() {
                                                         </Text>
                                                     </View>
                                                     {
-                                                        earnPointData.birthday != 0 &&
+                                                        earnPointData.birthday != 0 && false && 
                                                         <View style={[Styles.alignItemsCenter]}>
                                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
                                                                 {/* <Image source={require('../../../Assets/images/lit.png')}
@@ -322,7 +331,7 @@ export default function MyPoints() {
 
                                                 <View style={[Styles.width20]} />
 
-                                                <View style={[Styles.marginBottom16, Styles.flexOne, Styles.flexWrap]}>
+                                                <View style={[Styles.marginBottom16]}>
                                                     <View style={[Styles.alignItemsCenter, Styles.height62]}>
                                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
                                                             {/* <Image source={require('../../../Assets/images/lit.png')}
@@ -337,7 +346,7 @@ export default function MyPoints() {
                                                         </Text>
                                                     </View>
 
-                                                    {earnPointData.sales != 0 &&
+                                                    {earnPointData.sales != 0 && false &&
                                                         <View style={[Styles.alignItemsCenter]}>
                                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
                                                                 {/* <Image source={require('../../../Assets/images/lit.png')}
@@ -357,7 +366,7 @@ export default function MyPoints() {
 
                                                 <View style={[Styles.width20]} />
 
-                                                <View style={[Styles.marginBottom16, Styles.flexOne, Styles.flexWrap]}>
+                                                <View style={[Styles.marginBottom16]}>
                                                     <View style={[Styles.alignItemsCenter, Styles.height62]}>
                                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
                                                             {/* <Image source={require('../../../Assets/images/lit.png')}
@@ -372,7 +381,7 @@ export default function MyPoints() {
                                                         </Text>
                                                     </View>
 
-                                                    {earnPointData.other != 0 &&
+                                                    {earnPointData.other != 0 && false &&
                                                         <View style={[Styles.alignItemsCenter]}>
                                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom4]}>
                                                                 {/* <Image source={require('../../../Assets/images/lit.png')}
@@ -479,7 +488,7 @@ export default function MyPoints() {
                                 {/* competition card data */}
                                 {
                                     activeTab == 1 &&
-                                    competitionData.map((item, index) => {
+                                    competitionData?.map((item, index) => {
                                         return (
                                             <>
                                                 <View style={[Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorVeryLightPink, Styles.padding8, Styles.marginBottom8]}>
@@ -549,7 +558,7 @@ export default function MyPoints() {
                                     (activeTab == 1) ? (
                                         <View>
                                             {
-                                                (Object.keys(customKPIData).length != 0) && (
+                                                (Object.keys(customKPIData)?.length != 0) && (
                                                     <View style={[Styles.marginTop16, Styles.backgroundColorVeryLightPink, Styles.padding8, Styles.borderRadius16]}>
 
                                                         {/* points */}
@@ -644,6 +653,9 @@ export default function MyPoints() {
                                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
                                                                             {I18nManager.isRTL ? '%' : ''}{item.percentage}{!I18nManager.isRTL ? '%' : ''}
                                                                         </Text>
+                                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
+                                                                            | - Points
+                                                                        </Text>
                                                                     </View>
                                                                 );
                                                             }} />
@@ -654,7 +666,7 @@ export default function MyPoints() {
                                     ) : (
                                         <View>
                                             {
-                                               (userData.country_admin_id != 3 && scannedInvoicesList.length != 0) &&
+                                               (userData?.country_id != 3 && scannedInvoicesList.length != 0) &&
                                                 <>
                                                     <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginVertical16]}>
                                                         Scanned activity
@@ -667,7 +679,7 @@ export default function MyPoints() {
                                                                         activeOpacity={CONSTANTS.activeOpacity}
                                                                         onPress={() => _invoiceDetails(item?.ocr_id)}
                                                                         style={[Styles.paddingHorizontal14, Styles.paddingVertical8, Styles.borderRadius16, Styles.borderWidth2, Styles.borderColorMercury, Styles.marginBottom16]}>
-                                                                        {userData.country_admin_id != 3 && <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorDarkJungleGreen]}>
+                                                                        {userData?.country_id != 3 && <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.colorDarkJungleGreen]}>
                                                                             Added on: {item?.date}
                                                                         </Text>}
 
@@ -705,7 +717,7 @@ export default function MyPoints() {
                                                                         </View>
 
                                                                         {
-                                                                            userData.country_admin_id != 3 &&
+                                                                            userData?.country_id != 3 &&
                                                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                                 key={index}
                                                                                 style={[Styles.paddingTop12]}

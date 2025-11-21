@@ -285,7 +285,7 @@ export default function Login() {
             <Statusbar barStyle={'light-content'}
                 backgroundColor={COLORS.WHITE} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={[Styles.flexOne]}>
 
                 <ScrollView
