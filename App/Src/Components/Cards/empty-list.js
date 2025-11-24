@@ -84,7 +84,10 @@ export default function EmptyList(props) {
             </Text>
 
             <Text style={[Styles.width296, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDavyGrey, Styles.marginTop32, Styles.textAlignCenter]}>
-                {description}
+                {description} 
+                <Text style={[Styles.width296, Styles.notoSansBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDavyGrey, Styles.marginTop32, Styles.textAlignCenter]}>
+                {' '}{props?.searchValue}
+                 </Text>
             </Text>
         </View>
     )

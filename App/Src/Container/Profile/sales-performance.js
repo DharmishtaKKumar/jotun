@@ -141,7 +141,7 @@ export default function SalesPerformance(props) {
 
                                                     {/* Painters visited */}
                                                     {
-                                                        (userData?.country_id != 3) &&
+                                                        (userData?.country_id == 3) &&
                                                         <View style={[Styles.flexOne]}>
                                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                                                                 {I18n.t('painters_visited')}

@@ -114,11 +114,13 @@ export default function NewsDetail(props) {
                                     type={2}
                                     data={newsData.description} />
 
-                                <View style={[Styles.marginVertical16]}>
-                                    <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, (I18nManager.isRTL ? Styles.lineHeight20 : Styles.lineHeight16), Styles.colorBlack]}>
-                                        {I18n.t('more_related_news')}
-                                    </Text>
-                                </View>
+                                { (newsData.related_news.length > 0) &&
+                                    <View style={[Styles.marginVertical16]}>
+                                        <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, (I18nManager.isRTL ? Styles.lineHeight20 : Styles.lineHeight16), Styles.colorBlack]}>
+                                            {I18n.t('more_related_news')}
+                                        </Text>
+                                    </View>
+                                }
 
                                 <FlatList data={newsData.related_news}
                                     bounces={false}

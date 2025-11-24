@@ -103,7 +103,7 @@ export default function Notification() {
 
     // Function - handling the pagination
     const _handlePagination = () => {
-        if (endReached == false && footerLoader == false) {
+        if (endReached == false && footerLoader == false && searchValue?.length == 0) {
             console.log('pageNum |', pageNum);
             setPageNum(pageNum + 1);
             setFooterLoader(true);
@@ -156,6 +156,8 @@ export default function Notification() {
                 setNotificationData(response.data);
             } else if (response.status_code == 401) {
                 signOut();
+            } else {
+                setNotificationData([]);
             }
             setSearchActive(true);
             setApiLoading(false);
@@ -269,7 +271,7 @@ export default function Notification() {
                                                     <Fragment>
                                                         {
                                                             (searchActive) ?
-                                                                <EmptyList description={`${I18n.t('could_not_find_notification ')}${searchValue}.`} />
+                                                                <EmptyList description={`${I18n.t('could_not_find_notification')}`} searchValue= {searchValue}  />
                                                                 :
                                                                 <EmptyList type={8} />
                                                         }

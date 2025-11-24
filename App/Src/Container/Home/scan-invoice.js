@@ -103,7 +103,7 @@ export default function ScanInvoice(props) {
                             style={[Styles.marginRight4]} />
 
                         <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorNavy]}>
-                            How its works
+                            How it works
                         </Text>
                     </View>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.marginHorizontal30, Styles.textAlignCenter, Styles.colorBlack]}>

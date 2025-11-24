@@ -145,8 +145,11 @@ export default function MyPoints() {
                 const breakdown_point = response.data.data.points_breakdown;
                 console.log("breakdown_point ", breakdown_point)
 
-                Object.values(breakdown_point).forEach((value, index) => {
-                    POINT_EARN[index].percentage = value;
+                Object.values(breakdown_point).forEach((item, index) => {
+                    if (POINT_EARN[index]) {
+                        POINT_EARN[index].percentage = item.percentage;
+                        POINT_EARN[index].points = item.points;
+                    }
                 });
 
                 let firstIndex = null;
@@ -501,16 +504,6 @@ export default function MyPoints() {
                                                                 Current competitions
                                                             </Text>
                                                         </View>
-                                                        <View style={[Styles.rowCenter, Styles.textAlignFlexEnd]}>
-
-                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorRaisinBlack]}>
-                                                                {item.points}{' '}
-                                                            </Text>
-
-                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorRaisinBlack]}>
-                                                                points
-                                                            </Text>
-                                                        </View>
                                                     </View>
 
                                                     <View style={[Styles.paddingTop6, Styles.rowCenter]}>
@@ -519,7 +512,11 @@ export default function MyPoints() {
                                                                 {item.name}
                                                             </Text>
                                                         </View>
-                                                        <View style={[Styles.textAlignFlexEnd, Styles.rowCenter]}>
+                                                    </View>
+
+
+                                                    <View style= {[Styles.row, Styles.marginTop10]}>
+                                                        <View style={[ Styles.rowCenter, Styles.flexOne]}>
                                                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
                                                                 From:{' '}<Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
                                                                     {item.start_date}{' '}
@@ -531,19 +528,37 @@ export default function MyPoints() {
                                                                 </Text>
                                                             </Text>
                                                         </View>
-                                                    </View>
-                                                    <View style={[Styles.paddingTop12, Styles.rowCenter, Styles.marginBottom8]}>
-                                                        <View style={[Styles.flexOne]}>
-                                                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
-                                                                Target product:{''}   <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
-                                                                    {item.target_product}
-                                                                </Text>
-                                                            </Text>
-                                                        </View>
-                                                        <View style={[Styles.textAlignFlexEnd, Styles.rowCenter, Styles.marginLeft4]}>
+
+                                                         <View style={[Styles.flexOne, Styles.rowCenter, Styles.marginLeft4]}>
                                                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
                                                                 Sales target:{' '}<Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
                                                                     {item.sales_target}
+                                                                </Text>
+                                                            </Text>
+                                                        </View>
+                                                    </View>
+
+
+                                                    <View style={[Styles.paddingTop12, Styles.rowCenter, Styles.marginBottom8]}>
+
+                                                         <View style={[Styles.rowCenter, Styles.flexOne]}>
+
+                                                            <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorRaisinBlack]}>
+                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorRaisinBlack]}>
+                                                                Earn:
+                                                                </Text>
+                                                                {' '}{item.points}{' '}
+                                                            </Text>
+
+                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorRaisinBlack]}>
+                                                                points
+                                                            </Text>
+                                                        </View>
+
+                                                         <View style={[Styles.flexOne]}>
+                                                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorRaisinBlack]}>
+                                                                Target product:{''}   <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
+                                                                    {item.target_product}
                                                                 </Text>
                                                             </Text>
                                                         </View>
@@ -651,10 +666,10 @@ export default function MyPoints() {
                                                                         </Text>
                                                                         {/* percentage */}
                                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
-                                                                            {I18nManager.isRTL ? '%' : ''}{item.percentage}{!I18nManager.isRTL ? '%' : ''}
+                                                                            {I18nManager.isRTL ? '%' : ''}{item.percentage ?? '-'}{!I18nManager.isRTL ? '%' : ''}
                                                                         </Text>
                                                                          <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.colorDarkJungleGreen, Styles.marginLeft8]}>
-                                                                            | - Points
+                                                                            | {item?.points ?? '-'} Points
                                                                         </Text>
                                                                     </View>
                                                                 );
