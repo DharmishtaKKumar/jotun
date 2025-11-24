@@ -22,6 +22,7 @@ import { TouchableOpacity } from "react-native";
 import { _formatFileSize } from "../../../Helper";
 import { FileSelector } from "../../Components/Modal";
 import { launchImageLibrary } from 'react-native-image-picker';
+import { act } from "react";
 
 export default function ScanUploadInvoice(props) {
 
@@ -41,30 +42,36 @@ export default function ScanUploadInvoice(props) {
     const [activeTab, setActiveTab] = useState(props.route.params.type);
     const [screenLoading, setScreenLoading] = useState(true);
     const [fileSelector, setFileSelector] = useState(false);
+    const [cameraActive, setCameraActive] = useState(true);
+
+
     useEffect(() => {
         if (activeTab == 2) {
-            //setFileSelector(true);
-            _pickFile();
+            setFileSelector(true);
         } else {
             _checkPermission();
         }
     }, [activeTab]);
 
-    const _handleFile = (status, data) =>{
-        // if (status) {
-        //     console.log("DATA :: ", data)
-        //     if (data == 1) {
-        //         _handleImagePicker();
-        //     } else {
-        //          _pickFile();
-        //     }
-        // } else {
-        //      navigation.goBack();
-        // }
-        _pickFile();
+    const _handleFile = async (status, data) => {
+        console.log('_handleFile:: 12', status, data);
+
+        setCameraActive(false);      // hides camera
         setFileSelector(false);
-       
-    }
+
+        if (!status) {
+            navigation.goBack();
+            return;
+        }
+
+        setTimeout(() => {
+            if (data == 1) {
+                _handleImagePicker();
+            } else if (data == 2) {
+                _pickFile();
+            }
+        }, 300);
+    };
 
     const _handleGoBack = () => {
         navigation.goBack();
@@ -115,64 +122,149 @@ export default function ScanUploadInvoice(props) {
         }
     }
 
-    const _handleImagePicker = async () => {
-        const options = {
-            saveToPhotos: true,
-            mediaType: 'photo',
-            includeBase64: false,
-        };
-        if (props.docType == 'image') {
-            try {
-                let document = await launchImageLibrary(options);
-                let file = {
-                    name: document.assets[0].fileName,
-                    uri: document.assets[0].uri,
-                    type: document.assets[0].type,
-                    size: document.assets[0].fileSize
-                }
+    // const _handleImagePicker = async () => {
+    //     console.log('_handleImagePicker::');
+    //     setScreenLoading(false);
 
-                console.log(" hjfhkjgfkjlkfhjkgfhfl")
+    //     const options = {
+    //         saveToPhotos: true,
+    //         mediaType: 'photo',
+    //         includeBase64: false,
+    //     };
+    //     if (props.docType == 'image') {
+    //         try {
+    //             let document = await launchImageLibrary(options);
+    //             let file = {
+    //                 name: document.assets[0].fileName,
+    //                 uri: document.assets[0].uri,
+    //                 type: document.assets[0].type,
+    //                 size: document.assets[0].fileSize
+    //             }
 
-                const [copyResult] = await keepLocalCopy({
-                    files: [{ uri: file.uri, fileName: file.name ?? 'invoice' }],
-                    destination: 'documentDirectory',
-                });
-                let file_size = _formatFileSize(file.size);
-                navigation.replace('invoice-sales-quantity', { file_type: file.type, file_name: file.name, file_uri: copyResult.localUri, file_size: file_size });
-            } catch (error) {
-                //navigation.goBack();
-                console.log('error filePicker || catch ||', error);
-            }
-        } 
-    }
+    //             console.log(" hjfhkjgfkjlkfhjkgfhfl")
+
+    //             const [copyResult] = await keepLocalCopy({
+    //                 files: [{ uri: file.uri, fileName: file.name ?? 'invoice' }],
+    //                 destination: 'documentDirectory',
+    //             });
+    //             let file_size = _formatFileSize(file.size);
+    //             navigation.replace('invoice-sales-quantity', { file_type: file.type, file_name: file.name, file_uri: copyResult.localUri, file_size: file_size });
+    //         } catch (error) {
+    //             //navigation.goBack();
+    //             console.log('error filePicker || catch ||', error);
+    //         }
+    //     } 
+    // }
 
     // Function - picking files
-    const _pickFile = async (type) => {
+    // const _pickFile = async (type) => {
+    //     try {
+    //         setScreenLoading(true);
+    //         const results = await pick({
+    //             allowMultiSelection: false,
+    //             type: [types.images, types.pdf],
+    //         });
+
+    //         const [copyResult] = await keepLocalCopy({
+    //             files: [{ uri: results[0].uri, fileName: results[0].name ?? 'invoice' }],
+    //             destination: 'documentDirectory',
+    //         });
+    //         setScreenLoading(false);
+
+    //         if (copyResult.status === 'success') {
+    //             let file_size = _formatFileSize(results[0].size);
+    //             navigation.replace('invoice-sales-quantity', { file_type: results[0].type, file_name: results[0].name, file_uri: copyResult.localUri, file_size: file_size });
+    //         } else {
+    //             navigation.goBack();
+    //         }
+    //     } catch (err) {
+    //         setScreenLoading(false);
+    //         navigation.goBack();
+    //         console.error('picker catch error |', err);
+    //     }
+    // }
+
+    const _handleImagePicker = async () => {
+        console.log('_handleImagePicker::');
+        setScreenLoading(false);
+
+        const options = {
+            mediaType: 'photo',
+            selectionLimit: 1,
+            includeBase64: false,
+        };
+
+        try {
+            let document = await launchImageLibrary(options);
+
+            if (document.didCancel) {
+                setCameraActive(true);
+                return;
+            }
+
+            const asset = document.assets?.[0];
+
+            let file = {
+                name: asset.fileName,
+                uri: asset.uri,
+                type: asset.type,
+                size: asset.fileSize
+            };
+
+            const [copyResult] = await keepLocalCopy({
+                files: [{ uri: file.uri, fileName: file.name ?? 'invoice' }],
+                destination: 'documentDirectory',
+            });
+
+            let file_size = _formatFileSize(file.size);
+
+            navigation.replace('invoice-sales-quantity', {
+                file_type: file.type,
+                file_name: file.name,
+                file_uri: copyResult.localUri,
+                file_size
+            });
+
+        } catch (error) {
+            setCameraActive(true);
+            console.log('image picker error', error);
+        }
+    };
+
+    const _pickFile = async () => {
         try {
             setScreenLoading(true);
+
             const results = await pick({
                 allowMultiSelection: false,
-                type: [types.images, types.pdf],
+                type: [types.pdf],   // ONLY pdf
             });
 
             const [copyResult] = await keepLocalCopy({
                 files: [{ uri: results[0].uri, fileName: results[0].name ?? 'invoice' }],
                 destination: 'documentDirectory',
             });
+
             setScreenLoading(false);
 
             if (copyResult.status === 'success') {
-                let file_size = _formatFileSize(results[0].size);
-                navigation.replace('invoice-sales-quantity', { file_type: results[0].type, file_name: results[0].name, file_uri: copyResult.localUri, file_size: file_size });
+                navigation.replace('invoice-sales-quantity', {
+                    file_type: results[0].type,
+                    file_name: results[0].name,
+                    file_uri: copyResult.localUri,
+                    file_size: _formatFileSize(results[0].size),
+                });
             } else {
                 navigation.goBack();
             }
+
         } catch (err) {
             setScreenLoading(false);
             navigation.goBack();
-            console.error('picker catch error |', err);
+            console.error('picker error:', err);
         }
-    }
+    };
+
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { paddingBottom: -insets.bottom }]}
@@ -194,29 +286,31 @@ export default function ScanUploadInvoice(props) {
                             </Text>
                         </View>
 
-                        <View style= {[Styles.position, {top: 16, right: 16}]}>
+                        <View style={[Styles.position, { top: 16, right: 16 }]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style= {[Styles.borderRadius100, Styles.borderWidth2, {borderColor: COLORS.WHITE}]}
+                                style={[Styles.borderRadius100, Styles.borderWidth2, { borderColor: COLORS.WHITE }]}
                                 onPress={() => _handleGoBack()}>
                                 <Icon name={'close'}
                                     size={CONSTANTS.Width24}
                                     color={COLORS.WHITE} />
                             </TouchableOpacity>
                         </View>
-
-                        <View style={[Styles.marginTop56, Styles.height336, Styles.borderWidth2, { marginHorizontal: CONSTANTS.Width38, borderColor: COLORS.CHROME_YELLOW }]}>
-                            {
-                                (isFocused && device) && (
-                                    <Camera device={device}
+                        {cameraActive ? (
+                            <View style={[Styles.marginTop56, Styles.height336, Styles.borderWidth2, { marginHorizontal: CONSTANTS.Width38, borderColor: COLORS.CHROME_YELLOW }]}>
+                                {(isFocused && device) && (
+                                    <Camera
+                                        device={device}
                                         ref={cameraRef}
-                                        isActive={true}
+                                        isActive={cameraActive}
                                         style={[Styles.flexOne]}
                                         video={false}
                                         audio={false}
-                                        onError={(err) => console.log('camera error |', err)} />
-                                )
-                            }
-                        </View>
+                                    />
+                                )}
+                            </View>
+                        ) : (
+                            <View style={[Styles.marginTop56, Styles.height336, { marginHorizontal: CONSTANTS.Width38 }]} />
+                        )}
 
                         <View style={[Styles.position, Styles.bottom0, Styles.center, Styles.fullWidth, Styles.paddingVertical16, Styles.paddingHorizontal32, Styles.rowCenter, Styles.spaceBetween, { backgroundColor: COLORS.CHROME_YELLOW }]}>
 
@@ -227,7 +321,7 @@ export default function ScanUploadInvoice(props) {
                                     Scan
                                 </Text>
                             </TouchableOpacity> */}
-                            <View/>
+                            <View />
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _capturePhoto()}
@@ -236,7 +330,7 @@ export default function ScanUploadInvoice(props) {
                                     <View style={[Styles.flexOne, Styles.borderRadius100, Styles.backgroundColorWhite]} />
                                 </View>
                             </TouchableOpacity>
-                            
+
                             {/* commented as per figma comment and design team feedback */}
                             {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _pickFile()}>
@@ -244,15 +338,15 @@ export default function ScanUploadInvoice(props) {
                                     Upload
                                 </Text>
                             </TouchableOpacity> */}
-                            <View/>
+                            <View />
                         </View>
                     </View>
                 )
             }
             {
                 (fileSelector) &&
-                <FileSelector show= {fileSelector}
-                    onClose= {_handleFile}/>
+                <FileSelector show={fileSelector}
+                    onClose={(status, data) => _handleFile(status, data)} />
             }
         </SafeAreaView>
     )
