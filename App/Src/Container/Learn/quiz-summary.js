@@ -191,10 +191,16 @@ export default function QuizSummary(props) {
 
                                 {/* continue button */}
                                 <View style={[Styles.marginTop80]}>
-                                    <PrimaryButton type={1}
+                                    {/* <PrimaryButton type={1}
                                         label={I18n.t('continue')}
                                         loading={false}
-                                        onPress={() => _handleContinue()} />
+                                        onPress={() => _handleContinue()} /> */}
+                                        <PrimaryButton type={1}
+                                                                      label={I18n.t('continue')}
+                                                                          loading={false}
+                                                                    buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                                                    buttonTextStyle={[Styles.colorNavy]}
+                                                                    onPress={() => _handleContinue()} />
                                 </View>
                             </Fragment>
                         )

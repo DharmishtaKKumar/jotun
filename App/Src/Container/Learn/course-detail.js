@@ -982,24 +982,36 @@ export default function CourseDetails(props) {
                                                                 key={'_'}
                                                                 keyExtractor={(item, index) => `key_${index}`}
                                                                 ListFooterComponent={() => (
+
                                                                     courseDetailData.progress.remaining_modules != 0 && (
-                                                                        // <PrimaryButton type={1}
-                                                                        //     label={I18n.t('resume_course')}
-                                                                        //     loading={false}
-                                                                        //     onPress={() => {
-                                                                        //         setIsPaused(false);
-                                                                        //         _scrollToVideoPlayer();
-                                                                        //     }} />
 
                                                                         <PrimaryButton type={1}
                                                                             label={I18n.t('resume_course')}
                                                                             loading={false}
                                                                             buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                                                                             buttonTextStyle={[Styles.colorNavy]}
+                                                                            // onPress={() => {
+                                                                            //     setIsPaused(false);
+                                                                            //     modules.resource_type === 'VIDEO' ? _scrollToVideoPlayer() : _handleDoc(modules)
+
+                                                                            // }}
                                                                             onPress={() => {
                                                                                 setIsPaused(false);
-                                                                                _scrollToVideoPlayer();
-                                                                            }} />
+
+                                                                                // find first module with is_watched == false
+                                                                                const nextIndex = modules.findIndex(m => m.is_watched === false);
+
+                                                                                if (nextIndex === -1) return; // all completed
+
+                                                                                const nextModule = modules[nextIndex];
+
+                                                                                if (nextModule.resource_type === 'VIDEO') {
+                                                                                    _scrollToVideoPlayer();
+                                                                                } else {
+                                                                                    _handleDoc(nextModule);
+                                                                                }
+                                                                            }}
+                                                                        />
                                                                     )
                                                                 )}
                                                                 renderItem={({ item, index }) => {
