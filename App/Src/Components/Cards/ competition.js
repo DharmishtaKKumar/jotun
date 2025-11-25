@@ -22,9 +22,24 @@ function CompetitionCard(props) {
     // useState variable 
     const [data, setData] = useState(props.data);
 
+
     useEffect(() => {
         setData(props.data);
     }, [props.data]);
+
+    const itemId = data?.target?.[0]?.competition_item_id;
+    const productName = data?.target?.[0]?.target_product ?? '-';
+    const enrolledItem = data?.enrolled_data?.data?.find(
+        x => x.competition_item_id === itemId
+    ) || {};
+
+    const currentUnit = Number(enrolledItem?.current_unit ?? 0);
+    const maxUnit = Number(enrolledItem?.max_unit ?? 1);
+
+    const salesCompleted = Number(enrolledItem?.sales_completed ?? 0);
+    const pendingSale = Number(enrolledItem?.pending_sale ?? 0);
+
+    const progress = (currentUnit / maxUnit) * 100;
 
     // inline Component
     function Title(props) {
@@ -91,7 +106,7 @@ function CompetitionCard(props) {
                         {/* target */}
                         <Title type={1}
                             title={I18n.t('target_product')}
-                            value={data.product_name} />
+                            value={productName} />
 
                         {/* reward points */}
                         <Title type={2}
@@ -109,7 +124,7 @@ function CompetitionCard(props) {
                         <View style={[Styles.fullWidth, Styles.height8, Styles.borderRadius8, Styles.marginTop16, { backgroundColor: '#EFE5CF' }]}>
                             <LinearGradient colors={[COLORS.CUSTARD, COLORS.DARK_ORANGE]}
                                 start={{ x: 0, y: 1.5 }} end={{ x: 0, y: 0 }}
-                                style={[Styles.backgroundColorLogoYellow, Styles.height8, Styles.borderRadius8, { width: `${data.enrolled_data.current_unit / data.enrolled_data.max_unit * 100}%` }]}>
+                                style={[Styles.backgroundColorLogoYellow, Styles.height8, Styles.borderRadius8, { width: `${progress}%` }]}>
                                 <Image source={require('../../../Assets/images/knob.png')}
                                     resizeMode="contain"
                                     style={[Styles.heightWidth24, Styles.position, { left: '95%', bottom: -7 }]} />
@@ -124,9 +139,9 @@ function CompetitionCard(props) {
                                 </Text>
                             </Text>
                             <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                {data.enrolled_data.max_unit}{' '}
+                                {maxUnit}{' '}
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize8, Styles.lineHeight14, Styles.colorDavyGrey]}>
-                                    {data.enrolled_data.max_unit > 1 ? I18n.t('cap_units') : I18n.t('unit')}
+                                    {maxUnit > 1 ? I18n.t('cap_units') : I18n.t('unit')}
                                 </Text>
                             </Text>
                         </View>
@@ -136,14 +151,14 @@ function CompetitionCard(props) {
                             {/* sales completed */}
                             <Title type={1}
                                 title={I18n.t('sales_completed')}
-                                value={data.enrolled_data.sales_completed}
-                                unit={(data.enrolled_data.sales_completed > 1) ? I18n.t('units') : I18n.t('unit')} />
+                                value={salesCompleted}
+                                unit={(salesCompleted > 1) ? I18n.t('units') : I18n.t('unit')} />
 
                             {/* pending sales */}
                             <Title type={1}
                                 title={I18n.t('pending_sales')}
-                                value={data.enrolled_data.pending_sale}
-                                unit={(data.enrolled_data.pending_sale > 1) ? I18n.t('units') : I18n.t('unit')}
+                                value={pendingSale}
+                                unit={(pendingSale > 1) ? I18n.t('units') : I18n.t('unit')}
                             />
                         </View>
 
@@ -202,6 +217,8 @@ function CompetitionCard(props) {
                                             keyExtractor={(item, i) => `key-${i}`}
                                             contentContainerStyle={[Styles.flexOne]}
                                             renderItem={({ item, index }) => {
+                                                console.log('::::', item);
+
                                                 return (
                                                     <View style={[Styles.paddingVertical6, Styles.borderBottomColorGrey, Styles.borderBottomWidth1]}>
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.flexOne]}>

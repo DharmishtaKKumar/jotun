@@ -142,7 +142,7 @@ export default function CompetitionList() {
                                     showsVerticalScrollIndicator={false}
                                     keyExtractor={(item, i) => `key-${i}`}
                                     ListEmptyComponent={() => (<EmptyList description={I18n.t('no_competition_data_found')} />)}
-                                    renderItem={({ item, index }) => {
+                                    renderItem={({ item, index }) => { 
                                         return (
                                             <CompetitionCard data={item}
                                                 onSelect={() => { _handleModal(item) }} />

@@ -18,7 +18,7 @@ export default function FileSelector(props) {
     const [selectedId, setSelectedId] = useState(null);
 
 
-    function  _fileUpload() {
+    function _fileUpload() {
         props.onClose(true, selectedId);
     }
 
@@ -31,41 +31,46 @@ export default function FileSelector(props) {
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                 <View style={[Styles.borderRadius16, Styles.padding16, Styles.backgroundColorWhite]}>
-                    <View style= {[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                        <View/>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                        <View />
 
                         {/* modal close button */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style= {[Styles.borderRadius100, Styles.borderWidth2, {borderColor: COLORS.BALTIC_SEA}]}
+                            style={[Styles.borderRadius100, Styles.borderWidth2, { borderColor: COLORS.BALTIC_SEA }]}
                             onPress={() => props.onClose(false)}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}
                                 color={COLORS.BALTIC_SEA} />
                         </TouchableOpacity>
-    
+
                     </View>
 
                     <View>
-                        <TouchableOpacity style= {[Styles.row, Styles.alignItemsCenter, Styles.paddingVertical12]} activeOpacity={0.8} 
-                            onPress={()=> setSelectedId(1)}>
-                            <View style= {[{width: 20, height: 20, borderRadius: 20, borderColor: COLORS.PRIMARY_COLOR, borderWidth: 2}, Styles.center, Styles.marginRight24]}>
-                                {selectedId == 1 && <View style={{width: 10, height: 10, borderRadius: 20, backgroundColor: COLORS.PRIMARY_COLOR}}/>}
+                        <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.paddingVertical12]} activeOpacity={0.8}
+                            onPress={() => setSelectedId(1)}>
+                            <View style={[{ width: 20, height: 20, borderRadius: 20, borderColor: COLORS.PRIMARY_COLOR, borderWidth: 2 }, Styles.center, Styles.marginRight24]}>
+                                {selectedId == 1 && <View style={{ width: 10, height: 10, borderRadius: 20, backgroundColor: COLORS.PRIMARY_COLOR }} />}
                             </View>
-
-                            <Image source={require('../../../Assets/images/gallery.png')}
-                                style= {[Styles.width20, Styles.height20, {tintColor: COLORS.PRIMARY_COLOR}]}/>
-                            <Text style={[Styles.notoSansMedium,  Styles.marginLeft10, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter]}>
+                            <Icon name={'gallery'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.PRIMARY_COLOR} />
+                            {/* <Image source={require('../../../Assets/images/gallery.png')}
+                                style= {[Styles.width20, Styles.height20, {tintColor: COLORS.PRIMARY_COLOR}]}/> */}
+                            <Text style={[Styles.notoSansMedium, Styles.marginLeft10, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter]}>
                                 Open Gallery
                             </Text>
                         </TouchableOpacity>
 
-                        <TouchableOpacity style= {[Styles.row,  Styles.alignItemsCenter, Styles.paddingVertical12]} activeOpacity={0.8} onPress={()=> setSelectedId(2)}>
-                             <View style= {[{width: 20, height: 20, borderRadius: 20, borderColor: COLORS.PRIMARY_COLOR, borderWidth: 2}, Styles.center, Styles.marginRight24]}>
-                                {selectedId == 2 && <View style={{width: 10, height: 10, borderRadius: 20, backgroundColor: COLORS.PRIMARY_COLOR}}/>}
+                        <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.paddingVertical12]} activeOpacity={0.8} onPress={() => setSelectedId(2)}>
+                            <View style={[{ width: 20, height: 20, borderRadius: 20, borderColor: COLORS.PRIMARY_COLOR, borderWidth: 2 }, Styles.center, Styles.marginRight24]}>
+                                {selectedId == 2 && <View style={{ width: 10, height: 10, borderRadius: 20, backgroundColor: COLORS.PRIMARY_COLOR }} />}
                             </View>
-                            <Image source={require('../../../Assets/images/document.png')}
-                                style= {[Styles.width20, Styles.height20, {tintColor: COLORS.PRIMARY_COLOR}]}/>
-                             <Text style={[Styles.notoSansMedium, Styles.marginLeft10, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter]}>
+                            <Icon name={'document-upload'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.PRIMARY_COLOR} />
+                            {/* <Image source={require('../../../Assets/images/document.png')}
+                                style= {[Styles.width20, Styles.height20, {tintColor: COLORS.PRIMARY_COLOR}]}/> */}
+                            <Text style={[Styles.notoSansMedium, Styles.marginLeft10, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter]}>
                                 Document Picker
                             </Text>
                         </TouchableOpacity>
@@ -74,7 +79,7 @@ export default function FileSelector(props) {
                         <PrimaryButton type={1}
                             label={'Continue'}
                             loading={false}
-                            isDisabled= {selectedId == null}
+                            isDisabled={selectedId == null}
                             buttonStyle={[Styles.borderRadius4, Styles.marginTop24, { backgroundColor: COLORS.CHROME_YELLOW }]}
                             buttonTextStyle={[Styles.colorNavy]}
                             onPress={() => _fileUpload()} />
