@@ -98,6 +98,7 @@ var COLOUR = {
   'MAXIMUM_YELLOW_RED':'#EDBE46',
   'PEARL':'#E7DFCD',
    'MAASTRICHT_BLUE':'#00193D',
+  'DARK_LIVER_LIGHT' :'#4F4E4E',
 }
 
 module.exports = COLOUR

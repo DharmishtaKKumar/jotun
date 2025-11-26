@@ -469,6 +469,9 @@ export default StyleSheet.create({
 	borderColorBlue: {
 		...BASE.borderColorBlue
 	},
+	borderColorCultured: {
+		...BASE.borderColorCultured
+	},
 	borderColorGainsBoro: {
 		...BASE.borderColorGainsBoro
 	},
@@ -521,6 +524,9 @@ export default StyleSheet.create({
 	},
 	colorDarkJungleGreen: {
 		...BASE.colorDarkJungleGreen
+	},
+	colorDarkLiverLight: {
+		...BASE.colorDarkLiverLight
 	},
 	colorDarkBlack: {
 		...BASE.colorDarkBlack
@@ -606,6 +612,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorBlack: {
 		...BASE.backgroundColorBlack
+	},
+		backgroundColorPorcelain: {
+		...BASE.backgroundColorPorcelain
 	},
 	backgroundColorIsabelline: {
 		...BASE.backgroundColorIsabelline

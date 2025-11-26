@@ -158,35 +158,56 @@ export default function ScannedInvoiceDetails(props) {
                                         </Text>
                                     </View>
 
-                                    <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, Styles.paddingVertical4, Styles.borderBottomWidth1, { borderBottomColor: '#F7F7F7' }]}>
-                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            Products sold:
-                                        </Text>
-                                        <View style={[Styles.marginLeft20]}>
+                                    {
+                                        invoiceData?.data?.items.length != 0 &&
+                                        <View style={[Styles.row, Styles.paddingHorizontal6, Styles.spaceBetween, Styles.paddingVertical4, Styles.borderBottomWidth1, Styles.backgroundColorPorcelain, { borderBottomColor: '#F7F7F7' }]}>
+                                            <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                                Product sold:
+                                            </Text>
+                                            <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                                Quantity
+                                            </Text>
+                                        </View>
+                                    }
+
+                                    <View>
+                                        <View style={[Styles.borderWidth1, Styles.borderColorCultured]}>
                                             {
                                                 invoiceData?.data?.items?.map((item, index) => {
                                                     console.log('item:::', item);
 
                                                     return (
-                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen, Styles.textAlignRight,]}
-                                                        >
-                                                            {item.product_name}{' '}<Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorDavyGrey, Styles.textAlignRight,]}
-                                                            > {item.quantity} {userData?.country_id == 3 ? 'Units' : 'Ltrs'}</Text>
-                                                        </Text>
+                                                        <View key={index}>
+                                                            <View style={[Styles.row, Styles.marginTop4, Styles.marginBottom4, Styles.flexOne, Styles.rowCenter, Styles.paddingHorizontal6]}>
+                                                                <View style={[Styles.flexTwo]}>
+                                                                    <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkLiverLight]}
+                                                                        numberOfLines={2}
+                                                                    >{item.product_name}{' '}
+                                                                    </Text>
+                                                                </View>
+                                                                <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
+                                                                    <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkLiverLight, Styles.textAlignRight,]}
+                                                                    > {item.quantity} {userData?.country_id == 3 ? 'Units' : 'Ltrs'}</Text>
+                                                                </View>
+                                                            </View>
+                                                            {index !== invoiceData?.data?.items.length - 1 && (
+                                                                <View style={[Styles.height1, Styles.backgroundColorCultured]} />
+                                                            )}
+                                                        </View>
+
                                                     )
                                                 })
                                             }
                                         </View>
-
                                     </View>
 
 
-                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical4]}>
+                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop4, Styles.paddingVertical4]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
                                             Total sales quantity:
                                         </Text>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            {/* ${invoiceData?.data?.total_sale_amount} */} 21 ({userData?.country_id == 3 ? 'units' : 'Ltrs'})
+                                            {invoiceData?.data?.total_sales_quantity} ({userData?.country_id == 3 ? 'Units' : 'Ltrs'})
                                         </Text>
                                     </View>
 
@@ -251,7 +272,7 @@ export default function ScannedInvoiceDetails(props) {
             {
                 (showScannedDoc) &&
                 <PreviewInvoiceModal show={showScannedDoc}
-                    url= {invoiceData?.data?.file ?? ''}
+                    url={invoiceData?.data?.file ?? ''}
                     onClose={() => setShowScannedDoc(false)} />
             }
         </SafeAreaView>
