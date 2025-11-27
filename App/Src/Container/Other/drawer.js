@@ -207,7 +207,7 @@ export default function DrawerContent({ navigation }) {
                             {/* Rewards  */}
                             {
                                 (profileData?.country_id == 1) &&
-                                <DrawerItem label={'You got a gift'}
+                                <DrawerItem label={'Rewards'}
                                     navigationId={'coupons-redemptions'}
                                     icon={'redemption'} />
                             }

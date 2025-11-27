@@ -170,7 +170,7 @@ export default function Home() {
 
     // Player Id from One signal
     const _getNotificationId = async () => {
-        let permission = await OneSignal.Notifications.getPermissionAsync();
+        let permission = await OneSignal.Notifications.hasPermission();
         let device_id = await OneSignal.User.pushSubscription.getIdAsync();
         if (permission === true) {
             _saveNotificationId(device_id);

@@ -20,6 +20,7 @@ import { AuthContext, I18n } from "../../../Navigator/router";
 import { Store } from "../../../Store";
 import { TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { PreviewInvoiceModal } from "../../Components/Modal";
 
 export default function SalesPerformance(props) {
 
@@ -34,6 +35,8 @@ export default function SalesPerformance(props) {
     const [salesData, setSalesData] = useState([]);
     const [pageLoading, setPageLoading] = useState(true);
     const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
+    const [invoiceUrl, setInvoiceUrl] = useState('');
+    const [showScannedDoc, setShowScannedDoc] = useState(false);
 
     // initial get data
     useEffect(() => {
@@ -45,6 +48,18 @@ export default function SalesPerformance(props) {
     function _handleScan() {
         navigation.navigate('scan-invoice');
     }
+
+    // Function - invoice details
+    function _invoiceDetails(id) {
+        navigation.navigate('scanned-invoice-details', { id: id });
+    }
+
+    function _showInvoice(data) {
+        console.log("DATA :: ", data)
+        setInvoiceUrl(data?.invoice_url ?? '');
+        setShowScannedDoc(true);
+    }
+
 
     // API Function - get sales detail data
     async function _getSalesDetail() {
@@ -101,7 +116,7 @@ export default function SalesPerformance(props) {
                             <ActivityIndicators />
                             :
                             <Fragment>
-                                 
+
                                 {/* sales performance */}
                                 <View style={[Styles.marginBottom24]}>
                                     <SalesPerformanceCard data={salesData.sale_summary}
@@ -127,7 +142,10 @@ export default function SalesPerformance(props) {
                                     ListEmptyComponent={() => <EmptyList type={5} />}
                                     renderItem={({ item, index }) => {
                                         return (
-                                            <View style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>
+                                            <TouchableOpacity
+                                                activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => _invoiceDetails(item?.ocr_id)}
+                                                style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>
                                                 <View style={[Styles.rowCenter]}><Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                                     Invoice uploaded on{' '}
                                                 </Text>
@@ -178,7 +196,18 @@ export default function SalesPerformance(props) {
                                                         </View>
                                                     </View>
                                                 </View>
-                                            </View>
+                                                {
+                                                    userData?.country_id != 3 &&
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        key={index}
+                                                        style={[Styles.paddingTop12]}
+                                                        onPress={() => _showInvoice(item)}>
+                                                        <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
+                                                            View scanned invoice
+                                                        </Text>
+                                                    </TouchableOpacity>
+                                                }
+                                            </TouchableOpacity>
                                         )
                                     }} />
                             </Fragment>
@@ -187,23 +216,30 @@ export default function SalesPerformance(props) {
 
                 </View>
             </ScrollView>
-            <View style= {[Styles.backgroundColorWhite, Styles.padding16]}>
+            <View style={[Styles.backgroundColorWhite, Styles.padding16]}>
                 {
                     (userData?.country_id != 3) &&
-                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.height48, Styles.borderRadius4, Styles.alignItemsCenter, Styles.row, Styles.backgroundColorLogoYellow, Styles.center]}
                         onPress={() => _handleScan()}>
-                            <Icon name={'scan'}
-                                size={CONSTANTS.Width16}
-                                color={COLORS.PRIMARY_COLOR} />
-                            <View style= {[Styles.marginLeft6]}>
-                                <Text style={[Styles.colorPrimary, Styles.notoSansMedium, Styles.fontSize16]}>
+                        <Icon name={'scan'}
+                            size={CONSTANTS.Width16}
+                            color={COLORS.PRIMARY_COLOR} />
+                        <View style={[Styles.marginLeft6]}>
+                            <Text style={[Styles.colorPrimary, Styles.notoSansMedium, Styles.fontSize16]}>
                                 Scan invoice
-                                </Text>
-                            </View>
+                            </Text>
+                        </View>
                     </TouchableOpacity>
-                } 
+                }
             </View>
+            {
+                (showScannedDoc) &&
+                <PreviewInvoiceModal show={showScannedDoc}
+                    url={invoiceUrl}
+                    onClose={() => setShowScannedDoc(false)} />
+            }
         </SafeAreaView>
+
     )
 }

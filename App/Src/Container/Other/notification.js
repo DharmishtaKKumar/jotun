@@ -89,7 +89,11 @@ export default function Notification() {
 
     // function handle notification
     function _handleNotification(data) {
-        navigation.navigate('notificationDetail', { data: data });
+        if (data.type == 'Jotun news') {
+            navigation.navigate('news-detail', { id: data.data_id });
+        } else {
+            navigation.navigate('notificationDetail', { data: data });
+        }
     }
 
     // Function - handle selected tab
@@ -196,7 +200,7 @@ export default function Notification() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={I18n.t('notifications')} back_navigation={true}/>
+            <CustomNavigation title={I18n.t('notifications')} back_navigation={true} />
 
             <View style={[Styles.flexOne]}>
                 <View style={[Styles.backgroundColorNavyBlue]}>
@@ -271,7 +275,7 @@ export default function Notification() {
                                                     <Fragment>
                                                         {
                                                             (searchActive) ?
-                                                                <EmptyList description={`${I18n.t('could_not_find_notification')}`} searchValue= {searchValue}  />
+                                                                <EmptyList description={`${I18n.t('could_not_find_notification')}`} searchValue={searchValue} />
                                                                 :
                                                                 <EmptyList type={8} />
                                                         }

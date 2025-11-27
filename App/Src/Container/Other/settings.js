@@ -30,6 +30,7 @@ export default function Settings(props) {
     // useState variables
     const [notification, setNotification] = useState(false);
     const [deleteAccountModalVisible, setDeleteAccountModalVisible] = useState(false);
+    const [hasPermission, setHasPermission] = useState(false);
 
     // initial get notification status
     useEffect(() => {
@@ -37,19 +38,63 @@ export default function Settings(props) {
     }, []);
 
     async function _getNotificationStatus() {
-        let permission = await OneSignal.User.pushSubscription.getOptedInAsync();
-        setNotification(permission);
+        try {
+            const permission = await OneSignal.Notifications.hasPermission();
+
+            const subscribed = OneSignal.User.pushSubscription.getOptedIn();
+            setHasPermission(permission);
+            setNotification(subscribed);
+
+        } catch (e) {
+            console.log("Error getting notification permission:", e);
+        }
     }
+
+    useEffect(() => {
+        // Check permission on first load
+        fetchPermissionStatus();
+    }, []);
+
+
+    const fetchPermissionStatus = async () => {
+        try {
+            const permission = await OneSignal.Notifications.hasPermission();
+
+            setHasPermission(permission);
+        } catch (e) {
+            console.log('Error checking permission:', e);
+        }
+    };
 
 
     // Function - handling notifications switch
-    const _handleNotifications = () => {
-        if (notification == true) {
-            OneSignal.User.pushSubscription.optOut();
-            setNotification(false);
-        } else {
-            OneSignal.User.pushSubscription.optIn();
-            setNotification(true);
+    const _handleNotifications = async () => {
+
+        // if (notification == true) {
+        //     OneSignal.User.pushSubscription.optOut();
+        //     setNotification(false);
+        // } else {
+        //     OneSignal.User.pushSubscription.optIn();
+        //     setNotification(true);
+        // }
+        try {
+            if (notification) {
+                // Turn OFF notifications
+                OneSignal.User.pushSubscription.optOut();
+                setNotification(false);
+            }
+            if (!hasPermission) {
+                const permission = await OneSignal.Notifications.requestPermission(true);
+
+                if (!permission) {
+                    console.log("User denied notification permission");
+                    return;
+                }
+
+                setHasPermission(true);
+            }
+        } catch (error) {
+            console.log("Error toggling notifications:", error);
         }
     }
 

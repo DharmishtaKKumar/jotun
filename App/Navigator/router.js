@@ -588,19 +588,31 @@ Sentry.init({
 export default function App() {
 
     // initializing onesignal
+    // const _initializeOneSignal = async () => {
+    //     // Remove this method to stop OneSignal Debugging
+    //     // await OneSignal.Debug.setLogLevel(LogLevel.Verbose);
+
+    //     // OneSignal Initialization
+    //     await OneSignal.initialize(Config.ONESIGNAL_APPID);
+    //     await OneSignal.Notifications.requestPermission(true);
+
+    //     // Method for listening for notification clicks
+    //     // await OneSignal.Notifications.addEventListener('click', (event) => {
+    //     // console.log('OneSignal: notification clicked:', event);
+    //     // });
+    // }
     const _initializeOneSignal = async () => {
-        // Remove this method to stop OneSignal Debugging
-        // await OneSignal.Debug.setLogLevel(LogLevel.Verbose);
+  await OneSignal.initialize(Config.ONESIGNAL_APPID);
 
-        // OneSignal Initialization
-        await OneSignal.initialize(Config.ONESIGNAL_APPID);
-        await OneSignal.Notifications.requestPermission(true);
+  // Don't force permission here — only show request when toggle clicked
+  // await OneSignal.Notifications.requestPermission(true);
 
-        // Method for listening for notification clicks
-        // await OneSignal.Notifications.addEventListener('click', (event) => {
-        // console.log('OneSignal: notification clicked:', event);
-        // });
-    }
+  // Optionally show permission popup only first launch
+  const permission = await OneSignal.Notifications.hasPermission();
+  if (!permission) {
+    await OneSignal.Notifications.requestPermission(true);
+  }
+};
 
     // const insets = useSafeAreaInsets();
 

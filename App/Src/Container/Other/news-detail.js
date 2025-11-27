@@ -9,6 +9,7 @@
 import React, { useState, useEffect, useContext, Fragment, isFocused } from "react";
 import { View, Text, ScrollView, Image, FlatList, TouchableOpacity, I18nManager } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from 'react-native-toast-message';
 
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
@@ -40,7 +41,7 @@ export default function NewsDetail(props) {
         if (isFocused) {
             _getNewsDetail(props.route.params.id);
         }
-    }, [isFocused,props.route.params.id ]);
+    }, [isFocused, props.route.params.id]);
 
     // Function - handling related news
     const _handleRelatedNews = (id) => {
@@ -57,7 +58,7 @@ export default function NewsDetail(props) {
         };
         try {
             let response = await Service(get, api, params);
-            // console.log(api, 'response |', { params }, JSON.stringify(response));
+            console.log(api, 'response |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setNewsData(response.data);
             } else if (response.status_code == 401) {
@@ -80,7 +81,7 @@ export default function NewsDetail(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={I18n.t('news_details')} back_navigation={true}/>
+            <CustomNavigation title={I18n.t('news_details')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -114,7 +115,7 @@ export default function NewsDetail(props) {
                                     type={2}
                                     data={newsData.description} />
 
-                                { (newsData.related_news.length > 0) &&
+                                {(newsData.related_news.length > 0) &&
                                     <View style={[Styles.marginVertical16]}>
                                         <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, (I18nManager.isRTL ? Styles.lineHeight20 : Styles.lineHeight16), Styles.colorBlack]}>
                                             {I18n.t('more_related_news')}
