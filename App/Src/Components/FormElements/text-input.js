@@ -15,7 +15,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 export default function CustomTextInput(props) {
 
     // props variables
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, autoFocus, returnKeyType, keyboardType, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, error, focusId, inputRef } = { ...props };
+    let { id, label, value, placeholder,textContentType, onChangeText, onSubmitEditing, editable, autoFocus, returnKeyType, keyboardType, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, error, focusId, inputRef } = { ...props };
 
     return (
         <Fragment>
@@ -40,6 +40,7 @@ export default function CustomTextInput(props) {
                     ref={inputRef}
                     returnKeyType={returnKeyType}
                     secureTextEntry={false}
+                    textContentType={textContentType}
                     keyboardType={keyboardType}
                     maxLength={maxLength}
                     autoCapitalize={autoCapitalize}

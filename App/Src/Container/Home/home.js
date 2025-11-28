@@ -455,7 +455,7 @@ export default function Home() {
                                                 Sales points
                                             </Text>
                                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
-                                                {/* {homeData.total_completion?.quiz} */} 1100
+                                                {homeData.progress?.sales_points} 
                                             </Text>
 
                                         </View>
@@ -469,7 +469,7 @@ export default function Home() {
                                                     Training points
                                                 </Text>
                                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
-                                                    {/* {homeData.total_completion?.course} */}450
+                                                    {homeData.progress?.training_points}
                                                 </Text>
                                             </View>
 
@@ -482,7 +482,7 @@ export default function Home() {
                                                     Bonus points
                                                 </Text>
                                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
-                                                    {/* {homeData.total_completion?.videos} */}200
+                                                    {homeData.progress?.bonus_points}
                                                 </Text>
                                             </View>
                                         </View>

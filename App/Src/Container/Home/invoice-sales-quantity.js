@@ -41,6 +41,9 @@ export default function InvoiceSalesQuantity(props) {
         }
     }, []);
 
+    console.log('upload_type:', props.route.params.upload_type);
+
+
     // Function - generating pdf thumbnail
     const _generateThumbnail = async () => {
         const pdf_data = await PdfThumbnail.generateAllPages(navParams?.file_uri);
@@ -48,7 +51,11 @@ export default function InvoiceSalesQuantity(props) {
     }
 
     function _retake() {
-        navigation.replace('scan-upload-invoice', { type: 1 });
+        if (props.route.params.upload_type == 'camera_platform') {
+            navigation.replace('scan-upload-invoice', { type: 1 });
+        } else {
+            navigation.goBack();
+        }
     }
 
     // API - api to upload the file to server
@@ -75,6 +82,7 @@ export default function InvoiceSalesQuantity(props) {
                     } else {
                         Toast.show({ type: 'failure', text1: awsResponse.message });
                         setShowLoader(false);
+
                     }
                 } catch (error) {
                     Toast.show({ type: 'failure', text1: error });
@@ -124,22 +132,22 @@ export default function InvoiceSalesQuantity(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Scan Invoice'}back_navigation={true} />
+            <CustomNavigation title={'Scan Invoice'} back_navigation={true} />
 
             <View style={[Styles.height40, Styles.backgroundColorNavyBlue]} />
 
             <View style={[Styles.flexOne, Styles.spaceBetween, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
 
-                <View style={[Styles.fullWidth, Styles.height156, Styles.borderRadius8, Styles.padding4, { backgroundColor: '#343434' }]}>
+                <View style={[Styles.fullWidth, navParams?.file_type != 'application/pdf' && Styles.height156, Styles.borderRadius8, Styles.padding4, { backgroundColor: '#343434' }]}>
                     {
                         (navParams?.file_type == 'application/pdf') ? (
                             (pdfData == null) ? <ActivityIndicator size={'small'} style={[Styles.alignSelfCenter]} /> : (
                                 <View>
-                                    <Image source={{ uri: pdfData[0]?.uri }}
+                                    {/* <Image source={{ uri: pdfData[0]?.uri }}
                                         resizeMode={'cover'}
-                                        style={[Styles.fullWidth, Styles.fullHeight, Styles.borderRadius8]} />
+                                        style={[Styles.fullWidth, Styles.fullHeight, Styles.borderRadius8]} /> */}
 
-                                    <View style={[Styles.fullWidth, Styles.borderRadius8, Styles.padding16, Styles.row, Styles.alignItemsFlexStart, Styles.position, Styles.bottom0, { backgroundColor: '#242324' }]}>
+                                    <View style={[Styles.fullWidth, Styles.borderRadius8, Styles.padding16, Styles.row, Styles.alignItemsFlexStart, Styles.poskition, Styles.bottom0, { backgroundColor: '#242324' }]}>
                                         <Image source={require('../../../Assets/images/pdf.png')}
                                             resizeMode={'contain'}
                                             style={[Styles.heightWidth20]} />
@@ -172,7 +180,7 @@ export default function InvoiceSalesQuantity(props) {
                     }
                 </View>
                 <View>
-                    <View style= {[Styles.marginBottom16]}>
+                    <View style={[Styles.marginBottom16]}>
                         <SecondaryButton type={2}
                             // label={'Retake'}
                             label={'Re-upload'}
@@ -180,12 +188,12 @@ export default function InvoiceSalesQuantity(props) {
                             buttonTextStyle={[Styles.colorNavy]}
                             onPress={() => _retake()} />
                     </View>
-                <PrimaryButton type={1}
-                    label={'Continue'}
-                    loading={false}
-                    buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                    buttonTextStyle={[Styles.colorNavy]}
-                    onPress={() => _fileUpload()} />
+                    <PrimaryButton type={1}
+                        label={'Continue'}
+                        loading={false}
+                        buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                        buttonTextStyle={[Styles.colorNavy]}
+                        onPress={() => _fileUpload()} />
                 </View>
             </View>
 

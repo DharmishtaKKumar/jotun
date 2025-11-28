@@ -54,7 +54,6 @@ export default function ScanUploadInvoice(props) {
     }, [activeTab]);
 
     const _handleFile = async (status, data) => {
-        console.log('_handleFile:: 12', status, data);
 
         setCameraActive(false);      // hides camera
         setFileSelector(false);
@@ -114,7 +113,7 @@ export default function ScanUploadInvoice(props) {
                     const imageUri = data?.path.startsWith('file://') ? data.path : `file://${data.path}`;
                     let file_name = imageUri.split('/').pop();
 
-                    navigation.replace('invoice-sales-quantity', { file_type: 'image/jpg', file_name: file_name, file_uri: imageUri });
+                    navigation.replace('invoice-sales-quantity', { file_type: 'image/jpg', file_name: file_name, file_uri: imageUri, upload_type: 'camera_platform' });
                 } catch (error) {
                     console.error('Error cropping image:', error);
                 }
@@ -140,8 +139,6 @@ export default function ScanUploadInvoice(props) {
     //                 type: document.assets[0].type,
     //                 size: document.assets[0].fileSize
     //             }
-
-    //             console.log(" hjfhkjgfkjlkfhjkgfhfl")
 
     //             const [copyResult] = await keepLocalCopy({
     //                 files: [{ uri: file.uri, fileName: file.name ?? 'invoice' }],
@@ -185,7 +182,6 @@ export default function ScanUploadInvoice(props) {
     // }
 
     const _handleImagePicker = async () => {
-        console.log('_handleImagePicker::');
         setScreenLoading(false);
 
         const options = {
@@ -222,7 +218,8 @@ export default function ScanUploadInvoice(props) {
                 file_type: file.type,
                 file_name: file.name,
                 file_uri: copyResult.localUri,
-                file_size
+                file_size,
+                upload_type: 'gallery_platform',
             });
 
         } catch (error) {
@@ -253,6 +250,7 @@ export default function ScanUploadInvoice(props) {
                     file_name: results[0].name,
                     file_uri: copyResult.localUri,
                     file_size: _formatFileSize(results[0].size),
+                    upload_type: 'document_platform',
                 });
             } else {
                 navigation.goBack();
@@ -277,69 +275,68 @@ export default function ScanUploadInvoice(props) {
             {
                 (screenLoading) ? (<ActivityIndicators />) : (
                     <View style={[Styles.flexOne, { backgroundColor: '#000000B8' }]}>
-                        <View style={[Styles.marginTop28, Styles.marginLeft20, Styles.marginRight21]}>
-                            <Text style={[Styles.notoSansBold, Styles.fontSize30, Styles.lineHeight38, Styles.colorWhite]}>
-                                Scan invoice
-                            </Text>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.marginTop8, { color: '#DBDBDB' }]}>
-                                Point your camera at invoice and capture it.
-                            </Text>
-                        </View>
+                        {cameraActive == true &&
+                            <>
+                                <View style={[Styles.marginTop28, Styles.marginLeft20, Styles.marginRight21]}>
+                                    <Text style={[Styles.notoSansBold, Styles.fontSize30, Styles.lineHeight38, Styles.colorWhite]}>
+                                        Scan invoice
+                                    </Text>
+                                    <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.marginTop8, { color: '#DBDBDB' }]}>
+                                        Point your camera at invoice and capture it.
+                                    </Text>
+                                </View>
 
-                        <View style={[Styles.position, { top: 16, right: 16 }]}>
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.borderRadius100, Styles.borderWidth2, { borderColor: COLORS.WHITE }]}
-                                onPress={() => _handleGoBack()}>
-                                <Icon name={'close'}
-                                    size={CONSTANTS.Width24}
-                                    color={COLORS.WHITE} />
-                            </TouchableOpacity>
-                        </View>
-                        {cameraActive ? (
-                            <View style={[Styles.marginTop56, Styles.height336, Styles.borderWidth2, { marginHorizontal: CONSTANTS.Width38, borderColor: COLORS.CHROME_YELLOW }]}>
-                                {(isFocused && device) && (
-                                    <Camera
-                                        device={device}
-                                        ref={cameraRef}
-                                        isActive={cameraActive}
-                                        style={[Styles.flexOne]}
-                                        video={false}
-                                        audio={false}
-                                    />
-                                )}
-                            </View>
-                        ) : (
-                            <View style={[Styles.marginTop56, Styles.height336, { marginHorizontal: CONSTANTS.Width38 }]} />
-                        )}
+                                <View style={[Styles.position, { top: 16, right: 16 }]}>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.borderRadius100, Styles.borderWidth2, { borderColor: COLORS.WHITE }]}
+                                        onPress={() => _handleGoBack()}>
+                                        <Icon name={'close'}
+                                            size={CONSTANTS.Width24}
+                                            color={COLORS.WHITE} />
+                                    </TouchableOpacity>
+                                </View>
+                                <View style={[Styles.marginTop56, Styles.height336, Styles.borderWidth2, { marginHorizontal: CONSTANTS.Width38, borderColor: COLORS.CHROME_YELLOW }]}>
+                                    {(isFocused && device) && (
+                                        <Camera
+                                            device={device}
+                                            ref={cameraRef}
+                                            isActive={cameraActive}
+                                            style={[Styles.flexOne]}
+                                            video={false}
+                                            audio={false}
+                                        />
+                                    )}
+                                </View>
+                                <View style={[Styles.position, Styles.bottom0, Styles.center, Styles.fullWidth, Styles.paddingVertical16, Styles.paddingHorizontal32, Styles.rowCenter, Styles.spaceBetween, { backgroundColor: COLORS.CHROME_YELLOW }]}>
 
-                        <View style={[Styles.position, Styles.bottom0, Styles.center, Styles.fullWidth, Styles.paddingVertical16, Styles.paddingHorizontal32, Styles.rowCenter, Styles.spaceBetween, { backgroundColor: COLORS.CHROME_YELLOW }]}>
-
-                            {/* commented as per figma comment and design team feedback */}
-                            {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    {/* commented as per figma comment and design team feedback */}
+                                    {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 style={[Styles.paddingVertical8, Styles.paddingHorizontal21, Styles.borderRadius16, { backgroundColor: '#EDBE46' }]}>
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorNavy]}>
                                     Scan
                                 </Text>
                             </TouchableOpacity> */}
-                            <View />
+                                    <View />
 
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _capturePhoto()}
-                                style={[Styles.padding1, Styles.backgroundColorWhite, Styles.heightWidth64, Styles.borderRadius100]}>
-                                <View style={[Styles.flexOne, Styles.padding4, Styles.borderRadius100, { backgroundColor: COLORS.CHROME_YELLOW }]}>
-                                    <View style={[Styles.flexOne, Styles.borderRadius100, Styles.backgroundColorWhite]} />
-                                </View>
-                            </TouchableOpacity>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _capturePhoto()}
+                                        style={[Styles.padding1, Styles.backgroundColorWhite, Styles.heightWidth64, Styles.borderRadius100]}>
+                                        <View style={[Styles.flexOne, Styles.padding4, Styles.borderRadius100, { backgroundColor: COLORS.CHROME_YELLOW }]}>
+                                            <View style={[Styles.flexOne, Styles.borderRadius100, Styles.backgroundColorWhite]} />
+                                        </View>
+                                    </TouchableOpacity>
 
-                            {/* commented as per figma comment and design team feedback */}
-                            {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    {/* commented as per figma comment and design team feedback */}
+                                    {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _pickFile()}>
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorNavy]}>
                                     Upload
                                 </Text>
                             </TouchableOpacity> */}
-                            <View />
-                        </View>
+                                    <View />
+                                </View>
+                            </>
+                        }
                     </View>
                 )
             }

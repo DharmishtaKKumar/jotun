@@ -47,7 +47,7 @@ function CompetitionCard(props) {
             <View style={[Styles.row, Styles.flexTwo, Styles.marginTop8, Styles.alignItelmsCenter]}>
                 {/* title */}
                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                    {props.title}:
+                    {props.title}:{' '}
                 </Text>
                 {/* {
                     (props.type == 2) &&

@@ -32,6 +32,8 @@ function SalesPerformanceCard(props) {
         setType(props.type);
         setData(props.data);
         setUserData(Store.getState().Reducer.USER_DATA);
+        console.log('userData::', userData);
+        
     }, [props.data]);
 
     // Function - handling navigation
@@ -55,7 +57,7 @@ function SalesPerformanceCard(props) {
             <View style={[Styles.backgroundColorIsabelline, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                 <View style={[Styles.center,Styles.flexOne]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkLiver]}>
-                        {/* {I18n.t('painters_visited')} */}Customers served
+                        {/* {I18n.t('painters_visited')} */}{userData?.country_id == 1? 'Customer served':'Painters served'}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
                         <Icon name={'group-person'}

@@ -615,7 +615,6 @@ export default function App() {
 };
 
     // const insets = useSafeAreaInsets();
-
     const authContext = React.useMemo(() => ({
         login: async (data) => {
             dispatch({ type: 'LOGIN', token: null });

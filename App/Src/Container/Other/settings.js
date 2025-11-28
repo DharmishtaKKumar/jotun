@@ -77,26 +77,27 @@ export default function Settings(props) {
         //     OneSignal.User.pushSubscription.optIn();
         //     setNotification(true);
         // }
-        try {
-            if (notification) {
-                // Turn OFF notifications
-                OneSignal.User.pushSubscription.optOut();
-                setNotification(false);
-            }
-            if (!hasPermission) {
-                const permission = await OneSignal.Notifications.requestPermission(true);
+           try {
+        if (notification) {
+            // Disable notifications
+            OneSignal.User.pushSubscription.optOut();
+            setNotification(false);
+        } else {
+            // Enable notifications
+            const permission = await OneSignal.Notifications.requestPermission(true);
 
-                if (!permission) {
-                    console.log("User denied notification permission");
-                    return;
-                }
-
-                setHasPermission(true);
+            if (!permission) {
+                console.log("User denied notification permission");
+                return;
             }
-        } catch (error) {
-            console.log("Error toggling notifications:", error);
+
+            OneSignal.User.pushSubscription.optIn();
+            setNotification(true);
         }
+    } catch (error) {
+        console.log("Error toggling notifications:", error);
     }
+};
 
     // Function - handling navigation
     const _handleNavigation = () => {
@@ -152,7 +153,7 @@ export default function Settings(props) {
                             </View>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handleNotifications(notification)}>
+                     onPress={() => _handleNotifications()}>
                                 <Image source={notification == true ? require('../../../Assets/images/switch-on.png') : require('../../../Assets/images/switch-off.png')}
                                     style={[Styles.height24, Styles.Width36]}
                                     resizeMode={'contain'} />
