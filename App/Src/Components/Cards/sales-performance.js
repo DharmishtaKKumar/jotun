@@ -25,7 +25,7 @@ function SalesPerformanceCard(props) {
     // useState variable
     const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
-        const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
+    const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
 
     // initial set data
     useEffect(() => {
@@ -33,7 +33,7 @@ function SalesPerformanceCard(props) {
         setData(props.data);
         setUserData(Store.getState().Reducer.USER_DATA);
         console.log('userData::', userData);
-        
+
     }, [props.data]);
 
     // Function - handling navigation
@@ -55,9 +55,9 @@ function SalesPerformanceCard(props) {
 
 
             <View style={[Styles.backgroundColorIsabelline, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                <View style={[Styles.center,Styles.flexOne]}>
+                <View style={[Styles.center, Styles.flexOne]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkLiver]}>
-                        {/* {I18n.t('painters_visited')} */}{userData?.country_id == 1? 'Customer served':'Painters served'}
+                        {/* {I18n.t('painters_visited')} */}{userData?.country_id == 1 ? 'Customer served' : 'Painters served'}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
                         <Icon name={'group-person'}
@@ -69,23 +69,23 @@ function SalesPerformanceCard(props) {
                         </Text>
                     </View>
                 </View>
-                    <View style={[Styles.center,Styles.flexOne]}>
+                <View style={[Styles.center, Styles.flexOne]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                        {/* {I18n.t('sales_done')} */}Premium sold ({userData?.country_id == 3 ? 'Units':'Ltrs'})
+                        {/* {I18n.t('sales_done')} */}Premium sold ({userData?.country_id == 3 ? 'Units' : 'Ltrs'})
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
-                        <Icon name={userData?.country_id == 3 ?'premium-units':'premium'}
+                        <Icon name={userData?.country_id == 3 ? 'premium-units' : 'premium'}
                             size={CONSTANTS.Width16}
                             color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                            {data.sales_done}
+                            {(type == 1) ? data.premium_sales : data.premium_sale}
                         </Text>
                     </View>
                 </View>
-                          <View style={[Styles.center,Styles.flexOne]}>
+                <View style={[Styles.center, Styles.flexOne]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                        {/* {I18n.t('premium_sales')} */}Total sold ({userData?.country_id == 3 ? 'Units':'Ltrs'})
+                        {/* {I18n.t('premium_sales')} */}Total sold ({userData?.country_id == 3 ? 'Units' : 'Ltrs'})
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
                         <Icon name={'total-sold'}
@@ -93,7 +93,7 @@ function SalesPerformanceCard(props) {
                             color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                            {(type == 1) ? data.premium_sales : data.premium_sale}
+                            {data.sales_done}
                         </Text>
                     </View>
                 </View>
