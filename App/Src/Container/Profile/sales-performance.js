@@ -51,7 +51,11 @@ export default function SalesPerformance(props) {
 
     // Function - invoice details
     function _invoiceDetails(id) {
-        navigation.navigate('scanned-invoice-details', { id: id });
+        {
+            userData?.country_id != 3 &&
+                navigation.navigate('scanned-invoice-details', { id: id });
+        }
+
     }
 
     function _showInvoice(data) {
@@ -143,7 +147,7 @@ export default function SalesPerformance(props) {
                                     renderItem={({ item, index }) => {
                                         return (
                                             <TouchableOpacity
-                                                activeOpacity={CONSTANTS.activeOpacity}
+                                                activeOpacity={userData?.country_id != 3 ? Styles.opacity0 : CONSTANTS.activeOpacity}
                                                 onPress={() => _invoiceDetails(item?.ocr_id)}
                                                 style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>
                                                 <View style={[Styles.rowCenter]}><Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
@@ -188,7 +192,7 @@ export default function SalesPerformance(props) {
                                                     <View style={[Styles.flexOne]}>
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                                                             {/* {I18n.t('premium_sales')} */}
-                                                            Regular sales | Premium Sales
+                                                            Premium Sales
                                                         </Text>
                                                         <View style={[Styles.marginTop4]}>
                                                             <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>

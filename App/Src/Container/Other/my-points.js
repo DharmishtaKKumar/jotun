@@ -72,12 +72,13 @@ const POINT_EARN = [
 const TABS = [
     {
         id: 1,
-        label: 'Training points'
+        label: 'Sales points'
     },
     {
         id: 2,
-        label: 'Sales points'
+        label: 'Training points'
     },
+
     {
         id: 3,
         label: 'Bonus points'
@@ -111,9 +112,9 @@ export default function MyPoints() {
     const [bonusData, setBonusData] = useState([]);
 
     useEffect(() => {
-        if (activeTab == 1) {
+        if (activeTab == 2) {
             _getMyPoints();
-        } else if (activeTab == 2) {
+        } else if (activeTab == 1) {
             _getScannedInvoicesData();
         } else if (activeTab == 3) {
             _getBonusData();
@@ -308,12 +309,12 @@ export default function MyPoints() {
                                                 resizeMode="contain"
                                                 style={[Styles.heightWidth24]} /> */}
                                             <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.colorCarminePink]}>
-                                                {activeTab == 1 ? earnPointData.total_points : activeTab == 2 ? scannedInvoicesData?.total_points : bonusData.total_points}
+                                                {activeTab == 2 ? earnPointData.total_points : activeTab == 1 ? scannedInvoicesData?.total_points : bonusData.total_points}
                                             </Text>
                                         </View>
 
                                         {
-                                            (activeTab == 1 || true) && (
+                                            (activeTab == 2 || true) && (
                                                 <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginTop14]}>
                                                     {activeTab == 3 ? I18n.t('rewards') : I18n.t('achievements')}
                                                 </Text>
@@ -323,7 +324,7 @@ export default function MyPoints() {
 
                                     {/* achievements  */}
                                     {
-                                        (activeTab == 1) && (
+                                        (activeTab == 2) && (
                                             <View style={[Styles.width272, Styles.row, Styles.spaceAround, Styles.paddingTop13, Styles.alignSelfCenter]}>
 
                                                 <View style={[Styles.marginBottom16]}>
@@ -436,7 +437,7 @@ export default function MyPoints() {
 
 
                                     {
-                                        (activeTab == 2) && (
+                                        (activeTab == 1) && (
                                             <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop13, Styles.paddingHorizontal16]}>
 
                                                 <View style={[Styles.marginBottom16, Styles.flexOne]}>
@@ -555,7 +556,7 @@ export default function MyPoints() {
 
                                     {/* redeem button */}
                                     {
-                                        ((activeTab == 1 && earnPointData.total_points != 0) || (activeTab == 2 && scannedInvoicesData?.total_points != 0) || (activeTab == 3 && bonusData.total_points != 0)) &&
+                                        ((activeTab == 2 && earnPointData.total_points != 0) || (activeTab == 1 && scannedInvoicesData?.total_points != 0) || (activeTab == 3 && bonusData.total_points != 0)) &&
                                         // <PrimaryButton
                                         //     type={1}
                                         //     label={I18n.t('redeem_points')}
@@ -576,7 +577,7 @@ export default function MyPoints() {
 
                                 {/* competition card data */}
                                 {
-                                    activeTab == 1 &&
+                                    activeTab == 2 &&
                                     competitionData?.map((item, index) => {
                                         return (
                                             <>
@@ -656,7 +657,7 @@ export default function MyPoints() {
                                 }
 
                                 {
-                                    (activeTab == 1) ? (
+                                    (activeTab == 2) ? (
                                         <View>
                                             {
                                                 (Object.keys(customKPIData)?.length != 0) && (
@@ -764,7 +765,7 @@ export default function MyPoints() {
                                                 </View>
                                             }
                                         </View>
-                                    ) : activeTab == 2 ? (
+                                    ) : activeTab == 1 ? (
                                         <View>
                                             {
                                                 (userData?.country_id != 3 && scannedInvoicesList.length != 0) &&
