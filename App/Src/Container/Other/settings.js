@@ -66,38 +66,26 @@ export default function Settings(props) {
         }
     };
 
-
     // Function - handling notifications switch
     const _handleNotifications = async () => {
+        try {
+            if (notification) {
+                // Disable notifications
+                await OneSignal.User.pushSubscription.optOut();
+                setNotification(false);
+            } else {
+                // Enable notifications
+                const permission = await OneSignal.Notifications.requestPermission(true);
+                if (!permission) return;
 
-        // if (notification == true) {
-        //     OneSignal.User.pushSubscription.optOut();
-        //     setNotification(false);
-        // } else {
-        //     OneSignal.User.pushSubscription.optIn();
-        //     setNotification(true);
-        // }
-           try {
-        if (notification) {
-            // Disable notifications
-            OneSignal.User.pushSubscription.optOut();
-            setNotification(false);
-        } else {
-            // Enable notifications
-            const permission = await OneSignal.Notifications.requestPermission(true);
-
-            if (!permission) {
-                console.log("User denied notification permission");
-                return;
+                // Enable push
+                await OneSignal.User.pushSubscription.optIn();
+                setNotification(true);
             }
-
-            OneSignal.User.pushSubscription.optIn();
-            setNotification(true);
+        } catch (error) {
+            console.log("Error toggling notifications:", error);
         }
-    } catch (error) {
-        console.log("Error toggling notifications:", error);
-    }
-};
+    };
 
     // Function - handling navigation
     const _handleNavigation = () => {
@@ -153,7 +141,7 @@ export default function Settings(props) {
                             </View>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                     onPress={() => _handleNotifications()}>
+                                onPress={() => _handleNotifications()}>
                                 <Image source={notification == true ? require('../../../Assets/images/switch-on.png') : require('../../../Assets/images/switch-off.png')}
                                     style={[Styles.height24, Styles.Width36]}
                                     resizeMode={'contain'} />

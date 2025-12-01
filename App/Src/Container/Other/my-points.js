@@ -446,11 +446,11 @@ export default function MyPoints() {
                                                                 resizeMode="contain"
                                                                 style={[Styles.heightWidth16]} /> */}
                                                             <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                                {earnPointData.premium_sales}
+                                                                {scannedInvoicesData.premium_sales}
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.flexWrap]}>
-                                                            {/* OCR */}Regular sales | Premium Sales
+                                                            {/* OCR */}Premium sales
                                                         </Text>
                                                     </View>
 
@@ -465,11 +465,11 @@ export default function MyPoints() {
                                                                 resizeMode="contain"
                                                                 style={[Styles.heightWidth16]} /> */}
                                                             <Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.colorCarminePink]}>
-                                                                {earnPointData.normal_sales}
+                                                                {scannedInvoicesData.normal_sales}
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                            Normal sales
+                                                            Regular sales
                                                         </Text>
                                                     </View>
 

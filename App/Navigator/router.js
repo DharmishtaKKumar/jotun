@@ -602,7 +602,7 @@ export default function App() {
     //     // });
     // }
     const _initializeOneSignal = async () => {
-  await OneSignal.initialize(Config.ONESIGNAL_APPID);
+        await OneSignal.initialize(Config.ONESIGNAL_APPID);
 
   // Don't force permission here — only show request when toggle clicked
   // await OneSignal.Notifications.requestPermission(true);
