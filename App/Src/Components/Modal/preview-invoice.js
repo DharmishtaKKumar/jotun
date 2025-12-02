@@ -12,6 +12,7 @@ import { View, Text, Modal, TouchableOpacity, Image } from 'react-native';
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { I18n } from "../../../Navigator/router";
+import WebView from "react-native-webview";
 
 export default function PreviewInvoiceModal(props) {
 
@@ -19,12 +20,16 @@ export default function PreviewInvoiceModal(props) {
 
     useEffect(()=>{
         setUrl(props.url);
+        console.log('props.url', props.url);
     }, [props.url])
 
     // Function - handling close modal
     const _onClose = () => {
         props.onClose();
     }
+
+    const isPDF = /\.pdf(\?.*)?$/i.test(url);
+
 
     return (
         <Modal animationType={'fade'}
@@ -50,9 +55,18 @@ export default function PreviewInvoiceModal(props) {
                         </TouchableOpacity>
     
                     </View>
-                    <Image source={{uri: url}}
-                        style={[ {height: 375, width: '100%'}, Styles.marginTop16, Styles.marginBottom8]}
-                        resizeMode={'contain'} />
+                    {
+                        (isPDF) ?
+                        <View style={{ height: 375, width: '100%' }}>
+                            <WebView
+                                source={{uri: `https://docs.google.com/gview?embedded=true&url=${url}`}}
+                                style={{ height: 375, width: '100%' }}/>
+                        </View>
+                        :
+                        <Image source={{uri: url}}
+                            style={[ {height: 375, width: '100%'}, Styles.marginTop16, Styles.marginBottom8]}
+                            resizeMode={'contain'} />
+                    }
                 </View>
             </View>
         </Modal>
