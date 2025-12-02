@@ -19,8 +19,9 @@ export default function PreviewInvoiceModal(props) {
     const [url, setUrl] = useState('');
 
     useEffect(()=>{
-        setUrl(props.url);
-        console.log('props.url', props.url);
+        const baseUrl = props?.url?.split("?")[0];
+        setUrl(baseUrl);
+        console.log('props.url', props.url, baseUrl);
     }, [props.url])
 
     // Function - handling close modal
