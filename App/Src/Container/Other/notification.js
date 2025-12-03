@@ -89,8 +89,14 @@ export default function Notification() {
 
     // function handle notification
     function _handleNotification(data) {
+        console.log('_handleNotification:::', data);
+
         if (data.type == 'Jotun news') {
             navigation.navigate('news-detail', { id: data.data_id });
+        } else if (data.type == 'Course') {
+            console.log('sdcskjcnds');
+            
+            navigation.navigate('course-details', { id: data.data_id });
         } else {
             navigation.navigate('notificationDetail', { data: data });
         }

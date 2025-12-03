@@ -32,6 +32,8 @@ function SalesPerformanceCard(props) {
         setType(props.type);
         setData(props.data);
         setUserData(Store.getState().Reducer.USER_DATA);
+        console.log('props.data:', props.data);
+        
         console.log('userData::', userData);
 
     }, [props.data]);
