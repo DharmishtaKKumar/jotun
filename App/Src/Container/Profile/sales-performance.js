@@ -181,9 +181,12 @@ export default function SalesPerformance(props) {
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
                                                             {I18n.t('sales_done')}
                                                         </Text>
-                                                        <View style={[Styles.marginTop4]}>
+                                                        <View style={[Styles.marginTop4, Styles.row, Styles.alignItemsCenter]}>
                                                             <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                                                {item.sales_done}
+                                                                {item.sales_done}{' '}
+                                                            </Text>
+                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                                                ({userData?.country_id == 3 ? 'Units' : 'Ltrs'})
                                                             </Text>
                                                         </View>
                                                     </View>
