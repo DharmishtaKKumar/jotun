@@ -44,7 +44,7 @@ export default function VerifyOtp(props) {
     const [countryCode, setCountryCode] = useState(props.route.params.country_code);
     const [phoneNumber, setPhoneNumber] = useState(props.route.params.phone_number);
 
-    const [emailId, setEmailId] = useState(props.route.params.email_id);
+    // const [emailId, setEmailId] = useState(props.route.params.email_id);
     const [emailOtp, setEmailOtp] = useState('');
     const [emailOtpError, setEmailOtpError] = useState('');
     const [otp, setOtp] = useState('');
@@ -73,9 +73,9 @@ export default function VerifyOtp(props) {
         setOtpError('');
     }, [otp]);
 
-    useEffect(() => {
-        setEmailOtpError('');
-    }, [emailOtp]);
+    // useEffect(() => {
+    //     setEmailOtpError('');
+    // }, [emailOtp]);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -99,7 +99,7 @@ export default function VerifyOtp(props) {
         Keyboard.dismiss();
         let valid = _validateFields();
         if (valid == true) {
-            setEmailOtp([]);
+            // setEmailOtp([]);
             setOtp([]);
             setApiLoading(true);
             Keyboard.dismiss();
@@ -114,10 +114,10 @@ export default function VerifyOtp(props) {
     // Function - otp validation function
     function _validateFields() {
         if (flowType == 'SIGNUP') {
-            if (emailOtp.length != 4) {
-                setEmailOtpError(I18n.t('invalid_otp'));
-                return false;
-            }
+            // if (emailOtp.length != 4) {
+            //     setEmailOtpError(I18n.t('invalid_otp'));
+            //     return false;
+            // }
             if (otp.length != 4) {
                 setOtpError(I18n.t('invalid_otp'));
                 return false;
@@ -142,7 +142,7 @@ export default function VerifyOtp(props) {
             country_code: countryCode,
             mobile: phoneNumber,
             otp: otp,
-            ...(flowType === 'SIGNUP' && emailOtp ? { emailOtp: emailOtp, email: emailId }:{}) ,
+            // ...(flowType === 'SIGNUP' && emailOtp ? { emailOtp: emailOtp, email: emailId }:{}) ,
             type: (flowType == 'SIGNUP') ? "SIGNUP" : flowType == 'FORGOT_PASSWORD' ? "FORGET_PASSWORD" : 'LOGIN'
         };
         // console.log('params ::=>', params);
@@ -181,7 +181,7 @@ export default function VerifyOtp(props) {
 
     // API Function - resend otp 
     async function _handleResendOtp() {
-        setEmailOtp('');
+        // setEmailOtp('');
         setOtp('');
         setSecond(30); // set time 
         let get = false;
@@ -191,7 +191,7 @@ export default function VerifyOtp(props) {
             country_code: countryCode,
             mobile: phoneNumber,
             type: "RESEND",
-            ...(emailId ? { email: emailId } : {})
+            // ...(emailId ? { email: emailId } : {})
         };
         try {
             let response = await Service(get, api, params, token);
@@ -301,7 +301,7 @@ export default function VerifyOtp(props) {
                                 error={otpError}
                                 onChangeOTP={_handleUpdateOtp} /> */}
 
-                            {
+                            {/* {
                                 flowType == 'SIGNUP' &&
                                 <CustomTextInput id={'emailOtp'}
                                     label={'Enter Email verification code'}
@@ -322,7 +322,7 @@ export default function VerifyOtp(props) {
                                     onChangeText={value => {
                                         setEmailOtp(value);
                                     }} />
-                            }
+                            } */}
 
 
                             <CustomTextInput id={'otp'}

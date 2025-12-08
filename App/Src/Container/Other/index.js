@@ -22,9 +22,10 @@ import WebViews from "./webviews";
 import HtmlParsers from "./html-parser";
 import CompetitionList from "./competition-list";
 import ScannedInvoiceDetails from "./scanned-invoice-details";
+import RewardRedeemList from "./reward-redeem";
 
 export {
     DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail, MyPoints,
-    ConnectivityError, AccountVerification, WebViews, HtmlParsers, CompetitionList, ScannedInvoiceDetails
+    ConnectivityError, AccountVerification, WebViews, HtmlParsers, CompetitionList, ScannedInvoiceDetails, RewardRedeemList
 };
 

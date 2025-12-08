@@ -1,6 +1,6 @@
 /**
- * File : coupons.js
- * Description: coupons and redemptions listing screen
+ * File : gift-detail.js
+ * Description: gift detail and redemptions listing screen
  * Author URI : https://evoqins.com
  * Integrations: @react-navigation/native,react-native-safe-area-context,react-native-toast-message
  * Version: 1.1

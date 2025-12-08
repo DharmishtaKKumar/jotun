@@ -459,6 +459,9 @@ export default StyleSheet.create({
 	borderColorDarkGreen: {
 		borderColor: COLOURS.DARK_GREEN
 	},
+	borderColorIsabelline:{
+		borderColor:COLOURS.ISABELLINE
+	},
 	borderColorLogoYellow: {
 		borderColor: COLOURS.LOGO_YELLOW,
 	},

@@ -448,6 +448,9 @@ export default StyleSheet.create({
 	borderColorBlur: {
 		...BASE.borderColorBlur
 	},
+	borderColorIsabelline: {
+		...BASE.borderColorIsabelline
+	},
 	borderBottomColorTopaz: {
 		...BASE.borderBottomColorTopaz
 	},

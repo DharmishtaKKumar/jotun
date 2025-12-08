@@ -204,6 +204,13 @@ export default function DrawerContent({ navigation }) {
                                     icon={'redemption'} />
                             }
 
+                               {
+                                // (profileData?.country_id != 1) &&
+                                <DrawerItem label={I18n.t('gift')}
+                                    navigationId={'reward-redeem'}
+                                    icon={'redemption'} />
+                            }
+
                             {/* Rewards  */}
                             {
                                 (profileData?.country_id == 1) &&

@@ -31,7 +31,7 @@
         const navigation = useNavigation();
 
         // useRef and navigation  variables   
-        const emailRef = useRef();
+        // const emailRef = useRef();
         const phoneRef = useRef();
 
         // useState variable
@@ -45,9 +45,9 @@
 
 
         //clear the email input error 
-        useEffect(() => {
-            setEmailIdError('');
-        }, [emailId]);
+        // useEffect(() => {
+        //     setEmailIdError('');
+        // }, [emailId]);
 
         // clear phone input error 
         useEffect(() => {
@@ -84,18 +84,19 @@
 
         // Function - validate input field 
         function _validate() {
-            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
+            // const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
 
-            if (emailId.length === 0) {
-                emailRef.current.focus();
-                setEmailIdError('Please enter your email id');
-                return false;
+            // if (emailId.length === 0) {
+            //     emailRef.current.focus();
+            //     setEmailIdError('Please enter your email id');
+            //     return false;
 
-            } else if (!emailRegex.test(emailId.trim())) {
-                emailRef.current.focus();
-                setEmailIdError('Please enter a valid email address');
-                return false;
-            }
+            // } 
+            //  if (!emailRegex.test(emailId.trim())) {
+            //     emailRef.current.focus();
+            //     setEmailIdError('Please enter a valid email address');
+            //     return false;
+            // }
             if (!phone) {
                 phoneRef.current.focus();
                 setPhoneError(I18n.t('phone_empty_error'));
@@ -123,13 +124,13 @@
                 country_code: countryCode,
                 mobile: phone,
                 type: null, 
-                email:emailId
+                // email:emailId
             };
             try {
                 let response = await Service(get, api, params, token);
                 console.log(api,'get otp response :;=>',response, params); 
                 if (response.status_code == 200) {
-                    navigation.navigate('verifyOtp', { flow_type: 'SIGNUP', phone_number: phone, country_code: countryCode, email_id:emailId });
+                    navigation.navigate('verifyOtp', { flow_type: 'SIGNUP', phone_number: phone, country_code: countryCode});
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                 };
@@ -176,7 +177,7 @@
                             </Text>
                         </View>
                         <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
-                            <CustomTextInput id={'email_id'}
+                            {/* <CustomTextInput id={'email_id'}
                                 label={'Enter your email address*'}
                                 placeholder={'Please enter the email id'}
                                 value={emailId}
@@ -196,7 +197,7 @@
                                 onSubmitEditing={() => _onBlurAnimation()}
                                 onChangeText={value => {
                                     setEmailId(value);
-                                }} />
+                                }} /> */}
 
                             {/* phone input */}
                             <PhoneInput id={'phone'}
