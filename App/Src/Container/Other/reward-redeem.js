@@ -6,7 +6,7 @@
  * Version: 1.1
  */
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, ScrollView, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -17,6 +17,7 @@ import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation, Tab } from "../../Components/Other";
 import { EmptyList, RedeemRewardCard } from "../../Components/Cards";
 import COLOUR from "../../../Theme/colors";
+import { Service } from "../../../Service";
 
 
 const REWARD_REDEEM_TAB = [{
@@ -101,14 +102,38 @@ export default function RewardRedeemList() {
     // useState variables
     const [selectedType, setSelectedType] = useState(1);
 
+    useEffect(() => {
+        _getRewardRedeemList();
+    }, []);
+
     // handling resource sub type selection
     const _handleRewardSubType = (id) => {
         setSelectedType(id);
     }
 
     //Function to handle the gift detail 
-    const _handleGiftDetail = (id) => {
-        navigation.navigate('reward-redeem-detail')
+    const _handleRedeemDetail = (id) => {
+        navigation.navigate('reward-redeem-detail');
+        // navigation.navigate('gift-detail', { data_id: 1, data: AVAILABLE_COUPON })
+    }
+
+    //Function to handle the redeem info
+    const _handleRedeemInfo = () => {
+        navigation.navigate('redeem-detail-info')
+    }
+
+    //API - to get the redeem list 
+    async function _getRewardRedeemList(id) {
+        let get = true;
+        let api = "reward/ygg/purchased_coupons";
+
+        try {
+            let response = await Service(get, api);
+            console.log(api,'response:', response);
+
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
     }
 
 
@@ -182,6 +207,7 @@ export default function RewardRedeemList() {
                                 return (
                                     <View>
                                         <RedeemRewardCard data={item}
+                                            onPress={(id) => _handleRedeemDetail(id)}
                                             type={1} />
                                     </View>
                                 )
@@ -200,7 +226,7 @@ export default function RewardRedeemList() {
                                 return (
                                     <View>
                                         <RedeemRewardCard data={item}
-                                            onPress={(id) => _handleGiftDetail(id)}
+                                            onPress={(id) => _handleRedeemInfo(id)}
                                             type={2} />
                                     </View>
                                 )

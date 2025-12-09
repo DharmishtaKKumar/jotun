@@ -685,6 +685,9 @@ export default StyleSheet.create({
 	backgroundColorBananaMania: {
 		...BASE.backgroundColorBananaMania
 	},
+		backgroundColorLightCream: {
+		...BASE.backgroundColorLightCream
+	},
 	backgroundColorEggSour: {
 		...BASE.backgroundColorEggSour
 	},

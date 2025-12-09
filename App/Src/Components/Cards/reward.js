@@ -51,7 +51,8 @@ function RedeemRewardCard(props) {
                 </Text>
                 {
                     props.type == 1 ?
-                        <View style={[Styles.alignSelfFlexStart, Styles.marginBottom12]}>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} style={[Styles.alignSelfFlexStart, Styles.marginBottom12]}
+                                  onPress={() => _handleDetail(data.id)}>
                             <View style={[Styles.marginTop12, Styles.borderRadius16, Styles.paddingHorizontal8, Styles.paddingVertical6, Styles.backgroundColorSpanishYellow]}>
                                 <View style={[Styles.rowCenter, Styles.alignSelfCenter]}>
 
@@ -64,7 +65,7 @@ function RedeemRewardCard(props) {
                                 </View>
 
                             </View>
-                        </View>
+                        </TouchableOpacity>
                         :
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} style={[Styles.rowCenter, Styles.marginBottom12]}
                             onPress={() => _handleDetail(data.id)}>

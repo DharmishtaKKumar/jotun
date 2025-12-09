@@ -23,9 +23,12 @@ import HtmlParsers from "./html-parser";
 import CompetitionList from "./competition-list";
 import ScannedInvoiceDetails from "./scanned-invoice-details";
 import RewardRedeemList from "./reward-redeem";
+import RedeemRewardDetail from "./reward-redeem-detail";
+import RedeemDetailInfo from "./redeem-detail-info";
 
 export {
     DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail, MyPoints,
-    ConnectivityError, AccountVerification, WebViews, HtmlParsers, CompetitionList, ScannedInvoiceDetails, RewardRedeemList
+    ConnectivityError, AccountVerification, WebViews, HtmlParsers, CompetitionList, ScannedInvoiceDetails,RedeemRewardDetail,
+    RedeemDetailInfo, RewardRedeemList
 };
 

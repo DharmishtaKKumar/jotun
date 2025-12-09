@@ -28,7 +28,7 @@ import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
 import { TabElement } from "./Tab";
-import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints, AccountVerification, ScannedInvoiceDetails, RewardRedeemList } from "../Src/Container/Other";
+import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints, AccountVerification, ScannedInvoiceDetails, RewardRedeemList, RedeemRewardDetail, RedeemDetailInfo } from "../Src/Container/Other";
 import { Styles, CONSTANTS, COLORS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
@@ -448,6 +448,22 @@ function SignIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+            <Stack.Screen name='reward-redeem-detail'
+                component={RedeemRewardDetail}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='redeem-detail-info'
+                component={RedeemDetailInfo}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
             <Stack.Screen name='reset-password'
                 component={ResetPassword}
                 options={{
@@ -613,15 +629,15 @@ export default function App() {
     const _initializeOneSignal = async () => {
         await OneSignal.initialize(Config.ONESIGNAL_APPID);
 
-  // Don't force permission here — only show request when toggle clicked
-  // await OneSignal.Notifications.requestPermission(true);
+        // Don't force permission here — only show request when toggle clicked
+        // await OneSignal.Notifications.requestPermission(true);
 
-  // Optionally show permission popup only first launch
-  const permission = await OneSignal.Notifications.hasPermission();
-  if (!permission) {
-    await OneSignal.Notifications.requestPermission(true);
-  }
-};
+        // Optionally show permission popup only first launch
+        const permission = await OneSignal.Notifications.hasPermission();
+        if (!permission) {
+            await OneSignal.Notifications.requestPermission(true);
+        }
+    };
 
     // const insets = useSafeAreaInsets();
     const authContext = React.useMemo(() => ({
@@ -826,7 +842,7 @@ export default function App() {
         <SafeAreaProvider>
             <ReduxProvider store={Store}>
                 <AuthContext.Provider value={authContext}>
-                    <SafeAreaView style= {{flexGrow: 1, backgroundColor: 'black'}} edges={['bottom']}>
+                    <SafeAreaView style={{ flexGrow: 1, backgroundColor: 'black' }} edges={['bottom']}>
                         <NavigationContainer>
                             {
                                 (state.isLoading == false) &&

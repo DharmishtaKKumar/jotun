@@ -99,6 +99,7 @@ var COLOUR = {
   'PEARL':'#E7DFCD',
    'MAASTRICHT_BLUE':'#00193D',
   'DARK_LIVER_LIGHT' :'#4F4E4E',
+  'LIGHT_CREAM':'#FEF9E8',
 }
 
 module.exports = COLOUR
