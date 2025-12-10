@@ -29,43 +29,42 @@ function QuizCard(props) {
     // }, [props.progressStatus]);
 
     return (
-
-        <ImageBackground source={require('../../../Assets/images/quiz-bg.png')}
-            style={[Styles.fullWidth]}      // TODO: remove the background-color and tint-color once we get the background image properly from the api
-            imageStyle={[Styles.borderRadius16, { backgroundColor: COLORS.FLORAL_WHITE, tintColor: COLORS.BLEACH_WHITE }]}>
+        <View style={[Styles.backgroundColorIsabelline, Styles.borderRadius16,]}>
             {
-                (props.progressStatus) &&
+                (props.progressStatus == null) &&
                 <View style={[Styles.backgroundColorTransparent, Styles.center, Styles.position, Styles.zeroZindex1, Styles.fullWidth, Styles.fullHeight, Styles.borderRadius16]}>
-                    <Image source={require('../../../Assets/images/lock.png')}
+                    <Image source={require('../../../Assets/images/single_lock.png')}
                         resizeMode={'contain'}
-                        style={[Styles.height43, Styles.Width36]} />
+                        style={[Styles.height16, Styles.Width16]} />
 
                     <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.marginTop4]}>
-                        {I18n.t('complete_course_to_unlock_quiz')}
+                        Unlock quiz by completing the course
                     </Text>
 
                 </View>
             }
             <View style={[Styles.padding16]}>
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom20]}>
-                    {/* <Chip type={5}
-                        item={data.quiz_type}
-                        isDisabled={true} /> */}
+                    <View style={[Styles.padding8, Styles.borderRadius4, Styles.backgroundColorWhite]}>
+                        <Text style={[Styles.fontSize10, Styles.lineHeight12, Styles.notoSansSemiBold, Styles.colorRaisinBlack]}>
+                            Daily quiz
+                        </Text>
+                    </View>
 
                     <View style={[Styles.row, Styles.alignItemsCenter]}>
                         {/* <Image source={require('../../../Assets/images/lit.png')}
                             style={[Styles.heightWidth16]}
                             resizeMode={'contain'} /> */}
-                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                             {data.points}{' '}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(data.points == 1) ? I18n.t('point') : I18n.t('sc_points')}
+                            {(data.points == 1) ? I18n.t('point') : I18n.t('sc_points')}scsdjkc
                         </Text>
-                        <Icon name={'timer'}
-                            size={CONSTANTS.Width16}
-                            color={COLORS.DARK_JUNGLE_GREEN}
-                            style={[Styles.marginLeft8]} />
+                        <Image source={require('../../../Assets/images/timer.png')}
+                            resizeMode={'contain'}
+                            style={[Styles.height12, Styles.width12]} />
+
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
                             {' '}{data.duration_text}
                         </Text>
@@ -74,8 +73,8 @@ function QuizCard(props) {
                 </View>
 
                 {/* heading */}
-                <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
-                    {data.title}: <Text style={[Styles.notoSansRegular]}>{data.subtitle}</Text>
+                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
+                    {data.title}: <Text style={[Styles.playfairDisplayRegular]}>{data.subtitle}dcnsd</Text>
                 </Text>
 
                 <View style={[Styles.marginTop4, Styles.marginBottom12, Styles.height34]}>
@@ -88,8 +87,11 @@ function QuizCard(props) {
                 <PrimaryButton type={2}
                     label={(data.is_completed != true) ? I18n.t('play_now') : I18n.t('view_quiz')}
                     loading={false}
+                    buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                    buttonTextStyle={[Styles.colorNavy]}
                     onPress={() => props.onPlay(data.id)} />
             </View>
-        </ImageBackground>
+            {/* </ImageBackground> */}
+        </View>
     )
 }

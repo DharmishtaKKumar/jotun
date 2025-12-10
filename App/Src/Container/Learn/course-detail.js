@@ -46,7 +46,7 @@ const SECTION_DATA = [
 ];
 
 // course info sub type data
-const COURSE_INFO_SUB_TYPES = ['capital_m_modules', 'products', 'downloads', 'more'];
+const COURSE_INFO_SUB_TYPES = ['Resources', 'products', 'downloads', 'Quiz', 'more'];
 
 export default function CourseDetails(props) {
 
@@ -954,7 +954,8 @@ export default function CourseDetails(props) {
                                                                 <Tab key={index}
                                                                     type={3}
                                                                     background_color={COLOUR.MAXIMUM_YELLOW_RED}
-                                                                    item={I18n.t(item)}
+                                                                    // item={I18n.t(item)}
+                                                                    item={item}
                                                                     isActive={index == courseInfoSubTypeIndex}
                                                                     onPress={() => _handleTabSelection(index)} />
                                                             )
@@ -1192,135 +1193,144 @@ export default function CourseDetails(props) {
                                                                         }} />
                                                             }
                                                         </Fragment>
-                                                    ) : (
+                                                    ) : (courseInfoSubTypeIndex == 3) ?
+                                                        <Fragment>
+
+                                                            <View style={[Styles.marginBottom12]}>
+                                                                <QuizCard data={[]}
+                                                                    progressStatus={courseDetailData.quiz}
+                                                                    onPlay={_handlePlay} />
+                                                            </View>
+                                                        </Fragment> :
+                                                        (
 
 
-                                                        // ------------------------------------------------ More Tab ------------------------------------------------
-                                                        <View>
-                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                onPress={() => _shareCourse()}
-                                                                style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom8]}>
-                                                                <Icon name={'share'}
-                                                                    size={CONSTANTS.Width16}
-                                                                    color={COLORS.BALTIC_SEA_DARK}
-                                                                    style={[Styles.marginRight8]} />
+                                                            // ------------------------------------------------ More Tab ------------------------------------------------
+                                                            <View>
+                                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                    onPress={() => _shareCourse()}
+                                                                    style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom8]}>
+                                                                    <Icon name={'share'}
+                                                                        size={CONSTANTS.Width16}
+                                                                        color={COLORS.BALTIC_SEA_DARK}
+                                                                        style={[Styles.marginRight8]} />
 
-                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                                    {I18n.t('share_this_course')}
-                                                                </Text>
-                                                            </TouchableOpacity>
-                                                            <Accordion activeSections={activeSection}
-                                                                sections={SECTION_DATA}
-                                                                touchableComponent={View}
-                                                                renderHeader={(section, index, is_active) =>
-                                                                    // console.log('header render')
-                                                                    RenderHeader(section, index, is_active, 2)
-                                                                }
-                                                                onChange={_updateAccordion}
-                                                                renderContent={(section, index, is_active) => index == 0 ? (
-                                                                    <View style={[Styles.paddingVertical16]}>
-                                                                        {
-                                                                            (enrollIdRef.current == 0) ?
-                                                                                <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                                                    {I18n.t('not_enrolled_desc')}
-                                                                                </Text>
-                                                                                :
-                                                                                <View>
-                                                                                    <View style={[Styles.row, Styles.marginTopMinus14, Styles.marginBottomMinus16, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
-                                                                                        <TextInput style={[Styles.flexOne, notesValue === ""
-                                                                                            ? { fontSize: 14 }
-                                                                                            : { fontSize: 16 }, Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.textAlignVerticalCenter, Styles.textAlignRTL]}
-                                                                                            placeholder={I18n.t('notes_placeholder')}
-                                                                                            value={notesValue}
-                                                                                            ref={notesRef}
-                                                                                            returnKeyType={'done'}
-                                                                                            // multiline={true}
-                                                                                            // numberOfLines={4}
-                                                                                            selectionColor={COLORS.PLATINUM}
-                                                                                            placeholderTextColor={COLORS.BOULDER}
-                                                                                            cursorColor={COLORS.BLUE_BELL}
-                                                                                            // onFocus={() => setIsNotesFocused(true)}
-                                                                                            // onBlur={() => setIsNotesFocused(false)}
-                                                                                            onSubmitEditing={() => notesRef.current.blur()}
-                                                                                            onChangeText={(val) => setNotesValue(val)} />
+                                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                                                        {I18n.t('share_this_course')}
+                                                                    </Text>
+                                                                </TouchableOpacity>
+                                                                <Accordion activeSections={activeSection}
+                                                                    sections={SECTION_DATA}
+                                                                    touchableComponent={View}
+                                                                    renderHeader={(section, index, is_active) =>
+                                                                        // console.log('header render')
+                                                                        RenderHeader(section, index, is_active, 2)
+                                                                    }
+                                                                    onChange={_updateAccordion}
+                                                                    renderContent={(section, index, is_active) => index == 0 ? (
+                                                                        <View style={[Styles.paddingVertical16]}>
+                                                                            {
+                                                                                (enrollIdRef.current == 0) ?
+                                                                                    <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                                                                        {I18n.t('not_enrolled_desc')}
+                                                                                    </Text>
+                                                                                    :
+                                                                                    <View>
+                                                                                        <View style={[Styles.row, Styles.marginTopMinus14, Styles.marginBottomMinus16, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorMercury, Styles.height48, Styles.paddingHorizontal16]}>
+                                                                                            <TextInput style={[Styles.flexOne, notesValue === ""
+                                                                                                ? { fontSize: 14 }
+                                                                                                : { fontSize: 16 }, Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.textAlignVerticalCenter, Styles.textAlignRTL]}
+                                                                                                placeholder={I18n.t('notes_placeholder')}
+                                                                                                value={notesValue}
+                                                                                                ref={notesRef}
+                                                                                                returnKeyType={'done'}
+                                                                                                // multiline={true}
+                                                                                                // numberOfLines={4}
+                                                                                                selectionColor={COLORS.PLATINUM}
+                                                                                                placeholderTextColor={COLORS.BOULDER}
+                                                                                                cursorColor={COLORS.BLUE_BELL}
+                                                                                                // onFocus={() => setIsNotesFocused(true)}
+                                                                                                // onBlur={() => setIsNotesFocused(false)}
+                                                                                                onSubmitEditing={() => notesRef.current.blur()}
+                                                                                                onChangeText={(val) => setNotesValue(val)} />
 
-                                                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                                            onPress={() => _handleSaveNote()}>
+                                                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                                onPress={() => _handleSaveNote()}>
+                                                                                                {
+                                                                                                    (noteSaveLoader) ?
+                                                                                                        <ActivityIndicators />
+                                                                                                        :
+                                                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
+                                                                                                            {I18n.t('save')}
+                                                                                                        </Text>
+                                                                                                }
+
+                                                                                            </TouchableOpacity>
+                                                                                        </View>
+                                                                                        {/* input error */}
+                                                                                        <View style={[Styles.height16, Styles.marginTop4, (noteData.length != 0) && Styles.marginBottom4]}>
                                                                                             {
-                                                                                                (noteSaveLoader) ?
-                                                                                                    <ActivityIndicators />
-                                                                                                    :
-                                                                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
-                                                                                                        {I18n.t('save')}
+                                                                                                (noteError) &&
+                                                                                                <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                                                                    {/* danger icon */}
+                                                                                                    <Icon name={'danger'}
+                                                                                                        size={CONSTANTS.Width16}
+                                                                                                        color={COLORS.LOGO_RED} />
+
+                                                                                                    {/* error message */}
+                                                                                                    <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
+                                                                                                        numberOfLines={1}>
+                                                                                                        {noteError}
                                                                                                     </Text>
+                                                                                                </View>
                                                                                             }
-
-                                                                                        </TouchableOpacity>
+                                                                                        </View>
                                                                                     </View>
-                                                                                    {/* input error */}
-                                                                                    <View style={[Styles.height16, Styles.marginTop4, (noteData.length != 0) && Styles.marginBottom4]}>
-                                                                                        {
-                                                                                            (noteError) &&
-                                                                                            <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                                                                {/* danger icon */}
-                                                                                                <Icon name={'danger'}
-                                                                                                    size={CONSTANTS.Width16}
-                                                                                                    color={COLORS.LOGO_RED} />
-
-                                                                                                {/* error message */}
-                                                                                                <Text style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight12, Styles.colorLogoRed, Styles.marginTop4, Styles.marginLeft4]}
-                                                                                                    numberOfLines={1}>
-                                                                                                    {noteError}
-                                                                                                </Text>
-                                                                                            </View>
-                                                                                        }
-                                                                                    </View>
-                                                                                </View>
-                                                                        }
+                                                                            }
 
 
-                                                                        {
-                                                                            (noteData.length != 0) &&
-                                                                            <Fragment>
-                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                                                    {I18n.t('saved_notes')}
-                                                                                </Text>
-                                                                                {/* notes list */}
-                                                                                <FlatList data={noteData}
-                                                                                    bounces={false}
-                                                                                    overScrollMode={'never'}
-                                                                                    keyboardShouldPersistTaps={'always'}
-                                                                                    showsVerticalScrollIndicator={false}
-                                                                                    key={'-'}
-                                                                                    keyExtractor={(item, index) => `key_${index}`}
-                                                                                    ListEmptyComponent={() => <EmptyList />}
-                                                                                    renderItem={({ item, index }) => {
-                                                                                        return (
-                                                                                            <View style={[Styles.backgroundColorRoseWhite, Styles.borderRadius8, Styles.padding16, Styles.marginTop16]}>
-                                                                                                <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, Styles.fontSize12, Styles.textAlignLeft]}>
-                                                                                                    {item.note}
-                                                                                                </Text>
-
-                                                                                                {/* delete button  */}
-                                                                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                                                    style={[Styles.paddingTop16]}
-                                                                                                    disabled={noteDeleteLoader}
-                                                                                                    onPress={() => _removeSaveNote(index, item.note_id)}>
-                                                                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
-                                                                                                        {I18n.t('delete')}
+                                                                            {
+                                                                                (noteData.length != 0) &&
+                                                                                <Fragment>
+                                                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
+                                                                                        {I18n.t('saved_notes')}
+                                                                                    </Text>
+                                                                                    {/* notes list */}
+                                                                                    <FlatList data={noteData}
+                                                                                        bounces={false}
+                                                                                        overScrollMode={'never'}
+                                                                                        keyboardShouldPersistTaps={'always'}
+                                                                                        showsVerticalScrollIndicator={false}
+                                                                                        key={'-'}
+                                                                                        keyExtractor={(item, index) => `key_${index}`}
+                                                                                        ListEmptyComponent={() => <EmptyList />}
+                                                                                        renderItem={({ item, index }) => {
+                                                                                            return (
+                                                                                                <View style={[Styles.backgroundColorRoseWhite, Styles.borderRadius8, Styles.padding16, Styles.marginTop16]}>
+                                                                                                    <Text style={[Styles.notoSansRegular, Styles.colorDarkJungleGreen, Styles.lineHeight16, Styles.fontSize12, Styles.textAlignLeft]}>
+                                                                                                        {item.note}
                                                                                                     </Text>
-                                                                                                </TouchableOpacity>
-                                                                                            </View>
-                                                                                        )
-                                                                                    }} />
-                                                                            </Fragment>
-                                                                        }
-                                                                    </View>
-                                                                ) : (
-                                                                    <AnnouncementsSection />
-                                                                )} />
-                                                        </View>
-                                                    )
+
+                                                                                                    {/* delete button  */}
+                                                                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                                        style={[Styles.paddingTop16]}
+                                                                                                        disabled={noteDeleteLoader}
+                                                                                                        onPress={() => _removeSaveNote(index, item.note_id)}>
+                                                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorPrimary]}>
+                                                                                                            {I18n.t('delete')}
+                                                                                                        </Text>
+                                                                                                    </TouchableOpacity>
+                                                                                                </View>
+                                                                                            )
+                                                                                        }} />
+                                                                                </Fragment>
+                                                                            }
+                                                                        </View>
+                                                                    ) : (
+                                                                        <AnnouncementsSection />
+                                                                    )} />
+                                                            </View>
+                                                        )
                                                 }
                                             </View>
                                         )
