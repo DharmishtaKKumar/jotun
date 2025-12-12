@@ -59,7 +59,7 @@ function QuizCard(props) {
                             {data.points}{' '}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(data.points == 1) ? I18n.t('point') : I18n.t('sc_points')}scsdjkc
+                            {(data.points == 1) ? I18n.t('point') : I18n.t('sc_points')}
                         </Text>
                         <Image source={require('../../../Assets/images/timer.png')}
                             resizeMode={'contain'}
@@ -74,7 +74,7 @@ function QuizCard(props) {
 
                 {/* heading */}
                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
-                    {data.title}: <Text style={[Styles.playfairDisplayRegular]}>{data.subtitle}dcnsd</Text>
+                    {data.title}: <Text style={[Styles.playfairDisplayRegular]}>{data.subtitle}</Text>
                 </Text>
 
                 <View style={[Styles.marginTop4, Styles.marginBottom12, Styles.height34]}>

@@ -57,7 +57,8 @@ export default function DropDownModal(props) {
                 <View style={[Styles.fullWidth, Styles.padding16, Styles.borderRadius4, Styles.backgroundColorWhite, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, { maxHeight: '80%' }]}>
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.notoSansRegular, Styles.fontSize16, Styles.colorBoulder]}>
-                            {I18n.t('select_country')}
+                           {/* {I18n.t('select_country')} */}
+                            {props.title}
                         </Text>
                         
                         {/* close button */}

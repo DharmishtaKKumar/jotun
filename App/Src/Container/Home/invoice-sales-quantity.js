@@ -19,7 +19,19 @@ import { Statusbar } from "../../Components/StatusBar";
 import { I18n } from "../../../Navigator/router";
 import { CustomNavigation } from "../../Components/Other";
 import { AwsService, Service } from "../../../Service";
-import { InvoiceUplaodedModal } from "../../Components/Modal";
+import { DropDownModal, InvoiceUplaodedModal } from "../../Components/Modal";
+import { DropdownView } from "../../Components/FormElements";
+
+const CUSTOMER_MODAL = [
+    {
+        id: 1,
+        value: 'Painter'
+    },
+    {
+        id: 2,
+        value: 'Customer'
+    }
+]
 
 export default function InvoiceSalesQuantity(props) {
 
@@ -34,6 +46,9 @@ export default function InvoiceSalesQuantity(props) {
     const [pdfData, setPdfData] = useState(null);
     const [showLoader, setShowLoader] = useState(false);
     const [showInvoiceUploaded, setShowInvoiceUploaded] = useState(false);
+    const [selectedCustomerName, setSelectedCustomerName] = useState(CUSTOMER_MODAL[0].value);
+    const [showCustomerModal, setShowCustomerModal] = useState(false);
+    const [customerTypeId, setCustomerTypeId] = useState(CUSTOMER_MODAL[0].id);
 
     useEffect(() => {
         if (navParams?.file_type == 'application/pdf') {
@@ -56,6 +71,22 @@ export default function InvoiceSalesQuantity(props) {
         } else {
             navigation.goBack();
         }
+    }
+
+    // handle store modal 
+    const _handleCustomerType = () => {
+        setShowCustomerModal(true);
+    }
+
+    //Function to handle the select customer
+    function _handleSelectCustomer(item) {
+        setCustomerTypeId(item.id)
+        setSelectedCustomerName(item.value);
+    }
+
+    // handle close modal
+    function _handleCloseModal() {
+        setShowCustomerModal(false);
     }
 
     // API - api to upload the file to server
@@ -176,8 +207,17 @@ export default function InvoiceSalesQuantity(props) {
                             <Image source={{ uri: navParams?.file_uri }}
                                 resizeMode={'cover'}
                                 style={[Styles.fullWidth, Styles.fullHeight, Styles.borderRadius8]} />
+
                         )
                     }
+                    <View style={[Styles.paddingTop16]}>
+                        <DropdownView value={selectedCustomerName}
+                            disabled={null}
+                            label={'Select customer type'}
+                            placeholder={null}
+                            error={null}
+                            onPress={() => _handleCustomerType()} />
+                    </View>
                 </View>
                 <View>
                     <View style={[Styles.marginBottom16]}>
@@ -228,6 +268,14 @@ export default function InvoiceSalesQuantity(props) {
                             navigation.popToTop();
                         }} />
                 )
+            }
+            {
+                <DropDownModal show={showCustomerModal}
+                    data={CUSTOMER_MODAL}
+                    selectedId={customerTypeId}
+                    title={'Select customer'}
+                    onClose={() => _handleCloseModal(1)}
+                    onSelect={_handleSelectCustomer} />
             }
         </SafeAreaView>
     )

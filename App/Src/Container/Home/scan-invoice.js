@@ -74,7 +74,7 @@ export default function ScanInvoice(props) {
             let document = await launchImageLibrary(options);
 
             if (document.didCancel) {
-                // setCameraActive(true);
+                setScreenLoading(false);
                 return;
             }
 

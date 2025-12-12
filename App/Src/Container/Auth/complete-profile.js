@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useRef, useEffect, useLayoutEffect } from "react";
-import { View, KeyboardAvoidingView, ScrollView,Image,Text, Keyboard, Platform } from "react-native";
+import { View, KeyboardAvoidingView, ScrollView, Image, Text, Keyboard, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
@@ -92,7 +92,7 @@ export default function CompleteProfile(props) {
         setFocusId('');
         let valid = _validate();
         console.log('valid::', valid);
-        
+
         if (valid == true) {
             Keyboard.dismiss();
             _saveUserInfo();
@@ -131,7 +131,7 @@ export default function CompleteProfile(props) {
     // handle on select item
     function _handleOnSelection(store_id, name) {
         console.log('ids |', store_id, name);
-        
+
         setSelectedStoreName(name);
         setStoreId(store_id);
     }
@@ -200,7 +200,7 @@ export default function CompleteProfile(props) {
     // API Function - get store data
     async function _getStoreData() {
         console.log('countryId:', countryId);
-        
+
         let get = false;
         let api = 'auth/get-store-data';
         let token = null;
@@ -233,12 +233,12 @@ export default function CompleteProfile(props) {
             store_id: storeId,
             date_of_birth: date,
             temp_token: tempToken,
-            
+
         };
         try {
             let response = await Service(get, api, params, token);
             console.log(api, 'resposnse:', response, params);
-            
+
             if (response.status_code == 200) {
                 let temp_token = response.data.temp_token;
                 navigation.navigate('setPassword', { flow_type: 'SIGNUP', temp_token: temp_token });
@@ -276,19 +276,19 @@ export default function CompleteProfile(props) {
                     {/* auth banner */}
                     {/* <AuthBanner bannerTitle={`${I18n.t('add_additional_info')}`}
                         appLang={false} /> */}
-                         <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
-                        
-                                                <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
-                                                    <Image source={require('../../../Assets/images/logo.png')}
-                                                        resizeMode={'contain'}
-                                                        style={[Styles.fullHeight, Styles.fullWidth]} />
-                                                </View>
-                        
-                                                <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingVertical12,Styles.paddingHorizontal24, Styles.textAlignCenter, Styles.paddingTop64]}>
-                                                    {`${I18n.t('add_additional_info')}`}
-                                                </Text>
-                                            </View>
-                    <View style={[ Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+
+                        <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
+                            <Image source={require('../../../Assets/images/logo.png')}
+                                resizeMode={'contain'}
+                                style={[Styles.fullHeight, Styles.fullWidth]} />
+                        </View>
+
+                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingVertical12, Styles.paddingHorizontal24, Styles.textAlignCenter, Styles.paddingTop64]}>
+                            {`${I18n.t('add_additional_info')}`}
+                        </Text>
+                    </View>
+                    <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
 
                         {/* name input */}
                         <CustomTextInput id={'name'}
@@ -338,16 +338,16 @@ export default function CompleteProfile(props) {
                 </ScrollView>
 
                 {/* continue button */}
-                   <View style={[Styles.backgroundColorWhite]}>
-                                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom24, Styles.marginTopMinus16]}>
-                                        <PrimaryButton type={1}
-                                            label={'Create account'}
-                                            loading={apiLoading}
-                                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                                            buttonTextStyle={[Styles.colorNavy]}
-                                            onPress={_handleContinue} />
-                                    </View>
-                                </View>
+                <View style={[Styles.backgroundColorWhite]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom24, Styles.marginTopMinus16]}>
+                        <PrimaryButton type={1}
+                            label={'Create account'}
+                            loading={apiLoading}
+                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                            buttonTextStyle={[Styles.colorNavy]}
+                            onPress={_handleContinue} />
+                    </View>
+                </View>
             </KeyboardAvoidingView>
 
             {/* store modal */}
@@ -366,6 +366,7 @@ export default function CompleteProfile(props) {
                     <DropDownModal show={showCountryModal}
                         data={countriesList}
                         selectedId={countryId}
+                        title={I18n.t('select_country')}
                         onClose={() => _handleCloseModal(1)}
                         onSelect={_handleSelectCountry} />
                 )
