@@ -24,10 +24,6 @@ function QuizCard(props) {
         setData(props.data);
     }, [props.data]);
 
-    // useEffect(() => {
-    //     console.log('progressStatus |', props.progressStatus);
-    // }, [props.progressStatus]);
-
     return (
         <View style={[Styles.backgroundColorIsabelline, Styles.borderRadius16,]}>
             {
@@ -56,17 +52,17 @@ function QuizCard(props) {
                             style={[Styles.heightWidth16]}
                             resizeMode={'contain'} /> */}
                         <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                            {data.points}{' '}
+                            {data?.points}{' '}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(data.points == 1) ? I18n.t('point') : I18n.t('sc_points')}
+                            {(data?.points == 1) ? I18n.t('point') : I18n.t('sc_points')}
                         </Text>
                         <Image source={require('../../../Assets/images/timer.png')}
                             resizeMode={'contain'}
                             style={[Styles.height12, Styles.width12]} />
 
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {' '}{data.duration_text}
+                            {' '}{data?.duration_text}
                         </Text>
                     </View>
 
@@ -74,22 +70,22 @@ function QuizCard(props) {
 
                 {/* heading */}
                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
-                    {data.title}: <Text style={[Styles.playfairDisplayRegular]}>{data.subtitle}</Text>
+                    {data?.title}: <Text style={[Styles.playfairDisplayRegular]}>{data?.subtitle}</Text>
                 </Text>
 
                 <View style={[Styles.marginTop4, Styles.marginBottom12, Styles.height34]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDavyGrey, Styles.textAlignLeft]}
                         numberOfLines={2}>
-                        {data.description}
+                        {data?.description}
                     </Text>
                 </View>
 
                 <PrimaryButton type={2}
-                    label={(data.is_completed != true) ? I18n.t('play_now') : I18n.t('view_quiz')}
+                    label={(data?.is_completed != true) ? I18n.t('play_now') : I18n.t('view_quiz')}
                     loading={false}
                     buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                    buttonTextStyle={[Styles.colorNavy]}
-                    onPress={() => props.onPlay(data.id)} />
+                    buttonTextStyle={[Styles.colorWhite]}
+                    onPress={() => props.onPlay(data?.id)} />
             </View>
             {/* </ImageBackground> */}
         </View>

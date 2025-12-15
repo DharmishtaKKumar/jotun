@@ -46,7 +46,7 @@ const SECTION_DATA = [
 ];
 
 // course info sub type data
-const COURSE_INFO_SUB_TYPES = ['Resources', 'products', 'downloads', 'Quiz', 'more'];
+const COURSE_INFO_SUB_TYPES = ['Resources', 'products', 'downloads', 'more'];
 
 export default function CourseDetails(props) {
 
@@ -196,6 +196,8 @@ export default function CourseDetails(props) {
         _scrollToVideoPlayer();
         setIsPaused(false);
     }
+
+    console.log('setCourseInfoSubTypeIndex', courseInfoSubTypeIndex);
 
 
     // Function - handle doc
@@ -791,6 +793,7 @@ export default function CourseDetails(props) {
                                     )
                                 }
 
+
                                 <View style={[fullScreenEnabled ? [Styles.flexOne, Styles.backgroundColorBlack] : [Styles.flexOne, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]]}>
                                     {
 
@@ -822,6 +825,7 @@ export default function CourseDetails(props) {
                                                             </Text>
                                                         )
                                                     }
+
                                                     <View style={[Styles.flexOne]}>
                                                         {
                                                             (fullScreenEnabled) &&
@@ -835,9 +839,9 @@ export default function CourseDetails(props) {
                                                             </TouchableOpacity>
                                                         }
 
-                                                        <CustomVideoPlayer video={modules[module_ref.current].resource_url}
+                                                        <CustomVideoPlayer video={modules?.[module_ref.current].resource_url}
                                                             type={1}
-                                                            poster={modules[module_ref.current].thumbnail_url}
+                                                            poster={modules?.[module_ref.current]?.thumbnail_url}
                                                             videoPlayerRef={videoPlayerRef}
                                                             lastVideo={lastVideoRef.current}
                                                             isPaused={isPaused}
@@ -882,7 +886,7 @@ export default function CourseDetails(props) {
                                     }
 
                                     {/* ------------------------------------ quiz card ------------------------------------ */}
-                                    {
+                                    {/* {
                                         (!fullScreenEnabled && quizData != null) && (
                                             <Fragment>
                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage, Styles.marginBottom16]}>
@@ -895,7 +899,7 @@ export default function CourseDetails(props) {
                                                 </View>
                                             </Fragment>
                                         )
-                                    }
+                                    } */}
 
                                     {
 
@@ -949,7 +953,8 @@ export default function CourseDetails(props) {
                                                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16, Styles.flexWrap]}>
                                                     {
                                                         COURSE_INFO_SUB_TYPES.map((item, index) => {
-                                                            if (index == 0 && courseDetailData.course_type_id == 2) return;
+                                                            if (index === 0 && courseDetailData.course_type_id === 2) return null;
+                                                            if (index === 3 && !quizData) return null;
                                                             return (
                                                                 <Tab key={index}
                                                                     type={3}
@@ -970,7 +975,7 @@ export default function CourseDetails(props) {
                                                         <Fragment>
                                                             <View style={[Styles.marginBottom16]}>
                                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>
-                                                                    {I18n.t('your_module')}
+                                                        Your resource 
                                                                 </Text>
                                                             </View>
 
@@ -1017,6 +1022,7 @@ export default function CourseDetails(props) {
                                                                 )}
                                                                 renderItem={({ item, index }) => {
                                                                     return (
+                                                                        <View>
                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                             style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
                                                                             onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item)}>
@@ -1024,9 +1030,9 @@ export default function CourseDetails(props) {
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
 
                                                                                     {/* TODO:- icons for docs is pending */}
-                                                                                    <Icon name={(item.resource_type == 'DOC') ? 'doc' : (item.resource_type == 'PDF') ? 'pdf' : (item.resource_type == 'PPT') ? 'ppt' : (index == moduleIndex && !isPaused) ? 'pause-circle' : 'play-circle'}
+                                                                                    <Icon name={(item.resource_type == 'DOC') ? 'doc' : (item.resource_type == 'PDF') ? 'pdf' : (item.resource_type == 'PPT') ? 'ppt' : (index == moduleIndex && !isPaused) ? 'sharp-play' : 'sharp-play'}
                                                                                         size={CONSTANTS.Width24}
-                                                                                        color={(item.is_watched == true) ? COLORS.CARIBBEAN_GREEN : (index == moduleIndex && courseDetailData.progress.remaining_modules != 0 ? COLORS.LOGO_YELLOW : COLORS.LOGO_RED)} // define orange in colours 
+                                                                                        color={(item.is_watched == true) ? COLORS.BLACK : (index == moduleIndex && courseDetailData.progress.remaining_modules != 0 ? COLORS.LOGO_YELLOW : COLORS.LOGO_RED)} // define orange in colours 
                                                                                         style={[Styles.marginRight8]} />
 
                                                                                     <View style={[Styles.row, Styles.alignItemsCenter]}>
@@ -1068,13 +1074,14 @@ export default function CourseDetails(props) {
 
                                                                             {/* show completed status over here */}
                                                                             {/* Completed chip */}
-                                                                            {
+                                                                            {/* {
                                                                                 (item.is_watched == true) &&
                                                                                 <Chip type={3}
                                                                                     item={I18n.t('completed')}
                                                                                     chipStyle={[Styles.marginLeft32, Styles.width96, Styles.backgroundColorCaribbeanGreen]}
                                                                                     isDisabled={true} />
-                                                                            }
+                                                                            } */}
+
 
                                                                             <View style={[Styles.paddingRight24, Styles.paddingLeft32, (item.is_watched == true) && Styles.paddingTop4]}>
                                                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne, Styles.textAlignLeft]}
@@ -1095,6 +1102,15 @@ export default function CourseDetails(props) {
                                                                                 }
                                                                             </View>
                                                                         </TouchableOpacity>
+                                                                        {
+                                                                                                     <View style={[Styles.marginBottom12]}>
+                                                                               <QuizCard data={item.quiz}
+                                                                    progressStatus={item.is_quiz_unlocked}
+                                                                    onPlay={_handlePlay} />
+                                                                    </View>
+                                                                        }
+                                                              
+                                                                    </View>
                                                                     )
                                                                 }} />
                                                         </Fragment>
@@ -1197,8 +1213,8 @@ export default function CourseDetails(props) {
                                                         <Fragment>
 
                                                             <View style={[Styles.marginBottom12]}>
-                                                                <QuizCard data={[]}
-                                                                    progressStatus={courseDetailData.quiz}
+                                                                <QuizCard data={quizData}
+                                                                    progressStatus={courseDetailData.progress.remaining_modules != 0}
                                                                     onPlay={_handlePlay} />
                                                             </View>
                                                         </Fragment> :
