@@ -22,16 +22,6 @@ import { AwsService, Service } from "../../../Service";
 import { DropDownModal, InvoiceUplaodedModal } from "../../Components/Modal";
 import { DropdownView } from "../../Components/FormElements";
 
-const CUSTOMER_MODAL = [
-    {
-        id: 1,
-        value: 'Painter'
-    },
-    {
-        id: 2,
-        value: 'Customer'
-    }
-]
 
 export default function InvoiceSalesQuantity(props) {
 
@@ -46,15 +36,21 @@ export default function InvoiceSalesQuantity(props) {
     const [pdfData, setPdfData] = useState(null);
     const [showLoader, setShowLoader] = useState(false);
     const [showInvoiceUploaded, setShowInvoiceUploaded] = useState(false);
-    const [selectedCustomerName, setSelectedCustomerName] = useState(CUSTOMER_MODAL[0].value);
     const [showCustomerModal, setShowCustomerModal] = useState(false);
-    const [customerTypeId, setCustomerTypeId] = useState(CUSTOMER_MODAL[0].id);
+    const [customerFilterData, setCustomerFilterData] = useState([]);
+    const [customerTypeId, setCustomerTypeId] = useState(1);
+    const [selectedCustomerName, setSelectedCustomerName] = useState('');
+
+    useEffect(() => {
+        _customerFilter();
+    }, []);
 
     useEffect(() => {
         if (navParams?.file_type == 'application/pdf') {
             _generateThumbnail();
         }
     }, []);
+
 
     console.log('upload_type:', props.route.params.upload_type);
 
@@ -80,8 +76,8 @@ export default function InvoiceSalesQuantity(props) {
 
     //Function to handle the select customer
     function _handleSelectCustomer(item) {
-        setCustomerTypeId(item.id)
-        setSelectedCustomerName(item.value);
+        setCustomerTypeId(item.id);
+        setSelectedCustomerName(item.label);
     }
 
     // handle close modal
@@ -134,7 +130,8 @@ export default function InvoiceSalesQuantity(props) {
         let is_get = false;
         let api = 'ocr/submit-request';
         let params = {
-            file: uri
+            file: uri,
+            customer_type: customerTypeId
         };
 
         try {
@@ -152,6 +149,31 @@ export default function InvoiceSalesQuantity(props) {
             setShowLoader(false);
         }
     }
+
+    // API - to get the customer type filter
+    const _customerFilter = async () => {
+        let is_get = true;
+        let api = 'ocr/filter-data';
+
+        try {
+            let response = await Service(is_get, api);
+            console.log(api, 'response |', response);
+
+            if (response.status_code === 200 && response.data?.length > 0) {
+                setCustomerFilterData(response.data);
+                setCustomerTypeId(response.data[0].id);
+                setSelectedCustomerName(response.data[0].label);
+
+            } else {
+                setCustomerFilterData([]);
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            console.log(api, 'error |', error);
+        }
+    };
+
+
 
     return (
 
@@ -271,7 +293,7 @@ export default function InvoiceSalesQuantity(props) {
             }
             {
                 <DropDownModal show={showCustomerModal}
-                    data={CUSTOMER_MODAL}
+                    data={customerFilterData}
                     selectedId={customerTypeId}
                     title={'Select customer'}
                     onClose={() => _handleCloseModal(1)}

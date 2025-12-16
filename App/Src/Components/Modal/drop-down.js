@@ -55,12 +55,12 @@ export default function DropDownModal(props) {
             {/* name of the  dropdown and list*/}
             <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
                 <View style={[Styles.fullWidth, Styles.padding16, Styles.borderRadius4, Styles.backgroundColorWhite, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, { maxHeight: '80%' }]}>
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingBottom8]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.notoSansRegular, Styles.fontSize16, Styles.colorBoulder]}>
-                           {/* {I18n.t('select_country')} */}
+                            {/* {I18n.t('select_country')} */}
                             {props.title}
                         </Text>
-                        
+
                         {/* close button */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             style={[Styles.heightWidth32, Styles.center, Styles.borderRadius24, Styles.backgroundColorDawnPink, Styles.row, Styles.alignSelfFlexEnd]}
@@ -83,7 +83,7 @@ export default function DropDownModal(props) {
                                     <View style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter, Styles.borderRadius4, Styles.padding8, Styles.marginRight8, (selectedId == item.id) && Styles.backgroundColorCyanBlue]}>
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize16, (selectedId == item.id) ? Styles.colorDarkJungleGreen : Styles.colorDavyGrey]}
                                             numberOfLines={1}>
-                                            {item.value}
+                                            {item.value ? item.value : item.label}
                                         </Text>
                                     </View>
                                 </TouchableOpacity>

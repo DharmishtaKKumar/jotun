@@ -55,7 +55,7 @@ function QuizCard(props) {
                             {data?.points}{' '}
                         </Text>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                            {(data?.points == 1) ? I18n.t('point') : I18n.t('sc_points')}
+                            {(data?.points == 1) ? I18n.t('point') : I18n.t('sc_points')}{' '}
                         </Text>
                         <Image source={require('../../../Assets/images/timer.png')}
                             resizeMode={'contain'}

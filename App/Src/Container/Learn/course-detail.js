@@ -197,9 +197,6 @@ export default function CourseDetails(props) {
         setIsPaused(false);
     }
 
-    console.log('setCourseInfoSubTypeIndex', courseInfoSubTypeIndex);
-
-
     // Function - handle doc
     const _handleDoc = (data) => {
         if (enrollIdRef.current == 0) {
@@ -1021,6 +1018,8 @@ export default function CourseDetails(props) {
                                                                     )
                                                                 )}
                                                                 renderItem={({ item, index }) => {
+                                                                    console.log('item:::', item);
+                                                                    
                                                                     return (
                                                                         <View>
                                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -1030,7 +1029,7 @@ export default function CourseDetails(props) {
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
 
                                                                                     {/* TODO:- icons for docs is pending */}
-                                                                                    <Icon name={(item.resource_type == 'DOC') ? 'doc' : (item.resource_type == 'PDF') ? 'pdf' : (item.resource_type == 'PPT') ? 'ppt' : (index == moduleIndex && !isPaused) ? 'sharp-play' : 'sharp-play'}
+                                                                                    <Icon name={(item.is_watched == true)? 'circle-tick':(item.resource_type == 'DOC') ? 'doc' : (item.resource_type == 'PDF') ? 'pdf' : (item.resource_type == 'PPT') ? 'ppt' : (index == moduleIndex && !isPaused) ? 'sharp-play' : 'sharp-play'}
                                                                                         size={CONSTANTS.Width24}
                                                                                         color={(item.is_watched == true) ? COLORS.BLACK : (index == moduleIndex && courseDetailData.progress.remaining_modules != 0 ? COLORS.LOGO_YELLOW : COLORS.LOGO_RED)} // define orange in colours 
                                                                                         style={[Styles.marginRight8]} />
@@ -1103,7 +1102,7 @@ export default function CourseDetails(props) {
                                                                             </View>
                                                                         </TouchableOpacity>
                                                                         {
-                                                                                                     <View style={[Styles.marginBottom12]}>
+                                                                                                     <View style={[Styles.marginBottom12,(item.description == null) && Styles.marginTopMinus16 ]}>
                                                                                <QuizCard data={item.quiz}
                                                                     progressStatus={item.is_quiz_unlocked}
                                                                     onPlay={_handlePlay} />
@@ -1162,7 +1161,7 @@ export default function CourseDetails(props) {
                                                                                         <View style={[Styles.row, Styles.alignItemsCenter]}>
                                                                                             <Icon name={item.is_downloaded ? 'tick-circle' : 'radio-unchecked'}
                                                                                                 size={CONSTANTS.Width24}
-                                                                                                color={item.is_downloaded ? COLORS.CARIBBEAN_GREEN : COLORS.BALTIC_SEA}
+                                                                                                color={ COLORS.BALTIC_SEA }
                                                                                                 style={[Styles.marginRight8]} />
 
                                                                                             <View style={[Styles.row, Styles.width216, Styles.alignItemsCenter]}>
@@ -1209,15 +1208,7 @@ export default function CourseDetails(props) {
                                                                         }} />
                                                             }
                                                         </Fragment>
-                                                    ) : (courseInfoSubTypeIndex == 3) ?
-                                                        <Fragment>
-
-                                                            <View style={[Styles.marginBottom12]}>
-                                                                <QuizCard data={quizData}
-                                                                    progressStatus={courseDetailData.progress.remaining_modules != 0}
-                                                                    onPlay={_handlePlay} />
-                                                            </View>
-                                                        </Fragment> :
+                                                    ) : 
                                                         (
 
 
