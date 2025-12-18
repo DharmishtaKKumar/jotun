@@ -395,6 +395,8 @@ export default function CourseDetails(props) {
             console.log(api, 'response |', { params }, JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
+                console.log('data::==>>', data);
+                
                 setCourseDetailData(data);
                 setNoteData(data.notes);
                 setQuizData(data.quiz);
@@ -509,7 +511,7 @@ export default function CourseDetails(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response  training/course/update-progress ::=> ', JSON.stringify(response), params);
+            console.log(api, 'response', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setIsPaused(true);
                 if (status == true) {
@@ -752,7 +754,7 @@ export default function CourseDetails(props) {
 
                                                 <View style={[Styles.marginTop20, Styles.alignItemsCenter, Styles.row, Styles.marginBottom8]}>
                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                                        {I18nManager.isRTL ? courseDetailData.progress.percentage.split('').reverse().join('') : courseDetailData.progress.percentage}
+                                                        {I18nManager.isRTL ? courseDetailData?.progress?.percentage.split('').reverse().join('') : courseDetailData?.progress?.percentage}
                                                     </Text>
                                                     <View style={[Styles.marginLeft4]}>
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>

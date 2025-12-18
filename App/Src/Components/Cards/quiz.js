@@ -19,15 +19,20 @@ export default memo(QuizCard);
 function QuizCard(props) {
     // useState variables
     const [data, setData] = useState(props.data);
+    const [quizStatus, setQuizStatus] = useState(props.progressStatus);
 
     useEffect(() => {
         setData(props.data);
     }, [props.data]);
 
+    useEffect(() => {
+        setQuizStatus(props.progressStatus);
+    }, [props.progressStatus]);
+
     return (
         <View style={[Styles.backgroundColorIsabelline, Styles.borderRadius16,]}>
             {
-                (props.progressStatus == null) &&
+                (quizStatus == null) &&
                 <View style={[Styles.backgroundColorTransparent, Styles.center, Styles.position, Styles.zeroZindex1, Styles.fullWidth, Styles.fullHeight, Styles.borderRadius16]}>
                     <Image source={require('../../../Assets/images/single_lock.png')}
                         resizeMode={'contain'}
