@@ -27,7 +27,7 @@ function RedeemRewardCard(props) {
 
     // Function - handling primary button
     const _handleDetail = () => {
-        props.onPress();
+        props.onPress(props.data.id);
     }
 
     return (
@@ -35,12 +35,12 @@ function RedeemRewardCard(props) {
         >
 
             <ImageBackground
-                source={require('../../../Assets/images/amazon.png')}
+                source={{uri: data?.cover_image}}
                 style={[Styles.height93, Styles.width327, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}
                 imageStyle={[Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}
             />
 
-            <Image source={require('../../../Assets/images/amazon_log.png')}
+            <Image source={{uri: data?.logo}}
                 resizeMode="contain"
                 style={[Styles.heightWidth48, Styles.borderRadius48, Styles.marginTopMinus24, Styles.marginLeft16]} />
 

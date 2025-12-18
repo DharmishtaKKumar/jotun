@@ -16,10 +16,21 @@ import Toast from 'react-native-toast-message';
 import { CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { ActivityIndicators, CustomNavigation, Tab } from "../../Components/Other";
-import { CouponCard, EmptyList, GiftCard, RedemptionHistoryCard } from "../../Components/Cards";
+import { CouponCard, EmptyList, GiftCard, RedeemRewardCard, RedemptionHistoryCard } from "../../Components/Cards";
 import { Service } from "../../../Service";
 import { AuthContext, I18n } from "../../../Navigator/router";
 import { TouchableOpacity } from "react-native";
+import COLOUR from "../../../Theme/colors";
+import { PrimaryButton } from "../../Components/Button";
+
+const REWARD_REDEEM_TAB = [{
+    id: 1,
+    title: 'Available coupons',
+},
+{
+    id: 2,
+    title: 'Redeemed coupons'
+}];
 
 export default function CouponsRedemptionsListing() {
 
@@ -40,12 +51,33 @@ export default function CouponsRedemptionsListing() {
     const [rewardData, setRewardData] = useState([]);
     const [historyData, setHistoryData] = useState([]);
 
+    // new reward type state
+    const [selectedType, setSelectedType] = useState(1);
+    const [redeemedData, setRedeemedData] = useState([]);
+    const [availablePoints, setAvailablePoints] = useState(null);
+    const [isPaused, setIsPaused] = useState(false);
+
     // initial get data
     useEffect(() => {
-        _getRewardsData();
-    }, []);
+        setRewardData([]);
+        setScreenLoading(true);
+        if (selectedType == 1) {
+            _getRewardsData();
+        } else {
+            _getRedeemedData();
+        }
+    }, [selectedType]);
 
+      // handling resource sub type selection
+    const _handleRewardSubType = (id) => {
+        setSelectedType(id);
+    }
 
+    // Function - navigating to home
+    const _backToHome = () => {
+        navigation.popToTop();
+        navigation.navigate('home');
+    }
 
     //Function to handle the gift detail 
     const _handleGiftDetail = (id) => {
@@ -53,6 +85,9 @@ export default function CouponsRedemptionsListing() {
         navigation.navigate('gift-detail', { data_id: id, data: filter_detail })
     }
 
+    const _handleRedeemInfo = (id) => {
+        navigation.navigate('redeem-detail-info', { data_id: id });
+    }
 
     async function _getRewardsData() {
         let get = true;
@@ -61,10 +96,34 @@ export default function CouponsRedemptionsListing() {
 
         try {
             let response = await Service(get, api, params, null, true);
-            console.log(api, 'reward data  ::>', JSON.stringify(response), params);
+            console.log(api, 'reward data  ::>', response.data, params);
 
             if (response.status_code == 200) {
                 setRewardData(response.data);
+                setAvailablePoints(response?.data?.total_points ?? '-');
+                setIsPaused(response.data.reward_enabled == false);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
+            }
+            setScreenLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+     async function _getRedeemedData() {
+        let get = true;
+        let api = "reward/ygg/purchased_coupons";
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params, null, true);
+            console.log(api, 'reward data  ::>', JSON.stringify(response), params);
+
+            if (response.status_code == 200) {
+                setRedeemedData(response.data);
             } else if (response.status_code == 401) {
                 signOut();
             } else {
@@ -100,7 +159,45 @@ export default function CouponsRedemptionsListing() {
                 </View>
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
-
+                    <View style={[Styles.marginVertical16]}>
+                        {
+                            (availablePoints != null && availablePoints != undefined && availablePoints != '') && (isPaused != true) &&
+                                <View style={[Styles.rowCenter, Styles.alignSelfCenter, Styles.marginBottom16]}>
+                                    <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
+                                        You have
+                                    </Text>
+                                    {/* <Image source={require('../../../Assets/images/lit.png')}
+                                        resizeMode="contain"
+                                        style={[Styles.heightWidth16, Styles.marginTopMinus2]} /> */}
+                                    <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorLogoRed]}>
+                                        {' '}{availablePoints}{' '}
+                                    </Text>
+                                    <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
+                                        points to redeem
+                                    </Text>
+                                </View>
+                        }
+                        {
+                            (availablePoints != null && availablePoints != undefined && availablePoints != '') && (isPaused != true) &&
+                            <View style={[Styles.rowCenter, Styles.marginTop16]}>
+                                {
+                                    REWARD_REDEEM_TAB.map((item, index) => {
+                                        let is_selected = item.id == selectedType;
+                                        return (
+                                            <TouchableOpacity key={index}
+                                                activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => _handleRewardSubType(item.id)}
+                                                style={[Styles.padding8, Styles.borderRadius4, Styles.marginRight8, is_selected ? [{ backgroundColor: '#EDBE46' }] : { borderColor: 'rgba(134, 150, 187, 1)', borderRadius: 8, borderWidth: 1 }]}>
+                                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+                                                    {item.title}
+                                                </Text>
+                                            </TouchableOpacity>
+                                        )
+                                    })
+                                }
+                            </View>
+                        }
+                    </View>
 
                     {
                         screenLoading == true ? (
@@ -108,37 +205,59 @@ export default function CouponsRedemptionsListing() {
                         ) :
                             (
                                 <>
-                                    <View style={[Styles.rowCenter, Styles.alignSelfCenter]}>
-                                        <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
-                                            You have
-                                        </Text>
-                                        {/* <Image source={require('../../../Assets/images/lit.png')}
-                                            resizeMode="contain"
-                                            style={[Styles.heightWidth16, Styles.marginTopMinus2]} /> */}
-                                        <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
-                                            {' '}{rewardData.total_points}{' '}
-                                        </Text>
-                                        <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
-                                            points to redeem
-                                        </Text>
-                                    </View>
-
-                                    <FlatList data={rewardData.offers}
-                                        bounces={false}
-                                        overScrollMode={'never'}
-                                        keyboardShouldPersistTaps={'always'}
-                                        showsVerticalScrollIndicator={false}
-                                        key={'-'}
-                                        keyExtractor={(item, index) => `key_${index}`}
-                                        ItemSeparatorComponent={() => <View style={[Styles.marginBottom18]} />}
-                                        ListEmptyComponent={() => <EmptyList type={1} />}
-                                        renderItem={({ item, index }) => {
-                                            return (
-                                                <View style={[Styles.paddingTop16]}>
-                                                    <GiftCard data={item} onPress={(id) => _handleGiftDetail(id)} />
-                                                </View>
-                                            )
-                                        }} />
+                                    { isPaused ?
+                                        <View style={[Styles.flexOne, Styles.justifyCenter, Styles.alignItemsCenter]}>
+                                            
+                                            <Image source={require('../../../Assets/images/gift.png')}
+                                                resizeMode="contain"
+                                                style={[Styles.height72, Styles.Width72]} />
+                                            <Text style={[Styles.fontSize16, Styles.marginTop24, Styles.playfairDisplayMedium, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                                Currently we under maintenance. {'\n'} Please try again later.
+                                            </Text>
+        
+                                            <PrimaryButton type={1}
+                                                label={'Back to home'}
+                                                loading={false}
+                                                buttonStyle={[Styles.marginTop24, Styles.fullWidth, Styles.backgroundColorCromeYellow, Styles.borderRadius4]}
+                                                onPress={_backToHome} />
+                                        </View>
+                                    : selectedType == 1 ?
+                                        <FlatList data={rewardData.offers}
+                                            bounces={false}
+                                            overScrollMode={'never'}
+                                            keyboardShouldPersistTaps={'always'}
+                                            showsVerticalScrollIndicator={false}
+                                            key={'-'}
+                                            keyExtractor={(item, index) => `key_${index}`}
+                                            ItemSeparatorComponent={() => <View style={[Styles.marginBottom18]} />}
+                                            ListEmptyComponent={() => <EmptyList type={1} />}
+                                            renderItem={({ item, index }) => {
+                                                return (
+                                                    <View style={[Styles.paddingTop16]}>
+                                                        <GiftCard data={item} onPress={(id) => _handleGiftDetail(id)} />
+                                                    </View>
+                                                )
+                                            }} />
+                                    :   
+                                        <FlatList data={redeemedData}
+                                            bounces={false}
+                                            overScrollMode={'never'}
+                                            keyboardShouldPersistTaps={'always'}
+                                            showsVerticalScrollIndicator={false}
+                                            key={'-'}
+                                            keyExtractor={(item, index) => `key_${index}`}
+                                            ItemSeparatorComponent={() => <View style={[Styles.marginBottom18]} />}
+                                            ListEmptyComponent={() => <EmptyList type={1} />}
+                                            renderItem={({ item, index }) => {
+                                                return (
+                                                    <View style={[Styles.paddingTop16]}>
+                                                       <RedeemRewardCard data={item}
+                                                            onPress={(id) => _handleRedeemInfo(id)}
+                                                            type={2} />
+                                                    </View>
+                                                )
+                                            }} />
+                                    }
                                 </>
                             )
                     }

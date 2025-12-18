@@ -22,6 +22,7 @@ import { RedeemPointsModal, RedeemSuccessModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { AuthContext, I18n } from "../../../Navigator/router";
 import { PrimaryButton } from "../../Components/Button";
+import { Clipboard } from "react-native";
 
 export default function RedeemDetailInfo(props) {
 
@@ -35,9 +36,14 @@ export default function RedeemDetailInfo(props) {
     const navigation = useNavigation();
 
     // useState variables
-    const [screenLoading, setScreenLoading] = useState(false);
+    const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [redeemSuccessModalVisible, setRedeemSuccessModalVisible] = useState(false);
+    const [giftDetail, setDetail] = useState({});
+
+    useEffect(() => {
+        _giftDetail();
+    }, []);
 
     //Function to handle the primary button 
     const _handleRedeemButton = () => {
@@ -111,6 +117,33 @@ export default function RedeemDetailInfo(props) {
         },
     };
 
+    // API Function - handle redeem 
+    async function _giftDetail() {
+        let get = false;
+        let api = "reward/ygg/purchased_coupons_detail";
+        let params = {
+            id: props?.route?.params?.data_id,
+        };
+        try {
+            let response = await Service(get, api, params, null, true);
+            console.log(api, 'response |', params, response);
+            if (response.status_code == 200) {
+                setDetail(response.data);
+                setScreenLoading(false);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setTimeout(()=>{
+                    navigation.goBack();
+                }, 3000);
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setScreenLoading(false);
+        }
+    }
+
 
     // const source = {
     //     html: `<html>${giftDetail?.details || ''}</html>`
@@ -139,8 +172,8 @@ export default function RedeemDetailInfo(props) {
 
                 {
                     screenLoading == true ? (
-                        <View style={[Styles.flexOne, Styles.center]}>
-                            <ActivityIndicator size={'small'} color={COLORS.WHITE} />
+                        <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32,]}>
+                            <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
                         </View>
                     ) :
                         (
@@ -148,36 +181,36 @@ export default function RedeemDetailInfo(props) {
 
                                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
                                     <View style={[Styles.rowCenter, Styles.marginRight16, Styles.marginBottom16]}>
-                                        <Image source={require('../../../Assets/images/amazon_log.png')}
+                                        <Image source={{uri: giftDetail?.logo}}
                                             resizeMode="contain"
                                             style={[Styles.heightWidth48, Styles.borderRadius48, Styles.marginRight6]} />
                                         <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.playfairDisplayMedium, Styles.colorBlack, Styles.width280]}>
-                                            Amazon
+                                            {giftDetail?.brand_name}
                                         </Text>
                                     </View>
 
 
                                     <ImageBackground
-                                        source={require('../../../Assets/images/amazon.png')}
+                                        source={{uri: giftDetail?.cover_image}}
                                         style={[Styles.height148, Styles.width328, Styles.borderRadius16, Styles.marginBottom12]}
                                         imageStyle={[Styles.borderRadius16]}
 
                                     />
 
                                     <View style={[Styles.borderRadius16, Styles.paddingHorizontal6, Styles.paddingVertical8, Styles.marginBottom10, Styles.backgroundColorSpanishYellow, Styles.Width148]}>
-                                        <Text style={[Styles.fontSize12, Styles.lineHeight12, Styles.notoSansRegular, Styles.colorWhite, Styles.alignSelfCenter]}>
-                                            Expires on 02 Dec 2025</Text>
+                                        <Text style={[Styles.fontSize12, Styles.notoSansRegular, Styles.colorWhite, Styles.alignSelfCenter]}>
+                                            Expires on {giftDetail?.expiry_date}</Text>
                                     </View>
 
                                     <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.playfairDisplayMedium, Styles.colorBlack]}>
-                                        Redeem an AED 25 Amazon Gift Card for your next purchase on Amazon.ae.
+                                        {giftDetail?.title}
                                     </Text>
 
                                     <View style={[Styles.marginTop24,
                                     Styles.borderRadius16,
                                     Styles.backgroundColorLightCream,
                                     Styles.paddingVertical8,
-                                    Styles.row, Styles.alignItemsCenter, Styles.marginTop8, {
+                                    Styles.row, Styles.alignItemsCenter, {
                                         justifyContent: "center",
                                         position: "relative",
                                     },]}>
@@ -190,10 +223,12 @@ export default function RedeemDetailInfo(props) {
                                                 Styles.colorBlack,
                                                 Styles.textAlignCenter
                                             ]}
-                                        > YGAG19478569289881667271
+                                        > 
+                                        {giftDetail?.code}
                                         </Text>
 
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => { Clipboard.setString(giftDetail?.code); }}
                                             style={{
                                                 position: "absolute",
                                                 right: 16,
@@ -204,16 +239,18 @@ export default function RedeemDetailInfo(props) {
                                         </TouchableOpacity>
                                     </View>
 
-                                    <Text
-                                        style={[Styles.fontSize12, Styles.lineHeight18, Styles.notoSansRegular, Styles.colorRaisinBlack, Styles.textAlignCenter]} >
-                                        Pin code
-                                    </Text>
+                                    <View style={[Styles.marginTop24, Styles.alignItemsCenter]}>
+                                        <Text
+                                            style={[Styles.fontSize12, Styles.lineHeight18, Styles.notoSansRegular, Styles.colorRaisinBlack, Styles.textAlignCenter]} >
+                                            Pin code
+                                        </Text>
 
 
-                                    <Text
-                                        style={[Styles.fontSize16, Styles.lineHeight18, Styles.notoSansSemiBold, Styles.colorRaisinBlack, Styles.textAlignCenter]} >
-                                        1234
-                                    </Text>
+                                        <Text
+                                            style={[Styles.fontSize16, Styles.lineHeight18, Styles.notoSansSemiBold, Styles.colorRaisinBlack, Styles.textAlignCenter]} >
+                                            {giftDetail?.pin}
+                                        </Text>
+                                    </View>
 
                                     <View style={[Styles.marginTop24, Styles.marginBottom8]}>
                                         <Text style={[Styles.fontSize14, Styles.lineHeight14, Styles.notoSansRegular, Styles.colorRaisinBlack]} >
@@ -221,12 +258,15 @@ export default function RedeemDetailInfo(props) {
                                         </Text>
                                     </View>
 
-                                    <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.notoSansRegular, Styles.colorThunder]} >
-                                        Go to www.amazon.com or open the Amazon mobile app.
-                                    </Text>
+                                    <RenderHTML
+                                        contentWidth={CONSTANTS.Width328}
+                                        source={{ html: `<html>${giftDetail?.redemption_instructions || ''}</html>` }}
+                                        tagsStyles={tagsStyles}
+                                        systemFonts={system_fonts}
+                                    />
 
 
-                                    <View style={[Styles.marginTop24, Styles.marginBottom8]}>
+                                    {/* <View style={[Styles.marginTop24, Styles.marginBottom8]}>
                                         <Text style={[Styles.fontSize14, Styles.lineHeight14, Styles.notoSansRegular, Styles.colorRaisinBlack]} >
                                             Terms of use
                                         </Text>
@@ -234,7 +274,7 @@ export default function RedeemDetailInfo(props) {
 
                                     <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.notoSansRegular, Styles.colorThunder]} >
                                         Go to www.amazon.com or open the Amazon mobile app.
-                                    </Text>
+                                    </Text> */}
                                 </View>
                             </>
                         )
@@ -242,7 +282,7 @@ export default function RedeemDetailInfo(props) {
 
             </ScrollView>
             {
-                screenLoading == false &&
+                screenLoading == false && false &&
                 <View style={[screenLoading == true ? Styles.backgroundColorPrimary : Styles.backgroundColorWhite, Styles.marginHorizolntal16, Styles.marginlBottom24]}>
                     <View style={[Styles.marginHorizontal16, Styles.marginBottom24]}>
                         <PrimaryButton type={1}

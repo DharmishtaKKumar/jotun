@@ -77,7 +77,7 @@ export default function ScannedInvoiceDetails(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params);
-            console.log(api, 'response |', JSON.stringify(response));
+            console.log(api, 'response |', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 setInvoiceData(response.data);
@@ -165,7 +165,7 @@ export default function ScannedInvoiceDetails(props) {
                                                 Product sold:
                                             </Text>
                                             <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                Quantity
+                                                Ltrs
                                             </Text>
                                         </View>
                                     }

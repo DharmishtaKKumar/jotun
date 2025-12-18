@@ -103,6 +103,8 @@ export default function DrawerContent({ navigation }) {
         )
     }
 
+    console.log("profileData?.country_id", profileData?.country_id)
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}>
 
@@ -204,12 +206,12 @@ export default function DrawerContent({ navigation }) {
                                     icon={'redemption'} />
                             }
 
-                               {
+                               {/* {
                                 // (profileData?.country_id != 1) &&
                                 <DrawerItem label={I18n.t('gift')}
                                     navigationId={'reward-redeem'}
                                     icon={'redemption'} />
-                            }
+                            } */}
 
                             {/* Rewards  */}
                             {

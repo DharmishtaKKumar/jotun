@@ -20,6 +20,7 @@ import { CouponCard, EmptyList, RedemptionHistoryCard } from "../../Components/C
 import { RedeemStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { AuthContext, I18n } from "../../../Navigator/router";
+import { PrimaryButton } from "../../Components/Button";
 
 export default function CouponsNormalRedemptionsListing() {
 
@@ -41,6 +42,7 @@ export default function CouponsNormalRedemptionsListing() {
     const [rewardData, setRewardData] = useState([]);
     const [historyData, setHistoryData] = useState([]);
     const [redeemPoints, setRedeemPoints] = useState(0);
+    const [isPaused, setIsPaused] = useState(false);
 
     // initial get data
     useEffect(() => {
@@ -98,6 +100,7 @@ export default function CouponsNormalRedemptionsListing() {
 
             if (response.status_code == 200) {
                 setRewardData(response.data);
+                setIsPaused(response.data.reward_enabled == false);
             } else if (response.status_code == 401) {
                 signOut();
             } else {
@@ -191,29 +194,46 @@ export default function CouponsNormalRedemptionsListing() {
                 </View>
 
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
+                    {
+                        isPaused != true &&
+                        <View style={[Styles.rowCenter, Styles.marginBottom24]}>
+                            <Tab type={2}
+                                background_color={COLORS.LOGO_RED}
+                                icon={'redeem-ticket'}
+                                item={I18n.t('redeem')}
+                                isActive={selectedTab == 1}
+                                onPress={() => _handleTab(1)} />
 
-                    <View style={[Styles.rowCenter, Styles.marginBottom24]}>
-                        <Tab type={2}
-                             background_color={COLORS.LOGO_RED}
-                            icon={'redeem-ticket'}
-                            item={I18n.t('redeem')}
-                            isActive={selectedTab == 1}
-                            onPress={() => _handleTab(1)} />
-
-                        <Tab type={2}
-                             background_color={COLORS.LOGO_RED}
-                            icon={'clock'}
-                            item={I18n.t('history')}
-                            isActive={selectedTab == 2}
-                            onPress={() => _handleTab(2)} />
-                    </View>
+                            <Tab type={2}
+                                background_color={COLORS.LOGO_RED}
+                                icon={'clock'}
+                                item={I18n.t('history')}
+                                isActive={selectedTab == 2}
+                                onPress={() => _handleTab(2)} />
+                        </View>
+                    }
 
                     {
                         screenLoading == true ? (
                             <ActivityIndicators />
                         ) : (
-                            // redeem section
-                            selectedTab == 1 ? (
+                            isPaused ? (
+                                <View style={[Styles.flexOne, Styles.justifyCenter, Styles.alignItemsCenter]}>
+
+                                    <Image source={require('../../../Assets/images/gift.png')}
+                                        resizeMode="contain"
+                                        style={[Styles.height72, Styles.Width72]} />
+                                    <Text style={[Styles.fontSize16, Styles.marginTop24, Styles.playfairDisplayMedium, Styles.lineHeight22, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
+                                        Currently we under maintenance. {'\n'} Please try again later.
+                                    </Text>
+
+                                     <PrimaryButton type={1}
+                                        label={'Back to home'}
+                                        loading={false}
+                                        buttonStyle={[Styles.marginTop24, Styles.fullWidth, Styles.backgroundColorCromeYellow, Styles.borderRadius4]}
+                                        onPress={_backToHome} />
+                                </View>
+                            ) : selectedTab == 1 ? (
                                 < Fragment >
                                     <View style={[Styles.height100, Styles.row, Styles.spaceBetween, Styles.padding12, Styles.borderRadius16, Styles.backgroundColorOasis, Styles.marginBottom24]}>
                                         <View>
