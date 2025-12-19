@@ -48,7 +48,7 @@ export default function Quiz(props) {
 
     // Function - handling back to home
     const _handleBack = () => {
-        navigation.popToTop();
+        navigation.goBack();
     }
 
     // API - get the quiz questionary data

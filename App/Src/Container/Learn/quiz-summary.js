@@ -95,7 +95,7 @@ export default function QuizSummary(props) {
                 backgroundColor={'transparent'} />
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={I18n.t('quiz')}back_navigation={true}/>
+            <CustomNavigation title={I18n.t('quiz')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -115,16 +115,16 @@ export default function QuizSummary(props) {
                                 {/* summary title */}
                                 <View style={[Styles.rowCenter]}>
                                     <Text style={[Styles.playfairDisplayBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                        {data.title}:{' '}
+                                        {data?.title}:{' '}
                                     </Text>
                                     <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                        {data.subtitle}
+                                        {data?.subtitle}
                                     </Text>
                                 </View>
 
                                 {/* description */}
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkGrey, Styles.marginTop4, Styles.width258, Styles.textAlignLeft]}>
-                                    {data.description}
+                                    {data?.description}
                                 </Text>
 
                                 {/* score card */}
@@ -135,7 +135,7 @@ export default function QuizSummary(props) {
                                                 resizeMode="contain"
                                                 style={[Styles.heightWidth16]} /> */}
                                             <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                                                {data.points}
+                                                {data?.points}
                                             </Text>
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen, Styles.marginLeft4]}>
                                                 {I18n.t('sc_points')}
@@ -147,12 +147,12 @@ export default function QuizSummary(props) {
                                                 resizeMode="contain"
                                                 style={[Styles.heightWidth12, Styles.marginRight3]} />
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen]}>
-                                                {data.duration_text}
+                                                {data?.duration_text}
                                             </Text>
                                         </View>
                                     </View>
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkGrey, Styles.marginTop8]}>
-                                        *{data.points_per_answer} {I18n.t('points_for_each_correct_answers')}
+                                        *{data?.points_per_answer} {I18n.t('points_for_each_correct_answers')}
                                     </Text>
                                 </View>
 
@@ -195,12 +195,12 @@ export default function QuizSummary(props) {
                                         label={I18n.t('continue')}
                                         loading={false}
                                         onPress={() => _handleContinue()} /> */}
-                                        <PrimaryButton type={1}
-                                                                      label={I18n.t('continue')}
-                                                                          loading={false}
-                                                                    buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                                                                    buttonTextStyle={[Styles.colorNavy]}
-                                                                    onPress={() => _handleContinue()} />
+                                    <PrimaryButton type={1}
+                                        label={I18n.t('continue')}
+                                        loading={false}
+                                        buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                        buttonTextStyle={[Styles.colorNavy]}
+                                        onPress={() => _handleContinue()} />
                                 </View>
                             </Fragment>
                         )

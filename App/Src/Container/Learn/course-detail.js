@@ -90,7 +90,7 @@ export default function CourseDetails(props) {
     const [downloadsLoaders, setDownloadsLoaders] = useState([]);
     const [update, setUpdate] = useState(new Date());
     const [viewSeconds, setViewSeconds] = useState(0);
-    const [quizData, setQuizData] = useState([]);
+    // const [quizData, setQuizData] = useState([]);
     const [favoriteLoading, setFavoriteLoading] = useState(false);
 
 
@@ -189,21 +189,34 @@ export default function CourseDetails(props) {
     }
 
     // Function - handling video
+    // const _handleVideo = (index) => {
+    //     setModuleIndex(index);
+    //     module_ref.current = index;
+    //     // videoPlayerRef.current.seekTo(0);
+    //     _scrollToVideoPlayer();
+    //     setIsPaused(false);
+    // }
+
     const _handleVideo = (index) => {
+        if (!CanAccessModule(index)) return;
+
         setModuleIndex(index);
         module_ref.current = index;
-        // videoPlayerRef.current.seekTo(0);
         _scrollToVideoPlayer();
         setIsPaused(false);
-    }
+    };
 
     // Function - handle doc
-    const _handleDoc = (data) => {
+    const _handleDoc = (data, index) => {
+
+        if (!CanAccessModule(index)) return;
+
         if (enrollIdRef.current == 0) {
             _enrollCourse(data);
         } else {
             _viewResource(data.resource_id);
         }
+
         navigation.navigate('webviews', {
             url: data.resource_url,
             resourceType: data.resource_type
@@ -272,17 +285,46 @@ export default function CourseDetails(props) {
     }
 
     // Function - handling play now
-    const _handlePlay = (id) => {
-        // navigation.navigate('quiz-summary', { id: id });
-        if (quizData.is_completed == true) {
+    // const _handlePlay = (id) => {
+    //     // navigation.navigate('quiz-summary', { id: id });
+    //     if (quizData?.is_completed == true) {
+    //         navigation.navigate('quiz', {
+    //             id: id,
+    //             total_points: quizData.points
+    //         });
+    //     } else {
+    //         navigation.navigate('quiz-summary', { id: id });
+    //     }
+    // }
+
+
+    const _handlePlay = (moduleIndex) => {
+        console.log('moduleIndex::', moduleIndex);
+
+        const module = modules[moduleIndex];
+
+        if (!module?.quiz) return;
+
+        if (!module.is_quiz_unlocked) {
+            Toast.show({
+                type: 'info',
+                text1: `Complete "${module.name}" to unlock this quiz`
+            });
+            return;
+        }
+
+        if (module.is_completed == true) {
             navigation.navigate('quiz', {
-                id: id,
-                total_points: quizData.points
+                id: module.quiz.id,
+                total_points: module.quiz.points
             });
         } else {
-            navigation.navigate('quiz-summary', { id: id });
+            navigation.navigate('quiz-summary', {
+                id: module.quiz.id
+            });
         }
-    }
+    };
+
 
     // Function - downloading docs
     const _downloadDocs = async (index, type) => {
@@ -349,6 +391,54 @@ export default function CourseDetails(props) {
         setIsPaused(false);
     }
 
+    const GetPlayableModuleIndex = (modules) => {
+        console.log(':modules:==>', modules);
+
+        for (let i = 0; i < modules.length; i++) {
+            const current = modules[i];
+            console.log('current:', current);
+
+            // First module is always playable
+            if (i === 0) return 0;
+
+            const prev = modules[i - 1];
+
+            // If previous module has quiz and it's NOT completed → STOP
+            if (prev.quiz && prev.is_quiz_completed === false) {
+                return i - 1;
+            }
+        }
+
+        // All quizzes completed → last module
+        return modules.length - 1;
+    };
+
+    //Function to access each module 
+    const CanAccessModule = (index) => {
+        // First module is always accessible
+        if (index === 0) return true;
+
+        const prevModule = modules[index - 1];
+
+        // If previous module has quiz and quiz not completed → block
+        if (prevModule?.quiz && prevModule.is_quiz_completed === false) {
+
+            const moduleName =
+                prevModule?.title ||
+                prevModule?.module_name ||
+                `Module ${index}`;
+
+            Toast.show({
+                type: 'info',
+                text1: `Please complete the quiz for "${moduleName}" to continue`
+            });
+
+            return false;
+        }
+
+        return true;
+    };
+
     // API - update the download status of a resource
     const _updateDownloadStatus = async (index, type) => {
         let resource_id = type == 1 ? modules[index].resource_id : courseDetailData.downloads[index].download_id
@@ -396,10 +486,10 @@ export default function CourseDetails(props) {
             if (response.status_code == 200) {
                 let data = response.data;
                 console.log('data::==>>', data);
-                
+
                 setCourseDetailData(data);
                 setNoteData(data.notes);
-                setQuizData(data.quiz);
+                // setQuizData(data.quiz);
                 enrollIdRef.current = data.enrolled_id;
                 if (data.course_type_id == 2) {
                     setCourseInfoSubTypeIndex(1);
@@ -413,11 +503,14 @@ export default function CourseDetails(props) {
                     let modules_list = data.modules;
                     setModules(modules_list);
 
-                    let module_index = 0;
+                    // let module_index = 0;
 
                     // if (data.progress.remaining_modules != 0) {
-                    module_index = modules_list.findIndex((item) => item.is_watched == false);
+                    // module_index = modules_list.findIndex((item) => item.is_watched == false);
+                    const module_index = GetPlayableModuleIndex(modules_list);
 
+                    setModuleIndex(module_index);
+                    module_ref.current = module_index;
                     // }
                     if (module_index != -1) {
                         setModuleIndex(module_index);
@@ -452,6 +545,7 @@ export default function CourseDetails(props) {
                 signOut();
             } else {
                 console.log('api response error');
+                Toast.show({ type: 'failure', text1: response.message });
             }
             setScreenLoading(false);
         } catch (error) {
@@ -884,21 +978,6 @@ export default function CourseDetails(props) {
                                                 </Fragment>
                                     }
 
-                                    {/* ------------------------------------ quiz card ------------------------------------ */}
-                                    {/* {
-                                        (!fullScreenEnabled && quizData != null) && (
-                                            <Fragment>
-                                                <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage, Styles.marginBottom16]}>
-                                                    {I18n.t('quiz')}
-                                                </Text>
-                                                <View style={[Styles.marginBottom12]}>
-                                                    <QuizCard data={quizData}
-                                                        progressStatus={courseDetailData.progress.remaining_modules != 0}
-                                                        onPlay={_handlePlay} />
-                                                </View>
-                                            </Fragment>
-                                        )
-                                    } */}
 
                                     {
 
@@ -953,7 +1032,7 @@ export default function CourseDetails(props) {
                                                     {
                                                         COURSE_INFO_SUB_TYPES.map((item, index) => {
                                                             if (index === 0 && courseDetailData.course_type_id === 2) return null;
-                                                            if (index === 3 && !quizData) return null;
+                                                            // if (index === 3 && !quizData) return null;
                                                             return (
                                                                 <Tab key={index}
                                                                     type={3}
@@ -974,7 +1053,7 @@ export default function CourseDetails(props) {
                                                         <Fragment>
                                                             <View style={[Styles.marginBottom16]}>
                                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>
-                                                        Your resource 
+                                                                    Your resource
                                                                 </Text>
                                                             </View>
 
@@ -1020,38 +1099,38 @@ export default function CourseDetails(props) {
                                                                     )
                                                                 )}
                                                                 renderItem={({ item, index }) => {
-                                                                    console.log('item:::', item);
-                                                                    
                                                                     return (
                                                                         <View>
-                                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                            style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
-                                                                            onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item)}>
-                                                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
-                                                                                <View style={[Styles.row, Styles.alignItemsCenter]}>
-
-                                                                                    {/* TODO:- icons for docs is pending */}
-                                                                                    <Icon name={(item.is_watched == true)? 'circle-tick':(item.resource_type == 'DOC') ? 'doc' : (item.resource_type == 'PDF') ? 'pdf' : (item.resource_type == 'PPT') ? 'ppt' : (index == moduleIndex && !isPaused) ? 'sharp-play' : 'sharp-play'}
-                                                                                        size={CONSTANTS.Width24}
-                                                                                        color={(item.is_watched == true) ? COLORS.BLACK : (index == moduleIndex && courseDetailData.progress.remaining_modules != 0 ? COLORS.LOGO_YELLOW : COLORS.LOGO_RED)} // define orange in colours 
-                                                                                        style={[Styles.marginRight8]} />
-
+                                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                style={[Styles.marginBottom16, Styles.paddingVertical4, Styles.flexOne]}
+                                                                                // onPress={() => item.resource_type == 'VIDEO' ? _handleVideo(index) : _handleDoc(item)}>
+                                                                                onPress={() => item.resource_type === 'VIDEO' ? _handleVideo(index) : _handleDoc(item, index)}>
+                                                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
                                                                                     <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
-                                                                                            {item.name}
-                                                                                        </Text>
 
-                                                                                        <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
+                                                                                        {/* TODO:- icons for docs is pending */}
+                                                                                        <Icon name={(item.is_watched == true) ? 'circle-tick' : (item.resource_type == 'DOC') ? 'doc' : (item.resource_type == 'PDF') ? 'pdf' : (item.resource_type == 'PPT') ? 'ppt' : (index == moduleIndex && !isPaused) ? 'sharp-play' : 'sharp-play'}
+                                                                                            size={CONSTANTS.Width24}
+                                                                                            // color={(item.is_watched == true) ? COLORS.BLACK : (index == moduleIndex && courseDetailData.progress.remaining_modules != 0 ? COLORS.LOGO_YELLOW : COLORS.LOGO_RED)} // define orange in colours 
+                                                                                            color={COLORS.BLACK}
+                                                                                            style={[Styles.marginRight8]} />
 
-                                                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
-                                                                                            {item.resource_type == 'VIDEO' && `${I18n.t('video')} `}{item.duration_in_text}{item.resource_type == 'DOC' && ` ${I18n.t('read')}`}
-                                                                                        </Text>
+                                                                                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
+                                                                                                {item.name}
+                                                                                            </Text>
+
+                                                                                            <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorSilver, Styles.borderRadius4]} />
+
+                                                                                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium]}>
+                                                                                                {item.resource_type == 'VIDEO' && `${I18n.t('video')} `}{item.duration_in_text}{item.resource_type == 'DOC' && ` ${I18n.t('read')}`}
+                                                                                            </Text>
+                                                                                        </View>
                                                                                     </View>
-                                                                                </View>
 
 
-                                                                                {/* download button */}
-                                                                                {/* {
+                                                                                    {/* download button */}
+                                                                                    {/* {
                                                                                     (item.resource_type == 'DOC') ? (
                                                                                         modulesLoaders[index] == true ? (
                                                                                             <View style={[Styles.marginLeft4]}>
@@ -1071,11 +1150,11 @@ export default function CourseDetails(props) {
                                                                                         <View style={[Styles.width20]} />
                                                                                     )
                                                                                 } */}
-                                                                            </View>
+                                                                                </View>
 
-                                                                            {/* show completed status over here */}
-                                                                            {/* Completed chip */}
-                                                                            {/* {
+                                                                                {/* show completed status over here */}
+                                                                                {/* Completed chip */}
+                                                                                {/* {
                                                                                 (item.is_watched == true) &&
                                                                                 <Chip type={3}
                                                                                     item={I18n.t('completed')}
@@ -1084,34 +1163,36 @@ export default function CourseDetails(props) {
                                                                             } */}
 
 
-                                                                            <View style={[Styles.paddingRight24, Styles.paddingLeft32, (item.is_watched == true) && Styles.paddingTop4]}>
-                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne, Styles.textAlignLeft]}
-                                                                                    numberOfLines={2}
-                                                                                    ellipsizeMode={'tail'}>
-                                                                                    {item.description}
-                                                                                </Text>
-                                                                                {
-                                                                                    (item.resource_type == 'DOC' || item.resource_type == 'PPT') && (
-                                                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                                            // style={[Styles.marginLeft4]}
-                                                                                            onPress={() => _handleDoc(item)}>
-                                                                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.flexOne, Styles.paddingTop8]}>
-                                                                                                {I18n.t('click_to_open')}
-                                                                                            </Text>
-                                                                                        </TouchableOpacity>
-                                                                                    )
-                                                                                }
-                                                                            </View>
-                                                                        </TouchableOpacity>
-                                                                        {
-                                                                                                     <View style={[Styles.marginBottom12,(item.description == null) && Styles.marginTopMinus16 ]}>
-                                                                               <QuizCard data={item.quiz}
-                                                                    progressStatus={item.is_quiz_unlocked}
-                                                                    onPlay={_handlePlay} />
-                                                                    </View>
-                                                                        }
-                                                              
-                                                                    </View>
+                                                                                <View style={[Styles.paddingRight24, Styles.paddingLeft32, (item.is_watched == true) && Styles.paddingTop4]}>
+                                                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorIridium, Styles.flexOne, Styles.textAlignLeft]}
+                                                                                        numberOfLines={2}
+                                                                                        ellipsizeMode={'tail'}>
+                                                                                        {item.description}
+                                                                                    </Text>
+                                                                                    {
+                                                                                        (item.resource_type == 'DOC' || item.resource_type == 'PPT') && (
+                                                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                                                // style={[Styles.marginLeft4]}
+                                                                                                onPress={() => _handleDoc(item)}>
+                                                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLogoRed, Styles.flexOne, Styles.paddingTop8]}>
+                                                                                                    {I18n.t('click_to_open')}
+                                                                                                </Text>
+                                                                                            </TouchableOpacity>
+                                                                                        )
+                                                                                    }
+                                                                                </View>
+                                                                            </TouchableOpacity>
+
+                                                                            {
+                                                                                (item.is_quiz_available == true) &&
+                                                                                <View style={[Styles.marginBottom12, (item.description == null) && Styles.marginTopMinus16]}>
+                                                                                    <QuizCard data={item.quiz}
+                                                                                        progressStatus={item.is_quiz_unlocked}
+                                                                                        onPlay={() => _handlePlay(index)} />
+                                                                                </View>
+                                                                            }
+
+                                                                        </View>
                                                                     )
                                                                 }} />
                                                         </Fragment>
@@ -1163,7 +1244,7 @@ export default function CourseDetails(props) {
                                                                                         <View style={[Styles.row, Styles.alignItemsCenter]}>
                                                                                             <Icon name={item.is_downloaded ? 'tick-circle' : 'radio-unchecked'}
                                                                                                 size={CONSTANTS.Width24}
-                                                                                                color={ COLORS.BALTIC_SEA }
+                                                                                                color={COLORS.BALTIC_SEA}
                                                                                                 style={[Styles.marginRight8]} />
 
                                                                                             <View style={[Styles.row, Styles.width216, Styles.alignItemsCenter]}>
@@ -1210,7 +1291,7 @@ export default function CourseDetails(props) {
                                                                         }} />
                                                             }
                                                         </Fragment>
-                                                    ) : 
+                                                    ) :
                                                         (
 
 

@@ -32,7 +32,7 @@ function QuizCard(props) {
     return (
         <View style={[Styles.backgroundColorIsabelline, Styles.borderRadius16,]}>
             {
-                (quizStatus == null) &&
+                (quizStatus == false) &&
                 <View style={[Styles.backgroundColorTransparent, Styles.center, Styles.position, Styles.zeroZindex1, Styles.fullWidth, Styles.fullHeight, Styles.borderRadius16]}>
                     <Image source={require('../../../Assets/images/single_lock.png')}
                         resizeMode={'contain'}
