@@ -46,7 +46,7 @@ const SECTION_DATA = [
 ];
 
 // course info sub type data
-const COURSE_INFO_SUB_TYPES = ['Resources', 'products', 'downloads', 'more'];
+const COURSE_INFO_SUB_TYPES = ['Resources', 'Products', 'Downloads', 'More'];
 
 export default function CourseDetails(props) {
 
