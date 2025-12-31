@@ -7,7 +7,7 @@
  */
 
 // manual import
-import { _formatDate, _getAge, _formatDuration, _formatFileSize } from "./converter";
-import { _favorite } from "./api";
+import { _formatDate, _getAge, _formatDuration, _formatFileSize,_getDocType, _getFileIcon } from "./converter";
+import { _favorite, _downloadFile } from "./api";
 
-export { _formatDate, _getAge, _formatDuration, _favorite, _formatFileSize };
+export { _formatDate, _getAge, _formatDuration, _favorite,_getFileIcon, _getDocType,_downloadFile,_formatFileSize };

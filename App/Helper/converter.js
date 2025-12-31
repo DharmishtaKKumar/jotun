@@ -39,3 +39,74 @@ export const _formatFileSize = (bytes) => {
   const size = (bytes / Math.pow(k, i)).toFixed(2);
   return `${size} ${sizes[i]}`;
 };
+
+export async function _getDocType(type) {
+    let doc_type = 'FILE';
+    switch (type) {
+        case DocumentPicker.types.pdf:
+            doc_type = 'PDF';
+            break;
+        case (DocumentPicker.types.doc):
+            doc_type = 'DOC';
+            break;
+        case DocumentPicker.types.docx:
+            doc_type = 'DOC';
+            break;
+        case DocumentPicker.types.json:
+            doc_type = 'JSON';
+            break;
+        case DocumentPicker.types.plainText:
+            doc_type = 'TEXT';
+            break;
+        case DocumentPicker.types.xls:
+            doc_type = 'EXCEL';
+            break;
+        case DocumentPicker.types.xlsx:
+            doc_type = 'EXCEL';
+        case DocumentPicker.types.zip:
+            doc_type = 'ZIP';
+            break;
+        case DocumentPicker.types.ppt:
+            doc_type = 'PPT';
+            break;
+        case DocumentPicker.types.pptx:
+            doc_type = 'PPT';
+            break;
+        case DocumentPicker.types.images:
+            doc_type = 'IMAGE';
+            break;
+        case DocumentPicker.types.video:
+            doc_type = 'VIDEO';
+            break;
+        default:
+            break;
+    }
+    return doc_type;
+}
+
+export function _getFileIcon(type) {
+    let icon = require('../Assets/images/file.png');
+    switch (type) {
+        case 'PDF':
+            icon = require('../Assets/images/pdf.png');
+            break;
+        case 'DOC':
+            icon = require('../Assets/images/doc.png');
+            break;
+        case 'EXCEL':
+            icon = require('../Assets/images/xls.png');
+            break;
+        case 'ZIP':
+            icon = require('../Assets/images/zip.png');
+            break;
+        case 'TEXT':
+            icon = require('../Assets/images/txt.png');
+            break;
+        case 'PPT':
+            icon = require('../Assets/images/ppt.png');
+            break;
+        default:
+            break;
+    }
+    return icon;
+}
