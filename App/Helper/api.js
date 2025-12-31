@@ -109,3 +109,70 @@ export async function _unreadMessages(access_token) {
 
     })
 };
+
+// API - download the file from url
+export async function _downloadFile(url, setIsDownloading) {
+
+    // permission check
+    const _checkPermission = async () => {
+        let permission_check = await check(PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE);
+        console.log('permission_check |', permission_check);
+        if (permission_check == 'granted' || permission_check == 'unavailable') {
+            return true;
+        } else if (permission_check == 'denied' || permission_check == 'blocked' || permission_check == 'limited') {
+            return _requestPermission();
+        }
+    }
+
+    // request permission
+    const _requestPermission = async () => {
+        let permission_request = await request(PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE);
+        console.log('permission_request |', permission_request);
+        if (permission_request == 'granted' || permission_request == 'unavailable') {
+            return true;
+        } else if (permission_request == 'denied' || permission_request == 'limited') {
+            return false;
+        } else if (permission_request == 'blocked') {
+            Toast.show({ type: 'failure', text1: 'Please allow storage permission' });
+            return false;
+        }
+    }
+
+    if (Platform.OS == 'android') {
+        let version = parseInt(Platform.Version, 10);
+        if (version <= 28) {
+            let is_permission_enabled = await _checkPermission();
+            if (is_permission_enabled == false) {
+                return;
+            }
+        }
+    }
+
+    setIsDownloading(true);
+    const { config, fs } = RNFetchBlob;
+    let fileName = url.substring(url.lastIndexOf('/') + 1, url.length).split('?')[0].trim(); //get file name from link
+    let RootDir = fs.dirs.DownloadDir; //assigns root dir to downloads folder
+    let options = {
+        fileCache: true,
+        addAndroidDownloads: {
+            path: RootDir + '/' + fileName, //sets file name into downloads folder
+            description: 'Downloading file',
+            notification: true,
+            useDownloadManager: true,
+        },
+        path: RNFetchBlob.fs.dirs.DocumentDir + '/' + fileName,
+    };
+    config(options)
+        .fetch('GET', url)
+        .then((res) => {
+            if (Platform.OS === 'ios') {
+                RNFetchBlob.ios.openDocument(res.data);
+            } else {
+                Toast.show({ type: 'success', text1: 'Report downloaded successfully' });
+            }
+            setIsDownloading(false);
+        }).catch((err) => {
+            Toast.show({ type: 'failure', text1: 'Download failed!' });
+            setIsDownloading(false);
+        });
+}

@@ -322,6 +322,7 @@ export default function Chat() {
     const CustomMessageBox = memo((props) => {
         let { currentMessage } = props;
         let is_file = (currentMessage.is_file && currentMessage.file_type != 'IMAGE' && currentMessage.file_type != 'VIDEO');
+console.log('currentMessage', currentMessage);
 
         // -------------------------- custom rendering for other than text, image and video --------------------------
         if (is_file) {
@@ -434,7 +435,7 @@ export default function Chat() {
             <CustomNavigation title={I18n.t('chat')} />
 
             {/* chat container */}
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={[Styles.flexOne]}>
                 <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32]}>
                     <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.paddingTop16, Styles.paddingHorizontal16]}>
