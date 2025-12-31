@@ -6,10 +6,17 @@
  * Version:1.1
  */
 
-import React, { useState, useEffect, useCallback } from "react";
-import { View, Text, TouchableOpacity, StatusBar, Linking, Image } from "react-native";
-import { GiftedChat, InputToolbar, Send, Composer, Bubble } from '../../Plugins/GiftedChat';
+
+import React, { useState, useEffect, useCallback, useRef, memo } from "react";
+import { View, Text, TouchableOpacity, ActivityIndicator, Linking, Image, Keyboard, KeyboardAvoidingView, Platform, ImageBackground } from "react-native";
+import { GiftedChat, InputToolbar, Send, Composer, Bubble, Time } from '../../Plugins/GiftedChat';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useFocusEffect, useIsFocused } from "@react-navigation/native";
+import Config from "react-native-config";
+import Toast from "react-native-toast-message";
+import Clipboard from '@react-native-clipboard/clipboard';
+import dayjs from 'dayjs';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
 
 
 // manual imports
@@ -18,154 +25,402 @@ import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation } from "../../Components/Other";
 import { I18n } from "../../../Navigator/router";
 import { PrimaryButton } from "../../Components/Button";
-import Toast from "react-native-toast-message";
 import { Store } from "../../../Store";
+import { Service } from "../../../Service";
+import { _downloadFile, _unreadMessages } from "../../../Helper/api";
+import { _getFileIcon } from "../../../Helper";
+import { AttachmentPicker, MessageOptions, MessageVideoPlayer, MessageImagePreview } from "../../Components/Modal";
 
+// custom extends
+dayjs.extend(customParseFormat);
 
 export default function Chat() {
-
-    // useSafeAreaInsets variable
+   // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
+    // navigation variables
+    const isFocused = useIsFocused();
+
+    // reference variables
+    const SOCKET = useRef(null);
+
     // useState variable
+    const [screenLoading, setScreenLoading] = useState(true);
     const [messages, setMessages] = useState([]);
     const [loading, setLoading] = useState(false);
     const [textMessage, setTextMessage] = useState('');
-    const [adminMobile, setAdminMobile] = useState(null);
+    const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
+
+    const [showVideoPlayer, setShowVideoPlayer] = useState(false);
+    const [showImagePreview, setShowImagePreview] = useState(false);
+    const [showMessageOptions, setShowMessageOptions] = useState(false);
+    const [showAttachments, setShowAttachments] = useState(false);
+    const [highlightedMessage, setHighlightedMessage] = useState(null);
+    
+ // use callback for closing websockets
+    useFocusEffect(
+        useCallback(() => {
+            return () => {
+                if (SOCKET.current != null) {
+                    SOCKET.current?.close();
+                    SOCKET.current = null;
+                }
+            }
+        }, [])
+    );
+
+    useEffect(() => {
+        if (isFocused) {
+            if (SOCKET.current == null) {
+                SOCKET.current = new WebSocket(Config.WEB_SOCKET_URL);
+                _chatListener();
+            }
+        } else {
+            SOCKET.current?.close();
+            SOCKET.current = null;
+        }
+    }, [isFocused]);
 
     // initial set chat data
     useEffect(() => {
-        let user_data = Store.getState().Reducer.USER_DATA;
-        // console.log('user_data |', user_data);
-        setAdminMobile(user_data?.country_admin_mobile);
+        if (isFocused) {
+            _getInitialChat();
+        }
+        return () => _getInitialChat();
+    }, [isFocused]);
 
-        setMessages([
-            {
-                _id: '12u33088090909',
-                text: 'How are you',
+    // Function - listening web-socket
+    const _chatListener = async () => {
+        SOCKET.current.onopen = () => {
+            let message = { type: 'token', data: Store.getState().Reducer.USER_TOKEN, recipient_id: userData.country_admin_id }
+            SOCKET.current.send(JSON.stringify(message));
+        };
+        SOCKET.current.onclose = (e) => {
+            console.log("Connection closed |", e);
+        };
+        SOCKET.current.onerror = (e) => {
+            console.log('Error occurred ', e.message);
+            setTimeout(_chatListener, 5000)
+        }
+
+        SOCKET.current.onmessage = (event) => {
+            let incoming_data;
+            try {
+                incoming_data = JSON.parse(event.data);
+                _handleNewMessage(incoming_data);
+            } catch (error) {
+                console.error("Failed to parse WebSocket data:", error);
+            }
+        }
+    }
+
+    // Function - copying text message
+    const _copyMessage = () => {
+        Clipboard.setString(highlightedMessage?.text);
+        _toggleOptionsModal(false, null);
+    }
+
+    // Function - opening video player
+    const _toggleVideoPlayer = (status, currentMessage) => {
+        setHighlightedMessage(currentMessage);
+        setShowVideoPlayer(status);
+    }
+
+    // Function - toggling image preview
+    const _toggleImagePreview = (status, currentMessage) => {
+        setHighlightedMessage(currentMessage);
+        setShowImagePreview(status);
+    }
+
+    // Function - toggling options modal
+    const _toggleOptionsModal = (status, current_message) => {
+        setHighlightedMessage(current_message);
+        setShowMessageOptions(status);
+    }
+
+    // Function - toggling attachments
+    const _toggleAttachments = (status) => {
+        setShowAttachments(status);
+    }
+
+    // Function - toggling attachments
+    const _handleDocument = async (type, data) => {
+        SOCKET.current.send(JSON.stringify({ type: 'file', data: data.url, video_thumbnail: type == 'VIDEO' ? data.thumbnail : null }));
+        setShowAttachments(false);
+        // let new_message = {
+        //     id: Math.floor(Math.random() * 99999),
+        //     is_text: false,
+        //     text: null,
+        //     is_file: true,
+        //     file_type: type,
+        //     file: data.url,
+        //     video_thumbnail: type == 'VIDEO' ? data.thumbnail : null,
+        //     user: {
+        //         name: 'Customer'
+        //     },
+        // };
+        // _handleNewMessage(new_message);
+    }
+
+    // Function - on send button
+    const _onSend = useCallback((new_messages) => {
+        SOCKET.current.send(JSON.stringify({ type: 'message', data: new_messages[0].text }));
+        // let new_message = {
+        //     id: new_messages[0]._id,
+        //     is_text: true,
+        //     text: new_messages[0].text,
+        //     is_file: false,
+        //     file_type: null,
+        //     file: null,
+        //     video_thumbnail: null,
+        //     user: {
+        //         name: 'Customer'
+        //     },
+        // };
+        // _handleNewMessage(new_message);
+    }, []);
+
+    // Function - handling new message
+    const _handleNewMessage = async (new_message) => {
+        setMessages((prev) => {
+            const message = {
+                _id: new_message.id ? new_message.id : new_message._id,
+                is_text: new_message.is_text,
+                text: new_message.text,
+                is_file: new_message.is_file,
+                file_type: new_message.file_type,
+                file: new_message.file,
+                image: (new_message.is_file && new_message.file_type == 'IMAGE') ? new_message.file : null,
+                video: (new_message.is_file && new_message.file_type == 'VIDEO') ? new_message.file : null,
+                video_thumbnail: (new_message.is_file && new_message.file_type == 'VIDEO') ? new_message.video_thumbnail : null,
                 user: {
-                    _id: 2,
-                    name: 'Admin',
-                    avatar: require('../../../Assets/images/uk.png'),
+                    _id: new_message.user?.name == 'Customer' ? 2 : 1,
+                    name: new_message.user?.name,
+                    avatar: new_message.user?.name == 'Customer' ? userData.profile_pic : require('../../../Assets/images/user.png'),
                 },
-            },
-        ])
-    }, []);
+                messaged_at: new_message.messaged_at,
+                createdAt: new Date(),
+            };
 
-    // Function - handle message
-    const _handleMessage = useCallback((messages = []) => {
-        setMessages((previousMessages) => GiftedChat.append(previousMessages, messages));
-    }, []);
+            let arr = [...prev];
+            let is_same = arr[0]?.user?.name == message.user.name;
+            if (arr.length > 0 && is_same) {
+                arr[0] = { ...arr[0], user: { ...arr[0].user, avatar: null } };
+            }
+            return GiftedChat.append(arr, [message]);
+        });
+    }
 
+    // API - getting initial chat
+    const _getInitialChat = async () => {
+        let api = 'chat/list-chat';
+        let is_get = true;
+        let params = null;
 
-    // INLINE COMPONENT - Custom input toolbar of chat
+        try {
+            setScreenLoading(true);
+            Keyboard.dismiss();
+            let response = await Service(is_get, api, params);
+            console.log(api, 'response |', JSON.stringify(response), params);
+
+            if (response.status_code == 200) {
+                let initial_data = response.data.data;
+                let data = initial_data.map((message, index, array) => {
+                    let is_last = !array[index - 1] || array[index - 1].user.id !== message.user.id;
+
+                    return {
+                        _id: message.id.toString(),
+                        is_text: message.is_text,
+                        text: message.text,
+                        is_file: message.is_file,
+                        file_type: message.file_type,
+                        file: message.file,
+                        image: (message.is_file && message.file_type == 'IMAGE') ? message.file : null,
+                        video: (message.is_file && message.file_type == 'VIDEO') ? message.file : null,
+                        video_thumbnail: (message.is_file && message.file_type == 'VIDEO') ? message.video_thumbnail : null,
+                        user: {
+                            _id: message.user.name == 'Customer' ? 2 : 1,
+                            name: message.user.name,
+                            avatar: is_last ? message.user.name === 'Customer' ? userData.profile_pic : require('../../../Assets/images/user.png') : null,
+                        },
+                        messaged_at: message.messaged_at,
+                        createdAt: dayjs(message.messaged_at, "DD MMMM hh:mm A").toDate(),
+                    };
+                });
+                setMessages(data);
+            }
+            setScreenLoading(false);
+            _unreadMessages(null);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
+
+    // Inline component - custom avatar component
+    const CustomAvatar = (props) => {
+        let is_customer = props?.currentMessage?.user?.name == 'Customer';
+        return (
+            <View style={[Styles.marginTop4]}>
+                {
+                    is_customer ? (
+                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight16, Styles.colorDavyGrey]}>
+                                Customer
+                            </Text>
+
+                            <Image source={{ uri: userData.profile_pic }}
+                                resizeMode={'cover'}
+                                style={[Styles.heightWidth24, Styles.borderRadius20, Styles.marginLeft4]} />
+                        </View>
+                    ) : (
+                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                            <View style={[Styles.heightWidth24, Styles.center, Styles.borderRadius100, Styles.marginRight4, Styles.backgroundColorPrimary]}>
+                                <Text style={[Styles.notoSansSemiBold, Styles.fontSize12, Styles.colorWhite]}>
+                                    {userData?.country_admin_short_name}
+                                </Text>
+                            </View>
+
+                            <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight16, Styles.colorDavyGrey]}>
+                                Admin
+                            </Text>
+                        </View>
+                    )
+                }
+            </View>
+        )
+    }
+
+    // Inline component - Custom input toolbar of chat
     const CustomInputToolbar = (props) => {
         return (
             <InputToolbar
                 {...props}
                 containerStyle={[Styles.backgroundColorWhite, Styles.borderWidth2, Styles.borderColorPlatinum, Styles.borderRadius32, Styles.marginHorizontal16]}
-            />
+                renderActions={() => {
+                    return (
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _toggleAttachments(true)}
+                            style={[Styles.paddingLeft16]}>
+                            <Icon name={'attachment'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK} />
+                        </TouchableOpacity>
+                    )
+                }} />
         );
     };
 
-    // INLINE COMPONENT - Custom send button of chat
-    const CustomSendButton = useCallback((props) => {
-        return (
-            <Send {...props}
-                containerStyle={{ borderWidth: 0 }}>
-                {/* remove default button border */}
-
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.fullHeight, Styles.Width40, Styles.center]}
-                    onPress={() => {
-                        if (textMessage.length != 0) {
-                            setTextMessage('');
-                            _handleMessage(props.messages);
-                        }
-                    }} >
-                    <Icon name={'send'}
-                        size={CONSTANTS.Width16}
-                        color={COLORS.DARK_JUNGLE_GREEN} />
-                </TouchableOpacity>
-
-            </Send>
-        );
-
-    },)
-
-    // INLINE COMPONENT - Custom text input text 
+    // Inline component - Custom text input text 
     const CustomText = (props) => {
         return (
             <Composer{...props} textInputStyle={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]} />
         )
     };
 
+    // Inline component - Custom message box
+    const CustomMessageBox = memo((props) => {
+        let { currentMessage } = props;
+        let is_file = (currentMessage.is_file && currentMessage.file_type != 'IMAGE' && currentMessage.file_type != 'VIDEO');
 
-    // INLINE COMPONENT - Custom message box
-    const CustomMessageBox = (props) => {
-        return (
-            <Bubble
-                {...props}
-                containerStyle={{ marginBottom: 8, }}
-                textStyle={{
-                    right: { fontFamily: 'NotoSans-Medium', fontSize: 12, lineHeight: 16, color: '#FFFFFF', paddingHorizontal: 16, paddingVertical: 6 },
-                    left: { fontFamily: 'NotoSans-Regular', fontSize: 12, lineHeight: 16, color: '#212121', paddingHorizontal: 16, paddingVertical: 6 }
-                }}
-                wrapperStyle={{
-                    right: { backgroundColor: '#213366', borderTopLeftRadius: 24, borderTopRightRadius: 24, borderBottomLeftRadius: 24, borderBottomRightRadius: 0, },
-                    left: { backgroundColor: '#F5F5F5', borderTopLeftRadius: 24, borderTopRightRadius: 24, borderBottomLeftRadius: 0, borderBottomRightRadius: 24, borderColor: '#E02126', borderWidth: 0.25 },
-                }}
-            />
-        )
-    }
+        // -------------------------- custom rendering for other than text, image and video --------------------------
+        if (is_file) {
+            let is_customer = currentMessage.user.name == 'Customer';
+            let file_name = currentMessage.file.split('/').pop();
 
+            // useState variables of message box
+            const [isDownloading, setIsDownloading] = useState(false);
 
-    // Function - on send button
-    const onSend = useCallback((messages = []) => {
+            return (
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    onLongPress={() => _toggleOptionsModal(true, currentMessage)}
+                    style={[Styles.rowCenter, Styles.padding16, Styles.borderRadius16, !is_customer ? [Styles.backgroundColorWhiteSmoke] : [Styles.backgroundColorPrimary], { maxWidth: 285 }]}>
+                    <Image source={_getFileIcon(currentMessage.file_type)}
+                        style={[Styles.height36, Styles.Width32, Styles.marginRight12]}
+                        resizeMode={'cover'} />
 
-        console.log('messages ::=>', messages);
+                    <View style={[Styles.flexOne, Styles.marginRight10]}>
+                        <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, !is_customer ? [Styles.colorDarkJungleGreen] : [Styles.colorWhite]]}
+                            ellipsizeMode={'middle'}
+                            numberOfLines={2}>
+                            {file_name}
+                        </Text>
+                    </View>
 
-        setMessages(previousMessages =>
-            GiftedChat.append(previousMessages, messages)
-        )
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        hitSlop={CONSTANTS.normalHitSlop}
+                        onPress={() => _downloadFile(currentMessage.file, setIsDownloading)}>
+                        {
+                            isDownloading ? <ActivityIndicator size={CONSTANTS.Width16} color={!is_customer ? COLORS.DARK_JUNGLE_GREEN : COLORS.WHITE} /> : (
+                                <Icon name={'arrow-left'}
+                                    size={CONSTANTS.Width16}
+                                    color={!is_customer ? COLORS.DARK_JUNGLE_GREEN : COLORS.WHITE}
+                                    style={[Styles.transForm270]} />
+                            )
+                        }
+                    </TouchableOpacity>
+                </TouchableOpacity>
+            )
+        } else {
 
-        setTimeout(() => {
-            for (let i = 0; i < 5; i++) {
-                var time = new Date();
-                setMessages((previousMessages) => GiftedChat.append(previousMessages, [{ "_id": getRandomInt(12345), "createdAt": time, "text": 'Okay' + i, "user": { "_id": 2, "avatar": 16, "name": "Admin" } }]));
-            }
-        }, 1500);
-
-        setTimeout(() => {
-            for (let i = 0; i < 5; i++) {
-                var time = new Date();
-                setMessages((previousMessages) => GiftedChat.append(previousMessages, [{ "_id": getRandomInt(12345), "createdAt": time, "text": 'Thank you' + i, "user": { "_id": 1, "avatar": 17, "name": "You" } }]));
-            }
-        }, 2500);
-    }, [])
-
-    function getRandomInt(max) {
-        return Math.floor(Math.random() * max);
-    }
-
-    // Function - open whatsapp
-    const _openWhatsapp = async () => {
-        if (adminMobile != null) {
-            let url = `whatsapp://send?phone=${adminMobile}`;
-
-            const supported = await Linking.canOpenURL(url);
-            // console.log('supported |', supported, url);
-
-            if (supported == true) {
-                await Linking.openURL(url);
-            } else {
-                Toast.show({ type: 'failure', text1: I18n.t('unable_to_open_whatsapp') });
-            }
+            // -------------------------- in-built rendering for text, image and video --------------------------
+            let is_text = currentMessage.text != null;
+            return (
+                <Bubble
+                    {...props}
+                    onLongPress={() => _toggleOptionsModal(true, currentMessage)}
+                    textStyle={{
+                        right: [Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.paddingHorizontal16, Styles.paddingTop6],
+                        left: [Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.paddingHorizontal16, Styles.paddingTop6],
+                    }}
+                    wrapperStyle={{
+                        right: [is_text ? [Styles.backgroundColorPrimary, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius24, Styles.borderBottomRightRadius0] : [Styles.backgroundColorPrimary, Styles.borderRadius8]],
+                        left: [is_text ? [Styles.backgroundColorWhiteSmoke, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius0, Styles.borderBottomRightRadius24] : [Styles.backgroundColorWhiteSmoke, Styles.borderRadius8]],
+                    }} />
+            )
         }
+    })
+
+    // Inline component - custom video message
+    const CustomMessageVideo = (props) => {
+        let { currentMessage } = props;
+
+        return (
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                style={[Styles.height231, Styles.width242, Styles.borderRadius8, Styles.padding2]}
+                onPress={() => _toggleVideoPlayer(true, currentMessage)}
+                onLongPress={() => _toggleOptionsModal(true, currentMessage)}>
+                <ImageBackground source={{ uri: props.currentMessage.video_thumbnail }}
+                    style={[Styles.center, Styles.fullWidth, Styles.fullHeight]}
+                    imageStyle={[Styles.borderRadius8]}
+                    resizeMode={'cover'}>
+                    <View style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorPrimary, Styles.center]}>
+                        <Icon name={'play'}
+                            size={CONSTANTS.Width12}
+                            color={COLORS.WHITE} />
+                    </View>
+                </ImageBackground>
+            </TouchableOpacity>
+        )
+    }
+
+    // Inline component - custom image message
+    const CustomMessageImage = (props) => {
+        let { currentMessage } = props;
+        let is_customer = currentMessage.user.name == 'Customer';
+
+        return (
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                style={[Styles.height231, Styles.width242, Styles.borderRadius8, Styles.padding2, is_customer ? [Styles.backgroundColorPrimary] : [Styles.backgroundColorWhiteSmoke]]}
+                onPress={() => _toggleImagePreview(true, currentMessage)}>
+                <Image source={{ uri: currentMessage.file }}
+                    style={[Styles.fullWidth, Styles.fullHeight, Styles.borderRadius8]}
+                    resizeMode={'cover'} />
+            </TouchableOpacity>
+        )
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorPrimary, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -175,72 +430,94 @@ export default function Chat() {
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
             {/* header tab */}
-            <CustomNavigation title={I18n.t('chat')} back_navigation={true} />
-
-            <View style={[Styles.height40, Styles.backgroundColorNavyBlue]} />
-
-            <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
-
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => _openWhatsapp()}
-                    style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.height48, Styles.width224, Styles.borderRadius48, Styles.backgroundColorPrimary]}>
-                    <Image source={require('../../../Assets/images/whatsapp.png')}
-                        resizeMode={'cover'}
-                        style={[Styles.heightWidth24, Styles.marginRight6]} />
-
-                    <Text style={[Styles.notoSansMedium, Styles.colorWhite, Styles.fontSize16, Styles.lineHeight22]}>
-                        {I18n.t('open_whatsapp')}
-                    </Text>
-                </TouchableOpacity>
-            </View>
+            <CustomNavigation title={I18n.t('chat')} />
 
             {/* chat container */}
-            {/* <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
-                <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.padding16,]}>
-                    {I18n.t('chat_with_admin')}
-                </Text>
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                style={[Styles.flexOne]}>
+                <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32]}>
+                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.paddingTop16, Styles.paddingHorizontal16]}>
+                        {I18n.t('chat_with_admin')}
+                    </Text>
 
-                <GiftedChat
-                    text={textMessage}
-                    messages={messages}
-                    placeholder={I18n.t('write_a_message')}
-                    user={{
-                        _id: 1,
-                        name: 'You',
-                        avatar: require('../../../Assets/images/user-profile.png'),
-                    }}
-                    // alwaysShowSend  // this is allow the show send button always
-                    renderAvatarOnTop={false}
-                    autoCorrect={true}
-                    showAvatarForEveryMessage={false}
-                    onSend={messages => onSend(messages)}
-                    showUserAvatar={true}
-                    renderInputToolbar={(props) => CustomInputToolbar(props)} // custom text input 
-                    renderComposer={(props) => CustomText(props)} // custom text input text style
-                    renderBubble={(props) => CustomMessageBox(props)} // custom message box
-                    onInputTextChanged={(value) => {
-                        setTextMessage(value);
-                    }}                          // handle on change text input value
-                    messagesContainerStyle={{ paddingHorizontal: 8, paddingBottom: 32 }}
-                    textInputProps={{
-                        selectionColor: '#E6E6E6',
-                        placeholderTextColor: '#797979',
-                        cursorColor: COLORS.BLUE_BELL,
-                        multiline: true,
-                        maxHeight: 100  // max height for text input
-                    }} // text input style
-                    // isTyping={textMessage.length > 0}
-                    loadEarlier={loading}
-                    listViewProps={
-                        {
-                            onEndReached: (() => {
-                                console.log('reach on end the list');
-                            }),
-                            onEndReachedThreshold: 2,
-                        }
+                    {
+                        (screenLoading == true) ? (
+                            <View style={[Styles.flexOne, Styles.center]}>
+                                <ActivityIndicator size={'small'}
+                                    color={COLORS.PRIMARY_COLOR} />
+                            </View>
+                        ) : (
+                            <GiftedChat text={textMessage}
+                                messages={messages}
+                                placeholder={'message'}
+                                user={{
+                                    _id: 2,
+                                    name: 'Customer',
+                                    avatar: userData.profile_pic,
+                                }}
+                                renderAvatarOnTop={false}
+                                autoCorrect={true}
+                                onSend={new_messages => _onSend(new_messages)}
+                                showUserAvatar={true}
+                                renderAvatar={(props) => CustomAvatar(props)}
+                                renderInputToolbar={(props) => CustomInputToolbar(props)}
+                                renderComposer={(props) => CustomText(props)}
+                                renderBubble={(props) => <CustomMessageBox {...props} />}
+                                renderMessageVideo={(props) => CustomMessageVideo(props)}
+                                renderMessageImage={(props) => CustomMessageImage(props)}
+                                onInputTextChanged={(value) => setTextMessage(value)}
+                                messagesContainerStyle={[Styles.paddingTop10, Styles.paddingBottom48]}
+                                textInputProps={{
+                                    selectionColor: '#E6E6E6',
+                                    placeholderTextColor: '#797979',
+                                    cursorColor: COLORS.BLUE_BELL,
+                                    multiline: false,
+                                    maxHeight: 200
+                                }}
+                                loadEarlier={loading}
+                                listViewProps={{ onEndReachedThreshold: 2 }} />
+                        )
                     }
-                />
-            </View> */}
+                </View>
+            </KeyboardAvoidingView>
+
+            {/* message video player modal */}
+            {
+                (showVideoPlayer == true) && (
+                    <MessageVideoPlayer show={showVideoPlayer}
+                        video={highlightedMessage?.video}
+                        thumbnail={highlightedMessage?.video_thumbnail}
+                        onClose={() => _toggleVideoPlayer(false, null)} />
+                )
+            }
+
+            {/* message image preview */}
+            {
+                (showImagePreview == true) && (
+                    <MessageImagePreview show={showImagePreview}
+                        image={highlightedMessage?.image}
+                        onClose={() => _toggleImagePreview(false, null)} />
+                )
+            }
+
+            {/* message options modal */}
+            {
+                (showMessageOptions == true) && (
+                    <MessageOptions show={showMessageOptions}
+                        showCopy={highlightedMessage?.is_text}
+                        onCopy={_copyMessage}
+                        onClose={() => _toggleOptionsModal(false, null)} />
+                )
+            }
+
+            {/* attachment picker modal */}
+            {
+                (showAttachments == true) && (
+                    <AttachmentPicker show={showAttachments}
+                        onClose={() => _toggleAttachments(false)}
+                        onSelect={_handleDocument} />
+                )
+            }
         </SafeAreaView>
     )
 }

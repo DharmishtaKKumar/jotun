@@ -23,11 +23,16 @@ import RedeemSuccessModal from "./redeem-success";
 import RedeemPointsModal from "./redeem-point";
 import PreviewInvoiceModal from "./preview-invoice";
 import FileSelector from "./file-picker";
+import MessageImagePreview from "./message-image-preview";
+import MessageOptions from "./message-options";
+import AttachmentPicker from "./attachment-picker";
+import MessageVideoPlayer from "./message-video-player";
 
 export {
     CountryModal, SearchStore, FileSelector, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal,
     JotunAlert, CompetitionConfirmation, AppLanguageModal, AccountDeleteModal, DropDownModal, InvoiceUplaodedModal,
-    RedeemSuccessModal, RedeemPointsModal, PreviewInvoiceModal
+    RedeemSuccessModal, RedeemPointsModal, PreviewInvoiceModal, MessageImagePreview, MessageOptions, AttachmentPicker,
+     MessageVideoPlayer
 };
 
 
