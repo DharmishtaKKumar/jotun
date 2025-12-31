@@ -37,7 +37,7 @@ import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail, ConnectivityError, WebViews, CompetitionList } from "../Src/Container/Other";
 import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage, GiftDetail, CouponsNormalRedemptionsListing } from "../Src/Container/Profile";
-import { _checkAppUpdateStatus, _profile } from "../Helper/api";
+import { _checkAppUpdateStatus, _profile, _unreadMessages } from "../Helper/api";
 
 import en from '../Locales/en.json';
 import ar from '../Locales/ar.json';

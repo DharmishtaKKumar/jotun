@@ -247,6 +247,7 @@ export default function Chat() {
                         createdAt: dayjs(message.messaged_at, "DD MMMM hh:mm A").toDate(),
                     };
                 });
+                
                 setMessages(data);
             }
             setScreenLoading(false);
@@ -373,8 +374,8 @@ export default function Chat() {
                         left: [Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.paddingHorizontal16, Styles.paddingTop6],
                     }}
                     wrapperStyle={{
-                        right: [is_text ? [Styles.backgroundColorPrimary, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius24, Styles.borderBottomRightRadius0] : [Styles.backgroundColorPrimary, Styles.borderRadius8]],
-                        left: [is_text ? [Styles.backgroundColorWhiteSmoke, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius0, Styles.borderBottomRightRadius24] : [Styles.backgroundColorWhiteSmoke, Styles.borderRadius8]],
+                        right: [is_text ? [Styles.backgroundColorPrimary,Styles.marginBottom22, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius24, Styles.borderBottomRightRadius0] : [Styles.backgroundColorPrimary, Styles.borderRadius8]],
+                        left: [is_text ? [Styles.backgroundColorWhiteSmoke, Styles.marginBottom22,Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius0, Styles.borderBottomRightRadius24] : [Styles.backgroundColorWhiteSmoke, Styles.borderRadius8]],
                     }} />
             )
         }
