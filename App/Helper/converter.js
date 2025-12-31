@@ -6,6 +6,12 @@
  * Version:1.1
  */
 
+
+import DocumentPicker from 'react-native-document-picker';
+import { createNavigationContainerRef } from '@react-navigation/native';
+
+export const navigationRef = createNavigationContainerRef();
+
 // Function to get age
 export const _getAge = (dateString) => {
     let today = new Date();

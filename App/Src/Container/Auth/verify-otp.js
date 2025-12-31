@@ -168,6 +168,7 @@ export default function VerifyOtp(props) {
                     Store.dispatch({ type: 'SIGN_IN', payload: access_token });
                     await EncryptedStorage.setItem('@ACCESS_TOKEN', access_token);
                     _profile();
+                              _unreadMessages(access_token);
                 }
             } else {
                 setApiLoading(false);

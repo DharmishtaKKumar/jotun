@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, Image, TouchableOpacity, ScrollView, Linking, I18nManager } from 'react-native';
+import { View, Text, Image, TouchableOpacity, ScrollView, Linking, I18nManager, AppState } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 import Config from 'react-native-config';
@@ -17,6 +17,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../../Src/Components/StatusBar';
 import { AuthContext, I18n } from "../../../Navigator/router";
 import { Store } from '../../../Store';
+import { navigationRef } from "../../../Helper/converter";
 
 export default function DrawerContent({ navigation }) {
 
@@ -31,11 +32,39 @@ export default function DrawerContent({ navigation }) {
 
     // useRef variable
     const scrollRef = useRef(null);
+    const appStateRef = useRef(AppState.currentState);  
+      const backgroundRef = useRef(0);
 
     // useState variable
+    const [appState, setAppState] = useState(AppState.currentState);
+    const [backgroundCounter, setBackgroundCounter] = useState(0);
     const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA);
 
-    // scroll to top
+        // app state listener
+    useEffect(() => {
+        const subscription = AppState.addEventListener('change', (nextAppState) => {
+            appStateRef.current = nextAppState;
+            setAppState(appStateRef.current);
+        });
+        return () => {
+            subscription.remove();
+        };
+    }, []);
+
+        useEffect(() => {
+        if (appState == 'background') {
+            backgroundRef.current = backgroundCounter + 1;
+        } else if (appState == 'active' && backgroundRef.current > backgroundCounter) {
+            console.log('counters |', backgroundRef.current, backgroundCounter)
+            setBackgroundCounter(backgroundRef.current);
+            let focused_screen = navigationRef?.getCurrentRoute()?.name;
+            if (focused_screen != 'chat') {
+                _unreadMessages(null);
+            }
+        }
+    }, [appState]);
+
+        // scroll to top
     useEffect(() => {
         if (isDrawerOpen) {
             scrollRef.current.scrollTo({

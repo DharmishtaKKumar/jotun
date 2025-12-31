@@ -8,6 +8,7 @@
  */
 
 import React from 'react';
+import { useSelector } from 'react-redux';
 import { View, Text } from 'react-native';
 
 
@@ -18,6 +19,10 @@ const ICONS = ['home', 'chat', 'up-skill', 'profile'];
 const LABELS = ['home', 'chat', 'training', 'profile'];
 
 export default function TabElement(props) {
+
+        // redux variable
+    const MESSAGES_COUNT = useSelector((state) => state.Reducer.UNREAD_MESSAGES_COUNT);
+
     return (
         <View style={[Styles.alignItemsCenter, Styles.flexOne]}>
             {/* Icon */}
@@ -34,7 +39,16 @@ export default function TabElement(props) {
 
             </View>
             {/* active border */}
-            <View style={[Styles.height2, Styles.fullWidth, Styles.backgroundColorLogoRed, Styles.marginTop4, Styles.borderBottomRightRadius8, Styles.borderBottomLeftRadius8, (props.isFocused) ? Styles.opacity100 : Styles.opacity0]} />
+                 <View style={[Styles.height2, Styles.fullWidth, Styles.backgroundColorLogoRed, Styles.marginTop4, Styles.borderBottomRightRadius8, Styles.borderBottomLeftRadius8, (props.isFocused) ? Styles.opacity100 : Styles.opacity0]} />
+  {
+                (props.index == 1 && MESSAGES_COUNT > 0) && (
+                    <View style={[Styles.heightWidth20, Styles.center, Styles.borderRadius20, Styles.backgroundColorLogoRed, Styles.position, { right: -CONSTANTS.Width10, top: -CONSTANTS.Width10 }]}>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize12, Styles.colorWhite]}>
+                            {MESSAGES_COUNT > 9 ? '9+' : MESSAGES_COUNT}
+                        </Text>
+                    </View>
+                )
+            }
         </View>
     )
 }

@@ -84,3 +84,28 @@ export const _checkAppUpdateStatus = async () => {
         console.log(api, 'catch error |', error);
     }
 }
+
+
+// API - unread messages count
+export async function _unreadMessages(access_token) {
+    return new Promise(async (resolve) => {
+        let get = true;
+        let api = "chat/chat-count";
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params, access_token);
+            console.log(api, 'response |', response);
+
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'CHAT_COUNT', payload: response.data });
+                resolve(response);
+            } else {
+                resolve(response);
+            }
+        } catch (error) {
+            console.log('api error from profile');
+        }
+
+    })
+};

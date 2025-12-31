@@ -14,6 +14,7 @@ const initialState = {
     ALARM_STATUS: false,
     APP_LANGUAGE: null,
     LANG_SELECTED: null,
+    UNREAD_MESSAGES_COUNT: 0,
 };
 
 // Redux: Reducer
@@ -51,6 +52,12 @@ const Reducer = (state = initialState, action) => {
             return{
                 ...state,
                 LANG_SELECTED: action.payload
+            };
+        }
+          case 'CHAT_COUNT': {
+            return{
+                ...state,
+                UNREAD_MESSAGES_COUNT: action.payload
             };
         }
         default: {

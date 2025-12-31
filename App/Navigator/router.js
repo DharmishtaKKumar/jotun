@@ -782,6 +782,7 @@ export default function App() {
                     dispatch({ type: 'LOGIN', token: null });
                 } else {
                     _getProfile(user_token);
+                         _unreadMessages(user_token);
                 }
             } catch (error) {
                 dispatch({ type: 'LOGIN', token: null });

@@ -30,6 +30,7 @@ import { Service } from "../../../Service";
 import { AuthContext, I18n } from "../../../Navigator/router";
 import { Store } from "../../../Store";
 import { MarketingBanner } from "../../Components/Banners";
+import { navigationRef } from "../../../Helper/converter";
 
 const LANGUAGE = [
     {
@@ -127,6 +128,15 @@ export default function Home() {
         });
         return unsubscribe;
     }, [appState]);
+
+      useEffect(() => {
+        OneSignal.Notifications.addEventListener('foregroundWillDisplay', (event) => {
+            let focused_screen = navigationRef?.getCurrentRoute()?.name;
+            if (focused_screen != 'chat') {
+                _unreadMessages(null);
+            }
+        });
+    }, []);
 
     // Function - handle open drawer
     const _openDrawer = () => {
