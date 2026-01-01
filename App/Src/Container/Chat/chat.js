@@ -335,7 +335,7 @@ console.log('currentMessage', currentMessage);
             return (
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onLongPress={() => _toggleOptionsModal(true, currentMessage)}
-                    style={[Styles.rowCenter, Styles.padding16, Styles.borderRadius16, !is_customer ? [Styles.backgroundColorWhiteSmoke] : [Styles.backgroundColorPrimary], { maxWidth: 285 }]}>
+                    style={[Styles.rowCenter, Styles.padding16,Styles.marginBottom20, Styles.borderRadius16, !is_customer ? [Styles.backgroundColorWhiteSmoke] : [Styles.backgroundColorPrimary], { maxWidth: 285 }]}>
                     <Image source={_getFileIcon(currentMessage.file_type)}
                         style={[Styles.height36, Styles.Width32, Styles.marginRight12]}
                         resizeMode={'cover'} />
