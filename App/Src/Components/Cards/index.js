@@ -20,8 +20,9 @@ import EmptyList from "./empty-list";
 import CompetitionCard from "./ competition";
 import GiftCard from './gift';
 import RedeemRewardCard from './reward';
+import ProductCatalogueCard from "./ product-catalogue";
 
 export {
     SalesPerformanceCard, QuizCard, ResourcesCard, PendingCourseCard, VideoCard, NotificationCard, CouponCard,
-    RedemptionHistoryCard, NewsCard, ProductCard, EmptyList, CompetitionCard, GiftCard, RedeemRewardCard
+    RedemptionHistoryCard, NewsCard, ProductCard, EmptyList, CompetitionCard, GiftCard, RedeemRewardCard, ProductCatalogueCard
 };

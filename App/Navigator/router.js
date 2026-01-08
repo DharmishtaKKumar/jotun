@@ -28,7 +28,7 @@ import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
 import { TabElement } from "./Tab";
-import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints, AccountVerification, ScannedInvoiceDetails, RewardRedeemList, RedeemRewardDetail, RedeemDetailInfo } from "../Src/Container/Other";
+import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints, AccountVerification, ScannedInvoiceDetails, RewardRedeemList, RedeemRewardDetail, RedeemDetailInfo, ProductCatalogueListing, ProductCatalogueDetails } from "../Src/Container/Other";
 import { Styles, CONSTANTS, COLORS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
@@ -549,6 +549,20 @@ function SignIn() {
                     gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+            <Stack.Screen name="product-catalogue-listing"
+                component={ProductCatalogueListing}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name="product-catalogue-detail"
+                component={ProductCatalogueDetails}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
         </Stack.Navigator>
     )
 }
@@ -782,7 +796,7 @@ export default function App() {
                     dispatch({ type: 'LOGIN', token: null });
                 } else {
                     _getProfile(user_token);
-                         _unreadMessages(user_token);
+                    _unreadMessages(user_token);
                 }
             } catch (error) {
                 dispatch({ type: 'LOGIN', token: null });

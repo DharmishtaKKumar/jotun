@@ -205,9 +205,9 @@ export default function DrawerContent({ navigation }) {
                                 icon={'up-skill'} />
 
                             {/* product catalogue */}
-                            {/* <DrawerItem label={'Product Catalogue'}
-                                navigationId={'product-catalogue'}
-                                icon={'catalogue'} /> */}
+                            <DrawerItem label={'Product Catalogue'}
+                                navigationId={'product-catalogue-listing'}
+                                icon={'trio-shape'} />
 
                             {/* my points */}
                             <DrawerItem label={I18n.t('my_points')}
