@@ -35,7 +35,7 @@ import { AttachmentPicker, MessageOptions, MessageVideoPlayer, MessageImagePrevi
 dayjs.extend(customParseFormat);
 
 export default function Chat() {
-   // useSafeAreaInsets variable
+    // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
     // navigation variables
@@ -56,8 +56,8 @@ export default function Chat() {
     const [showMessageOptions, setShowMessageOptions] = useState(false);
     const [showAttachments, setShowAttachments] = useState(false);
     const [highlightedMessage, setHighlightedMessage] = useState(null);
-    
- // use callback for closing websockets
+
+    // use callback for closing websockets
     useFocusEffect(
         useCallback(() => {
             return () => {
@@ -247,7 +247,7 @@ export default function Chat() {
                         createdAt: dayjs(message.messaged_at, "DD MMMM hh:mm A").toDate(),
                     };
                 });
-                
+
                 setMessages(data);
             }
             setScreenLoading(false);
@@ -322,12 +322,13 @@ export default function Chat() {
     const CustomMessageBox = memo((props) => {
         let { currentMessage } = props;
         let is_file = (currentMessage.is_file && currentMessage.file_type != 'IMAGE' && currentMessage.file_type != 'VIDEO');
-console.log('currentMessage', currentMessage);
+        console.log('currentMessage', currentMessage);
 
         // -------------------------- custom rendering for other than text, image and video --------------------------
         if (is_file) {
             let is_customer = currentMessage.user.name == 'Customer';
             let file_name = currentMessage.file.split('/').pop();
+            console.log('currentMessage.file', currentMessage.file);
 
             // useState variables of message box
             const [isDownloading, setIsDownloading] = useState(false);
@@ -335,7 +336,7 @@ console.log('currentMessage', currentMessage);
             return (
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onLongPress={() => _toggleOptionsModal(true, currentMessage)}
-                    style={[Styles.rowCenter, Styles.padding16,Styles.marginBottom20, Styles.borderRadius16, !is_customer ? [Styles.backgroundColorWhiteSmoke] : [Styles.backgroundColorPrimary], { maxWidth: 285 }]}>
+                    style={[Styles.rowCenter, Styles.padding16, Styles.marginBottom20, Styles.borderRadius16, !is_customer ? [Styles.backgroundColorWhiteSmoke] : [Styles.backgroundColorPrimary], { maxWidth: 285 }]}>
                     <Image source={_getFileIcon(currentMessage.file_type)}
                         style={[Styles.height36, Styles.Width32, Styles.marginRight12]}
                         resizeMode={'cover'} />
@@ -347,19 +348,26 @@ console.log('currentMessage', currentMessage);
                             {file_name}
                         </Text>
                     </View>
+                    {
+                        (currentMessage.file != 'None') &&
 
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        hitSlop={CONSTANTS.normalHitSlop}
-                        onPress={() => _downloadFile(currentMessage.file, setIsDownloading)}>
-                        {
-                            isDownloading ? <ActivityIndicator size={CONSTANTS.Width16} color={!is_customer ? COLORS.DARK_JUNGLE_GREEN : COLORS.WHITE} /> : (
-                                <Icon name={'arrow-left'}
-                                    size={CONSTANTS.Width16}
-                                    color={!is_customer ? COLORS.DARK_JUNGLE_GREEN : COLORS.WHITE}
-                                    style={[Styles.transForm270]} />
-                            )
-                        }
-                    </TouchableOpacity>
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            hitSlop={CONSTANTS.normalHitSlop}
+                            onPress={() => _downloadFile(currentMessage.file, setIsDownloading)}>
+                            {
+                                isDownloading ? <ActivityIndicator size={CONSTANTS.Width16} color={!is_customer ? COLORS.DARK_JUNGLE_GREEN : COLORS.WHITE} /> : (
+                                    <Icon name={'arrow-left'}
+                                        size={CONSTANTS.Width16}
+                                        color={!is_customer ? COLORS.DARK_JUNGLE_GREEN : COLORS.WHITE}
+                                        style={[Styles.transForm270]} />
+                                )
+                            }
+                        </TouchableOpacity>
+                    }
+
+
+
                 </TouchableOpacity>
             )
         } else {
@@ -375,8 +383,8 @@ console.log('currentMessage', currentMessage);
                         left: [Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.paddingHorizontal16, Styles.paddingTop6],
                     }}
                     wrapperStyle={{
-                        right: [is_text ? [Styles.backgroundColorPrimary,Styles.marginBottom22, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius24, Styles.borderBottomRightRadius0] : [Styles.backgroundColorPrimary, Styles.borderRadius8]],
-                        left: [is_text ? [Styles.backgroundColorWhiteSmoke, Styles.marginBottom22,Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius0, Styles.borderBottomRightRadius24] : [Styles.backgroundColorWhiteSmoke, Styles.borderRadius8]],
+                        right: [is_text ? [Styles.backgroundColorPrimary, Styles.marginBottom22, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius24, Styles.borderBottomRightRadius0] : [Styles.backgroundColorPrimary, Styles.borderRadius8]],
+                        left: [is_text ? [Styles.backgroundColorWhiteSmoke, Styles.marginBottom22, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius0, Styles.borderBottomRightRadius24] : [Styles.backgroundColorWhiteSmoke, Styles.borderRadius8]],
                     }} />
             )
         }
