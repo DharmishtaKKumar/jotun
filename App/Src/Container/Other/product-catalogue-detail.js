@@ -78,9 +78,13 @@ export default function ProductCatalogueDetails(props) {
 
     //Function to handle the paint calculator 
     const _handlePaintCalculator = () => {
-
+        //dummy url
+        navigation.navigate('webviews', {
+            url: 'https://www.figma.com/design/Sn3x6rojkpEHT3EuphDt9m/Jotun_-new?node-id=804-1306&t=ILfBn1EAUBG1EWGd-0',
+            // resourceType: data.resource_type
+        });
     }
-    
+
     // Inline component - feature card
     const FeatureCard = ({ icon, label, value }) => {
         return (
@@ -320,9 +324,9 @@ export default function ProductCatalogueDetails(props) {
                                         Not Sure how much paint you need?
                                     </Text>
 
-                                    <View style={[Styles.rowCenter, Styles.textAlignCenter]}>
+                                    <View style={[Styles.rowCenter, Styles.textAlignCenter, Styles.marginTop12]}>
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            style={[Styles.heightWidth20, Styles.borderRadius4, Styles.backgroundColorLogoYellow, Styles.center]}
+                                            style={[Styles.marginRight6, Styles.heightWidth20, Styles.borderRadius4, Styles.backgroundColorLogoYellow, Styles.center]}
                                             onPress={() => _handlePaintCalculator()}>
 
                                             <Icon name={'paint-calculator'}
