@@ -49,35 +49,35 @@ export default function WebViews(props) {
     </html>
   `;
 
-//   let General_Content = `
-//   <!DOCTYPE html>
-//   <html>
-//     <head>
-//       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-//       <style>
-//         body, html {
-//           margin: 0;
-//           padding: 0;
-//           height: 100%;
-//           overflow: hidden;
-//         }
-//         iframe {
-//           width: 100%;
-//           height: 100%;
-//           border: none;
-//         }
-//       </style>
-//     </head>
-//     <body>
-//       <iframe 
-    
-//       src=" https://docs.google.com/gview?embedded=true&url=`+ props.route.params.url + `"
-//         frameborder="0" 
-//         allowfullscreen
-//       ></iframe>
-//     </body>
-//   </html>
-// `;
+    //   let General_Content = `
+    //   <!DOCTYPE html>
+    //   <html>
+    //     <head>
+    //       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    //       <style>
+    //         body, html {
+    //           margin: 0;
+    //           padding: 0;
+    //           height: 100%;
+    //           overflow: hidden;
+    //         }
+    //         iframe {
+    //           width: 100%;
+    //           height: 100%;
+    //           border: none;
+    //         }
+    //       </style>
+    //     </head>
+    //     <body>
+    //       <iframe 
+
+    //       src=" https://docs.google.com/gview?embedded=true&url=`+ props.route.params.url + `"
+    //         frameborder="0" 
+    //         allowfullscreen
+    //       ></iframe>
+    //     </body>
+    //   </html>
+    // `;
 
 
     // useSafeAreaInsets variable
@@ -89,6 +89,9 @@ export default function WebViews(props) {
     const [isTimeoutTriggered, setIsTimeoutTriggered] = useState(true);
     const [date, setDate] = useState(new Date());
     // const [reloadKey, setReloadKey] = useState(0);
+    const [webViewSource, setWebViewSource] = useState({
+        uri: `https://docs.google.com/gview?embedded=true&url=${props.route.params.url}`
+    });
 
     // create ref variable
     const webViewRef = createRef();
@@ -139,7 +142,7 @@ export default function WebViews(props) {
                 incognito={true}
                 originWhitelist={['*']}
                 setBuiltInZoomControls={false}
-                source={{ html: htmlContent }} 
+                source={{ html: htmlContent }}
                 style={[Styles.flexOne, Styles.backgroundColorWhite]} />
         )
     }
@@ -154,7 +157,7 @@ export default function WebViews(props) {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation  back_navigation={true}/>
+            <CustomNavigation back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -186,33 +189,42 @@ export default function WebViews(props) {
                                     < WebLoader />
                                 }
                                 <WebView
-                                //  key={reloadKey}
+                                    //  key={reloadKey}
                                     ref={webViewRef}
                                     onLoad={(syntheticEvent) => {
                                         const { nativeEvent } = syntheticEvent;
-                                       
-                                        // console.log('onLoad:: ', nativeEvent.title, props.route.params.url);
+
+                                        console.log('onLoad:: ', nativeEvent.title, props.route.params.url);
                                         if (nativeEvent.title == '') {
                                             console.log('native events True :::', nativeEvent);
                                             setLoaderStatus(true);
                                             // setDate(new Date());
                                             webViewRef.current.reload();
-                                        } 
-                                        
-                                        if (nativeEvent.title == `docs.google.com/gview?embedded=true&url=${props.route.params.url}` ){
+                                            setWebViewSource({
+                                                uri: `https://docs.google.com/gview?embedded=true&url=${props.route.params.url}`
+                                            });
+                                        }
+                                        if (nativeEvent.title == 'fenomastic-wonderwall-life') {
+                                            console.log('native events', nativeEvent);
+                                            setLoaderStatus(true);
+                                            setWebViewSource({
+                                                uri: props.route.params.url
+                                            });
+                                            webViewRef.current.reload();
+                                        }
+
+                                        if (nativeEvent.title == `docs.google.com/gview?embedded=true&url=${props.route.params.url}`) {
                                             console.log('props.route.params.url  ::', props.route.params.url);
                                             console.log('native events False :::', nativeEvent);
                                             setLoaderStatus(true);
                                             webViewRef.current.reload();
                                             // setDate(new Date());
+                                            setWebViewSource({
+                                                uri: `https://docs.google.com/gview?embedded=true&url=${props.route.params.url}`
+                                            });
                                         }
+
                                     }}
-                                    // onLoadProgress={({ nativeEvent }) => {
-                                    //     if (nativeEvent.progress == 1) {
-                                    //         console.log('Stop loader:::', nativeEvent);
-                                    //         setLoaderStatus(false);
-                                    //     }
-                                    // }}
 
                                     onLoadProgress={({ nativeEvent }) => {
                                         if (nativeEvent.progress == 1) {
@@ -220,15 +232,17 @@ export default function WebViews(props) {
                                             setLoaderStatus(false);
                                         }
                                     }}
+
                                     ignoreSslError={true}
                                     javaScriptEnabled={true}
                                     domStorageEnabled={false}
                                     incognito={false}
-                                    startInLoadingState= {true}
+                                    startInLoadingState={true}
                                     // source={{ html: General_Content }} 
                                     // source={{ uri: `https://view.officeapps.live.com/op/embed.aspx?src=${props.route.params.url}` }}
-                                    source={{ uri: `https://docs.google.com/gview?embedded=true&url=${props.route.params.url}`}}
+                                    // source={{ uri: `https://docs.google.com/gview?embedded=true&url=${props.route.params.url}`}}
                                     // source={{ uri: props.route.params.url }}
+                                    source={webViewSource}
                                     style={[Styles.flexOne, Styles.backgroundColorWhite]} />
                             </>
                     }

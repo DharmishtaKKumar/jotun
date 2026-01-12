@@ -101,6 +101,11 @@ export default function ProductCatalogueListing() {
     const [footerLoader, setFooterLoader] = useState(false);
     const [reloads, setReloads] = useState(0);
 
+    useEffect(() => {
+        setScreenLoading(true);
+        _catalougeList();
+    }, []);
+
     // function handle search
     function _handleSearch(is_search) {
         searchRef.current.blur();
@@ -116,12 +121,54 @@ export default function ProductCatalogueListing() {
             // _searchNotification();
         }
     }
-  function _handleSelect(data) {
+    function _handleSelect(data) {
         navigation.navigate('product-catalogue-detail', {
-            id: 1
+            id: data.id
         });
     }
 
+    //Function to handle the tab 
+    const _handleTab = (id) => {
+        setScreenLoading(true);
+        setSelectedTab(id);
+        setTimeout(() => {
+            setScreenLoading(false);
+        }, 1000);
+    }
+
+
+    // API to call catalouge list
+    async function _catalougeList() {
+        let get = false;
+        let api = "catalogue/list";
+        let params = {
+            category: null,
+            product_type: null,
+            surface: null,
+            finish: null,
+            brand: null,
+            search_query: null,
+            page_num: 1,
+            limit: 10
+        };
+
+        try {
+            let response = await Service(get, api, params, null, false);
+            console.log(api, 'response', response, params);
+
+            if (response.status_code == 200) {
+                console.log('success');
+                setProductsData(response.data);
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
+            }
+            setScreenLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
@@ -192,25 +239,25 @@ export default function ProductCatalogueListing() {
                         </TouchableOpacity>
                     </View>
 
-   <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
-                                <FlatList data={PRODUCTS}
-                                    bounces={false}
-                                    overScrollMode='never'
-                                    showsVerticalScrollIndicator={false}
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    keyboardShouldPersistTaps={true}
-                                    onEndReachedThreshold={0.1}
-                                    numColumns={2}
-                                    renderItem={({ item, index }) => {
-                                        return (
-                                            <View style={[(index % 2) == 0 && [Styles.marginRight16]]}>
-                                                <ProductCatalogueCard data={item}
-                                                    onSelect={_handleSelect} />
-                                            </View>
-                                        )
-                                    }}
-                                 />
+                    <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
+                        <FlatList data={productsData}
+                            bounces={false}
+                            overScrollMode='never'
+                            showsVerticalScrollIndicator={false}
+                            keyExtractor={(item, i) => `key-${i}`}
+                            keyboardShouldPersistTaps={true}
+                            onEndReachedThreshold={0.1}
+                            numColumns={2}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <View style={[(index % 2) == 0 && [Styles.marginRight16]]}>
+                                        <ProductCatalogueCard data={item}
+                                            onSelect={_handleSelect} />
                                     </View>
+                                )
+                            }}
+                        />
+                    </View>
                 </View>
             </View>
         </SafeAreaView>

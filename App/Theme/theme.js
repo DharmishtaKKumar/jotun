@@ -2559,6 +2559,9 @@ paddingTop207: {
 	borderBottomLeftRadius16: {
 		...BASE.borderBottomLeftRadius16
 	},
+	borderBottomLeftRadius24: {
+		...BASE.borderBottomLeftRadius24
+	},
 	borderBottomRightRadius8: {
 		...BASE.borderBottomRightRadius8
 	},

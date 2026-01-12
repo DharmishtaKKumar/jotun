@@ -8,7 +8,7 @@
  */
 
 import React, { useEffect, useState } from "react";
-import { View, ScrollView, Image, Text } from "react-native";
+import { View, ScrollView, Image, Text, Linking, Platform, ActivityIndicator } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import SwiperFlatList from '../../Plugins/SwiperFlatlist';
 import { useNavigation } from "@react-navigation/native";
@@ -20,6 +20,8 @@ import { ActivityIndicators, CustomNavigation } from "../../Components/Other";
 import { I18n } from "../../../Navigator/router";
 import { TouchableOpacity } from "react-native";
 import { PrimaryButton } from "../../Components/Button";
+import { Service } from "../../../Service";
+import RNFetchBlob from 'rn-fetch-blob';
 
 const TABS = [
     {
@@ -53,12 +55,19 @@ export default function ProductCatalogueDetails(props) {
     // useState variable
     const [screenLoading, setScreenLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState(1);
+    const [productId, setProductId] = useState(props.route.params.id);
+    const [productDetail, setProductDetail] = useState([]);
+    const [downloading, setDownloading] = useState(false);
+
+
+    useEffect(() => {
+        setProductId(props.route.params.id);
+    }, [props.route.params.id]);
 
     // initial set data
     useEffect(() => {
-        setTimeout(() => {
-            setScreenLoading(false);
-        }, 500);
+        setScreenLoading(true);
+        _catalougeDetail();
     }, []);
 
     // handling tab selection
@@ -76,12 +85,16 @@ export default function ProductCatalogueDetails(props) {
         //
     }
 
+    // handling how to apply
+    const _handleHowToApply = async () => {
+        await Linking.openURL(productDetail.redirection_url);
+    }
+
     //Function to handle the paint calculator 
     const _handlePaintCalculator = () => {
-        //dummy url
         navigation.navigate('webviews', {
-            url: 'https://www.figma.com/design/Sn3x6rojkpEHT3EuphDt9m/Jotun_-new?node-id=804-1306&t=ILfBn1EAUBG1EWGd-0',
-            // resourceType: data.resource_type
+            url: 'https://www.jotun.com/me-en/jotun/decorative/interior/products/fenomastic-wonderwall-life',
+            resourceType: null
         });
     }
 
@@ -103,6 +116,86 @@ export default function ProductCatalogueDetails(props) {
                 </View>
             </View>
         )
+    }
+
+    //Function to download the docs
+
+    const _downloadDocs = async (brochureUrl) => {
+        if (!brochureUrl) return;
+
+        try {
+            // Android permission check
+            if (Platform.OS === 'android') {
+                const osVersion = Number(Platform.constants?.Release);
+                if (osVersion < 13) {
+                    const hasPermission = await _checkPermission();
+                    if (!hasPermission) return;
+                }
+            }
+
+            setDownloading(true);
+
+            const { config, fs } = RNFetchBlob;
+            const fileName = brochureUrl
+                .substring(brochureUrl.lastIndexOf('/') + 1)
+                .split('?')[0];
+
+            const downloadPath =
+                Platform.OS === 'android'
+                    ? fs.dirs.DownloadDir + '/' + fileName
+                    : fs.dirs.DocumentDir + '/' + fileName;
+
+            const options = {
+                fileCache: true,
+                path: downloadPath,
+                addAndroidDownloads: {
+                    useDownloadManager: true,
+                    notification: true,
+                    path: downloadPath,
+                    description: 'Downloading brochure',
+                },
+            };
+
+            const res = await config(options).fetch('GET', brochureUrl);
+
+            // iOS: open file after download
+            if (Platform.OS === 'ios') {
+                RNFetchBlob.ios.openDocument(res.path());
+            }
+        } catch (error) {
+            console.log('Download error:', error);
+        } finally {
+            setDownloading(false);
+        }
+    };
+
+
+
+    // API to call catalouge list
+    async function _catalougeDetail() {
+        let get = false;
+        let api = "catalogue/detail";
+        let params = {
+            catalogue_id: productId
+        };
+
+        try {
+            let response = await Service(get, api, params, null, false);
+            console.log(api, 'response', JSON.stringify(response), params);
+
+            if (response.status_code == 200) {
+                console.log('success');
+                setProductDetail(response.data);
+
+            } else if (response.status_code == 401) {
+                signOut();
+            } else {
+                console.log('api response error');
+            }
+            setScreenLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
     }
 
     return (
@@ -140,9 +233,9 @@ export default function ProductCatalogueDetails(props) {
                                         paginationStyle={[Styles.paddingTop32]}
                                         paginationStyleItem={[Styles.heightWidth4, Styles.backgroundColorLogoYellow]}
                                         paginationStyleItemActive={[Styles.width12, Styles.backgroundColorDeepSaphire]}
-                                        data={[1, 2, 3]}
+                                        data={productDetail?.product_images || []}
                                         renderItem={({ item }) => (
-                                            <Image source={require('../../../Assets/images/point-box1.png')}
+                                            <Image source={{ uri: item }}
                                                 resizeMode={'contain'}
                                                 style={[Styles.height120, Styles.width120]} />
                                         )} />
@@ -211,17 +304,19 @@ export default function ProductCatalogueDetails(props) {
                                                     Discover Fenomastic Wonderwall Lux
                                                 </Text>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRaisinBlack, Styles.marginBottom16]}>
-                                                    This is a unique matt paint with a luxuriously smooth finish. With the new advanced easy-clean technology, it's the only matt paint that is as washable as silk paint. It has absolutely no smell or any harmful chemicals, actively purifies the air, and improves your indoor air quality.
+                                                    {productDetail.description}
+                                                    {/* This is a unique matt paint with a luxuriously smooth finish. With the new advanced easy-clean technology, it's the only matt paint that is as washable as silk paint. It has absolutely no smell or any harmful chemicals, actively purifies the air, and improves your indoor air quality. */}
                                                 </Text>
                                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorRaisinBlack, Styles.marginBottom8]}>
                                                     Discover our latest brochure
                                                 </Text>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRaisinBlack, Styles.marginBottom16]}>
-                                                    Give your home a makeover with our extensive range of premium products and beautiful colours.
+                                                    {productDetail.brochure_description}
                                                 </Text>
 
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                                {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    style={[Styles.rowCenter, Styles.marginBottom24]}
+                                                       onPress={() => _downloadDocs(productDetail?.brochure_url)}>
                                                     <View style={[Styles.heightWidth20, Styles.backgroundColorLogoYellow, Styles.center, Styles.borderRadius4, Styles.marginRight6]}>
                                                         <Icon name={'download'}
                                                             size={CONSTANTS.Width16}
@@ -231,10 +326,28 @@ export default function ProductCatalogueDetails(props) {
                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.colorPrimary]}>
                                                         Download Brochure
                                                     </Text>
+                                                </TouchableOpacity> */}
+                                                <TouchableOpacity
+                                                    activeOpacity={CONSTANTS.activeOpacity}
+                                                    disabled={downloading}
+                                                    style={[Styles.rowCenter, Styles.marginBottom24]}
+                                                    onPress={() => _downloadDocs(productDetail?.brochure_url)}>
+                                                    <View style={[Styles.heightWidth20, Styles.backgroundColorLogoYellow, Styles.center, Styles.borderRadius4, Styles.marginRight6]}>
+                                                        <Icon name={'download'}
+                                                            size={CONSTANTS.Width16}
+                                                            color={COLORS.RAISIN_BLACK} />
+                                                    </View>
+                                                    {downloading ? (
+                                                        <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
+                                                    ) : (
+                                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.colorPrimary]}>
+                                                            Download Brochure</Text>
+                                                    )}
                                                 </TouchableOpacity>
 
                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                                    style={[Styles.rowCenter, Styles.marginBottom24]}
+                                                    onPress={() => _handleHowToApply()}>
                                                     <Icon name={'download'}
                                                         size={CONSTANTS.Width20}
                                                         color={COLORS.RAISIN_BLACK}
@@ -319,25 +432,26 @@ export default function ProductCatalogueDetails(props) {
                                         )
                                     }
                                 </View>
-                                <View>
+                                <View style={[Styles.paddingBottom24]}>
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkLiver]}>
                                         Not Sure how much paint you need?
                                     </Text>
 
-                                    <View style={[Styles.rowCenter, Styles.textAlignCenter, Styles.marginTop12]}>
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} style={[Styles.rowCenter, Styles.textAlignCenter, Styles.marginTop12]}
+                                        onPress={() => _handlePaintCalculator()}>
+                                        <View
                                             style={[Styles.marginRight6, Styles.heightWidth20, Styles.borderRadius4, Styles.backgroundColorLogoYellow, Styles.center]}
-                                            onPress={() => _handlePaintCalculator()}>
+                                        >
 
                                             <Icon name={'paint-calculator'}
                                                 size={CONSTANTS.Width12}
                                                 color={COLORS.RAISIN_BLACK} />
-                                        </TouchableOpacity>
+                                        </View>
 
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorPrimary]}>
                                             Open Paint Calculator
                                         </Text>
-                                    </View>
+                                    </TouchableOpacity>
                                 </View>
                             </ScrollView>
 

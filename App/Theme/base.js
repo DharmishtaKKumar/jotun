@@ -2602,6 +2602,9 @@ export default StyleSheet.create({
 	borderBottomLeftRadius16: {
 		borderBottomLeftRadius: CONSTANTS.Width16
 	},
+		borderBottomLeftRadius24: {
+		borderBottomLeftRadius: CONSTANTS.Width24
+	},
 	borderBottomRightRadius6: {
 		borderBottomRightRadius: CONSTANTS.Width6
 	},

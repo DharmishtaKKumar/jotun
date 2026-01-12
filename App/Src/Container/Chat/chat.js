@@ -379,12 +379,12 @@ export default function Chat() {
                     {...props}
                     onLongPress={() => _toggleOptionsModal(true, currentMessage)}
                     textStyle={{
-                        right: [Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.paddingHorizontal16, Styles.paddingTop6],
+                        right: [Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.paddingHorizontal16, Styles.paddingTop6,],
                         left: [Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.paddingHorizontal16, Styles.paddingTop6],
                     }}
                     wrapperStyle={{
-                        right: [is_text ? [Styles.backgroundColorPrimary, Styles.marginBottom22, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius24, Styles.borderBottomRightRadius0] : [Styles.backgroundColorPrimary, Styles.borderRadius8]],
-                        left: [is_text ? [Styles.backgroundColorWhiteSmoke, Styles.marginBottom22, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius0, Styles.borderBottomRightRadius24] : [Styles.backgroundColorWhiteSmoke, Styles.borderRadius8]],
+                        right: [is_text ? [Styles.paddingVertical2, Styles.backgroundColorPrimary, Styles.marginBottom22, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius24, { borderRadius: 0, }] : [Styles.backgroundColorPrimary, Styles.borderRakdius8]],
+                        left: [is_text ? [Styles.backgroundColorWhiteSmoke, Styles.marginBottom22, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.borderBottomLeftRadius0, Styles.borderBottomRightRadius24, { borderRadius: 0, }] : [Styles.backgroundColorWhiteSmoke, Styles.borderRadius8]],
                     }} />
             )
         }
