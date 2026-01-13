@@ -80,11 +80,6 @@ export default function ProductCatalogueDetails(props) {
         navigation.navigate('find-dealer')
     }
 
-    // handling sheet download
-    const _handleDownloadSheet = (sheet) => {
-        //
-    }
-
     // handling how to apply
     const _handleHowToApply = async () => {
         await Linking.openURL(productDetail.redirection_url);
@@ -98,30 +93,9 @@ export default function ProductCatalogueDetails(props) {
         });
     }
 
-    // Inline component - feature card
-    const FeatureCard = ({ icon, label, value }) => {
-        return (
-            <View style={[Styles.paddingVertical8, Styles.row, Styles.alignItemsFlexStart, Styles.marginBottom16]}>
-                <Icon name={icon}
-                    size={CONSTANTS.Width24}
-                    color={COLORS.BLACK} />
-
-                <View style={[Styles.marginLeft8]}>
-                    <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.colorRaisinBlack, Styles.marginBottom6]}>
-                        {label}
-                    </Text>
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkLiver]}>
-                        {value}
-                    </Text>
-                </View>
-            </View>
-        )
-    }
-
     //Function to download the docs
-
-    const _downloadDocs = async (brochureUrl) => {
-        if (!brochureUrl) return;
+    const _downloadDocs = async (download_url) => {
+        if (!download_url) return;
 
         try {
             // Android permission check
@@ -136,8 +110,8 @@ export default function ProductCatalogueDetails(props) {
             setDownloading(true);
 
             const { config, fs } = RNFetchBlob;
-            const fileName = brochureUrl
-                .substring(brochureUrl.lastIndexOf('/') + 1)
+            const fileName = download_url
+                .substring(download_url.lastIndexOf('/') + 1)
                 .split('?')[0];
 
             const downloadPath =
@@ -156,7 +130,7 @@ export default function ProductCatalogueDetails(props) {
                 },
             };
 
-            const res = await config(options).fetch('GET', brochureUrl);
+            const res = await config(options).fetch('GET', download_url);
 
             // iOS: open file after download
             if (Platform.OS === 'ios') {
@@ -169,6 +143,25 @@ export default function ProductCatalogueDetails(props) {
         }
     };
 
+    // Inline component - feature card
+    // const FeatureCard = ({ icon, label, value }) => {
+    //     return (
+    //         <View style={[Styles.paddingVertical8, Styles.row, Styles.alignItemsFlexStart, Styles.marginBottom16]}>
+    //             <Icon name={icon}
+    //                 size={CONSTANTS.Width24}
+    //                 color={COLORS.BLACK} />
+
+    //             <View style={[Styles.marginLeft8]}>
+    //                 <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.colorRaisinBlack, Styles.marginBottom6]}>
+    //                     {label}
+    //                 </Text>
+    //                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkLiver]}>
+    //                     {value}
+    //                 </Text>
+    //             </View>
+    //         </View>
+    //     )
+    // }
 
 
     // API to call catalouge list
@@ -233,7 +226,7 @@ export default function ProductCatalogueDetails(props) {
                                         paginationStyle={[Styles.paddingTop32]}
                                         paginationStyleItem={[Styles.heightWidth4, Styles.backgroundColorLogoYellow]}
                                         paginationStyleItemActive={[Styles.width12, Styles.backgroundColorDeepSaphire]}
-                                        data={productDetail?.product_images || []}
+                                        data={productDetail?.product_images}
                                         renderItem={({ item }) => (
                                             <Image source={{ uri: item }}
                                                 resizeMode={'contain'}
@@ -366,29 +359,33 @@ export default function ProductCatalogueDetails(props) {
                                         (selectedTab == 3) && (
                                             <View style={[Styles.flexOne]}>
 
-                                                <FeatureCard icon={'function-area'}
+                                                {productDetail.features.map((item) => {
+                                                    console.log('item::', item);
+
+                                                    return (
+                                                        <View style={[Styles.paddingVertical8, Styles.row, Styles.alignItemsFlexStart, Styles.marginBottom16]}>
+                                                            {/* <Icon name={icon}
+                    size={CONSTANTS.Width24}
+                    color={COLORS.BLACK} /> */}
+                                                            <Image source={{ uri: item.cover_image_url }}
+                                                                resizeMode={'contain'}
+                                                                style={[Styles.heightWidth24]} />
+
+                                                            <View style={[Styles.marginLeft8]}>
+                                                                <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.colorRaisinBlack, Styles.marginBottom6]}>
+                                                                    {item.title}
+                                                                </Text>
+                                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkLiver]}>
+                                                                    {item.description}
+                                                                </Text>
+                                                            </View>
+                                                        </View>
+                                                    )
+                                                })}
+
+                                              {/* <FeatureCard icon={'functional-area'}
                                                     label={'Funtional area'}
-                                                    value={'Wall'} />
-
-                                                <FeatureCard icon={'coverage'}
-                                                    label={'Coverage'}
-                                                    value={'10 sq/m'} />
-
-                                                <FeatureCard icon={'surface'}
-                                                    label={'Surface'}
-                                                    value={'Concrete, Concrete/Masonry, Even Surface'} />
-
-                                                <FeatureCard icon={'finish'}
-                                                    label={'Finish'}
-                                                    value={'Matt finish'} />
-
-                                                <FeatureCard icon={'dry-time'}
-                                                    label={'Dry Time'}
-                                                    value={'6 hrs'} />
-
-                                                <FeatureCard icon={'coats'}
-                                                    label={'Coats'}
-                                                    value={'2 Coats'} />
+                                                    value={'Wall'} /> */}
                                             </View>
                                         )
                                     }
@@ -398,14 +395,18 @@ export default function ProductCatalogueDetails(props) {
                                         (selectedTab == 4) && (
                                             <View style={[Styles.flexOne]}>
                                                 {
-                                                    ['Technical Data Sheet', 'Usage guide'].map((item, index) => {
+                                                    ['Download data sheet'].map((item, index) => {
                                                         return (
                                                             <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom16]}>
                                                                 <View style={[Styles.rowCenter, Styles.fullWidth70]}>
-                                                                    <Icon name={'document'}
+                                                                    {/* <Icon name={'document'}
                                                                         size={CONSTANTS.Width24}
                                                                         color={COLORS.BLACK}
-                                                                        style={[Styles.marginRight8]} />
+                                                                        style={[Styles.marginRight8]} /> */}
+
+                                                                            <Image source={require('../../../Assets/download-note.png')}
+                                                                resizeMode={'contain'}
+                                                                  style={[Styles.marginRight8, Styles.heightWidth24]} />
 
                                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.colorRaisinBlack]}>
                                                                         {item}
@@ -419,7 +420,7 @@ export default function ProductCatalogueDetails(props) {
                                                                 </View>
 
                                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                    onPress={() => _handleDownloadSheet(item)}>
+                                                                    onPress={() => _downloadDocs(productDetail?.datasheet_url)}>
                                                                     <Icon name={'download'}
                                                                         size={CONSTANTS.Width16}
                                                                         color={COLORS.RAISIN_BLACK} />
