@@ -19,7 +19,7 @@ import { Statusbar } from "../../Components/StatusBar"
 import { ActivityIndicators, CustomNavigation } from "../../Components/Other";
 import { I18n } from "../../../Navigator/router";
 import { TouchableOpacity } from "react-native";
-import { PrimaryButton } from "../../Components/Button";
+import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 import RNFetchBlob from 'rn-fetch-blob';
 
@@ -78,6 +78,10 @@ export default function ProductCatalogueDetails(props) {
     // handling find dealer
     const _findDealer = () => {
         navigation.navigate('find-dealer')
+    }
+
+    const _findColor = () => {
+        navigation.navigate('find-color')
     }
 
     // handling how to apply
@@ -235,11 +239,11 @@ export default function ProductCatalogueDetails(props) {
                                 </View>
 
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorDarkGrey, Styles.marginBottom4]}>
-                                    Topcoat
+                                    {productDetail?.brand ?? ''}
                                 </Text>
 
                                 <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorRaisinBlack, Styles.marginBottom16]}>
-                                    Fenomastic Wonderwall Lux
+                                    {productDetail?.name ?? ''}
                                 </Text>
 
                                 <View style={[Styles.rowCenter, Styles.marginBottom16]}>
@@ -272,7 +276,7 @@ export default function ProductCatalogueDetails(props) {
                                         // ---------------------------------- OVERVIEW SECTION ----------------------------------
                                         (selectedTab == 1) && (
                                             <View style={[Styles.flexOne]}>
-                                                {
+                                                {/* {
                                                     OVERVIEW.map((item, index) => {
                                                         return (
                                                             <View style={[Styles.rowCenter, Styles.marginBottom4]}>
@@ -284,7 +288,11 @@ export default function ProductCatalogueDetails(props) {
                                                             </View>
                                                         )
                                                     })
-                                                }
+                                                } */}
+
+                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkLiver]}>
+                                                    {productDetail.product_overview}
+                                                </Text>
                                             </View>
                                         )
                                     }
@@ -294,14 +302,14 @@ export default function ProductCatalogueDetails(props) {
                                         (selectedTab == 2) && (
                                             <View style={[Styles.flexOne]}>
                                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorRaisinBlack, Styles.marginBottom8]}>
-                                                    Discover Fenomastic Wonderwall Lux
+                                                    {productDetail.product_title ?? ''}
                                                 </Text>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRaisinBlack, Styles.marginBottom16]}>
                                                     {productDetail.description}
                                                     {/* This is a unique matt paint with a luxuriously smooth finish. With the new advanced easy-clean technology, it's the only matt paint that is as washable as silk paint. It has absolutely no smell or any harmful chemicals, actively purifies the air, and improves your indoor air quality. */}
                                                 </Text>
                                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorRaisinBlack, Styles.marginBottom8]}>
-                                                    Discover our latest brochure
+                                                    {productDetail.brochure ?? ''}
                                                 </Text>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRaisinBlack, Styles.marginBottom16]}>
                                                     {productDetail.brochure_description}
@@ -347,7 +355,7 @@ export default function ProductCatalogueDetails(props) {
                                                         style={[Styles.marginRight8]} />
 
                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorRaisinBlack, Styles.underLine]}>
-                                                        How to apply
+                                                       {productDetail.redirection_title ?? ''}
                                                     </Text>
                                                 </TouchableOpacity>
                                             </View>
@@ -404,7 +412,7 @@ export default function ProductCatalogueDetails(props) {
                                                                         color={COLORS.BLACK}
                                                                         style={[Styles.marginRight8]} /> */}
 
-                                                                            <Image source={require('../../../Assets/download-note.png')}
+                                                                            <Image source={require('../../../Assets/images/download-note.png')}
                                                                 resizeMode={'contain'}
                                                                   style={[Styles.marginRight8, Styles.heightWidth24]} />
 
@@ -415,7 +423,7 @@ export default function ProductCatalogueDetails(props) {
                                                                     <View style={[Styles.heightWidth4, Styles.borderRadius10, Styles.marginHorizontal4, { backgroundColor: COLORS.DARK_LIVER }]} />
 
                                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.colorDarkLiver]}>
-                                                                        English
+                                                                        English - hard coded
                                                                     </Text>
                                                                 </View>
 
@@ -456,12 +464,22 @@ export default function ProductCatalogueDetails(props) {
                                 </View>
                             </ScrollView>
 
-
-                            <PrimaryButton label={'Find Dealer'}
-                                buttonStyle={[Styles.borderRadius4, Styles.backgroundColorLogoYellow]}
-                                buttonTextStyle={[Styles.colorPrimary]}
-                                loading={false}
-                                onPress={_findDealer} />
+                            <View style= {[Styles.row]}>
+                                <View style={[Styles.marginRight8, Styles.flexOne]}>
+                                    <SecondaryButton label={'Find Color'}
+                                        buttonStyle={[Styles.borderRadius4, Styles.backgroundColorWhite]}
+                                        buttonTextStyle={[Styles.colorPrimary]}
+                                        loading={false}
+                                        onPress={_findColor} />
+                                </View>
+                                <View style={[Styles.flexOne]}>
+                                    <SecondaryButton label={'Find Dealer'}
+                                        buttonStyle={[Styles.borderRadius4, Styles.backgroundColorLogoYellow]}
+                                        buttonTextStyle={[Styles.colorPrimary]}
+                                        loading={false}
+                                        onPress={_findDealer} />
+                                </View>
+                            </View>
                         </View>
                     )
                 }

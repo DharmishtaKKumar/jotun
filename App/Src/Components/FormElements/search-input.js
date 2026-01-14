@@ -69,8 +69,8 @@ export default function SearchInput(props) {
                     <View style={[Styles.height40, Styles.paddingHorizontal16, Styles.center, Styles.zeroZindex1, type == 1 ? [Styles.backgroundColorDawnPink] : [Styles.backgroundColorWhite]]}>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => onSubmitEditing(true)}>
-                            <Icon name={(active) ? 'close' : 'arrow-left'}
-                                size={(active) ? CONSTANTS.Width20 : CONSTANTS.Width16}
+                            <Icon name={(active || true) ? 'close' : 'arrow-left'}
+                                size={(active || true) ? CONSTANTS.Width20 : CONSTANTS.Width16}
                                 color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.PRIMARY_COLOR}
                                 style={[!I18nManager.isRTL && Styles.transForm180]} />
                         </TouchableOpacity>

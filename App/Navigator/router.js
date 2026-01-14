@@ -28,7 +28,7 @@ import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
 import { TabElement } from "./Tab";
-import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints, AccountVerification, ScannedInvoiceDetails, RewardRedeemList, RedeemRewardDetail, RedeemDetailInfo, ProductCatalogueListing, ProductCatalogueDetails } from "../Src/Container/Other";
+import { DrawerContent, FAQ, FAQDetail, NewsDetail, NewsListing, Settings, MyPoints, AccountVerification, ScannedInvoiceDetails, RewardRedeemList, RedeemRewardDetail, RedeemDetailInfo, ProductCatalogueListing, ProductCatalogueDetails, FindDealer, FindColor } from "../Src/Container/Other";
 import { Styles, CONSTANTS, COLORS } from "../Theme";
 
 import { Login, VerifyOtp, SignUp, CompleteProfile, SetPassword, ForgotPassword } from "../Src/Container/Auth";
@@ -558,6 +558,20 @@ function SignIn() {
                 }} />
             <Stack.Screen name="product-catalogue-detail"
                 component={ProductCatalogueDetails}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name="find-dealer"
+                component={FindDealer}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+             <Stack.Screen name="find-color"
+                component={FindColor}
                 options={{
                     headerShown: false,
                     gestureEnabled: false,

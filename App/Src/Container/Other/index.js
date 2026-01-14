@@ -27,10 +27,12 @@ import RedeemRewardDetail from "./reward-redeem-detail";
 import RedeemDetailInfo from "./redeem-detail-info";
 import ProductCatalogueListing from "./product-catalogue-listing";
 import ProductCatalogueDetails from "./product-catalogue-detail";
+import FindDealer from "./find-dealer";
+import FindColor from "./find-color";
 
 export {
     DrawerContent, Notification, NotificationDetail, Settings, FAQ, FAQDetail, NewsListing, NewsDetail, MyPoints,
     ConnectivityError, AccountVerification, WebViews, HtmlParsers, CompetitionList, ScannedInvoiceDetails,RedeemRewardDetail,
-    RedeemDetailInfo, RewardRedeemList, ProductCatalogueListing,ProductCatalogueDetails
+    RedeemDetailInfo, RewardRedeemList, ProductCatalogueListing,ProductCatalogueDetails, FindDealer, FindColor
 };
 
