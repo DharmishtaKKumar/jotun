@@ -472,6 +472,9 @@ export default StyleSheet.create({
 	borderColorBlue: {
 		...BASE.borderColorBlue
 	},
+	borderChromeYellow: {
+		...BASE.borderChromeYellow
+	},
 	borderColorCultured: {
 		...BASE.borderColorCultured
 	},
@@ -608,15 +611,15 @@ export default StyleSheet.create({
 	backgroundColorSpanishYellow: {
 		...BASE.backgroundColorSpanishYellow
 	},
-		backgroundColorCromeYellow: {
+	backgroundColorCromeYellow: {
 		...BASE.backgroundColorCromeYellow
-	},		backgroundColorMaximumYellowreD: {
+	}, backgroundColorMaximumYellowreD: {
 		...BASE.backgroundColorMaximumYellowRed
 	},
 	backgroundColorBlack: {
 		...BASE.backgroundColorBlack
 	},
-		backgroundColorPorcelain: {
+	backgroundColorPorcelain: {
 		...BASE.backgroundColorPorcelain
 	},
 	backgroundColorIsabelline: {
@@ -625,7 +628,7 @@ export default StyleSheet.create({
 	backgroundColorWhite: {
 		...BASE.backgroundColorWhite
 	},
-		backgroundColorMaastrichtBlue: {
+	backgroundColorMaastrichtBlue: {
 		...BASE.backgroundColorMaastrichtBlue
 	},
 	backgroundColorCultured: {
@@ -655,7 +658,7 @@ export default StyleSheet.create({
 	backgroundColorDavyGrey: {
 		...BASE.backgroundColorDavyGrey
 	},
-		backgroundColorNavyBlue: {
+	backgroundColorNavyBlue: {
 		...BASE.backgroundColorNavyBlue
 	},
 	backgroundColorGhost: {
@@ -670,7 +673,7 @@ export default StyleSheet.create({
 	backgroundColorSoftPeach: {
 		...BASE.backgroundColorSoftPeach
 	},
-		backgroundColorPearl: {
+	backgroundColorPearl: {
 		...BASE.backgroundColorPearl
 	},
 	backgroundColorPalePeach: {
@@ -685,7 +688,7 @@ export default StyleSheet.create({
 	backgroundColorBananaMania: {
 		...BASE.backgroundColorBananaMania
 	},
-		backgroundColorLightCream: {
+	backgroundColorLightCream: {
 		...BASE.backgroundColorLightCream
 	},
 	backgroundColorEggSour: {
@@ -1021,7 +1024,7 @@ export default StyleSheet.create({
 	},
 
 	//margin horizondal minus 
-		marginHorizondalMinus16: {
+	marginHorizondalMinus16: {
 		...BASE.marginHorizondalMinus16
 	},
 
@@ -1409,7 +1412,7 @@ export default StyleSheet.create({
 	paddingTop56: {
 		...BASE.paddingTop56
 	},
-		paddingTop64: {
+	paddingTop64: {
 		...BASE.paddingTop64
 	},
 	paddingTop66: {
@@ -1427,7 +1430,7 @@ export default StyleSheet.create({
 	paddingTop156: {
 		...BASE.paddingTop156
 	},
-paddingTop207: {
+	paddingTop207: {
 		...BASE.paddingTop207
 	},
 
@@ -2499,6 +2502,9 @@ paddingTop207: {
 	borderRadius38: {
 		...BASE.borderRadius38
 	},
+	borderRadius40: {
+		...BASE.borderRadius40
+	},
 	borderRadius42: {
 		...BASE.borderRadius42
 	},
@@ -2633,7 +2639,7 @@ paddingTop207: {
 	borderColorMercury: {
 		...BASE.borderColorMercury
 	},
-		borderColorDarkGray: {
+	borderColorDarkGray: {
 		...BASE.borderColorDarkGray
 	},
 	borderColorSilverSand: {

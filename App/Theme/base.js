@@ -335,7 +335,7 @@ export default StyleSheet.create({
 	lineHeight38: {
 		lineHeight: CONSTANTS.Width38
 	},
-		lineHeight40: {
+	lineHeight40: {
 		lineHeight: CONSTANTS.Width40
 	},
 	lineHeight48: {
@@ -412,7 +412,7 @@ export default StyleSheet.create({
 		borderColor: COLOURS.MERCURY
 	},
 	borderColorDarkGray: {
-			borderColor: COLOURS.DARK_GRAY
+		borderColor: COLOURS.DARK_GRAY
 	},
 	borderColorSilverSand: {
 		borderColor: COLOURS.SILVER_SAND
@@ -438,7 +438,10 @@ export default StyleSheet.create({
 	borderColorBlue: {
 		borderColor: COLOURS.BLUE
 	},
-	borderColorCultured:{
+	borderChromeYellow: {
+		borderColor: COLOURS.CHROME_YELLOW
+	},
+	borderColorCultured: {
 		borderColor: COLOURS.CULTURED
 	},
 	borderColorGainsBoro: {
@@ -459,8 +462,8 @@ export default StyleSheet.create({
 	borderColorDarkGreen: {
 		borderColor: COLOURS.DARK_GREEN
 	},
-	borderColorIsabelline:{
-		borderColor:COLOURS.ISABELLINE
+	borderColorIsabelline: {
+		borderColor: COLOURS.ISABELLINE
 	},
 	borderColorLogoYellow: {
 		borderColor: COLOURS.LOGO_YELLOW,
@@ -542,10 +545,10 @@ export default StyleSheet.create({
 	colorDarkJungleGreen: {
 		color: COLOURS.DARK_JUNGLE_GREEN
 	},
-		colorDarkLiverLight: {
+	colorDarkLiverLight: {
 		color: COLOURS.DARK_LIVER_LIGHT
 	},
-	
+
 	colorDarkBlack: {
 		color: COLOURS.DARK_BLACK
 	},
@@ -620,7 +623,7 @@ export default StyleSheet.create({
 	backgroundColorWhite: {
 		backgroundColor: COLOURS.WHITE
 	},
-		backgroundColorMaastrichtBlue: {
+	backgroundColorMaastrichtBlue: {
 		backgroundColor: COLOURS.MAASTRICHT_BLUE
 	},
 	backgroundColorUCLAblueSolid: {
@@ -632,7 +635,7 @@ export default StyleSheet.create({
 	backgroundColorBlack: {
 		backgroundColor: COLOURS.BLACK
 	},
-	backgroundColorPorcelain:{
+	backgroundColorPorcelain: {
 		backgroundColor: COLOURS.PORCELAIN
 	},
 	backgroundColorCultured: {
@@ -647,10 +650,10 @@ export default StyleSheet.create({
 	backgroundColorSpanishYellow: {
 		backgroundColor: COLOURS.SPANISH_YELLOW
 	},
-		backgroundColorCromeYellow: {
+	backgroundColorCromeYellow: {
 		backgroundColor: COLOURS.CHROME_YELLOW
 	},
-		backgroundColorMaximumYellowRed: {
+	backgroundColorMaximumYellowRed: {
 		backgroundColor: COLOURS.MAXIMUM_YELLOW_RED
 	},
 	backgroundColorLogoRed: {
@@ -671,7 +674,7 @@ export default StyleSheet.create({
 	backgroundColorDavyGrey: {
 		backgroundColor: COLOURS.DAVY_GREY
 	},
-		backgroundColorNavyBlue: {
+	backgroundColorNavyBlue: {
 		backgroundColor: COLOURS.NAVY
 	},
 	backgroundColorGhost: {
@@ -686,7 +689,7 @@ export default StyleSheet.create({
 	backgroundColorSoftPeach: {
 		backgroundColor: COLOURS.SOFT_PEACH
 	},
-		backgroundColorPearl: {
+	backgroundColorPearl: {
 		backgroundColor: COLOURS.PEARL
 	},
 	backgroundColorPalePeach: {
@@ -700,7 +703,7 @@ export default StyleSheet.create({
 	},
 	backgroundColorBananaMania: {
 		backgroundColor: COLOURS.BANANA_MANIA
-},
+	},
 	backgroundColorLightCream: {
 		backgroundColor: COLOURS.LIGHT_CREAM
 	},
@@ -1415,7 +1418,7 @@ export default StyleSheet.create({
 	paddingTop56: {
 		paddingTop: CONSTANTS.Width56
 	},
-		paddingTop64: {
+	paddingTop64: {
 		paddingTop: CONSTANTS.Width64
 	},
 	paddingTop66: {
@@ -1433,7 +1436,7 @@ export default StyleSheet.create({
 	paddingTop156: {
 		paddingTop: CONSTANTS.Width156
 	},
-		paddingTop207: {
+	paddingTop207: {
 		paddingTop: CONSTANTS.Width207
 	},
 
@@ -1963,7 +1966,7 @@ export default StyleSheet.create({
 	width326: {
 		width: CONSTANTS.Width326
 	},
-		Width327: {
+	Width327: {
 		width: CONSTANTS.Width327
 	},
 	Width328: {
@@ -2539,13 +2542,16 @@ export default StyleSheet.create({
 	borderRadius38: {
 		borderRadius: CONSTANTS.Width38
 	},
+	borderRadius40: {
+		borderRadius: CONSTANTS.Width40
+	},
 	borderRadius42: {
 		borderRadius: CONSTANTS.Width42
 	},
 	borderRadius48: {
 		borderRadius: CONSTANTS.Width48
 	},
-		borderRadius64: {
+	borderRadius64: {
 		borderRadius: CONSTANTS.Width64
 	},
 	borderRadius100: {
@@ -2602,7 +2608,7 @@ export default StyleSheet.create({
 	borderBottomLeftRadius16: {
 		borderBottomLeftRadius: CONSTANTS.Width16
 	},
-		borderBottomLeftRadius24: {
+	borderBottomLeftRadius24: {
 		borderBottomLeftRadius: CONSTANTS.Width24
 	},
 	borderBottomRightRadius6: {

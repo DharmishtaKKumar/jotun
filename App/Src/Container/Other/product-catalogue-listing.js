@@ -33,49 +33,6 @@ const TABS = [
     },
 ];
 
-const PRODUCTS = [
-    {
-        category: 'Indoor',
-        image: require('../../../Assets/images/point-box1.png'),
-        name: 'Fenomastic Wonderwall Lux',
-    },
-    {
-        category: 'Outdoor',
-        image: require('../../../Assets/images/point-box2.png'),
-        name: 'Jotashield ColourXtreme Matt',
-    },
-    {
-        category: 'Outdoor',
-        image: require('../../../Assets/images/point-box2.png'),
-        name: 'Jotashield ColourXtreme Matt',
-    },
-    {
-        category: 'Indoor',
-        image: require('../../../Assets/images/point-box1.png'),
-        name: 'Fenomastic Wonderwall Lux',
-    },
-    {
-        category: 'Outdoor',
-        image: require('../../../Assets/images/point-box2.png'),
-        name: 'Jotashield ColourXtreme Matt',
-    },
-    {
-        category: 'Outdoor',
-        image: require('../../../Assets/images/point-box2.png'),
-        name: 'Jotashield ColourXtreme Matt',
-    },
-    {
-        category: 'Indoor',
-        image: require('../../../Assets/images/point-box1.png'),
-        name: 'Fenomastic Wonderwall Lux',
-    },
-    {
-        category: 'Outdoor',
-        image: require('../../../Assets/images/point-box2.png'),
-        name: 'Jotashield ColourXtreme Matt',
-    },
-];
-
 export default function ProductCatalogueListing() {
 
     // useSafeAreaInsets variable
@@ -110,7 +67,7 @@ export default function ProductCatalogueListing() {
         brand: null
     });
 
-    useEffect(()=> {
+    useEffect(() => {
         _getFilterData();
     }, [])
 
@@ -184,7 +141,7 @@ export default function ProductCatalogueListing() {
         } catch (error) {
             console.log('Error fetching filter data', error);
         }
-    }   
+    }
 
     // API to call catalouge list
     async function _catalougeList(page = 1, reset = false) {
@@ -228,7 +185,7 @@ export default function ProductCatalogueListing() {
                 } else {
                     setProductsData(prevData => [...prevData, ...(response.data || [])]);
                 }
-                
+
                 // Check if we've reached the end (no more data or data length is less than limit)
                 if (!response.data || response.data.length < 10) {
                     setEndReached(true);
@@ -260,7 +217,6 @@ export default function ProductCatalogueListing() {
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 
-
             {/* header tab */}
             <CustomNavigation title={'Products Catalogue'} back_navigation={true} />
 
@@ -288,97 +244,97 @@ export default function ProductCatalogueListing() {
                 </View>
 
                 <View style={[Styles.flexOne, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop16, Styles.marginTopMinus32, { backgroundColor: '#F7F7F7' }]}>
-                    {     
-                        (searchValue.length === 0) && 
-                            <View style={[Styles.rowCenter, Styles.marginTop8, Styles.marginBottom16, Styles.paddingHorizontal16]}>
-                                <FlatList data={TABS}
-                                    bounces={false}
-                                    overScrollMode={'never'}
-                                    horizontal={true}
-                                    keyboardShouldPersistTaps={true}
-                                    showsHorizontalScrollIndicator={false}
-                                    keyExtractor={(item, index) => `key_${index}`}
-                                    renderItem={({ item, index }) => {
+                    {
+                        (searchValue.length === 0) &&
+                        <View style={[Styles.rowCenter, Styles.marginTop8, Styles.marginBottom16, Styles.paddingHorizontal16]}>
+                            <FlatList data={TABS}
+                                bounces={false}
+                                overScrollMode={'never'}
+                                horizontal={true}
+                                keyboardShouldPersistTaps={true}
+                                showsHorizontalScrollIndicator={false}
+                                keyExtractor={(item, index) => `key_${index}`}
+                                renderItem={({ item, index }) => {
 
 
 
-                                        let is_selected = item.id == selectedTab;
-                                        return (
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                disabled={is_selected || screenLoading}
-                                                onPress={() => _handleTab(item.id)}
-                                                style={[Styles.paddingVertical5, Styles.paddingHorizontal8, Styles.marginRight12, Styles.borderRadius4, is_selected && [{ backgroundColor: '#E7DFCD' }]]}>
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                    {item.label}
-                                                </Text>
-                                            </TouchableOpacity>
-                                        )
-                                    }} />
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => setShowFilter(true)}
-                                    style={[Styles.heightWidth24, Styles.borderRadius4, Styles.backgroundColorLogoYellow, Styles.center]}>
-                                    <Icon name={'filter'}
-                                        size={CONSTANTS.Width16}
-                                        color={COLORS.BLACK} />
-                                    {
-                                        (hasActiveFilters) &&
-                                        <View style= {[{width: 10, height: 10, borderRadius: 20, backgroundColor: 'red', top: -3, right: -3}, Styles.position]} />
-                                    }
-                                </TouchableOpacity>
-                            </View>
+                                    let is_selected = item.id == selectedTab;
+                                    return (
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            disabled={is_selected || screenLoading}
+                                            onPress={() => _handleTab(item.id)}
+                                            style={[Styles.paddingVertical5, Styles.paddingHorizontal8, Styles.marginRight12, Styles.borderRadius4, is_selected && [{ backgroundColor: '#E7DFCD' }]]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
+                                                {item.label}
+                                            </Text>
+                                        </TouchableOpacity>
+                                    )
+                                }} />
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => setShowFilter(true)}
+                                style={[Styles.heightWidth24, Styles.borderRadius4, Styles.backgroundColorLogoYellow, Styles.center]}>
+                                <Icon name={'filter'}
+                                    size={CONSTANTS.Width16}
+                                    color={COLORS.BLACK} />
+                                {
+                                    (hasActiveFilters) &&
+                                    <View style={[{ width: 10, height: 10, borderRadius: 20, backgroundColor: 'red', top: -3, right: -3 }, Styles.position]} />
+                                }
+                            </TouchableOpacity>
+                        </View>
                     }
                     {
                         (screenLoading) ?
-                        <View style={[Styles.paddingVertical16, Styles.center, Styles.flexOne]}>
-                            <ActivityIndicators size= {'small'} color={COLORS.PRIMARY_COLOR} />
-                        </View>
+                            <View style={[Styles.paddingVertical16, Styles.center, Styles.flexOne]}>
+                                <ActivityIndicators size={'small'} color={COLORS.PRIMARY_COLOR} />
+                            </View>
 
-                        :
-                        <View style={[ Styles.paddingHorizontal16]}>
-                            <FlatList data={productsData}
-                                bounces={false}
-                                overScrollMode='never'
-                                showsVerticalScrollIndicator={false}
-                                keyExtractor={(item, i) => `key-${i}`}
-                                keyboardShouldPersistTaps={true}
-                                onEndReachedThreshold={0.1}
-                                onEndReached={_handleEndReached}
-                                numColumns={2}
-                                ListFooterComponent={() => {
-                                    if (footerLoader) {
-                                        return (
-                                            <View style={[Styles.paddingVertical16, Styles.center]}>
-                                                <ActivityIndicators size= {'small'} color={COLORS.PRIMARY_COLOR} />
-                                            </View>
-                                        );
-                                    }
-                                    return null;
-                                }}
-                                ListEmptyComponent={<View style={[Styles.paddingVertical16, Styles.center, Styles.flexOne]}>
+                            :
+                            <View style={[Styles.paddingHorizontal16]}>
+                                <FlatList data={productsData}
+                                    bounces={false}
+                                    overScrollMode='never'
+                                    showsVerticalScrollIndicator={false}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    keyboardShouldPersistTaps={true}
+                                    onEndReachedThreshold={0.1}
+                                    onEndReached={_handleEndReached}
+                                    numColumns={2}
+                                    ListFooterComponent={() => {
+                                        if (footerLoader) {
+                                            return (
+                                                <View style={[Styles.paddingVertical16, Styles.center]}>
+                                                    <ActivityIndicators size={'small'} color={COLORS.PRIMARY_COLOR} />
+                                                </View>
+                                            );
+                                        }
+                                        return null;
+                                    }}
+                                    ListEmptyComponent={<View style={[Styles.paddingVertical16, Styles.center, Styles.flexOne]}>
                                         <Text>No products found</Text>
                                     </View>}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <View style={[(index % 2) == 0 && [Styles.marginRight16]]}>
-                                            <ProductCatalogueCard data={item}
-                                                onSelect={_handleSelect} />
-                                        </View>
-                                    )
-                                }}
-                            />
-                        </View>
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <View style={[(index % 2) == 0 && [Styles.marginRight16]]}>
+                                                <ProductCatalogueCard data={item}
+                                                    onSelect={_handleSelect} />
+                                            </View>
+                                        )
+                                    }}
+                                />
+                            </View>
                     }
                 </View>
             </View>
             {
                 (showFilter) &&
-                    <CatelogFilterModal
-                        show={showFilter}
-                        data={filterData}
-                        onSelect={_handleSelectFilter}
-                        selectedFilters={selectedFilters}
-                        onClose={() => setShowFilter(false)}
-                    />
+                <CatelogFilterModal
+                    show={showFilter}
+                    data={filterData}
+                    onSelect={_handleSelectFilter}
+                    selectedFilters={selectedFilters}
+                    onClose={() => setShowFilter(false)}
+                />
             }
         </SafeAreaView>
     )

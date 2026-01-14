@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState, useContext, Fragment, useLayoutEffect, useRef } from "react";
-import { View, ScrollView, FlatList, Text } from "react-native";
+import { View, ScrollView, FlatList, Image, Text } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -32,49 +32,85 @@ const TABS = [
     },
 ];
 
-const PRODUCTS = [
+const SELECT_COLOR = [
     {
-        category: 'Indoor',
-        image: require('../../../Assets/images/point-box1.png'),
-        name: 'Fenomastic Wonderwall Lux',
+
+        id: 1,
+        color: '#F0EFE9',
+        name: 'white'
     },
     {
-        category: 'Outdoor',
-        image: require('../../../Assets/images/point-box2.png'),
-        name: 'Jotashield ColourXtreme Matt',
+        id: 2,
+        color: '#71706D',
+        name: 'green'
     },
     {
-        category: 'Outdoor',
-        image: require('../../../Assets/images/point-box2.png'),
-        name: 'Jotashield ColourXtreme Matt',
+        id: 3,
+        color: '#CAC0AF',
+        name: 'off-white'
     },
     {
-        category: 'Indoor',
-        image: require('../../../Assets/images/point-box1.png'),
-        name: 'Fenomastic Wonderwall Lux',
+        id: 4,
+        color: '#C0A78D',
+        name: 'cream'
     },
     {
-        category: 'Outdoor',
-        image: require('../../../Assets/images/point-box2.png'),
-        name: 'Jotashield ColourXtreme Matt',
+        id: 5,
+        color: '#A06E60',
+        name: 'peach'
     },
     {
-        category: 'Outdoor',
-        image: require('../../../Assets/images/point-box2.png'),
-        name: 'Jotashield ColourXtreme Matt',
+        id: 6,
+        color: '#9D9BA2',
+        name: 'yellow'
     },
     {
-        category: 'Indoor',
-        image: require('../../../Assets/images/point-box1.png'),
-        name: 'Fenomastic Wonderwall Lux',
+        id: 7,
+        color: '#9D9BA2',
+        name: 'red'
     },
     {
-        category: 'Outdoor',
-        image: require('../../../Assets/images/point-box2.png'),
-        name: 'Jotashield ColourXtreme Matt',
+        id: 8,
+        color: 'C0A78D',
+        name: 'green'
     },
 ];
 
+const PAINT_LIST = [
+    {
+
+        id: 1,
+        name: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
+    },
+    {
+        id: 2,
+        name: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
+    },
+    {
+        id: 3,
+        name: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
+    },
+    {
+        id: 4,
+        name: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
+    },
+    {
+        id: 5,
+        name: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
+    },
+    {
+        id: 6,
+        name: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
+    },
+    {
+        id: 7,
+        name: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
+    },
+    {
+        id: 8,
+        name: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
+    },
+];
 export default function FindColor() {
 
     // useSafeAreaInsets variable
@@ -92,7 +128,8 @@ export default function FindColor() {
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [searchValue, setSearchValue] = useState('');
-    const [selectedTab, setSelectedTab] = useState(1);
+    const [selectedColor, setSelectedColor] = useState(0);
+    const [selectedColorName, setSelectedColorName] = useState('');
     const [focusId, setFocusId] = useState('');
     const [productsData, setProductsData] = useState([]);
     const [pageNum, setPageNum] = useState(1);
@@ -104,9 +141,8 @@ export default function FindColor() {
         setScreenLoading(true);
         _catalougeList(1, true);
     }, []);
-    
 
-    useEffect(()=> {
+    useEffect(() => {
         setSearchActive(false);
     }, [searchValue])
 
@@ -119,6 +155,12 @@ export default function FindColor() {
     const _onFocusAnimation = (data) => {
         setFocusId(data);
     };
+
+    //Function to handle the selected color 
+    const _handleSelectedColor = (data) => {
+        setSelectedColor(data.id)
+        setSelectedColorName(data.name)
+    }
 
     // function handle search
     function _handleSearch(is_search) {
@@ -135,23 +177,6 @@ export default function FindColor() {
         }
     }
 
-
-    function _handleSelect(data) {
-        navigation.navigate('product-catalogue-detail', {
-            id: data.id
-        });
-    }
-
-    //Function to handle the tab 
-    const _handleTab = (id) => {
-        setScreenLoading(true);
-        setSelectedTab(id);
-        setProductsData([]);
-        setPageNum(1);
-        setEndReached(false);
-        _catalougeList(1, true);
-    }
-
     // Function to handle end reached for pagination
     const _handleEndReached = () => {
         if (!footerLoader && !endReached && !screenLoading) {
@@ -160,7 +185,6 @@ export default function FindColor() {
             _catalougeList(nextPage, false);
         }
     }
-
 
     // API to call catalouge list
     async function _catalougeList(page = 1, reset = false) {
@@ -191,7 +215,7 @@ export default function FindColor() {
                 } else {
                     setProductsData(prevData => [...prevData, ...(response.data || [])]);
                 }
-                
+
                 // Check if we've reached the end (no more data or data length is less than limit)
                 if (!response.data || response.data.length < 10) {
                     setEndReached(true);
@@ -230,7 +254,7 @@ export default function FindColor() {
                     <View style={[Styles.marginHorizontal16]}>
                         <SearchInput type={2}
                             id={'search'}
-                            placeholder={'Search colors here'}
+                            placeholder={'Search for colour'}
                             value={searchValue}
                             focusId={focusId}
                             active={searchActive}
@@ -245,10 +269,21 @@ export default function FindColor() {
                     <View style={[Styles.height48]} />
                 </View>
 
-                <View style={[Styles.flexOne, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop16, Styles.marginTopMinus32, { backgroundColor: '#F7F7F7' }]}>
-
+                <ScrollView
+                    showsVerticalScrollIndicator={false}
+                    keyboardShouldPersistTaps="handled"
+                    contentContainerStyle={[Styles.marginBottom24]}
+                    style={[
+                        Styles.flexOne,
+                        Styles.borderTopLeftRadius32,
+                        Styles.marginTop16,
+                        Styles.borderTopRightRadius32,
+                        Styles.marginTopMinus32,
+                        Styles.backgroundColorCultured,
+                    ]}
+                >
                     <View style={[Styles.rowCenter, Styles.marginTop8, Styles.marginBottom16, Styles.paddingHorizontal16]}>
-                        <FlatList data={['#71706D', '#CAC0AF',  '#C0A78D',  '#A06E60']}
+                        <FlatList data={SELECT_COLOR}
                             bounces={false}
                             overScrollMode={'never'}
                             horizontal={true}
@@ -260,74 +295,101 @@ export default function FindColor() {
                                 return (
                                     <View style={[Styles.alignItemsCenter, Styles.marginRight16]}>
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            onPress={() => null}
-                                            style={[{width: 40, height: 40,backgroundColor: item, borderRadius: 40}]}/>
+                                            onPress={() => _handleSelectedColor(item)}
+                                            style={[Styles.Width40, Styles.height40, Styles.borderRadius40, item.id == selectedColor && [Styles.borderWidth1, Styles.borderChromeYellow], { backgroundColor: item.color },]} />
                                         <View style={[Styles.marginTop8]}>
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize8, Styles.lineHeight12, Styles.colorRaisinBlack]}>
-                                            White
+                                                {item.name}
                                             </Text>
                                         </View>
                                     </View>
                                 )
                             }} />
-                        {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.heightWidth24, Styles.borderRadius4, Styles.backgroundColorLogoYellow, Styles.center]}>
-                            <Icon name={'filter'}
-                                size={CONSTANTS.Width16}
-                                color={COLORS.BLACK} />
-                        </TouchableOpacity> */}
                     </View>
                     {
                         (screenLoading) ?
-                        <View style={[Styles.paddingVertical16, Styles.center, Styles.flexOne]}>
-                            <ActivityIndicators size= {'small'} color={COLORS.PRIMARY_COLOR} />
-                        </View>
+                            <View style={[Styles.paddingVertical16, Styles.center, Styles.flexOne]}>
+                                <ActivityIndicators size={'small'} color={COLORS.PRIMARY_COLOR} />
+                            </View>
 
-                        :
-                        <View style={[ Styles.paddingHorizontal16]}>
-                            <FlatList data={[1,2,3,4,5]}
-                                bounces={false}
-                                overScrollMode='never'
-                                showsVerticalScrollIndicator={false}
-                                keyExtractor={(item, i) => `key-${i}`}
-                                keyboardShouldPersistTaps={true}
-                                onEndReachedThreshold={0.1}
-                                onEndReached={_handleEndReached}
-                                numColumns={2}
-                                ListFooterComponent={() => {
-                                    if (footerLoader) {
-                                        return (
-                                            <View style={[Styles.paddingVertical16, Styles.center]}>
-                                                <ActivityIndicators size= {'small'} color={COLORS.PRIMARY_COLOR} />
-                                            </View>
-                                        );
-                                    }
-                                    return null;
-                                }}
-                                ListEmptyComponent={<View style={[Styles.paddingVertical16, Styles.center, Styles.flexOne]}>
-                                    <Text>No products found</Text>
-                                    </View>}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <View style={[(index % 2) == 0 && [Styles.marginRight16], Styles.width156, Styles.borderRadius8, Styles.overFlow, Styles.backgroundColorWhite, Styles.marginBottom16, Styles.cardShadow]}>
-                                           <View style= {[Styles.fullWidth, Styles.height88,  Styles.marginBottom16, {backgroundColor: '#E1DACA'}]}>
-                                            </View>
-                                            <View style= {[Styles.paddingHorizontal8]}>
-                                                <Text style={[Styles.notoSansRegular, Styles.fontSize8, Styles.lineHeight12, Styles.colorRaisinBlack]}>
-                                                    12123
-                                                </Text>
-
-                                                <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorRaisinBlack, Styles.marginBottom12]}>
-                                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                                                </Text>
-                                            </View>
+                            :
+                            <View style={[Styles.paddingHorizontal16]}>
+                                {
+                                    selectedColor == 0 ?
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorRaisinBlack]}>
+                                            You've selected:
+                                        </Text>
+                                        :
+                                        <View style={[Styles.rowCenter, Styles.backgroundColorDune, Styles.borderRadius4, Styles.paddingHorizontal8, Styles.paddingVertical4, Styles.alignSelfFlexStart]}>
+                                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorPorcelain]}>
+                                                {selectedColorName}
+                                            </Text>
+                                            <Icon name={'arrow'}
+                                                size={CONSTANTS.Width16}
+                                                color={COLORS.WHITE}
+                                                style={[Styles.transForm270, Styles.marginLeft4]} />
                                         </View>
-                                    )
-                                }}
-                            />
-                        </View>
+                                }
+
+                                <View style={[Styles.borderRadius8, Styles.marginTop16, Styles.overFlow, Styles.backgroundColorWhite, Styles.marginBottom16, Styles.cardlShadow]}>
+                                    <View>
+                                        <Image source={require('../../../Assets/images/news-image1.png')}
+                                            style={[Styles.height151, Styles.fullWidth]} />
+                                    </View>
+                                    <View style={[Styles.paddingHorizontal8, Styles.paddingTop16, Styles.backgroundColorWhite]}>
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorDarkGrey]}>
+                                            Topcoat
+                                        </Text>
+
+                                        <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorRaisinBlack, Styles.marginBottom12]}>
+                                            Fenomastic Wonderwall Lux
+                                        </Text>
+                                    </View>
+                                </View>
+
+                                <FlatList data={PAINT_LIST}
+                                    bounces={false}
+                                    overScrollMode='never'
+                                    showsVerticalScrollIndicator={false}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    keyboardShouldPersistTaps={true}
+                                    onEndReachedThreshold={0.1}
+                                    onEndReached={_handleEndReached}
+                                    numColumns={2}
+                                    ListFooterComponent={() => {
+                                        if (footerLoader) {
+                                            return (
+                                                <View style={[Styles.paddingVertical16, Styles.center]}>
+                                                    <ActivityIndicators size={'small'} color={COLORS.PRIMARY_COLOR} />
+                                                </View>
+                                            );
+                                        }
+                                        return null;
+                                    }}
+                                    ListEmptyComponent={<View style={[Styles.paddingVertical16, Styles.center, Styles.flexOne]}>
+                                        <Text>No products found</Text>
+                                    </View>}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <View style={[(index % 2) == 0 && [Styles.marginRight16], Styles.width156, Styles.borderRadius8, Styles.overFlow, Styles.backgroundColorWhite, Styles.marginBottom16, Styles.cardShadow]}>
+                                                <View style={[Styles.fullWidth, Styles.height88, Styles.marginBottom16, { backgroundColor: '#E1DACA' }]}>
+                                                </View>
+                                                <View style={[Styles.paddingHorizontal8]}>
+                                                    <Text style={[Styles.notoSansRegular, Styles.fontSize8, Styles.lineHeight12, Styles.colorRaisinBlack]}>
+                                                        12123
+                                                    </Text>
+
+                                                    <Text style={[Styles.playfairDisplayMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorRaisinBlack, Styles.marginBottom12]}>
+                                                        {item.name}
+                                                    </Text>
+                                                </View>
+                                            </View>
+                                        )
+                                    }}
+                                />
+                            </View>
                     }
-                </View>
+                </ScrollView>
             </View>
         </SafeAreaView>
     )

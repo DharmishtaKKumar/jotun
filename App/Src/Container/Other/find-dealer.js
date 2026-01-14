@@ -243,149 +243,133 @@ export default function FindDealer(props) {
 
 
 
-return (
-    <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
-        forceInset={CONSTANTS.forceInset}>
+    return (
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
+            forceInset={CONSTANTS.forceInset}>
 
-        {/* status bar */}
-        <Statusbar barStyle={'light-content'}
-            backgroundColor={'transparent'} />
+            {/* status bar */}
+            <Statusbar barStyle={'light-content'}
+                backgroundColor={'transparent'} />
 
-        {/* header tab */}
-        <CustomNavigation title={'Find Dealer'} back_navigation={true} />
+            {/* header tab */}
+            <CustomNavigation title={'Find Dealer'} back_navigation={true} />
 
-        <View style={[Styles.flexOne]}>
-            <View style={[Styles.backgroundColorNavyBlue]}>
+            <View style={[Styles.flexOne]}>
+                <View style={[Styles.backgroundColorNavyBlue]}>
 
-                {/* search input */}
-                <View style={[Styles.marginHorizontal16]}>
-                    <SearchInput type={2}
-                        id={'search'}
-                        placeholder={'Enter City Or Post Code'}
-                        value={searchCity}
-                        focusId={focusId}
-                        active={searchActive}
-                        inputRef={searchCityRef}
-                        onFocus={() => _onFocusAnimation('search')}
-                        onEndEditing={() => _onBlurAnimation()}
-                        onSubmitEditing={_handleSearch}
-                        onChangeText={(value) => {
-                            setSearchCity(value);
-                            FilterDealers(value, location);
-                        }} />
-                </View>
-                {/* <View style={[Styles.marginHorizontal16, Styles.marginTop16]}>
+                    {/* search input */}
+                    <View style={[Styles.marginHorizontal16]}>
                         <SearchInput type={2}
                             id={'search'}
-                            placeholder={'Use My Location'}
-                            value={location}
+                            placeholder={'Enter City Or Post Code'}
+                            value={searchCity}
                             focusId={focusId}
                             active={searchActive}
-                            inputRef={locationRef}
+                            inputRef={searchCityRef}
                             onFocus={() => _onFocusAnimation('search')}
                             onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={_handleLocationSearch}
+                            onSubmitEditing={_handleSearch}
                             onChangeText={(value) => {
-                                setLocation(value);
-                                FilterDealers(searchCity, value);
+                                setSearchCity(value);
+                                FilterDealers(value, location);
                             }} />
-                    </View> */}
-
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={_handleOpenMap}
-                    style={[Styles.row, Styles.marginTop16, Styles.marginBottom16, Styles.alignItemsCenter, Styles.marginTop16, Styles.marginHorizontal16, Styles.borderWidth3, Styles.borderColorMercury, Styles.overFlow, Styles.borderRadius4]} >
-
-                    <Icon name={'search-normal'}
-                        size={CONSTANTS.Width16}
-                        style={[Styles.paddingLeft16]}
-                        color={COLORS.WHITE} />
-
-                    <View style={[Styles.paddingVertical12, Styles.paddingLeft16]}>
-                        <Text style={[Styles.colorGreyGoose, Styles.fontSize12, Styles.notoSansRegular]}>
-                            Use My Location
-                        </Text>
                     </View>
 
-                </TouchableOpacity>
-            </View>
-            <View style={[Styles.height48]} />
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={_handleOpenMap}
+                        style={[Styles.row, Styles.marginTop16, Styles.marginBottom16, Styles.alignItemsCenter, Styles.marginTop16, Styles.marginHorizontal16, Styles.borderWidth3, Styles.borderColorMercury, Styles.overFlow, Styles.borderRadius4]} >
 
-            <View style={[Styles.flexOne, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8, Styles.marginTopMinus32, { backgroundColor: '#F7F7F7' }]}>
-                {
-                    (screenLoading) ? <ActivityIndicators /> : (
-                        <View style={[Styles.flexOne, Styles.padding16]}>
-                            <ScrollView showsVerticalScrollIndicator={false}
-                                bounces={false}
-                                keyboardShouldPersistTaps={'always'}
-                                style={[Styles.fullHeight]}
-                                contentContainerStyle={[Styles.flexGrowOne]}
-                                overScrollMode={'never'}>
+                        <Icon name={'search-normal'}
+                            size={CONSTANTS.Width16}
+                            style={[Styles.paddingLeft16]}
+                            color={COLORS.WHITE} />
 
-                                <FlatList data={filteredList}
-                                    vertical={true}
-                                    keyboardShouldPersistTaps={"always"}
-                                    showsVerticalScrollIndicator={false}
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    contentContainerStyle={[Styles.marginTop8]}
-                                    onEndReached={() => _handlePagination()}
-                                    renderItem={({ item, index }) => {
-                                        return (
-                                            <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.marginBottom16]}>
-                                                <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorRaisinBlack, Styles.playfairDisplayRegular]}>
-                                                    {item.title}
-                                                </Text>
-                                                <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorDarkGrey, Styles.notoSansRegular, Styles.marginTop4]}>
-                                                    {item.address}
-                                                </Text>
-
-                                                <View style={[Styles.marginTop16]}>
-                                                    <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorRaisinBlack, Styles.notoSansMedium, Styles.underLine]}>
-                                                        {item.phone_number}
-                                                    </Text>
-                                                </View>
-
-                                                <View style={[Styles.marginTop16]}>
-                                                    <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorRaisinBlack, Styles.notoSansMedium, Styles.underLine]}>
-                                                        {item.email}
-                                                    </Text>
-                                                </View>
-
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={() => _handleDirection(item.address)}
-                                                    style={[Styles.borderWidth1, Styles.borderColorLightGrey, Styles.marginTop16, Styles.padding16, Styles.borderRadius4]}>
-                                                    <Text style={[Styles.fontSize16, Styles.lineHeight16, Styles.colorRaisinBlack, Styles.notoSansMedium, Styles.textAlignCenter]}>
-                                                        Directions
-                                                    </Text>
-                                                </TouchableOpacity>
-                                            </View>
-                                        )
-                                    }}
-                                    ListEmptyComponent={() => {
-                                        return (
-                                            <Fragment>
-                                                {
-                                                    (searchActive) ?
-                                                        <EmptyList description={'No data found'} />
-                                                        :
-                                                        <EmptyList type={8} />
-                                                }
-                                            </Fragment>
-                                        )
-                                    }}
-                                    ListFooterComponent={() => (
-                                        footerLoader && searchCity.trim().length === 0 && location.trim().length === 0 ? (
-                                            <View style={[Styles.marginTop16, Styles.marginBottom16]}>
-                                                <ActivityIndicators />
-                                            </View>
-                                        ) : null
-                                    )}
-                                />
-                            </ScrollView>
+                        <View style={[Styles.paddingVertical12, Styles.paddingLeft16]}>
+                            <Text style={[Styles.colorGreyGoose, Styles.fontSize12, Styles.notoSansRegular]}>
+                                Use My Location
+                            </Text>
                         </View>
-                    )
-                }
+
+                    </TouchableOpacity>
+                </View>
+                <View style={[Styles.height48]} />
+
+                <View style={[Styles.flexOne, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8, Styles.marginTopMinus32, { backgroundColor: '#F7F7F7' }]}>
+                    {
+                        (screenLoading) ? <ActivityIndicators /> : (
+                            <View style={[Styles.flexOne, Styles.padding16]}>
+                                <ScrollView showsVerticalScrollIndicator={false}
+                                    bounces={false}
+                                    keyboardShouldPersistTaps={'always'}
+                                    style={[Styles.fullHeight]}
+                                    contentContainerStyle={[Styles.flexGrowOne]}
+                                    overScrollMode={'never'}>
+
+                                    <FlatList data={filteredList}
+                                        vertical={true}
+                                        keyboardShouldPersistTaps={"always"}
+                                        showsVerticalScrollIndicator={false}
+                                        keyExtractor={(item, i) => `key-${i}`}
+                                        contentContainerStyle={[Styles.marginTop8]}
+                                        onEndReached={() => _handlePagination()}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <View style={[Styles.backgroundColorWhite, Styles.borderRadius16, Styles.padding16, Styles.marginBottom16]}>
+                                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorRaisinBlack, Styles.playfairDisplayRegular]}>
+                                                        {item.title}
+                                                    </Text>
+                                                    <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorDarkGrey, Styles.notoSansRegular, Styles.marginTop4]}>
+                                                        {item.address}
+                                                    </Text>
+
+                                                    <View style={[Styles.marginTop16]}>
+                                                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorRaisinBlack, Styles.notoSansMedium, Styles.underLine]}>
+                                                            {item.phone_number}
+                                                        </Text>
+                                                    </View>
+
+                                                    <View style={[Styles.marginTop16]}>
+                                                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorRaisinBlack, Styles.notoSansMedium, Styles.underLine]}>
+                                                            {item.email}
+                                                        </Text>
+                                                    </View>
+
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        onPress={() => _handleDirection(item.address)}
+                                                        style={[Styles.borderWidth1, Styles.borderColorLightGrey, Styles.marginTop16, Styles.padding16, Styles.borderRadius4]}>
+                                                        <Text style={[Styles.fontSize16, Styles.lineHeight16, Styles.colorRaisinBlack, Styles.notoSansMedium, Styles.textAlignCenter]}>
+                                                            Directions
+                                                        </Text>
+                                                    </TouchableOpacity>
+                                                </View>
+                                            )
+                                        }}
+                                        ListEmptyComponent={() => {
+                                            return (
+                                                <Fragment>
+                                                    {
+                                                        (searchActive) ?
+                                                            <EmptyList description={'No data found'} />
+                                                            :
+                                                            <EmptyList type={8} />
+                                                    }
+                                                </Fragment>
+                                            )
+                                        }}
+                                        ListFooterComponent={() => (
+                                            footerLoader && searchCity.trim().length === 0 && location.trim().length === 0 ? (
+                                                <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                    <ActivityIndicators />
+                                                </View>
+                                            ) : null
+                                        )}
+                                    />
+                                </ScrollView>
+                            </View>
+                        )
+                    }
+                </View>
             </View>
-        </View>
-    </SafeAreaView>
-)
+        </SafeAreaView>
+    )
 }

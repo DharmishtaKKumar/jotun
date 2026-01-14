@@ -290,7 +290,7 @@ export default function ProductCatalogueDetails(props) {
                                                     })
                                                 } */}
 
-                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkLiver]}>
+                                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkLiver]}>
                                                     {productDetail.product_overview}
                                                 </Text>
                                             </View>
@@ -355,7 +355,7 @@ export default function ProductCatalogueDetails(props) {
                                                         style={[Styles.marginRight8]} />
 
                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorRaisinBlack, Styles.underLine]}>
-                                                       {productDetail.redirection_title ?? ''}
+                                                        {productDetail.redirection_title ?? ''}
                                                     </Text>
                                                 </TouchableOpacity>
                                             </View>
@@ -391,7 +391,7 @@ export default function ProductCatalogueDetails(props) {
                                                     )
                                                 })}
 
-                                              {/* <FeatureCard icon={'functional-area'}
+                                                {/* <FeatureCard icon={'functional-area'}
                                                     label={'Funtional area'}
                                                     value={'Wall'} /> */}
                                             </View>
@@ -412,19 +412,19 @@ export default function ProductCatalogueDetails(props) {
                                                                         color={COLORS.BLACK}
                                                                         style={[Styles.marginRight8]} /> */}
 
-                                                                            <Image source={require('../../../Assets/images/download-note.png')}
-                                                                resizeMode={'contain'}
-                                                                  style={[Styles.marginRight8, Styles.heightWidth24]} />
+                                                                    <Image source={require('../../../Assets/images/download-note.png')}
+                                                                        resizeMode={'contain'}
+                                                                        style={[Styles.marginRight8, Styles.heightWidth24]} />
 
                                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.colorRaisinBlack]}>
                                                                         {item}
                                                                     </Text>
 
-                                                                    <View style={[Styles.heightWidth4, Styles.borderRadius10, Styles.marginHorizontal4, { backgroundColor: COLORS.DARK_LIVER }]} />
+                                                                    {/* <View style={[Styles.heightWidth4, Styles.borderRadius10, Styles.marginHorizontal4, { backgroundColor: COLORS.DARK_LIVER }]} />
 
                                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.colorDarkLiver]}>
-                                                                        English - hard coded
-                                                                    </Text>
+                                                                        English
+                                                                    </Text> */}
                                                                 </View>
 
                                                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -451,7 +451,6 @@ export default function ProductCatalogueDetails(props) {
                                         <View
                                             style={[Styles.marginRight6, Styles.heightWidth20, Styles.borderRadius4, Styles.backgroundColorLogoYellow, Styles.center]}
                                         >
-
                                             <Icon name={'paint-calculator'}
                                                 size={CONSTANTS.Width12}
                                                 color={COLORS.RAISIN_BLACK} />
@@ -464,7 +463,7 @@ export default function ProductCatalogueDetails(props) {
                                 </View>
                             </ScrollView>
 
-                            <View style= {[Styles.row]}>
+                            {/* <View style={[Styles.row]}>
                                 <View style={[Styles.marginRight8, Styles.flexOne]}>
                                     <SecondaryButton label={'Find Color'}
                                         buttonStyle={[Styles.borderRadius4, Styles.backgroundColorWhite]}
@@ -479,7 +478,12 @@ export default function ProductCatalogueDetails(props) {
                                         loading={false}
                                         onPress={_findDealer} />
                                 </View>
-                            </View>
+                            </View> */}
+                            <SecondaryButton label={'Find Dealer'}
+                                buttonStyle={[Styles.borderRadius4, Styles.backgroundColorLogoYellow]}
+                                buttonTextStyle={[Styles.colorPrimary]}
+                                loading={false}
+                                onPress={_findDealer} />
                         </View>
                     )
                 }

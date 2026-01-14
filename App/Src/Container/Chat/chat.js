@@ -50,7 +50,6 @@ export default function Chat() {
     const [loading, setLoading] = useState(false);
     const [textMessage, setTextMessage] = useState('');
     const [userData, setUserData] = useState(Store.getState().Reducer.USER_DATA);
-
     const [showVideoPlayer, setShowVideoPlayer] = useState(false);
     const [showImagePreview, setShowImagePreview] = useState(false);
     const [showMessageOptions, setShowMessageOptions] = useState(false);
