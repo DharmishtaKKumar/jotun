@@ -479,11 +479,6 @@ export default function ProductCatalogueDetails(props) {
                                         onPress={_findDealer} />
                                 </View>
                             </View> */}
-                            <SecondaryButton label={'Find Dealer'}
-                                buttonStyle={[Styles.borderRadius4, Styles.backgroundColorLogoYellow]}
-                                buttonTextStyle={[Styles.colorPrimary]}
-                                loading={false}
-                                onPress={_findDealer} />
                         </View>
                     )
                 }
