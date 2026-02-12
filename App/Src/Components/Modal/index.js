@@ -28,12 +28,13 @@ import MessageOptions from "./message-options";
 import AttachmentPicker from "./attachment-picker";
 import MessageVideoPlayer from "./message-video-player";
 import CatelogFilterModal from "./catelog-filter";
+import ChooseLanguageModal from "./choose-language";
 
 export {
     CountryModal, SearchStore, FileSelector, QuizModal, CustomCalender, LearnFilterModal, RedeemStatusModal,
     JotunAlert, CompetitionConfirmation, AppLanguageModal, AccountDeleteModal, DropDownModal, InvoiceUplaodedModal,
     RedeemSuccessModal, RedeemPointsModal, PreviewInvoiceModal, MessageImagePreview, MessageOptions, AttachmentPicker,
-     MessageVideoPlayer, CatelogFilterModal
+     MessageVideoPlayer, CatelogFilterModal, ChooseLanguageModal
 };
 
 

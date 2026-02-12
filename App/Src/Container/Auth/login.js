@@ -27,6 +27,19 @@ import { PhoneInput, PasswordInput, CustomTextInput } from "../../Components/For
 import { AuthContext, I18n } from "../../../Navigator/router";
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
+import { log } from "@react-native-firebase/crashlytics";
+import { ChooseLanguageModal } from "../../Components/Modal";
+
+const CHOOSE_LANGUAGE = [
+    {
+        id: 1,
+        name: 'English'
+    },
+    {
+        id: 2,
+        name: 'Arabic'
+    }
+];
 
 export default function Login() {
 
@@ -57,6 +70,8 @@ export default function Login() {
     const [passwordError, setPasswordError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
+    const [selectedLanguageId, setSelectedLanguageId] = useState(CHOOSE_LANGUAGE[0].id);
+    const [languageModalVisible, setLanguageModalVisible] = useState(false);
 
     // initial configure google sign in
     useEffect(() => {
@@ -134,6 +149,11 @@ export default function Login() {
         setPhone('');
     }
 
+    //Function to handle the close language modal 
+    const _handleLanguageModalClose = () => {
+        setLanguageModalVisible(false);
+    }
+
     // Function - handle login
     async function _handleLogin() {
         setFocusId('');
@@ -194,6 +214,16 @@ export default function Login() {
         setPassword('');
         navigation.navigate('signUp');
     }
+
+    //Function - handle the choose language 
+    const _handleGlobe = () => {
+        setLanguageModalVisible(true);
+    }
+
+    //Function to handle selected language 
+    const _handleLanguageSelect = (id) => {
+        setSelectedLanguageId(id);
+    } 
 
     // Function - handle gmail login
     async function _handleGmailLogin() {
@@ -283,7 +313,7 @@ export default function Login() {
 
             {/* status bar */}
             <Statusbar barStyle={'light-content'}
-                backgroundColor={COLORS.WHITE} />
+                backgroundColor={COLORS.NAVY} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={[Styles.flexOne]}>
@@ -302,15 +332,35 @@ export default function Login() {
                         canGoBack={false}
                         appLang={true} /> */}
 
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+                        <View style={[Styles.rowCenter, Styles.alignItemsCenter]}>
+                            <View style={[Styles.flexOne, Styles.backgroundColorDairyGreen]} />
 
-                        <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
-                            <Image source={require('../../../Assets/images/logo.png')}
-                                resizeMode={'contain'}
-                                style={[Styles.fullHeight, Styles.fullWidth]} />
+                            <View style={[Styles.flexOne, Styles.justifyCenter, Styles.alignItemsCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
+                                <Image source={require('../../../Assets/images/logo.png')}
+                                    resizeMode={'contain'}
+                                    style={[Styles.fullHeight, Styles.fullWidth]} />
+
+                            </View>
+                            <View style={[Styles.flexOne, Styles.alignItemsFlexEnd, Styles.marginTop16]}>
+                                <TouchableOpacity
+                                    activeOpacity={CONSTANTS.activeOpacity}
+                                    style={[
+                                        Styles.justifyCenter,
+                                        Styles.borderWidth1,
+                                        Styles.padding10,
+                                        Styles.borderColorStockholm,
+                                        Styles.borderRadius12
+                                    ]}
+                                    onPress={() => _handleGlobe()}
+                                ><Icon name={'globe'}
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.WHITE} />
+                                </TouchableOpacity>
+                            </View>
                         </View>
 
-                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
+                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorWhite, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
                             {`${I18n.t('welcome_back')} ${"\n"}${I18n.t('youve_been_missed')}`}
                         </Text>
 
@@ -340,6 +390,7 @@ export default function Login() {
                             {/* phone input */}
                             <View style={[Styles.marginTopMinus14]}>
                                 <PhoneInput id={'phone'}
+                                    type={1}
                                     label={I18n.t('phone_number_must')}
                                     placeholder={'9834567890'}
                                     countryCode={countryCode}
@@ -361,6 +412,7 @@ export default function Login() {
                             {/* password input */}
                             <View style={[Styles.marginTopMinus14]}>
                                 <PasswordInput id={'password'}
+                                    type={1}
                                     label={I18n.t('enter_password_must')}
                                     placeholder={I18n.t('enter_your_password')}
                                     value={password}
@@ -381,7 +433,7 @@ export default function Login() {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 style={[Styles.marginTopMinus24]}
                                 onPress={_handleForgotPassword}>
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorDarkJungleGreen]}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
                                     {I18n.t('forgot_pass')}
                                 </Text>
                             </TouchableOpacity>
@@ -394,7 +446,7 @@ export default function Login() {
                                 isDisabled={false}
                                 onPress={_handleLogin} />
                         </View> */}
-                            <View style={[Styles.backgroundColorWhite, Styles.marginHorizondalMinus16, Styles.marginTop12]}>
+                            <View style={[Styles.backgroundColorNavy, Styles.marginHorizondalMinus16, Styles.marginTop12]}>
                                 <View style={[Styles.marginHorizondalMinus16, Styles.marginTop12]}>
                                     <PrimaryButton type={1}
                                         label={I18n.t('login')}
@@ -407,10 +459,10 @@ export default function Login() {
                             {/* register button */}
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={_handleRegister} >
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite, Styles.textAlignCenter, Styles.marginVertical16]}>
                                     {I18n.t('dont_have_account')}{' '}
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorPrimary, Styles.underLine, Styles.marginLeft2]}>
-                                        {I18n.t('register')}
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorChromeYellow, Styles.underLine, Styles.marginLeft2]}>
+                                        {/* {I18n.t('register')} */}Sign-up
                                     </Text>
                                 </Text>
                             </TouchableOpacity>
@@ -418,6 +470,16 @@ export default function Login() {
                     </View>
                 </ScrollView>
             </KeyboardAvoidingView>
+
+            {
+                languageModalVisible == true && (
+                    <ChooseLanguageModal show={languageModalVisible}
+                        data={CHOOSE_LANGUAGE}
+                        selectedLanguage={selectedLanguageId}
+                        onClose={() => _handleLanguageModalClose()}
+                        onSelect={(id) => _handleLanguageSelect(id)} />
+                )
+            }
         </SafeAreaView >
     )
 }

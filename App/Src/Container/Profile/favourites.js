@@ -13,7 +13,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 
 
 // manual imports
-import { CONSTANTS, Styles } from "../../../Theme";
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { CustomNavigation, Tab, ActivityIndicators } from "../../Components/Other";
 import { ResourcesCard, VideoCard, EmptyList } from "../../Components/Cards";
@@ -27,13 +27,13 @@ import { AuthContext, I18n } from "../../../Navigator/router";
 const TAB_DATA = [
     {
         id: 1,
-        name: 'courses',
-        icon: 'flash'
+        name: 'Resources',
+        // icon: 'flash'
     },
     {
         id: 2,
-        name: 'videos',
-        icon: 'video_player'
+        name: 'Videos',
+        // icon: 'video_player'
     }
 ];
 
@@ -160,10 +160,10 @@ export default function Favourites() {
                             TAB_DATA.map((item, index) => {
                                 return (
                                     <Tab key={index}
-                                        type={2}
-                                                    background_color={COLORS.LOGO_RED}
+                                        type={4}
+                                                    background_color={COLORS.CHROME_YELLOW}
                                         icon={item.icon}
-                                        item={I18n.t(item.name)}
+                                        item={item.name}
                                         isActive={index == selectedTab}
                                         onPress={() => _handleSelectedTab(index)} />
                                 )

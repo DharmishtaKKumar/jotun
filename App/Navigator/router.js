@@ -24,7 +24,7 @@ import CodePush from "react-native-code-push";
 import { I18n as Translator } from 'i18n-js';
 import RNRestart from 'react-native-restart';
 import * as Sentry from '@sentry/react-native';
-import crashlytics from '@react-native-firebase/crashlytics';
+import crashlytics, { log } from '@react-native-firebase/crashlytics';
 
 // manual import
 import { TabElement } from "./Tab";
@@ -47,7 +47,7 @@ import icoMoonConfig from '../Assets/icomoon/selection.json';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
 
 // redux
-import { Provider as ReduxProvider } from 'react-redux';
+import { Provider as ReduxProvider, useSelector } from 'react-redux';
 import { Store } from "../Store";
 
 // create auth context
@@ -140,6 +140,40 @@ function DrawerScreen() {
 
 // Tab navigation 
 function Tabs() {
+    const USER_INFO = useSelector(state => state.Reducer.USER_DATA);
+    const isScanEnabled = USER_INFO?.country_id !== 3;
+
+    const tabs = [
+        {
+            name: 'home',
+            component: Home,
+            icon: 'home',
+            label: 'home',
+        },
+        ...(isScanEnabled
+            ? [{
+                name: 'scan',
+                component: ScanInvoice,
+                icon: 'scan',
+                label: 'scan',
+            }]
+            : []),
+        {
+            name: 'learn',
+            component: Learn,
+            icon: 'up-skill',
+            label: 'training',
+            showBadge: true,
+        },
+        {
+            name: 'profile',
+            component: Profile,
+            icon: 'profile',
+            label: 'profile',
+        },
+    ];
+
+
     return (
         <Tab.Navigator backBehavior={'initialRoute'}
             safeAreaInsets={{ bottom: 0, top: 0 }}
@@ -156,13 +190,25 @@ function Tabs() {
                 }
             }}>
 
-            <Tab.Screen name='home'
+            {/* <Tab.Screen name='home'
                 component={Home}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
                         <TabElement index={0} isFocused={focused} />
                     )
                 })} />
+            {isScanEnabled && (
+                <Tab.Screen
+                    name='scan'
+                    component={ScanInvoice}
+                    options={{
+                        tabBarIcon: ({ focused }) => (
+                            <TabElement index={1} isFocused={focused} />
+                        )
+                    }}
+                />
+            )
+            }
 
             <Tab.Screen name='chat'
                 component={Chat}
@@ -176,7 +222,7 @@ function Tabs() {
                 component={Learn}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
-                        <TabElement index={2} isFocused={focused} />
+                        <TabElement index={isScanEnabled ? 2 : 1} isFocused={focused} />
                     )
                 })} />
 
@@ -184,9 +230,28 @@ function Tabs() {
                 component={Profile}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
-                        <TabElement index={3} isFocused={focused} />
+                        <TabElement index={isScanEnabled ? 3 : 2} isFocused={focused} />
                     )
-                })} />
+                })} /> */}
+
+            {tabs.map((tab) => (
+                <Tab.Screen
+                    key={tab.name}
+                    name={tab.name}
+                    component={tab.component}
+                    options={{
+                        tabBarIcon: ({ focused }) => (
+                            <TabElement
+                                icon={tab.icon}
+                                label={tab.label}
+                                isFocused={focused}
+                                showBadge={tab.showBadge}
+                            />
+                        )
+                    }}
+                />
+            ))}
+
         </Tab.Navigator>
 
     );
@@ -570,7 +635,7 @@ function SignIn() {
                     gestureEnabled: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-             <Stack.Screen name="find-color"
+            <Stack.Screen name="find-color"
                 component={FindColor}
                 options={{
                     headerShown: false,

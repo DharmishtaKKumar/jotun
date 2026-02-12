@@ -28,6 +28,7 @@ export default function Tab(props) {
             props.type == 1 && [Styles.marginLeft8, (props.isActive ? [{ backgroundColor: props.background_color }, props.is_border == true && [Styles.borderWidth2, Styles.borderColorPalePeach]] : [props.is_border && [Styles.borderWidth2, Styles.borderColorDarkPastelBlue]])],        // notifications, FAQ, profile screens
             props.type == 2 && [Styles.marginRight8, Styles.paddingVertical10, (props.isActive ? [{ backgroundColor: props.background_color }, Styles.borderWidth2, Styles.borderColorLogoRed] : [Styles.borderWidth2, Styles.borderColorDarkPastelBlue])],        // favorite courses, jotun news, redemption request screens
             props.type == 3 && [Styles.padding8, (props.isActive && { backgroundColor: props.background_color })],       // course details, resource tab in learn screen
+            props.type == 4 && [Styles.marginRight8, Styles.paddingVertical10, (props.isActive && [{ backgroundColor: props.background_color }])],
             props.chipStyle && props.chipStyle]}
             onPress={() => _handlePress()}>
             {
@@ -40,7 +41,7 @@ export default function Tab(props) {
             }
 
             <Text style={[(props.type == 1 || props.type == 3) && [Styles.notoSansSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen],        // notifications, FAQ, profile screens
-            props.type == 2 && [Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17, (props.isActive ? [Styles.colorWhite] : [Styles.colorDarkJungleGreen])],
+            (props.type == 2 || props.type == 4) && [Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight17, (props.isActive ? [Styles.colorWhite] : [Styles.colorDarkJungleGreen])],
             props.textStyle && props.textStyle]}        // any extra styling
             >
                 {props.item}

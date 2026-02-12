@@ -529,12 +529,12 @@ export default function Home() {
                                 {/* sales performance */}
                                 <View style={[Styles.padding16, Styles.marginBottom8, Styles.marginTop8]}>
                                     <SalesPerformanceCard data={homeData.sales}
-                                        label={`${I18n.t('sales_performance')}`}
+                                        label={'Sales Performance'}
                                         type={1} />
                                 </View>
 
 
-                                <SectionTitle leftLabel={'Upskill yourself   '}
+                                <SectionTitle leftLabel={'Training'}
                                     rightLabel={(homeData.upskill.length != 0) ? I18n.t('see_all') : null}
                                     sectionStyle={[Styles.paddingHorizontal16]}
                                     onPressRightLabel={_handleSeeAllUpSkill} />

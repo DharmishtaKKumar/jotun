@@ -31,7 +31,7 @@ export default function PasswordInput(props) {
         <View>
             {/* text input label */}
             {(label) &&
-                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.paddingBottom8]}
+                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight18,props.type ==1 ? Styles.colorWhite: Styles.colorDarkJungleGreen, Styles.paddingBottom8]}
                     numberOfLines={1}
                     ellipsizeMode={'tail'}>
                     {label}
@@ -39,8 +39,8 @@ export default function PasswordInput(props) {
             }
 
             {/* phone text input */}
-            <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorDarkGray, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorSilverSand]]}>
-                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48]}
+            <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8,props.type == 1? Styles.borderColorLightishGrey: Styles.borderColorDarkGray, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorSilverSand]]}>
+                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, props.type == 1? Styles.colorWhite:  Styles.colorDarkJungleGreen, Styles.alignItemsCenter, Styles.height48]}
                     placeholder={placeholder}
                     autoCorrect={false}
                     spellCheck={false}

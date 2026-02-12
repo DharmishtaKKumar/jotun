@@ -71,7 +71,7 @@ export default function PhoneInput(props) {
         <View>
             {/* text input label */}
             {(label) &&
-                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight18, Styles.colorDarkJungleGreen, Styles.paddingBottom8]}
+                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight18,props.type == 1? Styles.colorWhite: Styles.colorDarkJungleGreen, Styles.paddingBottom8]}
                     numberOfLines={1}
                     ellipsizeMode={'tail'}>
                     {label}
@@ -79,7 +79,7 @@ export default function PhoneInput(props) {
             }
 
             {/* phone text input */}
-            <View style={[I18nManager.isRTL ? [Styles.rowReverse] : [Styles.row], Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, Styles.borderColorDarkGray, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorDarkGray]]}>
+            <View style={[I18nManager.isRTL ? [Styles.rowReverse] : [Styles.row], Styles.alignItemsCenter, Styles.borderWidth3, Styles.borderRadius8, props.type == 1 ? Styles.borderColorLightishGrey:  Styles.borderColorDarkGray, Styles.paddingHorizontal16, focusId == id && [Styles.borderColorDarkGray]]}>
 
                 <TouchableOpacity style={[I18nManager.isRTL ? [Styles.rowReverse] : [Styles.row], Styles.alignItemsCenter]}
                     // disabled={true}
@@ -91,16 +91,16 @@ export default function PhoneInput(props) {
                             style={[Styles.fullHeight, Styles.fullWidth, Styles.borderColorBlue,Styles.borderRadius4]} />
                     </View>
                     {/* country code */}
-                    <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkBlack, Styles.paddingRight4]}>
+                    <Text style={[Styles.notoSansRegular, Styles.fontSize16, props.type == 1 ? Styles.colorWhite: Styles.colorDarkBlack, Styles.paddingRight4]}>
                         {COUNTRY_DATA[selectedCountry].country_code}
                     </Text>
                     <Icon name={'arrow'}
                         size={CONSTANTS.Width16}
-                        color={COLORS.DARK_JUNGLE_GREEN}
+                        color={COLORS.WHITE}
                         style={Styles.transForm270} />
                 </TouchableOpacity>
 
-                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48]}
+                <TextInput style={[Styles.flexOne, Styles.notoSansRegular, Styles.fontSize16, Styles.colorWhite, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48]}
                     placeholder={placeholder}
                     autoCorrect={false}
                     spellCheck={false}

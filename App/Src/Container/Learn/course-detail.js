@@ -1065,39 +1065,39 @@ export default function CourseDetails(props) {
                                                                 showsVerticalScrollIndicator={false}
                                                                 key={'_'}
                                                                 keyExtractor={(item, index) => `key_${index}`}
-                                                                ListFooterComponent={() => (
+                                                                // ListFooterComponent={() => (
 
-                                                                    courseDetailData.progress.remaining_modules != 0 && (
+                                                                //     courseDetailData.progress.remaining_modules != 0 && (
 
-                                                                        <PrimaryButton type={1}
-                                                                            label={I18n.t('resume_course')}
-                                                                            loading={false}
-                                                                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                                                                            buttonTextStyle={[Styles.colorNavy]}
-                                                                            // onPress={() => {
-                                                                            //     setIsPaused(false);
-                                                                            //     modules.resource_type === 'VIDEO' ? _scrollToVideoPlayer() : _handleDoc(modules)
+                                                                //         <PrimaryButton type={1}
+                                                                //             label={I18n.t('resume_course')}
+                                                                //             loading={false}
+                                                                //             buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                                                //             buttonTextStyle={[Styles.colorNavy]}
+                                                                //             // onPress={() => {
+                                                                //             //     setIsPaused(false);
+                                                                //             //     modules.resource_type === 'VIDEO' ? _scrollToVideoPlayer() : _handleDoc(modules)
 
-                                                                            // }}
-                                                                            onPress={() => {
-                                                                                setIsPaused(false);
+                                                                //             // }}
+                                                                //             onPress={() => {
+                                                                //                 setIsPaused(false);
 
-                                                                                // find first module with is_watched == false
-                                                                                const nextIndex = modules.findIndex(m => m.is_watched === false);
+                                                                //                 // find first module with is_watched == false
+                                                                //                 const nextIndex = modules.findIndex(m => m.is_watched === false);
 
-                                                                                if (nextIndex === -1) return; // all completed
+                                                                //                 if (nextIndex === -1) return; // all completed
 
-                                                                                const nextModule = modules[nextIndex];
+                                                                //                 const nextModule = modules[nextIndex];
 
-                                                                                if (nextModule.resource_type === 'VIDEO') {
-                                                                                    _scrollToVideoPlayer();
-                                                                                } else {
-                                                                                    _handleDoc(nextModule);
-                                                                                }
-                                                                            }}
-                                                                        />
-                                                                    )
-                                                                )}
+                                                                //                 if (nextModule.resource_type === 'VIDEO') {
+                                                                //                     _scrollToVideoPlayer();
+                                                                //                 } else {
+                                                                //                     _handleDoc(nextModule);
+                                                                //                 }
+                                                                //             }}
+                                                                //         />
+                                                                //     )
+                                                                // )}
                                                                 renderItem={({ item, index }) => {
                                                                     return (
                                                                         <View>

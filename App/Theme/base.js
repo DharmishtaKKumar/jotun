@@ -414,6 +414,9 @@ export default StyleSheet.create({
 	borderColorDarkGray: {
 		borderColor: COLOURS.DARK_GRAY
 	},
+	borderColorLightishGrey: {
+		borderColor: COLOURS.LIGHTISH_GREY
+	},
 	borderColorSilverSand: {
 		borderColor: COLOURS.SILVER_SAND
 	},
@@ -437,6 +440,9 @@ export default StyleSheet.create({
 	},
 	borderColorBlue: {
 		borderColor: COLOURS.BLUE
+	},
+	borderColorStockholm:{
+		borderColor: COLOURS.STOCKHOLM
 	},
 	borderChromeYellow: {
 		borderColor: COLOURS.CHROME_YELLOW
@@ -507,9 +513,9 @@ export default StyleSheet.create({
 	borderColorBlueViolet: {
 		borderColor: COLOURS.BLUE_VIOLET
 	},
-
-
-
+	borderColorPrimary:{
+		borderColor: COLOURS.PRIMARY_COLOR
+	},
 
 	// letter spacing
 	letterSpacingNormal: {
@@ -569,6 +575,9 @@ export default StyleSheet.create({
 	},
 	colorPorcelain: {
 		color: COLOURS.PORCELAIN
+	},
+	colorChromeYellow:{
+		color: COLOURS.CHROME_YELLOW
 	},
 	colorBoulder: {
 		color: COLOURS.BOULDER
@@ -675,6 +684,9 @@ export default StyleSheet.create({
 		backgroundColor: COLOURS.DAVY_GREY
 	},
 	backgroundColorNavyBlue: {
+		backgroundColor: COLOURS.NAVY
+	},
+	backgroundColorNavy:{
 		backgroundColor: COLOURS.NAVY
 	},
 	backgroundColorGhost: {

@@ -214,13 +214,18 @@ export default function DrawerContent({ navigation }) {
                                 navigationId={'my-points'}
                                 icon={'cup'} />
 
+                                  {/* Favourites */}
+                            <DrawerItem label={'Favourites '}
+                                navigationId={'favorites'}
+                                icon={'favorites'} />
+
                             {/* Sales performance */}
                             <DrawerItem label={I18n.t('sales_performance')}
                                 navigationId={'sales-performance'}
                                 icon={'sales'} />
 
                             {/* Jotun news  */}
-                            <DrawerItem label={I18n.t('jotun_news')}
+                            <DrawerItem label={'News'}
                                 navigationId={'news-listing'}
                                 icon={'jotun-news'} />
 

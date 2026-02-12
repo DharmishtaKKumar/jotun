@@ -469,8 +469,14 @@ export default StyleSheet.create({
 	borderColorBlueViolet: {
 		...BASE.borderColorBlueViolet
 	},
+	borderColorPrimary: {
+		...BASE.borderColorPrimary
+	},
 	borderColorBlue: {
 		...BASE.borderColorBlue
+	},
+	borderColorStockholm: {
+		...BASE.borderColorStockholm
 	},
 	borderChromeYellow: {
 		...BASE.borderChromeYellow
@@ -557,6 +563,9 @@ export default StyleSheet.create({
 	},
 	colorPorcelain: {
 		...BASE.colorPorcelain
+	},
+	colorChromeYellow: {
+		...BASE.colorChromeYellow
 	},
 	colorBoulder: {
 		...BASE.colorBoulder
@@ -660,6 +669,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorNavyBlue: {
 		...BASE.backgroundColorNavyBlue
+	},
+	backgroundColorNavy: {
+		...BASE.backgroundColorNavy
 	},
 	backgroundColorGhost: {
 		...BASE.backgroundColorGhost
@@ -2641,6 +2653,9 @@ export default StyleSheet.create({
 	},
 	borderColorDarkGray: {
 		...BASE.borderColorDarkGray
+	},
+	borderColorLightishGrey: {
+		...BASE.borderColorLightishGrey
 	},
 	borderColorSilverSand: {
 		...BASE.borderColorSilverSand
