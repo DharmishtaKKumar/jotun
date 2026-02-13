@@ -16,7 +16,6 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
 export default function SearchInput(props) {
 
-
     // common props for text input
     let { id, label, value, placeholder, onChangeText, onSubmitEditing, active, editable, returnKeyType, keyboardType, type, onFocus = () => { }, onBlur = () => { }, focusId, inputRef, autoFocus, loading } = { ...props };
 
@@ -66,12 +65,13 @@ export default function SearchInput(props) {
 
                 ) : (
                     (value.length > 0) &&
-                    <View style={[Styles.height40, Styles.paddingHorizontal16, Styles.center, Styles.zeroZindex1, type == 1 ? [Styles.backgroundColorDawnPink] : [Styles.backgroundColorWhite]]}>
+                    <View style={[Styles.height40, Styles.paddingHorizontal16, Styles.center, Styles.zeroZindex1, type == 1 && [Styles.backgroundColorDawnPink] ]}>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[props.type == 2 && Styles.borderWidth2,Styles.borderColorWhite, Styles.borderRadius10]}
                             onPress={() => onSubmitEditing(true)}>
                             <Icon name={(active || true) ? 'close' : 'arrow-left'}
                                 size={(active || true) ? CONSTANTS.Width20 : CONSTANTS.Width16}
-                                color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.PRIMARY_COLOR}
+                                color={(type == 1) ? COLORS.BALTIC_SEA : COLORS.WHITE}
                                 style={[!I18nManager.isRTL && Styles.transForm180]} />
                         </TouchableOpacity>
                     </View>

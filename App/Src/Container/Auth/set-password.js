@@ -194,11 +194,11 @@ export default function SetPassword(props) {
 
             {/* status bar */}
             <Statusbar barStyle={'light-content'}
-                backgroundColor={'transparent'}
+                backgroundColor={COLORS.NAVY}
                 translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+                style={[Styles.flexOne, Styles.backgroundColorNavy]}>
 
                 <ScrollView keyboardShouldPersistTaps={'always'}
                     bounces={false}
@@ -209,7 +209,7 @@ export default function SetPassword(props) {
 
                     {/* auth banner */}
                     {/* <AuthBanner bannerTitle={(flowType == 'SIGNUP') ? `${I18n.t('you_need_to_set_password')}` : `${I18n.t('create_new_password_here')}`} /> */}
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorNavy, Styles.paddingHorizontal16, Styles.paddingTop40]}>
 
                         <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
                             <Image source={require('../../../Assets/images/logo.png')}
@@ -217,15 +217,16 @@ export default function SetPassword(props) {
                                 style={[Styles.fullHeight, Styles.fullWidth]} />
                         </View>
 
-                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingHorizontal38, Styles.textAlignCenter, Styles.paddingTop64]}>
+                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorWhite, Styles.paddingHorizontal38, Styles.textAlignCenter, Styles.paddingTop64]}>
                             {(flowType == 'SIGNUP') ? `${I18n.t('you_need_to_set_password')}` : `${I18n.t('create_new_password_here')}`}
                         </Text>
                     </View>
 
-                    <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+                    <View style={[Styles.backgroundColorNavy, Styles.paddingHorizontal16, Styles.paddingTop40]}>
 
                         {/* password input */}
                         <PasswordInput id={'password'}
+                            type={1}
                             label={(flowType == 'SIGNUP') ? I18n.t('password_must') : I18n.t('enter_new_pass_must')}
                             placeholder={I18n.t('enter_your_password')}
                             value={password}
@@ -244,6 +245,7 @@ export default function SetPassword(props) {
                         />
                         {/* Confirm password */}
                         <PasswordInput id={'confirmPassword'}
+                            type={1}
                             label={(flowType == 'SIGNUP') ? I18n.t('confirm_pass_must') : I18n.t('confirm_new_pass_must')}
                             placeholder={I18n.t('re_enter_your_pass')}
                             value={confirmPassword}
@@ -262,14 +264,14 @@ export default function SetPassword(props) {
                         />
 
                         {/* password hints */}
-                        <View style={[Styles.row, Styles.alignItemsCenter, confirmPasswordError.length == 0 ? Styles.marginTopMinus32: Styles.marginTopMinus8, Styles.paddingTop4]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, confirmPasswordError.length == 0 ? Styles.marginTopMinus32 : Styles.marginTopMinus8, Styles.paddingTop4]}>
                             {/* hint icon */}
                             <Icon name={'shield-tick'}
                                 size={CONSTANTS.Width16}
-                                color={COLORS.DARK_JUNGLE_GREEN} />
+                                color={COLORS.WHITE} />
 
                             {/* hint title */}
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDarkJungleGreen, Styles.marginLeft4, Styles.marginTop4]}>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorWhite, Styles.marginLeft4, Styles.marginTop4]}>
                                 {I18n.t('password_hints')}
                             </Text>
                         </View>
@@ -283,9 +285,9 @@ export default function SetPassword(props) {
                             renderItem={({ item, index }) => {
                                 return (
                                     <View style={[Styles.row, Styles.marginTop8]}>
-                                        <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorDavyGrey, Styles.marginLeft4, Styles.marginTop4]} />
+                                        <View style={[Styles.heightWidth4, Styles.borderRadius100, Styles.backgroundColorSilverCoin, Styles.marginLeft4, Styles.marginTop4]} />
 
-                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorDavyGrey, Styles.marginLeft10]}>
+                                        <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorSilverCoin, Styles.marginLeft10]}>
                                             {I18n.t(item)}
                                         </Text>
                                     </View>
@@ -295,7 +297,7 @@ export default function SetPassword(props) {
                 </ScrollView>
 
                 {/* Continue Button */}
-                <View style={[Styles.backgroundColorWhite]}>
+                <View style={[Styles.backgroundColorNavy]}>
                     <View style={[Styles.paddingHorizontal16, Styles.marginBottom24, Styles.marginTop24]}>
                         <PrimaryButton type={1}
                             label={I18n.t('continue')}

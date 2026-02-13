@@ -460,7 +460,7 @@ export default StyleSheet.create({
 		borderColor: COLOURS.PALE_PEACH
 	},
 	borderColorWhite: {
-		borderColor: COLOURS.MILK_WHITE
+		borderColor: COLOURS.WHITE
 	},
 	borderColorTealishBlue: {
 		borderColor: COLOURS.TEALISH_BLUE
@@ -557,6 +557,9 @@ export default StyleSheet.create({
 
 	colorDarkBlack: {
 		color: COLOURS.DARK_BLACK
+	},
+	colorSilverCoin: {
+		color: COLOURS.SILVER_COIN
 	},
 	colorDavyGrey: {
 		color: COLOURS.DAVY_GREY
@@ -682,6 +685,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorDavyGrey: {
 		backgroundColor: COLOURS.DAVY_GREY
+	},
+	backgroundColorSilverCoin:{
+		backgroundColor:COLOURS.SILVER_COIN
 	},
 	backgroundColorNavyBlue: {
 		backgroundColor: COLOURS.NAVY

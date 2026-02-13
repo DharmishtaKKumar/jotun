@@ -543,6 +543,9 @@ export default StyleSheet.create({
 	colorDarkBlack: {
 		...BASE.colorDarkBlack
 	},
+		colorSilverCoin: {
+		...BASE.colorSilverCoin
+	},
 	colorDavyGrey: {
 		...BASE.colorDavyGrey
 	},
@@ -666,6 +669,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorDavyGrey: {
 		...BASE.backgroundColorDavyGrey
+	},
+	backgroundColorSilverCoin: {
+		...BASE.backgroundColorSilverCoin
 	},
 	backgroundColorNavyBlue: {
 		...BASE.backgroundColorNavyBlue

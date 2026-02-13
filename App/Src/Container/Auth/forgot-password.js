@@ -119,11 +119,11 @@ export default function ForgotPassword() {
 
             {/* status bar */}
             <Statusbar barStyle={'light-content'}
-                backgroundColor={'transparent'}
+                backgroundColor={COLORS.NAVY}
                 translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+                style={[Styles.flexOne, Styles.backgroundColorNavy]}>
 
                 <ScrollView
                     keyboardShouldPersistTaps={'always'}
@@ -134,7 +134,7 @@ export default function ForgotPassword() {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorNavy, Styles.paddingHorizontal16, Styles.paddingTop40]}>
 
                         <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
                             <Image source={require('../../../Assets/images/logo.png')}
@@ -142,7 +142,7 @@ export default function ForgotPassword() {
                                 style={[Styles.fullHeight, Styles.fullWidth]} />
                         </View>
 
-                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
+                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorWhite, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
                             {`${I18n.t('forgot_pass')} ${"\n"}${I18n.t('verify_your_number')}`}
                         </Text>
                     </View>
@@ -151,6 +151,7 @@ export default function ForgotPassword() {
                 {/* Send code Button */}
                 <View style={[Styles.margin16]}>
                     <PhoneInput id={'phone'}
+                        type={1}
                         label={'Enter registered number'}
                         placeholder={'9834567890'}
                         countryCode={countryCode}
@@ -169,7 +170,7 @@ export default function ForgotPassword() {
                             setPhone(value);
                         }} />
 
-                    <View style={[Styles.backgroundColorWhite, Styles.marginHorizondalMinus16]}>
+                    <View style={[Styles.backgroundColorNavy, Styles.marginHorizondalMinus16]}>
                         <View style={[Styles.marginHorizondalMinus16, Styles.marginTop24]}>
                             <PrimaryButton type={1}
                                 label={I18n.t('continue')}

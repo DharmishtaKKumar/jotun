@@ -265,11 +265,11 @@ export default function VerifyOtp(props) {
 
             {/* status bar */}
             <Statusbar barStyle={'light-content'}
-                backgroundColor={'transparent'}
+                backgroundColor={COLORS.NAVY}
                 translucent={true} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+                style={[Styles.flexOne, Styles.backgroundColorNavy]}>
 
                 <ScrollView
                     keyboardShouldPersistTaps={'always'}
@@ -282,7 +282,7 @@ export default function VerifyOtp(props) {
                     {/* <AuthBanner bannerTitle={`${I18n.t('enter_verification_code')}`}
                         appLang={false} /> */}
 
-                    <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorNavy, Styles.paddingHorizontal16, Styles.paddingTop40]}>
 
                         <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
                             <Image source={require('../../../Assets/images/logo.png')}
@@ -290,12 +290,12 @@ export default function VerifyOtp(props) {
                                 style={[Styles.fullHeight, Styles.fullWidth]} />
                         </View>
 
-                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
-                            {`${I18n.t('enter_verification_code')}`}
+                        <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorWhite, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
+                         Enter 4 digit verification code
                         </Text>
                     </View>
 
-                    <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
+                    <View style={[Styles.backgroundColorNavy, Styles.paddingHorizontal16, Styles.paddingTop40, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32]}>
 
                         {/* otp input */}
                         <View style={[Styles.marginTop16]}>
@@ -328,7 +328,8 @@ export default function VerifyOtp(props) {
 
 
                             <CustomTextInput id={'otp'}
-                                label={`Enter Phone verification code`}
+                            type={1}
+                                label={`Enter verification code`}
                                 value={otp}
                                 focusId={focusId}
                                 editable={true}
@@ -353,9 +354,9 @@ export default function VerifyOtp(props) {
                             onPress={() => _handleResendOtp()}
                             style={[Styles.marginTopMinus16]}
                             disabled={second > 0}>
-                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
+                            <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite]}>
                                 {'Don’t receive the code?'}{' '}
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorPrimary]}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorChromeYellow]}>
                                     {'Send again'}
                                 </Text>
                             </Text>
@@ -370,7 +371,7 @@ export default function VerifyOtp(props) {
 
                 {/* verify code  Button */}
 
-                <View style={[Styles.backgroundColorWhite]}>
+                <View style={[Styles.backgroundColorNavy]}>
                     <View style={[Styles.paddingHorizontal16, Styles.marginBottom24, Styles.marginTop24]}>
                         <PrimaryButton type={1}
                             label={I18n.t('verify_code')}

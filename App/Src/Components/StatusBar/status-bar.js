@@ -15,7 +15,7 @@ import { StatusBar } from "react-native";
 import { COLORS } from "../../../Theme";
 
 export default function Statusbar(props) {
-    return (
+  return (
         <StatusBar barStyle={props.barStyle}
             translucent={true}
             backgroundColor={props.backgroundColor}

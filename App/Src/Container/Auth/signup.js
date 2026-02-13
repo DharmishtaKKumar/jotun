@@ -147,7 +147,7 @@
 
                 {/* status bar */}
                 <Statusbar barStyle={'light-content'}
-                    backgroundColor={'transparent'}
+                    backgroundColor={COLORS.NAVY}
                     translucent={true} />
 
                 <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -164,7 +164,7 @@
                         {/* auth banner */}
                         {/* <AuthBanner bannerTitle={`${I18n.t('enter_the_gateway_to_possibilities')}`}
                             appLang={false} /> */}
-                        <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+                        <View style={[Styles.flexOne, Styles.backgroundColorNavy, Styles.paddingHorizontal16, Styles.paddingTop40]}>
 
                             <View style={[Styles.justifyCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
                                 <Image source={require('../../../Assets/images/logo.png')}
@@ -172,11 +172,11 @@
                                     style={[Styles.fullHeight, Styles.fullWidth]} />
                             </View>
 
-                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorRaisinBlack, Styles.paddingVertical12, Styles.paddingHorizontal24, Styles.textAlignCenter, Styles.paddingTop64]}>
+                            <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorWhite, Styles.paddingVertical12, Styles.paddingHorizontal24, Styles.textAlignCenter, Styles.paddingTop64]}>
                                 {`${I18n.t('enter_the_gateway_to_possibilities')}`}
                             </Text>
                         </View>
-                        <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop40]}>
+                        <View style={[Styles.backgroundColorNavy, Styles.paddingHorizontal16, Styles.paddingTop40]}>
                             {/* <CustomTextInput id={'email_id'}
                                 label={'Enter your email address*'}
                                 placeholder={'Please enter the email id'}
@@ -202,6 +202,7 @@
                             {/* phone input */}
                             <PhoneInput id={'phone'}
                                 label={I18n.t('phone_number_must')}
+                                type={1}
                                 placeholder={'9834567890'}
                                 countryCode={countryCode}
                                 value={phone}
@@ -228,10 +229,10 @@
                             {/* primary  sign up button */}
 
 
-                            <View style={[Styles.backgroundColorWhite, Styles.marginHorizondalMinus16, Styles.marginTopMinus8]}>
+                            <View style={[Styles.backgroundColorNavy, Styles.marginHorizondalMinus16, Styles.marginTopMinus8]}>
                                 <View style={[Styles.marginHorizondalMinus16, Styles.marginTopMinus8]}>
                                     <PrimaryButton type={1}
-                                        label={'Sign up now'}
+                                        label={'Sign-up'}
                                         loading={apiLoading}
                                         buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                                         buttonTextStyle={[Styles.colorNavy]}
@@ -256,9 +257,9 @@
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => navigation.navigate('login')}>
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.marginVertical16]}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite, Styles.textAlignCenter, Styles.marginVertical16]}>
                                     {'Already have an account?'}{' '}
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorLogoRed, Styles.underLine, Styles.marginLeft2]}>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorChromeYellow, Styles.underLine, Styles.marginLeft2]}>
                                         {I18n.t('login')}
                                     </Text>
                                 </Text>

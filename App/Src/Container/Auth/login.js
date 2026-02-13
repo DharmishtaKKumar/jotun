@@ -70,8 +70,8 @@ export default function Login() {
     const [passwordError, setPasswordError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
-    const [selectedLanguageId, setSelectedLanguageId] = useState(CHOOSE_LANGUAGE[0].id);
-    const [languageModalVisible, setLanguageModalVisible] = useState(false);
+    // const [selectedLanguageId, setSelectedLanguageId] = useState(CHOOSE_LANGUAGE[0].id);
+    // const [languageModalVisible, setLanguageModalVisible] = useState(false);
 
     // initial configure google sign in
     useEffect(() => {
@@ -150,9 +150,9 @@ export default function Login() {
     }
 
     //Function to handle the close language modal 
-    const _handleLanguageModalClose = () => {
-        setLanguageModalVisible(false);
-    }
+    // const _handleLanguageModalClose = () => {
+    //     setLanguageModalVisible(false);
+    // }
 
     // Function - handle login
     async function _handleLogin() {
@@ -223,7 +223,7 @@ export default function Login() {
     //Function to handle selected language 
     const _handleLanguageSelect = (id) => {
         setSelectedLanguageId(id);
-    } 
+    }
 
     // Function - handle gmail login
     async function _handleGmailLogin() {
@@ -308,7 +308,7 @@ export default function Login() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -333,7 +333,17 @@ export default function Login() {
                         appLang={true} /> */}
 
                     <View style={[Styles.flexOne, Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16, Styles.paddingTop40]}>
-                        <View style={[Styles.rowCenter, Styles.alignItemsCenter]}>
+
+
+
+                        <View style={[Styles.justifyCenter, Styles.alignItemsCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
+                            <Image source={require('../../../Assets/images/logo.png')}
+                                resizeMode={'contain'}
+                                style={[Styles.fullHeight, Styles.fullWidth]} />
+
+                        </View>
+
+                        {/* <View style={[Styles.rowCenter, Styles.alignItemsCenter]}>
                             <View style={[Styles.flexOne, Styles.backgroundColorDairyGreen]} />
 
                             <View style={[Styles.flexOne, Styles.justifyCenter, Styles.alignItemsCenter, Styles.width127, Styles.height37, Styles.alignSelfCenter, Styles.marginTop16]}>
@@ -358,7 +368,7 @@ export default function Login() {
                                     color={COLORS.WHITE} />
                                 </TouchableOpacity>
                             </View>
-                        </View>
+                        </View> */}
 
                         <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorWhite, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
                             {`${I18n.t('welcome_back')} ${"\n"}${I18n.t('youve_been_missed')}`}
@@ -450,7 +460,7 @@ export default function Login() {
                                 <View style={[Styles.marginHorizondalMinus16, Styles.marginTop12]}>
                                     <PrimaryButton type={1}
                                         label={I18n.t('login')}
-                                        loading={false}
+                                        loading={apiLoading}
                                         buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                                         buttonTextStyle={[Styles.colorNavy]}
                                         onPress={_handleLogin} />
@@ -471,7 +481,7 @@ export default function Login() {
                 </ScrollView>
             </KeyboardAvoidingView>
 
-            {
+            {/* {
                 languageModalVisible == true && (
                     <ChooseLanguageModal show={languageModalVisible}
                         data={CHOOSE_LANGUAGE}
@@ -479,7 +489,7 @@ export default function Login() {
                         onClose={() => _handleLanguageModalClose()}
                         onSelect={(id) => _handleLanguageSelect(id)} />
                 )
-            }
+            } */}
         </SafeAreaView >
     )
 }
