@@ -23,7 +23,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import Statusbar from "../../Components/StatusBar/status-bar";
-import { EmptyList, PendingCourseCard, SalesPerformanceCard } from "../../Components/Cards";
+import { EmptyList, PendingCourseCard, ProductCatalogueCard, SalesPerformanceCard } from "../../Components/Cards";
 import { QuizModal, JotunAlert } from "../../Components/Modal";
 import { ProgressBar, SectionTitle, ActivityIndicators } from "../../Components/Other";
 import { Service } from "../../../Service";
@@ -187,6 +187,17 @@ export default function Home() {
             _saveNotificationId(device_id);
         };
     };
+
+    // Function - handling see all of catelog
+    const _handleSeeAllCatelogue = (id) => {
+        navigation.navigate('product-catalogue-listing');
+    }
+
+    const _navigateToCatalogueDetails = (data) => {
+        navigation.navigate('product-catalogue-detail', {
+            id: data.id
+        });
+    }
 
     // Function - handle banner navigation
     const _handleBannerNavigation = async (data) => {
@@ -532,7 +543,34 @@ export default function Home() {
                                         label={`${I18n.t('sales_performance')}`}
                                         type={1} />
                                 </View>
+                                
+                                {
+                                    (homeData?.product_catalogue?.length > 0) &&
+                                    <View>
+                                        <SectionTitle leftLabel={'Product Catalogue'}
+                                            rightLabel={(homeData.upskill.length != 0) ? I18n.t('see_all') : null}
+                                            sectionStyle={[Styles.paddingHorizontal16]}
+                                            onPressRightLabel={_handleSeeAllCatelogue} />
 
+                                        <FlatList data={homeData?.product_catalogue ?? []}
+                                            bounces={false}
+                                            horizontal={true}
+                                            overScrollMode={'never'}
+                                            showsHorizontalScrollIndicator={false}
+                                            contentContainerStyle={[Styles.paddingHorizontal16]}
+                                            keyExtractor={(item, index) => `key_${index}`}
+                                            key={'_'}
+                                            ItemSeparatorComponent={() => <View style={[Styles.Width16]} />}
+                                            renderItem={({ item, index }) => {
+                                                return (
+                                                    <ProductCatalogueCard data={item}
+                                                        cardStyle={homeData.upskill.length == 1 && [Styles.width328]}
+                                                        onSelect={_navigateToCatalogueDetails} />
+                                                )
+                                            }} />
+                                    </View>
+                                }
+                                
 
                                 <SectionTitle leftLabel={'Upskill yourself   '}
                                     rightLabel={(homeData.upskill.length != 0) ? I18n.t('see_all') : null}

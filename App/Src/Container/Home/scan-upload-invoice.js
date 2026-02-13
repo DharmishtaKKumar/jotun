@@ -12,7 +12,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Camera, useCameraDevice, useCameraPermission } from 'react-native-vision-camera';
 import { check, PERMISSIONS, request } from 'react-native-permissions';
 import Toast from 'react-native-toast-message';
-import { types, pick, keepLocalCopy } from '@react-native-documents/picker';
+import { types, pick, keepLocalCopy } from 'react-native-document-picker';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
