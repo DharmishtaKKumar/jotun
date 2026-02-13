@@ -71,7 +71,7 @@ export default function ProductCatalogueCard(props) {
 
             <View style={[Styles.padding8, Styles.paddingBottom12]}>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkGrey, Styles.marginBottom4]}>
-                   {data?.brand ?? ''}
+                   {data?.product_type ?? ''}
                 </Text>
 
                 <Text style={[Styles.playfairDisplayMedium, Styles.heightWidth34, Styles.fontSize12, Styles.lineHeight16, Styles.colorRaisinBlack, Styles.marginBottom12, Styles.fullWidth]}

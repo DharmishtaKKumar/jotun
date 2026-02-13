@@ -239,7 +239,7 @@ export default function ProductCatalogueDetails(props) {
                                 </View>
 
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorDarkGrey, Styles.marginBottom4]}>
-                                    {productDetail?.brand ?? ''}
+                                    {productDetail?.product_type ?? ''}
                                 </Text>
 
                                 <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorRaisinBlack, Styles.marginBottom16]}>
