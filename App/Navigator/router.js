@@ -150,16 +150,14 @@ function Tabs() {
             icon: 'home',
             label: 'Home',
         },
-        // ...(isScanEnabled
-        //     ? [{
-        {
+        ...(isScanEnabled
+            ? [{
                 name: 'scan',
                 component: ScanInvoice,
                 icon: 'scan',
                 label: 'Scan',
-            // }]
-            // : []),
-        },
+            }]
+            : []),
         {
             name: 'learn',
             component: Learn,

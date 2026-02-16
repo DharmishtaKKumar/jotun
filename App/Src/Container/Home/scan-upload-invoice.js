@@ -182,7 +182,6 @@ export default function ScanUploadInvoice(props) {
     // }
 
     const _handleImagePicker = async () => {
-    console.log('sdcvsjdh')
         setScreenLoading(false);
 
         const options = {
@@ -230,7 +229,6 @@ export default function ScanUploadInvoice(props) {
     };
 
     const _pickFile = async () => {
-        
         try {
             setScreenLoading(true);
 

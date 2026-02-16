@@ -12,7 +12,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import SplashScreen from 'react-native-splash-screen';
 import NetInfo from '@react-native-community/netinfo';
 import { launchImageLibrary } from 'react-native-image-picker';
-import { types, pick, keepLocalCopy } from 'react-native-document-picker';
+import { types, pick } from 'react-native-document-picker';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -64,7 +64,7 @@ export default function ScanInvoice(props) {
     };
 
     const _handleImagePicker = async () => {
-         console.log('joiji')
+        console.log('joiji')
         const options = {
             mediaType: 'photo',
             selectionLimit: 1,
@@ -87,18 +87,17 @@ export default function ScanInvoice(props) {
                 type: asset.type,
                 size: asset.fileSize
             };
-
-            const [copyResult] = await keepLocalCopy({
-                files: [{ uri: file.uri, fileName: file.name ?? 'invoice' }],
-                destination: 'documentDirectory',
-            });
+            // const [copyResult] = await keepLocalCopy({
+            //     files: [{ uri: file.uri, fileName: file.name ?? 'invoice' }],
+            //     destination: 'documentDirectory',
+            // });
 
             let file_size = _formatFileSize(file.size);
 
             navigation.navigate('invoice-sales-quantity', {
                 file_type: file.type,
                 file_name: file.name,
-                file_uri: copyResult.localUri,
+                file_uri: file.uri,
                 file_size,
                 upload_type: 'gallery_platform',
             });
@@ -113,34 +112,59 @@ export default function ScanInvoice(props) {
 
 
 
+    // const _pickFile = async () => {
+
+    //     try {
+    //         setScreenLoading(true);
+
+    //         const results = await pick({
+    //             allowMultiSelection: false,
+    //             type: [types.pdf],   // ONLY pdf
+    //         });
+
+    //         const [copyResult] = await keepLocalCopy({
+    //             files: [{ uri: results[0].uri, fileName: results[0].name ?? 'invoice' }],
+    //             destination: 'documentDirectory',
+    //         });
+
+    //         setScreenLoading(false);
+
+    //         if (copyResult.status === 'success') {
+    //             navigation.navigate('invoice-sales-quantity', {
+    //                 file_type: results[0].type,
+    //                 file_name: results[0].name,
+    //                 file_uri: copyResult.localUri,
+    //                 file_size: _formatFileSize(results[0].size),
+    //                 upload_type: 'document_platform',
+    //             });
+    //         } else {
+    //             navigation.goBack();
+    //         }
+    //         setScreenLoading(false);
+    //     } catch (err) {
+    //         setScreenLoading(false);
+    //         navigation.goBack();
+    //         console.error('picker error:', err);
+    //     }
+    // };
     const _pickFile = async () => {
-        
         try {
             setScreenLoading(true);
 
             const results = await pick({
                 allowMultiSelection: false,
-                type: [types.pdf],   // ONLY pdf
+                type: [types.pdf],
             });
 
-            const [copyResult] = await keepLocalCopy({
-                files: [{ uri: results[0].uri, fileName: results[0].name ?? 'invoice' }],
-                destination: 'documentDirectory',
+            const file = results[0];
+            navigation.navigate('invoice-sales-quantity', {
+                file_type: file.type,
+                file_name: file.name,
+                file_uri: file.uri,   // ✅ direct uri
+                file_size: _formatFileSize(file.size),
+                upload_type: 'document_platform',
             });
 
-            setScreenLoading(false);
-
-            if (copyResult.status === 'success') {
-                navigation.navigate('invoice-sales-quantity', {
-                    file_type: results[0].type,
-                    file_name: results[0].name,
-                    file_uri: copyResult.localUri,
-                    file_size: _formatFileSize(results[0].size),
-                    upload_type: 'document_platform',
-                });
-            } else {
-                navigation.goBack();
-            }
             setScreenLoading(false);
         } catch (err) {
             setScreenLoading(false);
@@ -210,7 +234,7 @@ export default function ScanInvoice(props) {
                                         style={[Styles.marginRight6]} />
 
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorNavy]}>
-                                   Upload invoice from local files
+                                        Upload invoice from local files
                                     </Text>
                                 </TouchableOpacity>
                             </View>
