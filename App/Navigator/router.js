@@ -148,28 +148,30 @@ function Tabs() {
             name: 'home',
             component: Home,
             icon: 'home',
-            label: 'home',
+            label: 'Home',
         },
-        ...(isScanEnabled
-            ? [{
+        // ...(isScanEnabled
+        //     ? [{
+        {
                 name: 'scan',
                 component: ScanInvoice,
                 icon: 'scan',
-                label: 'scan',
-            }]
-            : []),
+                label: 'Scan',
+            // }]
+            // : []),
+        },
         {
             name: 'learn',
             component: Learn,
             icon: 'up-skill',
-            label: 'training',
+            label: 'Training',
             showBadge: true,
         },
         {
             name: 'profile',
             component: Profile,
             icon: 'profile',
-            label: 'profile',
+            label: 'Profile',
         },
     ];
 

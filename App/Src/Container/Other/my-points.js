@@ -268,6 +268,14 @@ export default function MyPoints() {
                     {/* <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                         Rewards
                     </Text> */}
+                    <View style={[Styles.alignItemsFlexEnd, Styles.justifyFlexEnd, Styles.rowCenter]}>
+                        <Text style={[Styles.fontSize10, Styles.lineHeight12, Styles.notoSansMedium, Styles.colorDarkJungleGreen]}>
+                            Total earned points{' '}
+                        </Text>
+                        <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.notoSansSemiBold, Styles.colorCarminePink]}>
+                            {activeTab == 1 ? scannedInvoicesData.total_points : activeTab == 2 ? earnPointData.total_points : bonusData.total_points}
+                        </Text>
+                    </View>
 
                     <View style={[Styles.rowCenter, Styles.marginTop16, Styles.marginBottom24]}>
                         {
@@ -566,7 +574,7 @@ export default function MyPoints() {
                                         //     onPress={_handleRedeem} />
                                         <View style={[Styles.marginHorizontal16]}>
                                             <PrimaryButton type={1}
-                                                label={I18n.t('redeem')}
+                                                label={I18n.t('redeem_points')}
                                                 loading={false}
                                                 buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                                                 buttonTextStyle={[Styles.colorNavy]}

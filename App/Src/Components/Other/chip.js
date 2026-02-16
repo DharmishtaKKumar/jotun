@@ -28,7 +28,7 @@ export default function Chip(props) {
             props.type == 1 && [Styles.paddingHorizontal6, Styles.paddingVertical4, Styles.marginRight4],     // video component
             props.type == 2 && [Styles.padding6, Styles.marginRight8],      // search screen
             props.type == 3 && [Styles.paddingVertical4, Styles.paddingHorizontal16, Styles.backgroundColorLogoYellow],      // resource card
-            props.type == 4 && [Styles.padding4, Styles.backgroundColorLogoRed],        // news card
+            props.type == 4 && [Styles.padding4, Styles.backgroundColorCromeYellow],        // news card
             props.type == 5 && [Styles.padding8],       // quiz card
             props.chipStyle && props.chipStyle]}        // any extra styling
             onPress={() => _handlePress()}>

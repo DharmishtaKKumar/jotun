@@ -205,12 +205,12 @@ export default function DrawerContent({ navigation }) {
                                 icon={'up-skill'} />
 
                             {/* product catalogue */}
-                            <DrawerItem label={'Product Catalogue'}
+                            {/* <DrawerItem label={'Product Catalogue'}
                                 navigationId={'product-catalogue-listing'}
-                                icon={'trio-shape'} />
+                                icon={'trio-shape'} /> */}
 
                             {/* my points */}
-                            <DrawerItem label={I18n.t('my_points')}
+                            <DrawerItem label={'My Points'}
                                 navigationId={'my-points'}
                                 icon={'cup'} />
 
@@ -220,7 +220,7 @@ export default function DrawerContent({ navigation }) {
                                 icon={'favorites'} />
 
                             {/* Sales performance */}
-                            <DrawerItem label={I18n.t('sales_performance')}
+                            <DrawerItem label={'Sales Performance'}
                                 navigationId={'sales-performance'}
                                 icon={'sales'} />
 

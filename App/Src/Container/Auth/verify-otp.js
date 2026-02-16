@@ -291,7 +291,7 @@ export default function VerifyOtp(props) {
                         </View>
 
                         <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorWhite, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
-                         Enter 4 digit verification code
+                         Enter 4 Digit Verification Code
                         </Text>
                     </View>
 

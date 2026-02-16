@@ -781,7 +781,7 @@ export default function CourseDetails(props) {
     // INLINE COMPONENT - announcements section in accordion
     function AnnouncementsSection() {
         return (
-            <View style={[Styles.paddingVertical16]}>
+            <View style={[Styles.paddingVertical16, Styles.paddingLeft20]}>
                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignLeft]}>
                     {courseDetailData.announcement != null ? courseDetailData.announcement : I18n.t('no_announcements')}
                 </Text>
@@ -876,7 +876,7 @@ export default function CourseDetails(props) {
                                                             backgroundColor={COLORS.CHROME_YELLOW}
                                                             style={Styles.marginRight8} />
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
-                                                            {courseDetailData.progress.remaining_modules} {I18n.t((courseDetailData.progress.remaining_modules == 1) ? 'module_remaining' : 'modules_remaining')}
+                                                            {courseDetailData.progress.remaining_modules} {(courseDetailData.progress.remaining_modules == 1) ? 'resource remaining':'resources remaining'}
                                                         </Text>
                                                     </View>
                                                 }

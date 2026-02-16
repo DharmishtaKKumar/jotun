@@ -130,9 +130,9 @@ export default function CouponsNormalRedemptionsListing() {
                     setHistoryEndReached(true);
                 } else if (response.status_code == 401) {
                     signOut();
-                     setHistoryEndReached(true);
+                    setHistoryEndReached(true);
                 } else {
-                     setHistoryEndReached(true);
+                    setHistoryEndReached(true);
                     console.log('api response error');
                 }
             } else {
@@ -193,19 +193,33 @@ export default function CouponsNormalRedemptionsListing() {
                     <View style={[Styles.height32, Styles.backgroundColorPrimary]} />
                 </View>
 
+
+
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.marginTopMinus32, Styles.paddingHorizontal16, Styles.paddingVertical24]}>
+
+                    {
+                        selectedTab == 1 &&
+                        <View style={[Styles.alignSelfCenter, Styles.paddingBottom16]}>
+                            <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
+                                You have{' '}<Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorCarminePink]}>
+                                    {rewardData.points ?? '-'}{' '}
+                                </Text>
+                                points to redeem
+                            </Text>
+                        </View>
+                    }
                     {
                         isPaused != true &&
                         <View style={[Styles.rowCenter, Styles.marginBottom24]}>
                             <Tab type={2}
-                                background_color={COLORS.LOGO_RED}
+                                background_color={COLORS.CHROME_YELLOW}
                                 icon={'redeem-ticket'}
                                 item={I18n.t('redeem')}
                                 isActive={selectedTab == 1}
                                 onPress={() => _handleTab(1)} />
 
                             <Tab type={2}
-                                background_color={COLORS.LOGO_RED}
+                                background_color={COLORS.CHROME_YELLOW}
                                 icon={'clock'}
                                 item={I18n.t('history')}
                                 isActive={selectedTab == 2}
@@ -217,6 +231,7 @@ export default function CouponsNormalRedemptionsListing() {
                         screenLoading == true ? (
                             <ActivityIndicators />
                         ) : (
+
                             isPaused ? (
                                 <View style={[Styles.flexOne, Styles.justifyCenter, Styles.alignItemsCenter]}>
 
@@ -227,7 +242,7 @@ export default function CouponsNormalRedemptionsListing() {
                                         Currently we under maintenance. {'\n'} Please try again later.
                                     </Text>
 
-                                     <PrimaryButton type={1}
+                                    <PrimaryButton type={1}
                                         label={'Back to home'}
                                         loading={false}
                                         buttonStyle={[Styles.marginTop24, Styles.fullWidth, Styles.backgroundColorCromeYellow, Styles.borderRadius4]}

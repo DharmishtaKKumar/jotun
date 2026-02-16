@@ -38,7 +38,7 @@ function ResourcesCard(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={() => props.onPress(data.course_id)}
-            style={[Styles.width156]}>
+            style={[Styles.width156,  props.type ==1 &&[Styles.backgroundColorWhite, Styles.borderRadius8,Styles.paddingBottom16]]}>
             <ImageBackground source={{ uri: data.thumbnail_url }}
                 style={[Styles.width156, Styles.height140, Styles.spaceBetween]}
                 imageStyle={[Styles.borderRadius4]}>
@@ -68,14 +68,14 @@ function ResourcesCard(props) {
 
             </ImageBackground>
 
-            <View style={[Styles.marginTop16, Styles.marginBottom8, Styles.height32]}>
+            <View style={[Styles.marginTop16, Styles.marginBottom8, Styles.height32, Styles.paddingHorizontal8]}>
                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}
                     numberOfLines={2}>
                     {data.name}
                 </Text>
             </View>
 
-            <View style={[Styles.row, Styles.alignItemsCenter]}>
+            <View style={[Styles.row, Styles.alignItemsCenter,Styles.paddingHorizontal8]}>
                 <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight12, Styles.colorDavyGrey]}>
                     {data.modules} {(data.modules == 1) ? I18n.t('card_units') : I18n.t('card_units_plular')}
                 </Text>

@@ -2532,6 +2532,9 @@ export default StyleSheet.create({
 	borderRadius64: {
 		...BASE.borderRadius64
 	},
+		borderRadius72: {
+		...BASE.borderRadius72
+	},
 	borderRadius100: {
 		...BASE.borderRadius100
 	},

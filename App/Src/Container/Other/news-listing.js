@@ -111,7 +111,7 @@ export default function NewsListing() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={I18n.t('jotun_news')} back_navigation={true} />
+            <CustomNavigation title={I18n.t('news')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -138,9 +138,9 @@ export default function NewsListing() {
                             keyExtractor={(item, index) => `key_${index}`}
                             renderItem={({ item, index }) => {
                                 return (
-                                    <Tab type={2}
-                                    background_color={COLORS.LOGO_RED}
-                                        icon={item.icon}
+                                    <Tab type={4}
+                                        background_color={COLORS.CHROME_YELLOW}
+                                        // icon={item.icon}
                                         item={I18n.t(item.title)}
                                         chipStyle={[(index == 0) && Styles.marginLeft16, (index == NEWS_TYPES.length - 1) && Styles.marginRight16]}
                                         isActive={item.id == selectedType}

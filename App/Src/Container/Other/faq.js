@@ -202,7 +202,7 @@ export default function FAQ(props) {
                             keyExtractor={(item, index) => `key_${index}`}
                             renderItem={({ item, index }) => {
                                 return (
-                                    <Tab type={1}
+                                    <Tab type={5}
                                         background_color={COLOUR.PALE_PEACH}
                                         is_border={true}
                                         item={I18n.t(item.title)}

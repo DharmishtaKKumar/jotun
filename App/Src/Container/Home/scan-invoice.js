@@ -64,6 +64,7 @@ export default function ScanInvoice(props) {
     };
 
     const _handleImagePicker = async () => {
+         console.log('joiji')
         const options = {
             mediaType: 'photo',
             selectionLimit: 1,
@@ -113,6 +114,7 @@ export default function ScanInvoice(props) {
 
 
     const _pickFile = async () => {
+        
         try {
             setScreenLoading(true);
 
@@ -208,7 +210,7 @@ export default function ScanInvoice(props) {
                                         style={[Styles.marginRight6]} />
 
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorNavy]}>
-                                        Upload from local files
+                                   Upload invoice from local files
                                     </Text>
                                 </TouchableOpacity>
                             </View>

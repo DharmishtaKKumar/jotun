@@ -37,7 +37,7 @@ function VideoCard(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={() => props.onPress(props.type == 1 ? data.snippet_video_id : data.video_id)}
-            style={[Styles.fullWidth, Styles.borderRadius16, Styles.backgroundColorTitanWhite]}>
+            style={[Styles.fullWidth, Styles.borderRadius16, props.type == 2 ? Styles.backgroundColorTitanWhite : Styles.backgroundColorWhite]}>
             <ImageBackground source={{ uri: data.thumbnail_url }}
                 style={[Styles.fullWidth, Styles.height150, Styles.borderRadius16, Styles.center]}
                 imageStyle={[Styles.borderRadius6]}>
@@ -50,12 +50,12 @@ function VideoCard(props) {
                         color={COLORS.LOGO_RED} />
                 </TouchableOpacity>
 
-                <View style={[ Styles.position, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
+                <View style={[Styles.position, Styles.activeZIndex, Styles.heightWidth24, Styles.alignSelfFlexEnd, Styles.right6, Styles.bottom6, Styles.borderRadius4]} />
 
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleFavorite(data)}
                     style={[Styles.position, Styles.alignSelfFlexEnd, Styles.padding4, Styles.right6, Styles.bottom6, Styles.activeZIndex99]}>
-                    <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'favorites'}
+                    <Icon name={(data.is_favourite == true || type == 2) ? 'favorites-fill' : 'pin-star'}
                         size={CONSTANTS.Width16}
                         color={(data.is_favourite == true || type == 2) ? COLORS.LOGO_YELLOW : COLORS.WHITE} />
                 </TouchableOpacity>
