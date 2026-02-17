@@ -401,7 +401,7 @@ export default function Home() {
                                     </TouchableOpacity>
 
                                     {
-                                        userData?.country_id == 3 &&
+                                        userData?.country_id == 3  || true &&
                                         <View style={[Styles.flexThree, Styles.center]}>
                                             <Image source={require('../../../Assets/images/logo.png')}
                                                 style={[Styles.width100, Styles.height30]}
@@ -409,9 +409,9 @@ export default function Home() {
                                         </View>
                                     }
 
-                                    <View style={[userData?.country_id != 3 && Styles.flexThree, Styles.row, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
+                                    <View style={[userData?.country_id != 3 && false && Styles.flexThree, Styles.row, Styles.alignItemsCenter, Styles.justifyFlexEnd]}>
                                         {
-                                            userData?.country_id != 3 &&
+                                            userData?.country_id != 3 && false &&
                                             <View style={[Styles.marginRight24]}>
                                                 <Image source={require('../../../Assets/images/logo.png')}
                                                     style={[Styles.width100, Styles.height30]}
@@ -419,7 +419,7 @@ export default function Home() {
                                             </View>
                                         }
                                         {
-                                            userData?.country_id != 3 &&
+                                            userData?.country_id != 3 && false &&
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                 style={[Styles.heightWidth44, Styles.borderRadius8, Styles.center, Styles.backgroundColorWhite, Styles.marginRight12]}
                                                 onPress={() => _handleScan()}>

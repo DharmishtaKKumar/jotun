@@ -190,7 +190,7 @@ export default function InvoiceSalesQuantity(props) {
             <View style={[Styles.height40, Styles.backgroundColorNavyBlue]} />
 
             <View style={[Styles.flexOne, Styles.spaceBetween, Styles.padding16, Styles.backgroundColorWhite, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, { marginTop: -32 }]}>
-
+                <View>
                 <View style={[Styles.fullWidth, navParams?.file_type != 'application/pdf' && Styles.height156, Styles.borderRadius8, Styles.padding4, { backgroundColor: '#343434' }]}>
                     {
                         (navParams?.file_type == 'application/pdf') ? (
@@ -232,7 +232,10 @@ export default function InvoiceSalesQuantity(props) {
 
                         )
                     }
-                    <View style={[Styles.paddingTop16]}>
+                    
+                </View>
+
+                <View style={[Styles.paddingTop16, Styles.marginTop16, {backgroundColor: 'white'}]}>
                         <DropdownView value={selectedCustomerName}
                             disabled={null}
                             label={'Select customer type'}
