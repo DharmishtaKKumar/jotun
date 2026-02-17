@@ -166,9 +166,9 @@ export default function Home() {
     }
 
     // handle scan 
-    function _handleScan() {
-        navigation.navigate('scan-invoice');
-    }
+    // function _handleScan() {
+    //     navigation.navigate('scan-invoice');
+    // }
 
     // Function - handle alert modal
     function _handleAlertModal(status) {
@@ -418,7 +418,7 @@ export default function Home() {
                                                     resizeMode={'contain'} />
                                             </View>
                                         }
-                                        {
+                                        {/* {
                                             userData?.country_id != 3 && false &&
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                 style={[Styles.heightWidth44, Styles.borderRadius8, Styles.center, Styles.backgroundColorWhite, Styles.marginRight12]}
@@ -427,7 +427,7 @@ export default function Home() {
                                                     size={CONSTANTS.Width20}
                                                     color={COLORS.NAVY} />
                                             </TouchableOpacity>
-                                        }
+                                        } */}
 
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             onPress={() => _handleNotification()}>
