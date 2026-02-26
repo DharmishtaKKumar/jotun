@@ -36,7 +36,7 @@ import { Home, InvoiceSalesQuantity, ScanInvoice, ScanUploadInvoice, Update } fr
 import { Chat } from "../Src/Container/Chat";
 import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "../Src/Container/Learn";
 import { Notification, NotificationDetail, ConnectivityError, WebViews, CompetitionList } from "../Src/Container/Other";
-import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage, GiftDetail, CouponsNormalRedemptionsListing } from "../Src/Container/Profile";
+import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage, GiftDetail, CouponsNormalRedemptionsListing, OcrScanFailed } from "../Src/Container/Profile";
 import { _checkAppUpdateStatus, _profile, _unreadMessages } from "../Helper/api";
 
 import en from '../Locales/en.json';
@@ -637,6 +637,13 @@ function SignIn() {
                 }} />
             <Stack.Screen name="find-color"
                 component={FindColor}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name="ocr-scan-failed"
+                component={OcrScanFailed}
                 options={{
                     headerShown: false,
                     gestureEnabled: false,

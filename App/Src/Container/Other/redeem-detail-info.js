@@ -149,6 +149,11 @@ export default function RedeemDetailInfo(props) {
     //     html: `<html>${giftDetail?.details || ''}</html>`
     // };
 
+    const _copyCode = () => {
+        Clipboard.setString(giftDetail?.code);
+        Toast.show({ type: 'success', text1: 'Code copied to clipboard' });
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
             forceInset={CONSTANTS.forceInset}>
@@ -228,7 +233,7 @@ export default function RedeemDetailInfo(props) {
                                         </Text>
 
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            onPress={() => { Clipboard.setString(giftDetail?.code); }}
+                                            onPress={() => { _copyCode() }}
                                             style={{
                                                 position: "absolute",
                                                 right: 16,

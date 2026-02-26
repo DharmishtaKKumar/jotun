@@ -141,7 +141,8 @@ export default function InvoiceSalesQuantity(props) {
             if (response.status_code == 200) {
                 setShowInvoiceUploaded(true);
             } else {
-                Toast.show({ type: 'failure', text1: response.message });
+                // Toast.show({ type: 'failure', text1: response.message });
+                navigation.navigate("ocr-scan-failed", { upload_type: props?.route?.params?.upload_type });
             }
             setShowLoader(false);
         } catch (error) {

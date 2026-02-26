@@ -21,7 +21,8 @@ import EditDOB from "./edit-dob";
 import AppLanguage from "./app-language";
 import GiftDetail from "./gift-detail";
 import CouponsNormalRedemptionsListing from './coupons-normal';
+import OcrScanFailed from './ocr-scan-failed';
 
 export { Profile, CouponsNormalRedemptionsListing, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus,
-     QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage, GiftDetail };
+     QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage, GiftDetail, OcrScanFailed };
 
