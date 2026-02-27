@@ -39,8 +39,12 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>$(PRODUCT_NAME) needs camera access to scan invoices and capture product photos.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>$(PRODUCT_NAME) uses your location to find nearby stores and provide location-based services.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>demo</string>
+	<string>$(PRODUCT_NAME) uses your location to find nearby stores and provide location-based services.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like access to your photo gallery</string>
 	<key>NSPhotoLibraryUsageDescription</key>

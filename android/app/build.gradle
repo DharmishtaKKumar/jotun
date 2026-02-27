@@ -90,8 +90,8 @@ android {
         applicationId "com.thejotunway"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 14
-        versionName "1.0.13"
+        versionCode 15
+        versionName "1.0.14"
     }
     signingConfigs {
         debug {

@@ -545,7 +545,7 @@ export default function Home() {
                                 </View>
                                 
                                 {
-                                    (homeData?.product_catalogue?.length > 0) &&
+                                    (homeData?.product_catalogue?.length > 0) && false &&
                                     <View>
                                         <SectionTitle leftLabel={'Product Catalogue'}
                                             rightLabel={(homeData.upskill.length != 0) ? I18n.t('see_all') : null}
