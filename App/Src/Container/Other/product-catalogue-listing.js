@@ -244,6 +244,7 @@ export default function ProductCatalogueListing() {
                 </View>
 
                 <View style={[Styles.flexOne, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop16, Styles.marginTopMinus32, { backgroundColor: '#F7F7F7' }]}>
+                   {/* <View style={[Styles.flexOne, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop16, Styles.marginTopMinus32,Styles.backgroundColorCromeYellow]}> */}
                     {
                         (searchValue.length === 0) &&
                         <View style={[Styles.rowCenter, Styles.marginTop8, Styles.marginBottom16, Styles.paddingHorizontal16]}>
@@ -255,9 +256,6 @@ export default function ProductCatalogueListing() {
                                 showsHorizontalScrollIndicator={false}
                                 keyExtractor={(item, index) => `key_${index}`}
                                 renderItem={({ item, index }) => {
-
-
-
                                     let is_selected = item.id == selectedTab;
                                     return (
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -294,6 +292,7 @@ export default function ProductCatalogueListing() {
                                 <FlatList data={productsData}
                                     bounces={false}
                                     overScrollMode='never'
+                                    style={[Styles.marginBottom48]}
                                     showsVerticalScrollIndicator={false}
                                     keyExtractor={(item, i) => `key-${i}`}
                                     keyboardShouldPersistTaps={true}
