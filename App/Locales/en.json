@@ -58,6 +58,8 @@
     quiz: 'Quiz',
     quiz_completed: 'Quiz completed',
     test_completed_status_file: 'Quiz completed',
+    question_out: 'questions out of',
+    it_has_been_answered: 'have been answered',
     quiz_taken: 'Quiz taken',
     quizes_completed: 'Quizzes completed',
     course: 'Course',
