@@ -152,7 +152,7 @@ export default function ForgotPassword() {
                 <View style={[Styles.margin16]}>
                     <PhoneInput id={'phone'}
                         type={1}
-                        label={'Enter registered number'}
+                        label={I18n.t('enter_registered_number')}
                         placeholder={'9834567890'}
                         countryCode={countryCode}
                         value={phone}

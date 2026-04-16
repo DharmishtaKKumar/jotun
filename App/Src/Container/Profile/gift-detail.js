@@ -265,7 +265,7 @@ export default function GiftDetail(props) {
 
                                     <View style={[Styles.marginTop16, Styles.borderRadius8, Styles.backgroundColorIsabelline, Styles.padding8]}>
                                         <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorDarkLiver]}>
-                                            Redeemable Points
+                                            {I18n.t('redeemable_points')}
                                         </Text>
 
                                         <View style={[Styles.rowCenter, Styles.paddingTop4, Styles.paddingBottom12]}>
@@ -279,7 +279,7 @@ export default function GiftDetail(props) {
                                             </Text>
                                         </View>
                                         <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorDarkLiver]}>
-                                            Redemption Type
+                                            {I18n.t('redemption_type')}
                                         </Text>
 
 
@@ -290,7 +290,7 @@ export default function GiftDetail(props) {
                                         <View style={[Styles.rowCenter, Styles.paddingTop12, Styles.paddingBottom4]}>
                                             <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorDarkLiver]}>
 
-                                                Delivery
+                                                {I18n.t('delivery')}
                                             </Text>
                                         </View>
 
@@ -301,7 +301,7 @@ export default function GiftDetail(props) {
                                     {(giftDetail?.details) &&
                                         <View style={[Styles.paddingTop16]}>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight14, Styles.notoSansRegular, Styles.colorBlack]}>
-                                                Details
+                                                {I18n.t('details')}
                                             </Text>
 
                                             <View style={[Styles.paddingTop8]}>

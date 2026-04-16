@@ -291,7 +291,7 @@ export default function VerifyOtp(props) {
                         </View>
 
                         <Text style={[Styles.playfairDisplayRegular, Styles.fontSize32, Styles.lineHeight40, Styles.colorWhite, Styles.paddingVertical12, Styles.textAlignCenter, Styles.paddingTop64]}>
-                         Enter 4 Digit Verification Code
+                         {I18n.t('enter_4_digit_verification_code')}
                         </Text>
                     </View>
 
@@ -355,9 +355,9 @@ export default function VerifyOtp(props) {
                             style={[Styles.marginTopMinus16]}
                             disabled={second > 0}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite]}>
-                                {'Don’t receive the code?'}{' '}
+                                {I18n.t('dont_receive_the_code')}{' '}
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorChromeYellow]}>
-                                    {'Send again'}
+                                    {I18n.t('send_again')}
                                 </Text>
                             </Text>
 

@@ -418,7 +418,7 @@ export default function Learn(props) {
 
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
 
-            <CustomNavigation title={'Training'}
+            <CustomNavigation title={I18n.t('training')}
                 back_navigation={false} />
 
             <ScrollView showsVerticalScrollIndicator={false}

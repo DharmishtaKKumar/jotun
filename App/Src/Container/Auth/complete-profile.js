@@ -293,7 +293,7 @@ export default function CompleteProfile(props) {
                         {/* name input */}
                         <CustomTextInput id={'name'}
                             label={I18n.t('name_must')}
-                            placeholder={'Aiden Declan'}
+                            placeholder={I18n.t('name_placeholder')}
                             value={name}
                             autoCapitalize='words'
                             focusId={focusId}
@@ -341,7 +341,7 @@ export default function CompleteProfile(props) {
                 <View style={[Styles.backgroundColorWhite]}>
                     <View style={[Styles.paddingHorizontal16, Styles.marginBottom24, Styles.marginTopMinus16]}>
                         <PrimaryButton type={1}
-                            label={'Create account'}
+                            label={I18n.t('create_account')}
                             loading={apiLoading}
                             buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                             buttonTextStyle={[Styles.colorNavy]}

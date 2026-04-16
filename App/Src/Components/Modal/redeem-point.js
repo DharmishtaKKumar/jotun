@@ -168,7 +168,7 @@ export default function RedeemPointsModal(props) {
                             <View>
                                 <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorBlack]}>
-                                        Enter a custom redemption point
+                                        {I18n.t('enter_custom_redemption_point')}
                                     </Text>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         style={[Styles.heightWidth20, Styles.center, Styles.borderRadius100, Styles.backgroundColorDawnPink]}
@@ -180,8 +180,8 @@ export default function RedeemPointsModal(props) {
                                 </View>
                                 <View style={[Styles.paddingTop24]}>
                                     <CustomTextInput id={'redeemPoint'}
-                                        label={'Enter point'}
-                                        placeholder={'Enter the value'}
+                                        label={I18n.t('enter_point')}
+                                        placeholder={I18n.t('enter_the_value')}
                                         value={redeemPoint}
                                         autoCapitalize='words'
                                         focusId={focusId}
@@ -201,7 +201,7 @@ export default function RedeemPointsModal(props) {
                                         }} />
                                     <View style={[(redeemPointError.length != 0) ? Styles.marginTopMinus16 : Styles.marginTopMinus32, Styles.paddingBottom56]}>
                                         <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorJetBlack]}>
-                                            You can redeem from {props?.min_value} to {props?.max_value} points
+                                            {I18n.t('redeem_range_message', { min: props?.min_value, max: props?.max_value })}
                                         </Text>
                                     </View>
                                 </View>

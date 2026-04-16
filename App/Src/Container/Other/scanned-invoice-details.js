@@ -97,7 +97,7 @@ export default function ScannedInvoiceDetails(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Scan invoice'} back_navigation={true} />
+            <CustomNavigation title={I18n.t('scan_invoice')} back_navigation={true} />
 
             {/* notification data */}
             <View style={[Styles.flexOne, Styles.backgroundColorCultured, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8]}>
@@ -116,7 +116,7 @@ export default function ScannedInvoiceDetails(props) {
                                         color={'#329E36'}
                                         style={[Styles.marginRight4]} />
                                     <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, { color: '#329E36' }]}>
-                                        Successfully uploaded invoice
+                                        {I18n.t('successfully_uploaded_invoice')}
                                     </Text>
                                 </View>
 
@@ -127,13 +127,13 @@ export default function ScannedInvoiceDetails(props) {
                                             color={'#202020'}
                                             style={[Styles.marginRight4]} />
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
-                                            Invoice details
+                                            {I18n.t('invoice_details')}
                                         </Text>
                                     </View>
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical4, Styles.marginTop8, Styles.borderBottomWidth1, { borderBottomColor: '#F7F7F7' }]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            Date:
+                                            {I18n.t('date_label')}
                                         </Text>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
                                             {invoiceData?.data?.date}
@@ -142,7 +142,7 @@ export default function ScannedInvoiceDetails(props) {
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical4, Styles.borderBottomWidth1, { borderBottomColor: '#F7F7F7' }]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            Invoice number:
+                                            {I18n.t('invoice_number')}
                                         </Text>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
                                             {invoiceData?.data?.invoice_no}
@@ -151,7 +151,7 @@ export default function ScannedInvoiceDetails(props) {
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingVertical4, Styles.borderBottomWidth1, { borderBottomColor: '#F7F7F7' }]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            No. of items sold:
+                                            {I18n.t('no_of_items_sold')}
                                         </Text>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
                                             {invoiceData?.data?.no_of_item_sold}
@@ -162,10 +162,10 @@ export default function ScannedInvoiceDetails(props) {
                                         invoiceData?.data?.items.length != 0 &&
                                         <View style={[Styles.row, Styles.paddingHorizontal6, Styles.spaceBetween, Styles.paddingVertical4, Styles.borderBottomWidth1, Styles.backgroundColorPorcelain, { borderBottomColor: '#F7F7F7' }]}>
                                             <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                Product sold:
+                                                {I18n.t('product_sold')}
                                             </Text>
                                             <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                                Ltrs
+                                                {I18n.t('ltrs')}
                                             </Text>
                                         </View>
                                     }
@@ -187,7 +187,7 @@ export default function ScannedInvoiceDetails(props) {
                                                                 </View>
                                                                 <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
                                                                     <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkLiverLight, Styles.textAlignRight,]}
-                                                                    > {item.quantity} {userData?.country_id == 3 ? 'Units' : 'Ltrs'}</Text>
+                                                                    > {item.quantity} {userData?.country_id == 3 ? I18n.t('units_label') : I18n.t('ltrs')}</Text>
                                                                 </View>
                                                             </View>
                                                             {index !== invoiceData?.data?.items.length - 1 && (
@@ -204,10 +204,10 @@ export default function ScannedInvoiceDetails(props) {
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop4, Styles.paddingVertical4]}>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            Total sales quantity:
+                                            {I18n.t('total_sales_quantity')}
                                         </Text>
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkJungleGreen]}>
-                                            {invoiceData?.data?.total_sales_quantity} ({userData?.country_id == 3 ? 'Units' : 'Ltrs'})
+                                            {invoiceData?.data?.total_sales_quantity} ({userData?.country_id == 3 ? I18n.t('units_label') : I18n.t('ltrs')})
                                         </Text>
                                     </View>
 
@@ -215,7 +215,7 @@ export default function ScannedInvoiceDetails(props) {
                                         style={[Styles.paddingTop24, Styles.alignItemsCenter]}
                                         onPress={() => _showInvoice(invoiceData)}>
                                         <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
-                                            View invoice
+                                            {I18n.t('view_invoice')}
                                         </Text>
                                     </TouchableOpacity>
                                 </View>
@@ -224,10 +224,10 @@ export default function ScannedInvoiceDetails(props) {
                                     <View style={[Styles.rowCenter, Styles.alignSelfCenter]}>
 
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                            You have earned{' '}</Text>
+                                            {I18n.t('you_have_earned')}{' '}</Text>
                                         <Text style={[Styles.notoSansSemiBold, Styles.fontSize24, Styles.lineHeight32, Styles.colorCarminePink]}>{invoiceData?.total_points}{' '}
                                         </Text>
-                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>points on this sale
+                                        <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>{I18n.t('points_on_this_sale')}
                                         </Text>
 
                                         {/* <Image source={require('../../../Assets/images/lit.png')}
@@ -246,19 +246,19 @@ export default function ScannedInvoiceDetails(props) {
                                 style={[Styles.padding8, Styles.alignSelfCenter, Styles.marginBottom12]}
                                 onPress={() => _backToHome()}>
                                 <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorNavy, Styles.textAlignCenter]}>
-                                    Back to home
+                                    {I18n.t('back_to_home')}
                                 </Text>
                             </TouchableOpacity>
 
                             <View style={[Styles.rowCenter, Styles.marginBottom16, Styles.marginHorizontal16]}>
                                 <SecondaryButton loading={false}
-                                    label={'Scan new invoice'}
+                                    label={I18n.t('scan_new_invoice')}
                                     buttonStyle={[Styles.flexTwo, Styles.borderRadius4, Styles.marginRight16]}
                                     buttonTextStyle={[Styles.colorNavy]}
                                     onPress={_scanNewInvoice} />
 
                                 <PrimaryButton type={1}
-                                    label={'View wallet'}
+                                    label={I18n.t('view_wallet')}
                                     loading={false}
                                     buttonStyle={[Styles.flexTwo, Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                                     buttonTextStyle={[Styles.colorNavy]}

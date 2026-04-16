@@ -15,19 +15,20 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar";
 import { CustomNavigation } from "../../Components/Other";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-
-// static data for scan failure reasons
-const SCAN_FAIL_REASONS = [
-    'The text looks blurry',
-    'Edges of the document are missing',
-    'Low light detected',
-];
+import { I18n } from "../../../Navigator/router";
 
 export default function OcrScanFailed(props) {
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
     const navigation = useNavigation();
+
+    // static data for scan failure reasons
+    const SCAN_FAIL_REASONS = [
+        I18n.t('scan_fail_blurry'),
+        I18n.t('scan_fail_edges_missing'),
+        I18n.t('scan_fail_low_light'),
+    ];
 
     const _handleBackToHome = () => {
         navigation.popToTop();
@@ -85,7 +86,7 @@ export default function OcrScanFailed(props) {
                         Styles.colorCarminePink,
                         Styles.marginTop24,
                     ]}>
-                        Scan failed
+                        {I18n.t('scan_failed')}
                     </Text>
 
                     {/* description */}
@@ -98,7 +99,7 @@ export default function OcrScanFailed(props) {
                         Styles.marginTop8,
                         Styles.paddingHorizontal16,
                     ]}>
-                        We couldn't read the document. Make sure it's clear, well-lit, and text is visible, then try again.
+                        {I18n.t('scan_failed_description')}
                     </Text>
 
                     {/* failure reasons card */}
@@ -107,7 +108,7 @@ export default function OcrScanFailed(props) {
                             <Icon name= {'information3'} size={16} color={COLORS.BLACK} />
                             <View style={[Styles.marginLeft4]}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
-                                    Know why scan failed
+                                    {I18n.t('know_why_scan_failed')}
                                 </Text>
                             </View>
                         </View>
@@ -128,7 +129,7 @@ export default function OcrScanFailed(props) {
                         <View style={[Styles.flexOne]}>
                             <SecondaryButton
                                 type={2}
-                                label={'Back to home'}
+                                label={I18n.t('back_to_home')}
                                 onPress={_handleBackToHome}
                                 buttonTextStyle={[Styles.colorNavy]}
                             />
@@ -136,7 +137,7 @@ export default function OcrScanFailed(props) {
                         <View style={[Styles.flexOne]}>
                             <PrimaryButton
                                 type={1}
-                                label={'Retry Scan'}
+                                label={I18n.t('retry_scan')}
                                 buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                                 buttonTextStyle={[Styles.colorNavy]}
                                 onPress={_handleRetryScan}

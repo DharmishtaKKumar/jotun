@@ -265,7 +265,7 @@ export default function Chat() {
                     is_customer ? (
                         <View style={[Styles.row, Styles.alignItemsCenter]}>
                             <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight16, Styles.colorDavyGrey]}>
-                                Customer
+                                {I18n.t('customer')}
                             </Text>
 
                             <Image source={{ uri: userData.profile_pic }}
@@ -281,7 +281,7 @@ export default function Chat() {
                             </View>
 
                             <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight16, Styles.colorDavyGrey]}>
-                                Admin
+                                {I18n.t('admin')}
                             </Text>
                         </View>
                     )

@@ -183,7 +183,7 @@ export default function ScanInvoice(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Scan Invoice'} back_navigation={true} />
+            <CustomNavigation title={I18n.t('scan_invoice')} back_navigation={true} />
 
             <View style={[Styles.height40, Styles.backgroundColorNavyBlue]} />
 
@@ -200,7 +200,7 @@ export default function ScanInvoice(props) {
                                         style={[Styles.marginRight8]} />
 
                                     <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, { color: '#202020' }]}>
-                                        Scan invoices and earn points based on the sale.
+                                        {I18n.t('scan_invoices_earn_points')}
                                     </Text>
                                 </View>
 
@@ -213,14 +213,14 @@ export default function ScanInvoice(props) {
                                         styl={[Styles.marginBottom8]} />
 
                                     <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, { color: COLORS.CHROME_YELLOW }]}>
-                                        Tap to scan invoices
+                                        {I18n.t('tap_to_scan_invoices')}
                                     </Text>
                                 </TouchableOpacity>
 
                                 <View style={[Styles.rowCenter, Styles.marginBottom12]}>
                                     <View style={[Styles.flexOne, Styles.height1, { backgroundColor: COLORS.PLATINUM }]} />
                                     <Text style={[Styles.marginHorizontal16, Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, { color: '#B3B3B3' }]}>
-                                        OR
+                                        {I18n.t('or_separator')}
                                     </Text>
                                     <View style={[Styles.flexOne, Styles.height1, { backgroundColor: COLORS.PLATINUM }]} />
                                 </View>
@@ -234,7 +234,7 @@ export default function ScanInvoice(props) {
                                         style={[Styles.marginRight6]} />
 
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorNavy]}>
-                                        Upload invoice from local files
+                                        {I18n.t('upload_invoice_from_files')}
                                     </Text>
                                 </TouchableOpacity>
                             </View>
@@ -247,11 +247,11 @@ export default function ScanInvoice(props) {
                                         style={[Styles.marginRight4]} />
 
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorNavy]}>
-                                        How it works
+                                        {I18n.t('how_it_works')}
                                     </Text>
                                 </View>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.marginHorizontal30, Styles.textAlignCenter, Styles.colorBlack]}>
-                                    Select from local files or use the camera to scan an invoice to upload and earn points.
+                                    {I18n.t('scan_invoice_instructions')}
                                 </Text>
                             </View>
                         </>

@@ -23,17 +23,17 @@ import { useNavigation } from "@react-navigation/native";
 import { PreviewInvoiceModal } from "../../Components/Modal";
 import COLOUR from "../../../Theme/colors";
 
-const TAB_DATA = [{
-    id: 1,
-    title: 'Sales activity',
-    },
-    {
-        id: 2,
-        title: 'Pending invoices',
-    }
-];
-
 export default function SalesPerformance(props) {
+
+    const TAB_DATA = [{
+        id: 1,
+        title: 'Sales activity',
+        },
+        {
+            id: 2,
+            title: I18n.t('pending_invoices'),
+        }
+    ];
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
@@ -217,7 +217,7 @@ export default function SalesPerformance(props) {
                                                 onPress={() => _invoiceDetails(item?.ocr_id)}
                                                 style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>
                                                 <View style={[Styles.rowCenter]}><Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                                    Invoice uploaded on{' '}
+                                                    {I18n.t('invoice_uploaded_on')}{' '}
                                                 </Text>
                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                                         {item.date}
@@ -260,8 +260,7 @@ export default function SalesPerformance(props) {
                                                     {/* Premium sales */}
                                                     <View style={[Styles.flexOne]}>
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                            {/* {I18n.t('premium_sales')} */}
-                                                            Premium Sales
+                                                            {I18n.t('premium_sales')}
                                                         </Text>
                                                         <View style={[Styles.marginTop4]}>
                                                             <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
@@ -277,7 +276,7 @@ export default function SalesPerformance(props) {
                                                         style={[Styles.paddingTop12]}
                                                         onPress={() => _showInvoice(item)}>
                                                         <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
-                                                            View scanned invoice
+                                                            {I18n.t('view_scanned_invoice')}
                                                         </Text>
                                                     </TouchableOpacity>
                                                 }
@@ -297,7 +296,7 @@ export default function SalesPerformance(props) {
                                     ListHeaderComponent={() => (
                                         <View style={[Styles.marginBottom16]}>
                                             <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                Pending Invoices
+                                                {I18n.t('pending_invoices')}
                                             </Text>
                                         </View>
                                     )}
@@ -309,7 +308,7 @@ export default function SalesPerformance(props) {
                                                // onPress={() => _invoiceDetails(item?.ocr_id)}
                                                 style={[Styles.borderWidth2, Styles.borderColorMercury, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal14]}>
                                                 <View style={[Styles.rowCenter]}><Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                                    Invoice uploaded on{' '}
+                                                    {I18n.t('invoice_uploaded_on')}{' '}
                                                 </Text>
                                                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
                                                         {item.date}
@@ -352,8 +351,7 @@ export default function SalesPerformance(props) {
                                                     {/* Premium sales */}
                                                     <View style={[Styles.flexOne]}>
                                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                            {/* {I18n.t('premium_sales')} */}
-                                                            Premium Sales
+                                                            {I18n.t('premium_sales')}
                                                         </Text>
                                                         <View style={[Styles.marginTop4]}>
                                                             <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
@@ -369,7 +367,7 @@ export default function SalesPerformance(props) {
                                                         style={[Styles.paddingTop12]}
                                                         onPress={() => _showInvoice(item)}>
                                                         <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
-                                                            View scanned invoice
+                                                            {I18n.t('view_scanned_invoice')}
                                                         </Text>
                                                     </TouchableOpacity>
                                                 }
@@ -393,7 +391,7 @@ export default function SalesPerformance(props) {
                             color={COLORS.PRIMARY_COLOR} />
                         <View style={[Styles.marginLeft6]}>
                             <Text style={[Styles.colorPrimary, Styles.notoSansMedium, Styles.fontSize16]}>
-                                Scan invoice
+                                {I18n.t('scan_invoice')}
                             </Text>
                         </View>
                     </TouchableOpacity>

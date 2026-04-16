@@ -22,18 +22,18 @@ import { AuthContext, I18n } from "../../../Navigator/router";
 import { TouchableOpacity } from "react-native";
 import { CatelogFilterModal } from "../../Components/Modal";
 
-const TABS = [
-    {
-        id: 1,
-        label: 'Indoor',
-    },
-    {
-        id: 2,
-        label: 'Outdoor',
-    },
-];
-
 export default function ProductCatalogueListing() {
+
+    const TABS = [
+        {
+            id: 1,
+            label: I18n.t('indoor'),
+        },
+        {
+            id: 2,
+            label: I18n.t('outdoor'),
+        },
+    ];
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
@@ -218,7 +218,7 @@ export default function ProductCatalogueListing() {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Products Catalogue'} back_navigation={true} />
+            <CustomNavigation title={I18n.t('products_catalogue')} back_navigation={true} />
 
             <View style={[Styles.flexOne]}>
                 <View style={[Styles.backgroundColorNavyBlue]}>
@@ -228,7 +228,7 @@ export default function ProductCatalogueListing() {
                     <View style={[Styles.marginHorizontal16]}>
                         <SearchInput type={2}
                             id={'search'}
-                            placeholder={'Search products here'}
+                            placeholder={I18n.t('search_products_here')}
                             value={searchValue}
                             focusId={focusId}
                             active={searchActive}
@@ -310,7 +310,7 @@ export default function ProductCatalogueListing() {
                                         return null;
                                     }}
                                     ListEmptyComponent={<View style={[Styles.paddingVertical16, Styles.center, Styles.flexOne]}>
-                                        <Text>No products found</Text>
+                                        <Text>{I18n.t('no_products_found')}</Text>
                                     </View>}
                                     renderItem={({ item, index }) => {
                                         return (

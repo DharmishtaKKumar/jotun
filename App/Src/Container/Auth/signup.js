@@ -232,7 +232,7 @@
                             <View style={[Styles.backgroundColorNavy, Styles.marginHorizondalMinus16, Styles.marginTopMinus8]}>
                                 <View style={[Styles.marginHorizondalMinus16, Styles.marginTopMinus8]}>
                                     <PrimaryButton type={1}
-                                        label={'Sign-up'}
+                                        label={I18n.t('sign_up')}
                                         loading={apiLoading}
                                         buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                                         buttonTextStyle={[Styles.colorNavy]}
@@ -258,7 +258,7 @@
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => navigation.navigate('login')}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite, Styles.textAlignCenter, Styles.marginVertical16]}>
-                                    {'Already have an account?'}{' '}
+                                    {I18n.t('already_have_account')}{' '}
                                     <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorChromeYellow, Styles.underLine, Styles.marginLeft2]}>
                                         {I18n.t('login')}
                                     </Text>

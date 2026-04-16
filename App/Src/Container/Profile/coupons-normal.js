@@ -201,10 +201,10 @@ export default function CouponsNormalRedemptionsListing() {
                         selectedTab == 1 &&
                         <View style={[Styles.alignSelfCenter, Styles.paddingBottom16]}>
                             <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkJungleGreen]}>
-                                You have{' '}<Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorCarminePink]}>
+                                {I18n.t('you_have')}{' '}<Text style={[Styles.notoSansSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorCarminePink]}>
                                     {rewardData.points ?? '-'}{' '}
                                 </Text>
-                                points to redeem
+                                {I18n.t('points_to_redeem')}
                             </Text>
                         </View>
                     }
@@ -243,7 +243,7 @@ export default function CouponsNormalRedemptionsListing() {
                                     </Text>
 
                                     <PrimaryButton type={1}
-                                        label={'Back to home'}
+                                        label={I18n.t('back_to_home')}
                                         loading={false}
                                         buttonStyle={[Styles.marginTop24, Styles.fullWidth, Styles.backgroundColorCromeYellow, Styles.borderRadius4]}
                                         onPress={_backToHome} />

@@ -23,16 +23,16 @@ import { TouchableOpacity } from "react-native";
 import COLOUR from "../../../Theme/colors";
 import { PrimaryButton } from "../../Components/Button";
 
-const REWARD_REDEEM_TAB = [{
-    id: 1,
-    title: 'Available coupons',
-},
-{
-    id: 2,
-    title: 'Redeemed coupons'
-}];
-
 export default function CouponsRedemptionsListing() {
+
+    const REWARD_REDEEM_TAB = [{
+        id: 1,
+        title: I18n.t('available_coupons'),
+    },
+    {
+        id: 2,
+        title: I18n.t('redeemed_coupons')
+    }];
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
@@ -145,7 +145,7 @@ export default function CouponsRedemptionsListing() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Redeem rewards'} back_navigation={true} />
+            <CustomNavigation title={I18n.t('redeem_rewards')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -164,7 +164,7 @@ export default function CouponsRedemptionsListing() {
                             (availablePoints != null && availablePoints != undefined && availablePoints != '') && (isPaused != true) &&
                                 <View style={[Styles.rowCenter, Styles.alignSelfCenter, Styles.marginBottom16]}>
                                     <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
-                                        You have
+                                        {I18n.t('you_have')}
                                     </Text>
                                     {/* <Image source={require('../../../Assets/images/lit.png')}
                                         resizeMode="contain"
@@ -173,7 +173,7 @@ export default function CouponsRedemptionsListing() {
                                         {' '}{availablePoints}{' '}
                                     </Text>
                                     <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
-                                        points to redeem
+                                        {I18n.t('points_to_redeem')}
                                     </Text>
                                 </View>
                         }
@@ -216,7 +216,7 @@ export default function CouponsRedemptionsListing() {
                                             </Text>
         
                                             <PrimaryButton type={1}
-                                                label={'Back to home'}
+                                                label={I18n.t('back_to_home')}
                                                 loading={false}
                                                 buttonStyle={[Styles.marginTop24, Styles.fullWidth, Styles.backgroundColorCromeYellow, Styles.borderRadius4]}
                                                 onPress={_backToHome} />

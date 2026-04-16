@@ -596,7 +596,7 @@ export default function MyPoints() {
                                                                 resizeMode={'contain'}
                                                                 style={[Styles.heightWidth24, Styles.marginRight8]} />
                                                             <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorRaisinBlack]}>
-                                                                Current competitions
+                                                                {I18n.t('current_competitions')}
                                                             </Text>
                                                         </View>
                                                     </View>
@@ -813,7 +813,7 @@ export default function MyPoints() {
                                                                             </View>
                                                                             <View style={[]}>
                                                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                                                    Reward points
+                                                                                    {I18n.t('reward_points')}
                                                                                 </Text>
                                                                                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4]}>
                                                                                     {/* <Image source={require('../../../Assets/images/lit.png')}
@@ -833,7 +833,7 @@ export default function MyPoints() {
                                                                                 style={[Styles.paddingTop12]}
                                                                                 onPress={() => _showInvoice(item)}>
                                                                                 <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorPrimary]}>
-                                                                                    View scanned invoice
+                                                                                    {I18n.t('view_scanned_invoice')}
                                                                                 </Text>
                                                                             </TouchableOpacity>
                                                                         }

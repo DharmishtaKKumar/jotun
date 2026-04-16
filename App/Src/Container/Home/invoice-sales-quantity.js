@@ -186,7 +186,7 @@ export default function InvoiceSalesQuantity(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Scan Invoice'} back_navigation={true} />
+            <CustomNavigation title={I18n.t('scan_invoice')} back_navigation={true} />
 
             <View style={[Styles.height40, Styles.backgroundColorNavyBlue]} />
 
@@ -239,7 +239,7 @@ export default function InvoiceSalesQuantity(props) {
                 <View style={[Styles.paddingTop16, Styles.marginTop16, {backgroundColor: 'white'}]}>
                         <DropdownView value={selectedCustomerName}
                             disabled={null}
-                            label={'Select customer type'}
+                            label={I18n.t('select_customer_type')}
                             placeholder={null}
                             error={null}
                             onPress={() => _handleCustomerType()} />
@@ -249,13 +249,13 @@ export default function InvoiceSalesQuantity(props) {
                     <View style={[Styles.marginBottom16]}>
                         <SecondaryButton type={2}
                             // label={'Retake'}
-                            label={'Re-upload'}
+                            label={I18n.t('re_upload')}
                             loading={false}
                             buttonTextStyle={[Styles.colorNavy]}
                             onPress={() => _retake()} />
                     </View>
                     <PrimaryButton type={1}
-                        label={'Continue'}
+                        label={I18n.t('continue')}
                         loading={false}
                         buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                         buttonTextStyle={[Styles.colorNavy]}
@@ -299,7 +299,7 @@ export default function InvoiceSalesQuantity(props) {
                 <DropDownModal show={showCustomerModal}
                     data={customerFilterData}
                     selectedId={customerTypeId}
-                    title={'Select customer'}
+                    title={I18n.t('select_customer')}
                     onClose={() => _handleCloseModal(1)}
                     onSelect={_handleSelectCustomer} />
             }

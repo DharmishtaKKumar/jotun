@@ -18,16 +18,7 @@ import { CustomNavigation, Tab } from "../../Components/Other";
 import { EmptyList, RedeemRewardCard } from "../../Components/Cards";
 import COLOUR from "../../../Theme/colors";
 import { Service } from "../../../Service";
-
-
-const REWARD_REDEEM_TAB = [{
-    id: 1,
-    title: 'Available coupons',
-},
-{
-    id: 2,
-    title: 'Redeemed coupons'
-}];
+import { I18n } from "../../../Navigator/router";
 
 AVAILABLE_COUPON = [
     {
@@ -93,6 +84,15 @@ REDEEM_COUPON = [
 
 export default function RewardRedeemList() {
 
+    const REWARD_REDEEM_TAB = [{
+        id: 1,
+        title: I18n.t('available_coupons'),
+    },
+    {
+        id: 2,
+        title: I18n.t('redeemed_coupons')
+    }];
+
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
 
@@ -147,7 +147,7 @@ export default function RewardRedeemList() {
 
             {/* header tab */}
             {/* <View style={[{ height: StatusBar.currentHeight }, Styles.backgroundColorPrimary]} /> */}
-            <CustomNavigation title={'Redeem rewards'} back_navigation={true} />
+            <CustomNavigation title={I18n.t('redeem_rewards')} back_navigation={true} />
 
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
@@ -165,13 +165,13 @@ export default function RewardRedeemList() {
 
                     <View style={[Styles.rowCenter, Styles.alignSelfCenter]}>
                         <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
-                            You have
+                            {I18n.t('you_have')}
                         </Text>
                         <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
                             {' '}120{' '}
                         </Text>
                         <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
-                            Redeemable points
+                            {I18n.t('redeemable_points')}
                         </Text>
                     </View>
                     <View style={[Styles.marginVertical16]}>

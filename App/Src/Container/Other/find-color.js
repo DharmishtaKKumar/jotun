@@ -244,7 +244,7 @@ export default function FindColor() {
 
 
             {/* header tab */}
-            <CustomNavigation title={'Interior Colors'} back_navigation={true} />
+            <CustomNavigation title={I18n.t('interior_colors')} back_navigation={true} />
 
             <View style={[Styles.flexOne]}>
                 <View style={[Styles.backgroundColorNavyBlue]}>
@@ -254,7 +254,7 @@ export default function FindColor() {
                     <View style={[Styles.marginHorizontal16]}>
                         <SearchInput type={2}
                             id={'search'}
-                            placeholder={'Search for colour'}
+                            placeholder={I18n.t('search_for_colour')}
                             value={searchValue}
                             focusId={focusId}
                             active={searchActive}
@@ -317,7 +317,7 @@ export default function FindColor() {
                                 {
                                     selectedColor == 0 ?
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorRaisinBlack]}>
-                                            You've selected:
+                                            {I18n.t('youve_selected')}
                                         </Text>
                                         :
                                         <View style={[Styles.rowCenter, Styles.backgroundColorDune, Styles.borderRadius4, Styles.paddingHorizontal8, Styles.paddingVertical4, Styles.alignSelfFlexStart]}>
@@ -338,7 +338,7 @@ export default function FindColor() {
                                     </View>
                                     <View style={[Styles.paddingHorizontal8, Styles.paddingTop16, Styles.backgroundColorWhite]}>
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorDarkGrey]}>
-                                            Topcoat
+                                            {I18n.t('topcoat')}
                                         </Text>
 
                                         <Text style={[Styles.playfairDisplayMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorRaisinBlack, Styles.marginBottom12]}>
@@ -367,7 +367,7 @@ export default function FindColor() {
                                         return null;
                                     }}
                                     ListEmptyComponent={<View style={[Styles.paddingVertical16, Styles.center, Styles.flexOne]}>
-                                        <Text>No products found</Text>
+                                        <Text>{I18n.t('no_products_found')}</Text>
                                     </View>}
                                     renderItem={({ item, index }) => {
                                         return (

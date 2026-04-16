@@ -151,7 +151,7 @@ export default function RedeemDetailInfo(props) {
 
     const _copyCode = () => {
         Clipboard.setString(giftDetail?.code);
-        Toast.show({ type: 'success', text1: 'Code copied to clipboard' });
+        Toast.show({ type: 'success', text1: I18n.t('code_copied_to_clipboard') });
     }
 
     return (
@@ -204,7 +204,7 @@ export default function RedeemDetailInfo(props) {
 
                                     <View style={[Styles.borderRadius16, Styles.paddingHorizontal6, Styles.paddingVertical8, Styles.marginBottom10, Styles.backgroundColorSpanishYellow, Styles.Width148]}>
                                         <Text style={[Styles.fontSize12, Styles.notoSansRegular, Styles.colorWhite, Styles.alignSelfCenter]}>
-                                            Expires on {giftDetail?.expiry_date}</Text>
+                                            {I18n.t('expires_on')} {giftDetail?.expiry_date}</Text>
                                     </View>
 
                                     <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.playfairDisplayMedium, Styles.colorBlack]}>
@@ -247,7 +247,7 @@ export default function RedeemDetailInfo(props) {
                                     <View style={[Styles.marginTop24, Styles.alignItemsCenter]}>
                                         <Text
                                             style={[Styles.fontSize12, Styles.lineHeight18, Styles.notoSansRegular, Styles.colorRaisinBlack, Styles.textAlignCenter]} >
-                                            Pin code
+                                            {I18n.t('pin_code')}
                                         </Text>
 
 
@@ -259,7 +259,7 @@ export default function RedeemDetailInfo(props) {
 
                                     <View style={[Styles.marginTop24, Styles.marginBottom8]}>
                                         <Text style={[Styles.fontSize14, Styles.lineHeight14, Styles.notoSansRegular, Styles.colorRaisinBlack]} >
-                                            How to redeem
+                                            {I18n.t('how_to_redeem')}
                                         </Text>
                                     </View>
 

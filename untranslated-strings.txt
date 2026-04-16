@@ -1,0 +1,195 @@
+UNTRANSLATED HARDCODED STRINGS (remaining — need new keys in en.json/ar.json)
+=============================================================================
+These strings appear as hardcoded English text in component props or JSX
+text and DO NOT have any existing matching key in en.json. They need brand
+new translation keys added before they can be wired up.
+
+Notes:
+- Strings inside /* ... */ comment blocks are excluded.
+- Mock/test data (dummy dealer names, Lorem ipsum, sample codes) excluded.
+- Dynamic template literals excluded unless the static portion is a
+  complete UI label.
+
+
+===== App/Src/Container/Home/home.js =====
+Line 462: "Total points:"                   →  JSX text in Text (points display)
+Line 477: "Sales points"                    →  JSX text in Text (points breakdown)
+Line 491: "Training points"                 →  JSX text in Text (points breakdown)
+Line 504: "Bonus points"                    →  JSX text in Text (points breakdown)
+
+
+===== App/Src/Container/Home/invoice-sales-quantity.js =====
+Line 280: "We are adding your invoice Please hang in there."
+                                            →  JSX text in loader modal
+
+
+===== App/Src/Container/Home/scan-upload-invoice.js =====
+Line 286: "Point your camera at invoice and capture it."
+                                            →  JSX text in Text (instruction)
+Line 334: "Upload"                          →  JSX text in Text (button caption)
+
+
+===== App/Src/Container/Learn/course-detail.js =====
+Line 1056: "Your resource"                  →  JSX text in Text
+
+
+===== App/Src/Container/Auth/login.js =====
+Line 405: "9834567890"                      →  placeholder prop on PhoneInput (may be intentional)
+
+
+===== App/Src/Container/Auth/signup.js =====
+Line 206: "9834567890"                      →  placeholder prop on PhoneInput (may be intentional)
+
+
+===== App/Src/Container/Other/my-points.js =====
+Line 419: "Completed quizzes"               →  JSX text in Text
+Line 481: "Regular sales"                   →  JSX text in Text
+Line 498: "Others"                          →  JSX text in Text
+Line 521: "Birthday points"                 →  JSX text in Text
+Line 540: "Other points"                    →  JSX text in Text
+Line 557: "Others"                          →  JSX text in Text
+Line 599: "Current competitions"            →  JSX text in Text
+Line 782: "Scanned activity"                →  JSX text in Text
+Line 800: "Invoice ID"                      →  JSX text in Text
+Line 808: "Sales unit"                      →  JSX text in Text
+Line 816: "Reward points"                   →  JSX text in Text
+
+
+===== App/Src/Container/Other/reward-redeem-detail.js =====
+Line 244: "Amazon"                          →  JSX text in Text (brand name - may be dynamic)
+Line 287: "Online"                          →  JSX text in Text (redemption type value)
+
+
+===== App/Src/Container/Other/redeem-detail-info.js =====
+Line 276: "Terms of use"                    →  JSX text in Text
+Line 281: "Go to www.amazon.com or open the Amazon mobile app."
+                                            →  JSX text (may be dynamic content)
+
+
+===== App/Src/Container/Other/find-color.js =====
+Line 345: "Fenomastic Wonderwall Lux"       →  JSX text (hardcoded product name; may be placeholder for real data)
+Line 379: "12123"                           →  JSX text (hardcoded sample code)
+
+
+===== App/Src/Container/Other/faq.js =====
+Line 220: "No result found"                 →  JSX text in Text
+
+
+===== App/Src/Container/Profile/coupons.js =====
+Line 215: "Currently we under maintenance. {'\n'} Please try again later."
+                                            →  JSX text (splits under_maintenance_try_later with literal newline — remove newline to use existing key)
+
+
+===== App/Src/Container/Profile/coupons-normal.js =====
+Line 242: "Currently we under maintenance. {'\n'} Please try again later."
+                                            →  JSX text (splits under_maintenance_try_later with literal newline — remove newline to use existing key)
+
+
+===== App/Src/Components/Cards/quiz.js =====
+Line 42: "Unlock quiz by completing the course"
+                                            →  JSX text in Text
+Line 51: "Daily quiz"                       →  JSX text in Text (badge label)
+Line 79: "View Details"                     →  JSX text in Text (button caption)
+
+
+===== App/Src/Components/Cards/reward.js =====
+Line 79: "View Details"                     →  JSX text in Text (button caption)
+
+
+===== App/Src/Components/Cards/gift.js =====
+Line 55: "Min.redeemable point"             →  JSX text in Text (gift card label)
+
+
+===== App/Src/Components/Cards/ product-catalogue.js =====
+Line 91: "View Details"                     →  JSX text in Text (button caption)
+
+
+===== App/Src/Components/Cards/quiz-questionary.js =====
+Line 433: "View score"                      →  JSX text / label (button caption)
+
+
+===== App/Src/Components/Cards/sales-performance.js =====
+Line 62: "Customer served" / "Painters served"
+                                            →  JSX text, conditional by country_id
+Line 76: "Premium sold (Units)" / "Premium sold (Ltrs)"
+                                            →  JSX text, conditional by country_id
+Line 90: "Total sold (Units)" / "Total sold (Ltrs)"
+                                            →  JSX text, conditional by country_id
+
+
+===== App/Src/Components/Modal/attachment-picker.js =====
+Line 82: "`${...'video/' ? 'Video' : 'Image'} should not be greater than 5mb.`"
+                                            →  Toast template literal — dynamic prefix
+Line 194: "Send document"                   →  JSX text in Text
+Line 207: "Attach from gallery"             →  JSX text in Text
+
+
+===== App/Src/Components/Modal/catelog-filter.js =====
+Line 157: "Finish"                          →  JSX text in Text (filter section heading)
+Line 178: "Surface"                         →  JSX text in Text (filter section heading)
+Line 198: "Product type"                    →  JSX text in Text (filter section heading)
+
+
+===== App/Src/Components/Modal/message-options.js =====
+Line 42: "Copy Text"                        →  JSX text in Text
+
+
+===== App/Src/Components/Modal/choose-language.js =====
+Line 46: "Choose language"                  →  JSX text in Text
+
+
+===== App/Src/Components/Modal/preview-invoice.js =====
+Line 50: "Scanned Invoice"                  →  JSX text in Text
+
+
+===== App/Src/Components/Modal/redeem-point.js =====
+Line 58: "Please enter the value"           →  setRedeemPointError call (form validation)
+Line 61: "Please enter a valid value"       →  setRedeemPointError call (form validation)
+Line 97: "Pick your redemption point"       →  JSX text in Text
+Line 145: "points"                          →  JSX text in Text (chip suffix — lowercase, doesn't match points key)
+
+
+===== App/Src/Components/DropDown/drop-down.js =====
+Line 45: "Please select..."                 →  defaultValue prop (dropdown placeholder)
+
+
+=============================================================================
+FIXED (already wrapped with I18n.t)
+=============================================================================
+
+Round 1 — Exact-match keys in en.json:
+App/Src/Container/Other/drawer.js                 "Sales Performance" "News" "Rewards"
+App/Src/Container/Home/home.js                    "Sales Performance" "Training"
+App/Src/Container/Home/invoice-sales-quantity.js  "Continue"
+App/Src/Container/Learn/learn.js                  "Training"
+App/Src/Container/Chat/chat.js                    "Customer" "Admin"
+App/Src/Container/Other/scanned-invoice-details.js "Back to home"
+App/Src/Container/Profile/ocr-scan-failed.js      "Back to home"
+App/Src/Container/Profile/coupons.js              "Back to home"
+App/Src/Container/Profile/coupons-normal.js       "Back to home"
+App/Src/Components/Modal/catelog-filter.js        "Brand" "Clear" "Apply"
+App/Src/Components/Modal/file-picker.js           "Continue"
+App/Src/Components/Modal/message-options.js       "Cancel"  (+ I18n import added)
+
+Round 2 — Casing/apostrophe mismatches (wrapped with existing key, value
+              in en.json will render):
+App/Src/Container/Other/drawer.js                 "My Points"       → my_points
+App/Src/Container/Other/drawer.js                 "Favourites "     → favorites
+App/Src/Container/Profile/sales-performance.js    "Premium Sales"  ×2 → premium_sales
+App/Src/Container/Profile/sales-performance.js    "Pending Invoices" → pending_invoices
+App/Src/Container/Profile/sales-performance.js    "Scan invoice"    → scan_invoice
+App/Src/Container/Home/scan-upload-invoice.js     "Scan invoice"    → scan_invoice
+App/Src/Container/Other/scanned-invoice-details.js "Scan invoice"   → scan_invoice
+App/Src/Container/Other/reward-redeem-detail.js   "Redeemable Points" → redeemable_points
+App/Src/Container/Profile/gift-detail.js          "Redeemable Points" → redeemable_points
+App/Src/Container/Auth/verify-otp.js              "Don't receive the code?" (curly ') → dont_receive_the_code
+App/Src/Container/Other/find-dealer.js            "No data found"   → no_data_found
+
+
+=============================================================================
+NEXT STEPS FOR REMAINING ENTRIES
+=============================================================================
+- Add new keys to App/Locales/en.json and ar.json for the strings listed above.
+- Wrap each with I18n.t('new_key').
+- For the "Currently we under maintenance. {'\n'} Please try again later."
+  entries: remove the {'\n'} split and use I18n.t('under_maintenance_try_later').

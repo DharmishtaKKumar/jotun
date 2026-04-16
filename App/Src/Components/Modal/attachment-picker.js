@@ -13,10 +13,11 @@ import { launchImageLibrary } from 'react-native-image-picker';
 import { check, PERMISSIONS, request } from 'react-native-permissions';
 import Toast from 'react-native-toast-message';
 
-//manual imports 
+//manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { AwsService, Service } from "../../../Service";
 import { _getDocType, _getThumbnail } from "../../../Helper";
+import { I18n } from "../../../Navigator/router";
 
 const IMAGE_LIBRARY_OPTIONS = {
     mediaType: 'mixed',
@@ -56,7 +57,7 @@ export default function AttachmentPicker(props) {
             return true;
         } else {
             _onClose();
-            Toast.show({ type: 'failure', text1: 'Please allow photo gallery permission' });
+            Toast.show({ type: 'failure', text1: I18n.t('please_allow_photo_gallery_permission') });
             return false;
         }
     }
@@ -100,7 +101,7 @@ export default function AttachmentPicker(props) {
             console.log('doc |', doc);
 
             if (doc[0].size > 5000000) {
-                Toast.show({ type: 'failure', text1: 'Document should not be greater than 5mb.' });
+                Toast.show({ type: 'failure', text1: I18n.t('document_size_exceeds_5mb') });
             } else {
                 let file = {
                     name: doc[0].name,

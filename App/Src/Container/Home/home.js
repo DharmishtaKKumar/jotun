@@ -540,14 +540,14 @@ export default function Home() {
                                 {/* sales performance */}
                                 <View style={[Styles.padding16, Styles.marginBottom8, Styles.marginTop8]}>
                                     <SalesPerformanceCard data={homeData.sales}
-                                        label={'Sales Performance'}
+                                        label={I18n.t('sales_performance')}
                                         type={1} />
                                 </View>
                                 
                                 {
                                     (homeData?.product_catalogue?.length > 0) &&
                                     <View>
-                                        <SectionTitle leftLabel={'Product Catalogue'}
+                                        <SectionTitle leftLabel={I18n.t('product_catalogue')}
                                             rightLabel={(homeData.upskill.length != 0) ? I18n.t('see_all') : null}
                                             sectionStyle={[Styles.paddingHorizontal16]}
                                             onPressRightLabel={_handleSeeAllCatelogue} />
@@ -572,7 +572,7 @@ export default function Home() {
                                 }
                                 
 
-                                <SectionTitle leftLabel={'Training'}
+                                <SectionTitle leftLabel={I18n.t('training')}
                                     rightLabel={(homeData.upskill.length != 0) ? I18n.t('see_all') : null}
                                     sectionStyle={[Styles.paddingHorizontal16]}
                                     onPressRightLabel={_handleSeeAllUpSkill} />

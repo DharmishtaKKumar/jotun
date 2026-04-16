@@ -17,6 +17,7 @@ import { types, pick, keepLocalCopy } from 'react-native-document-picker';
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
+import { I18n } from "../../../Navigator/router";
 import { ActivityIndicators, CustomNavigation } from "../../Components/Other";
 import { TouchableOpacity } from "react-native";
 import { _formatFileSize } from "../../../Helper";
@@ -96,7 +97,7 @@ export default function ScanUploadInvoice(props) {
         if (permission_request == 'granted') {
             return true;
         } else {
-            Toast.show({ type: 'failure', text1: 'please allow camera permission' });
+            Toast.show({ type: 'failure', text1: I18n.t('please_allow_camera_permission') });
             return false;
         }
     }
@@ -279,7 +280,7 @@ export default function ScanUploadInvoice(props) {
                             <>
                                 <View style={[Styles.marginTop28, Styles.marginLeft20, Styles.marginRight21]}>
                                     <Text style={[Styles.notoSansBold, Styles.fontSize30, Styles.lineHeight38, Styles.colorWhite]}>
-                                        Scan invoice
+                                        {I18n.t('scan_invoice')}
                                     </Text>
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.marginTop8, { color: '#DBDBDB' }]}>
                                         Point your camera at invoice and capture it.

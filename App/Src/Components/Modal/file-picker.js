@@ -57,7 +57,7 @@ export default function FileSelector(props) {
                             {/* <Image source={require('../../../Assets/images/gallery.png')}
                                 style= {[Styles.width20, Styles.height20, {tintColor: COLORS.PRIMARY_COLOR}]}/> */}
                             <Text style={[Styles.notoSansMedium, Styles.marginLeft10, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter]}>
-                                Open Gallery
+                                {I18n.t('open_gallery')}
                             </Text>
                         </TouchableOpacity>
 
@@ -71,13 +71,13 @@ export default function FileSelector(props) {
                             {/* <Image source={require('../../../Assets/images/document.png')}
                                 style= {[Styles.width20, Styles.height20, {tintColor: COLORS.PRIMARY_COLOR}]}/> */}
                             <Text style={[Styles.notoSansMedium, Styles.marginLeft10, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter]}>
-                                Document Picker
+                                {I18n.t('document_picker')}
                             </Text>
                         </TouchableOpacity>
 
 
                         <PrimaryButton type={1}
-                            label={'Continue'}
+                            label={I18n.t('continue')}
                             loading={false}
                             isDisabled={selectedId == null}
                             buttonStyle={[Styles.borderRadius4, Styles.marginTop24, { backgroundColor: COLORS.CHROME_YELLOW }]}

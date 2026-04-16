@@ -16,6 +16,7 @@ import Geolocation from 'react-native-geolocation-service';
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Statusbar } from "../../Components/StatusBar"
 import { ActivityIndicators, CustomNavigation } from "../../Components/Other";
+import { I18n } from "../../../Navigator/router";
 import { SearchInput } from "../../Components/FormElements";
 import { EmptyList } from "../../Components/Cards";
 
@@ -252,7 +253,7 @@ export default function FindDealer(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Find Dealer'} back_navigation={true} />
+            <CustomNavigation title={I18n.t('find_dealer')} back_navigation={true} />
 
             <View style={[Styles.flexOne]}>
                 <View style={[Styles.backgroundColorNavyBlue]}>
@@ -261,7 +262,7 @@ export default function FindDealer(props) {
                     <View style={[Styles.marginHorizontal16]}>
                         <SearchInput type={2}
                             id={'search'}
-                            placeholder={'Enter City Or Post Code'}
+                            placeholder={I18n.t('enter_city_or_post_code')}
                             value={searchCity}
                             focusId={focusId}
                             active={searchActive}
@@ -286,7 +287,7 @@ export default function FindDealer(props) {
 
                         <View style={[Styles.paddingVertical12, Styles.paddingLeft16]}>
                             <Text style={[Styles.colorGreyGoose, Styles.fontSize12, Styles.notoSansRegular]}>
-                                Use My Location
+                                {I18n.t('use_my_location')}
                             </Text>
                         </View>
 
@@ -338,7 +339,7 @@ export default function FindDealer(props) {
                                                         onPress={() => _handleDirection(item.address)}
                                                         style={[Styles.borderWidth1, Styles.borderColorLightGrey, Styles.marginTop16, Styles.padding16, Styles.borderRadius4]}>
                                                         <Text style={[Styles.fontSize16, Styles.lineHeight16, Styles.colorRaisinBlack, Styles.notoSansMedium, Styles.textAlignCenter]}>
-                                                            Directions
+                                                            {I18n.t('directions')}
                                                         </Text>
                                                     </TouchableOpacity>
                                                 </View>
@@ -349,7 +350,7 @@ export default function FindDealer(props) {
                                                 <Fragment>
                                                     {
                                                         (searchActive) ?
-                                                            <EmptyList description={'No data found'} />
+                                                            <EmptyList description={I18n.t('no_data_found')} />
                                                             :
                                                             <EmptyList type={8} />
                                                     }

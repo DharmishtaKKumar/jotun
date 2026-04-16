@@ -11,6 +11,7 @@ import { TouchableOpacity, Image, View, Text, ImageBackground } from 'react-nati
 
 // manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { I18n } from '../../../Navigator/router';
 
 export default memo(RedeemRewardCard);
 function RedeemRewardCard(props) {
@@ -60,7 +61,7 @@ function RedeemRewardCard(props) {
                                         {data.points}{' '}
                                     </Text>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorWhite]}>
-                                        Redeemable points
+                                        {I18n.t('redeemable_points')}
                                     </Text>
                                 </View>
 

@@ -205,27 +205,27 @@ export default function DrawerContent({ navigation }) {
                                 icon={'up-skill'} />
 
                             {/* product catalogue */}
-                            <DrawerItem label={'Product Catalogue'}
+                            <DrawerItem label={I18n.t('product_catalogue')}
                                 navigationId={'product-catalogue-listing'}
                                 icon={'trio-shape'} />
 
                             {/* my points */}
-                            <DrawerItem label={'My Points'}
+                            <DrawerItem label={I18n.t('my_points')}
                                 navigationId={'my-points'}
                                 icon={'cup'} />
 
                                   {/* Favourites */}
-                            <DrawerItem label={'Favourites '}
+                            <DrawerItem label={I18n.t('favorites')}
                                 navigationId={'favorites'}
                                 icon={'favorites'} />
 
                             {/* Sales performance */}
-                            <DrawerItem label={'Sales Performance'}
+                            <DrawerItem label={I18n.t('sales_performance')}
                                 navigationId={'sales-performance'}
                                 icon={'sales'} />
 
                             {/* Jotun news  */}
-                            <DrawerItem label={'News'}
+                            <DrawerItem label={I18n.t('news')}
                                 navigationId={'news-listing'}
                                 icon={'jotun-news'} />
 
@@ -251,7 +251,7 @@ export default function DrawerContent({ navigation }) {
                             {/* Rewards  */}
                             {
                                 (profileData?.country_id == 1) &&
-                                <DrawerItem label={'Rewards'}
+                                <DrawerItem label={I18n.t('rewards')}
                                     navigationId={'coupons-redemptions'}
                                     icon={'redemption'} />
                             }

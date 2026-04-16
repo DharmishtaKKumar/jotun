@@ -23,28 +23,28 @@ import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 import RNFetchBlob from 'rn-fetch-blob';
 
-const TABS = [
-    {
-        id: 1,
-        name: 'Overview'
-    },
-    {
-        id: 2,
-        name: 'Product Information'
-    },
-    {
-        id: 3,
-        name: 'Features'
-    },
-    {
-        id: 4,
-        name: 'Datasheets'
-    },
-];
-
 const OVERVIEW = ['Smooth Matt finish', 'Advanced easy clean technology', 'No Smell', 'Improved indoor air quality'];
 
 export default function ProductCatalogueDetails(props) {
+
+    const TABS = [
+        {
+            id: 1,
+            name: I18n.t('overview')
+        },
+        {
+            id: 2,
+            name: I18n.t('product_information')
+        },
+        {
+            id: 3,
+            name: I18n.t('features')
+        },
+        {
+            id: 4,
+            name: I18n.t('datasheets')
+        },
+    ];
 
     // useSafeAreaInsets variable
     const insets = useSafeAreaInsets();
@@ -204,7 +204,7 @@ export default function ProductCatalogueDetails(props) {
                 backgroundColor={'transparent'} />
 
             {/* header tab */}
-            <CustomNavigation title={'Product detail'} back_navigation={true} />
+            <CustomNavigation title={I18n.t('product_detail')} back_navigation={true} />
 
             <View style={[Styles.height36, Styles.backgroundColorNavyBlue]} />
 
@@ -342,7 +342,7 @@ export default function ProductCatalogueDetails(props) {
                                                         <ActivityIndicator size={'small'} color={COLORS.PRIMARY_COLOR} />
                                                     ) : (
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.colorPrimary]}>
-                                                            Download Brochure</Text>
+                                                            {I18n.t('download_brochure')}</Text>
                                                     )}
                                                 </TouchableOpacity>
 
@@ -403,7 +403,7 @@ export default function ProductCatalogueDetails(props) {
                                         (selectedTab == 4) && (
                                             <View style={[Styles.flexOne]}>
                                                 {
-                                                    ['Download data sheet'].map((item, index) => {
+                                                    [I18n.t('download_data_sheet')].map((item, index) => {
                                                         return (
                                                             <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginBottom16]}>
                                                                 <View style={[Styles.rowCenter, Styles.fullWidth70]}>
@@ -443,7 +443,7 @@ export default function ProductCatalogueDetails(props) {
                                 </View>
                                 <View style={[Styles.paddingBottom24]}>
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorDarkLiver]}>
-                                        Not Sure how much paint you need?
+                                        {I18n.t('not_sure_how_much_paint')}
                                     </Text>
 
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} style={[Styles.rowCenter, Styles.textAlignCenter, Styles.marginTop12]}
@@ -457,7 +457,7 @@ export default function ProductCatalogueDetails(props) {
                                         </View>
 
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorPrimary]}>
-                                            Open Paint Calculator
+                                            {I18n.t('open_paint_calculator')}
                                         </Text>
                                     </TouchableOpacity>
                                 </View>

@@ -9,8 +9,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { View, Text, Modal, Image, TouchableOpacity, FlatList, ActivityIndicator, TouchableWithoutFeedback } from "react-native";
 
-//manual imports 
+//manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { I18n } from "../../../Navigator/router";
 
 export default function MessageOptions(props) {
 
@@ -49,7 +50,7 @@ export default function MessageOptions(props) {
                         style={[Styles.padding16]}
                         onPress={() => _onClose()}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                            Cancel
+                            {I18n.t('cancel')}
                         </Text>
                     </TouchableOpacity>
                 </View>

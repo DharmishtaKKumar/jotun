@@ -472,7 +472,7 @@ export default function Login() {
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite, Styles.textAlignCenter, Styles.marginVertical16]}>
                                     {I18n.t('dont_have_account')}{' '}
                                     <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorChromeYellow, Styles.underLine, Styles.marginLeft2]}>
-                                        {/* {I18n.t('register')} */}Sign-up
+                                        {/* {I18n.t('register')} */}{I18n.t('sign_up')}
                                     </Text>
                                 </Text>
                             </TouchableOpacity>

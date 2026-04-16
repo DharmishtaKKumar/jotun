@@ -215,7 +215,7 @@ export default function CatelogFilterModal(props) {
                                 ListHeaderComponent={() => (
                                     <View style={[Styles.rowCenter, Styles.marginBottom16]}>
                                         <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
-                                           Brand
+                                           {I18n.t('brand')}
                                         </Text>
                                     </View>
                                 )}
@@ -224,14 +224,14 @@ export default function CatelogFilterModal(props) {
 
                     <View style= {[Styles.row, Styles.marginTop10]}>
                         <View style={[Styles.marginRight8, Styles.flexOne]}>
-                            <SecondaryButton label={'Clear'}
+                            <SecondaryButton label={I18n.t('clear')}
                                 buttonStyle={[Styles.borderRadius4, Styles.backgroundColorWhite]}
                                 buttonTextStyle={[Styles.colorPrimary]}
                                 loading={false}
                                 onPress={()=> _clearFilters()} />
                         </View>
                         <View style={[Styles.flexOne]}>
-                            <SecondaryButton label={'Apply'}
+                            <SecondaryButton label={I18n.t('apply')}
                                 buttonStyle={[Styles.borderRadius4, Styles.backgroundColorLogoYellow]}
                                 buttonTextStyle={[Styles.colorPrimary]}
                                 loading={false}
