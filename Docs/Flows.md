@@ -270,7 +270,7 @@ User Interactions:
 
 ## 6. Invoice Scanning Flow
 
-This is a country-specific feature (hidden for `country_id === 3`).
+This is a country-specific feature (hidden when `country_id` is in `[2, 3]` — see `_isOcrEnabled` in `App/Helper/converter.js`).
 
 ```
 Scan Tab / Home "Scan" Button

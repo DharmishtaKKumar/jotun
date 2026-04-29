@@ -125,6 +125,50 @@ export default function WebViews(props) {
         )
     }
 
+    // Auto-clicks the "Paint Calculator" button on the loaded Jotun page
+    const paintCalculatorInjectedJS = `
+        (function() {
+            var attempts = 0;
+            var maxAttempts = 40;
+            var timer = setInterval(function() {
+                attempts++;
+                var nodes = document.querySelectorAll('button, a, [role="button"], span, div');
+                for (var i = 0; i < nodes.length; i++) {
+                    var el = nodes[i];
+                    var text = (el.innerText || el.textContent || '').trim().toLowerCase();
+                    if (text === 'paint calculator') {
+                        el.click();
+                        clearInterval(timer);
+                        return;
+                    }
+                }
+                if (attempts >= maxAttempts) {
+                    clearInterval(timer);
+                }
+            }, 500);
+        })();
+        true;
+    `;
+
+    const PaintCalculatorWebView = () => {
+        return (
+            <WebView ref={webViewRef}
+                onLoadProgress={({ nativeEvent }) => {
+                    if (nativeEvent.progress == 1) {
+                        setLoaderStatus(false);
+                    }
+                }}
+                ignoreSslError={true}
+                javaScriptEnabled={true}
+                domStorageEnabled={true}
+                startInLoadingState={true}
+                originWhitelist={['*']}
+                injectedJavaScript={paintCalculatorInjectedJS}
+                source={{ uri: props.route.params.url }}
+                style={[Styles.flexOne, Styles.backgroundColorWhite]} />
+        )
+    }
+
     const PPTWebView = (props) => {
         return (
             <WebView ref={webViewRef}
@@ -182,6 +226,8 @@ export default function WebViews(props) {
                                 }
                                 <PPTWebView />
                             </>
+                            : (resourceType == 'PAINT_CALCULATOR') ?
+                            <PaintCalculatorWebView />
                             :
                             <>
                                 {

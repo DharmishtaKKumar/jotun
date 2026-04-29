@@ -382,7 +382,7 @@ export default function SalesPerformance(props) {
             </ScrollView>
             <View style={[Styles.backgroundColorWhite, Styles.padding16]}>
                 {
-                    (userData?.country_id != 3) &&
+                    (userData?.country_id == 1 || userData?.country_id == 2) &&
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.height48, Styles.borderRadius4, Styles.alignItemsCenter, Styles.row, Styles.backgroundColorLogoYellow, Styles.center]}
                         onPress={() => _handleScan()}>

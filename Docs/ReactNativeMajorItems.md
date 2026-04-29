@@ -135,7 +135,7 @@ module.exports = {
 // Tabs: Bottom Tab Navigator
 <Tab.Navigator tabBar={TabElement}>
     <Tab.Screen name="Home" />
-    {country_id !== 3 && <Tab.Screen name="Scan" />}
+    {_isOcrEnabled(country_id) && <Tab.Screen name="Scan" />}
     <Tab.Screen name="Learn" />
     <Tab.Screen name="Profile" />
 </Tab.Navigator>

@@ -24,11 +24,11 @@ import { TouchableOpacity } from "react-native";
 const TABS = [
     {
         id: 1,
-        label: 'Indoor',
+        label: 'Interior',
     },
     {
         id: 2,
-        label: 'Outdoor',
+        label: 'Exterior',
     },
 ];
 

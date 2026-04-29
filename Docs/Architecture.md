@@ -283,7 +283,7 @@ App Root (AuthContext Provider)
     +-- DrawerScreen (Drawer Navigator)
     |   +-- TabNavigator (Bottom Tabs)
     |       +-- Home Tab
-    |       +-- Scan Tab (conditional - hidden for country_id=3)
+    |       +-- Scan Tab (conditional - hidden for country_id in [2, 3])
     |       +-- Learn Tab
     |       +-- Profile Tab
     |
@@ -312,7 +312,7 @@ App Root (AuthContext Provider)
 
 ### Conditional Navigation
 
-- **Scan Tab**: Only shown when `country_id !== 3`. This is a country-specific feature for invoice scanning.
+- **Scan Tab**: Only shown when `country_id` is NOT in `[2, 3]` (see `_isOcrEnabled` / `OCR_DISABLED_COUNTRY_IDS` in `App/Helper/converter.js`). This is a country-specific feature for invoice scanning.
 - **Auth Flow**: The navigator automatically switches between Login, Verification, Update, and Main App stacks based on `AuthContext` state.
 
 ---

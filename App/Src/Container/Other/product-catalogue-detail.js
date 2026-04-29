@@ -89,11 +89,11 @@ export default function ProductCatalogueDetails(props) {
         await Linking.openURL(productDetail.redirection_url);
     }
 
-    //Function to handle the paint calculator 
+    //Function to handle the paint calculator
     const _handlePaintCalculator = () => {
         navigation.navigate('webviews', {
             url: 'https://www.jotun.com/me-en/jotun/decorative/interior/products/fenomastic-wonderwall-life',
-            resourceType: null
+            resourceType: 'PAINT_CALCULATOR'
         });
     }
 

@@ -141,7 +141,7 @@ function DrawerScreen() {
 // Tab navigation 
 function Tabs() {
     const USER_INFO = useSelector(state => state.Reducer.USER_DATA);
-    const isScanEnabled = USER_INFO?.country_id !== 3;
+    const isScanEnabled = USER_INFO?.country_id == 2 || USER_INFO?.country_id == 1;
 
     const tabs = [
         {
