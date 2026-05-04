@@ -671,6 +671,9 @@ export default StyleSheet.create({
 	backgroundColorLogoRed: {
 		backgroundColor: COLOURS.LOGO_RED
 	},
+	backgroundColorLightLogoRed: {
+		backgroundColor: COLOURS.LIGHT_LOGO_RED
+	},
 	backgroundColorCyanBlue: {
 		backgroundColor: COLOURS.CYAN_BLUE
 	},

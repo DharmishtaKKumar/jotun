@@ -45,7 +45,6 @@ export default function ScanUploadInvoice(props) {
     const [fileSelector, setFileSelector] = useState(false);
     const [cameraActive, setCameraActive] = useState(true);
 
-
     useEffect(() => {
         if (activeTab == 2) {
             setFileSelector(true);
@@ -54,8 +53,12 @@ export default function ScanUploadInvoice(props) {
         }
     }, [activeTab]);
 
+     const _handleFileSelectorClose =() => {
+        setScreenLoading(false);
+        setFileSelector(false);
+    }
+    
     const _handleFile = async (status, data) => {
-
         setCameraActive(false);      // hides camera
         setFileSelector(false);
 
@@ -344,7 +347,8 @@ export default function ScanUploadInvoice(props) {
             {
                 (fileSelector) &&
                 <FileSelector show={fileSelector}
-                    onClose={(status, data) => _handleFile(status, data)} />
+                onClose={() => _handleFileSelectorClose()}
+                    onPress={(status, data) => _handleFile(status, data)} />
             }
         </SafeAreaView>
     )
