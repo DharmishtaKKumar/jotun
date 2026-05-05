@@ -32,7 +32,6 @@ export default function ScanInvoice(props) {
     // navigation declaration
     const navigation = useNavigation();
 
-
     const [fileSelector, setFileSelector] = useState(false);
     const [screenLoading, setScreenLoading] = useState(false);
 
@@ -45,6 +44,13 @@ export default function ScanInvoice(props) {
         }
     }
 
+    //Function to handle the file selector close
+    const _handleFileSelectorClose =() => {
+        setScreenLoading(false);
+        setFileSelector(false);
+    }
+
+    //Function to handle the type
     const _handleFile = async (status, data) => {
         setScreenLoading(true);
         setFileSelector(false);
@@ -262,7 +268,8 @@ export default function ScanInvoice(props) {
             {
                 (fileSelector) &&
                 <FileSelector show={fileSelector}
-                    onClose={(status, data) => _handleFile(status, data)} />
+                onClose={() => _handleFileSelectorClose()}
+                    onPress={(status, data) => _handleFile(status, data)} />
             }
         </SafeAreaView>
     )

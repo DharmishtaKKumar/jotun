@@ -12,14 +12,19 @@ import { View, Text, Modal, TouchableOpacity, Image } from 'react-native';
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { I18n } from "../../../Navigator/router";
+import { log } from "@react-native-firebase/crashlytics";
 
 export default function FileSelector(props) {
 
     const [selectedId, setSelectedId] = useState(null);
 
+    //Function to close the modal
+    const _closeModal = () => {
+        props.onClose(false)
+    }
 
     function _fileUpload() {
-        props.onClose(true, selectedId);
+        props.onPress(true, selectedId);
     }
 
     return (
@@ -37,7 +42,7 @@ export default function FileSelector(props) {
                         {/* modal close button */}
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             style={[Styles.borderRadius100, Styles.borderWidth2, { borderColor: COLORS.BALTIC_SEA }]}
-                            onPress={() => props.onClose(false)}>
+                            onPress={() =>_closeModal()}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}
                                 color={COLORS.BALTIC_SEA} />
