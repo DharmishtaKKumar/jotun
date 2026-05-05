@@ -235,7 +235,7 @@ export default function DrawerContent({ navigation }) {
 
                             {/* Rewards  */}
                             {
-                                (profileData?.country_id != 1) &&
+                                (profileData?.country_id != 1 && profileData?.country_id != 2) &&
                                 <DrawerItem label={I18n.t('rewards')}
                                     navigationId={'coupons-listing'}
                                     icon={'redemption'} />
@@ -250,7 +250,7 @@ export default function DrawerContent({ navigation }) {
 
                             {/* Rewards  */}
                             {
-                                (profileData?.country_id == 1) &&
+                                (profileData?.country_id == 1 || profileData?.country_id == 2) &&
                                 <DrawerItem label={I18n.t('rewards')}
                                     navigationId={'coupons-redemptions'}
                                     icon={'redemption'} />
