@@ -125,23 +125,47 @@ export default function WebViews(props) {
         )
     }
 
-    // Auto-clicks the "Paint Calculator" button on the loaded Jotun page
+    // Auto-dismisses the cookie consent modal, then clicks the "Paint Calculator" button
     const paintCalculatorInjectedJS = `
         (function() {
+            try {
+                localStorage.setItem('OptanonAlertBoxClosed', new Date().toISOString());
+                localStorage.setItem('CookieConsent', 'true');
+                document.cookie = 'OptanonAlertBoxClosed=' + new Date().toISOString() + '; path=/';
+            } catch (e) {}
+
+            var clickedConsent = false;
             var attempts = 0;
-            var maxAttempts = 40;
-            var timer = setInterval(function() {
-                attempts++;
-                var nodes = document.querySelectorAll('button, a, [role="button"], span, div');
+            var maxAttempts = 60;
+
+            function clickByText(texts) {
+                var nodes = document.querySelectorAll('button, a, [role="button"]');
                 for (var i = 0; i < nodes.length; i++) {
                     var el = nodes[i];
-                    var text = (el.innerText || el.textContent || '').trim().toLowerCase();
-                    if (text === 'paint calculator') {
-                        el.click();
+                    var t = (el.innerText || el.textContent || '').trim().toLowerCase();
+                    for (var j = 0; j < texts.length; j++) {
+                        if (t === texts[j]) { el.click(); return true; }
+                    }
+                }
+                return false;
+            }
+
+            var timer = setInterval(function() {
+                attempts++;
+
+                if (!clickedConsent) {
+                    if (clickByText(['accept all cookies', 'accept all', 'reject all'])) {
+                        clickedConsent = true;
+                    }
+                }
+
+                if (clickedConsent || attempts > 6) {
+                    if (clickByText(['paint calculator'])) {
                         clearInterval(timer);
                         return;
                     }
                 }
+
                 if (attempts >= maxAttempts) {
                     clearInterval(timer);
                 }
