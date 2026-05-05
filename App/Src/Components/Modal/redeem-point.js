@@ -14,6 +14,7 @@ import { PrimaryButton } from "../Button";
 import { I18n } from "../../../Navigator/router";
 import { useState } from "react";
 import { CustomTextInput } from "../FormElements";
+import { log } from "@react-native-firebase/crashlytics";
 
 export default function RedeemPointsModal(props) {
 
@@ -34,6 +35,12 @@ export default function RedeemPointsModal(props) {
         setRedeemPointError('');
     }, [redeemPoint]);
 
+    useEffect(() => {
+        if (props.show && props.variable_amount === true && props.min_value != null) {
+            setRedeemPoint(String(props.min_value));
+        }
+    }, [props.show, props.variable_amount, props.min_value]);
+
     // Function - handling close button
     const _onClose = () => {
         props.onClose();
@@ -51,14 +58,21 @@ export default function RedeemPointsModal(props) {
         }
     };
 
-    //Function to handel the validation 
+    //Function to handel the validation
     const _handleValidation = () => {
+        const value = Number(redeemPoint);
         if (redeemPoint.length == 0) {
             redeemPointRef.current.focus();
             setRedeemPointError('Please enter the value');
             return false;
-        } else if (redeemPoint < props.min_value || redeemPoint > props.max_value) {
+        } else if (isNaN(value)) {
             setRedeemPointError('Please enter a valid value');
+            return false;
+        } else if (value > props.max_value) {
+            setRedeemPointError(`Value cannot exceed ${props.max_value}`);
+            return false;
+        } else if (value < props.min_value) {
+            setRedeemPointError(`Value must be at least ${props.min_value}`);
             return false;
         }
 
@@ -201,7 +215,7 @@ export default function RedeemPointsModal(props) {
                                         }} />
                                     <View style={[(redeemPointError.length != 0) ? Styles.marginTopMinus16 : Styles.marginTopMinus32, Styles.paddingBottom56]}>
                                         <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorJetBlack]}>
-                                            {I18n.t('redeem_range_message', { min: props?.min_value, max: props?.max_value })}
+                                          {I18n.t('redeem_range_message').replace('{min}', props?.min_value).replace('{max}', props?.max_value)}
                                         </Text>
                                     </View>
                                 </View>

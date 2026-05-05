@@ -163,7 +163,6 @@ function Tabs() {
             component: Learn,
             icon: 'up-skill',
             label: 'Training',
-            showBadge: true,
         },
         {
             name: 'profile',
