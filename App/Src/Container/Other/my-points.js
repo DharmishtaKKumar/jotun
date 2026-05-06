@@ -270,10 +270,10 @@ export default function MyPoints() {
                     </Text> */}
                     <View style={[Styles.alignItemsFlexEnd, Styles.justifyFlexEnd, Styles.rowCenter]}>
                         <Text style={[Styles.fontSize10, Styles.lineHeight12, Styles.notoSansMedium, Styles.colorDarkJungleGreen]}>
-                            Total earned points{' '}
+                           Total redeemable point{' '}
                         </Text>
                         <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.notoSansSemiBold, Styles.colorCarminePink]}>
-                            {activeTab == 1 ? scannedInvoicesData.total_points : activeTab == 2 ? earnPointData.total_points : bonusData.total_points}
+                            {activeTab == 1 ? scannedInvoicesData.total_redeemable_points : activeTab == 2 ? earnPointData.total_redeemable_points : bonusData.total_redeemable_points}
                         </Text>
                     </View>
 

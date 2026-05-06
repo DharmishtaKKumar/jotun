@@ -249,8 +249,10 @@ export default function CouponsRedemptionsListing() {
                                             ItemSeparatorComponent={() => <View style={[Styles.marginBottom18]} />}
                                             ListEmptyComponent={() => <EmptyList type={1} />}
                                             renderItem={({ item, index }) => {
+                                                const is_failed = item.status === 'Failed';
                                                 return (
-                                                    <View style={[Styles.paddingTop16]}>
+                                                    <View style={[Styles.paddingTop16, is_failed && { opacity: 0.5 }]}
+                                                        pointerEvents={is_failed ? 'none' : 'auto'}>
                                                        <RedeemRewardCard data={item}
                                                             onPress={(id) => _handleRedeemInfo(id)}
                                                             type={2} />
