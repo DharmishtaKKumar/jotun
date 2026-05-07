@@ -1104,7 +1104,7 @@ PODS:
     - React-Core
   - react-native-geolocation-service (5.3.1):
     - React
-  - react-native-image-picker (7.1.2):
+  - react-native-image-picker (7.2.3):
     - glog
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
@@ -1127,13 +1127,13 @@ PODS:
     - React-Core
   - react-native-splash-screen (3.3.0):
     - React-Core
-  - react-native-video (5.2.1):
+  - react-native-video (5.2.2):
     - React-Core
-    - react-native-video/Video (= 5.2.1)
+    - react-native-video/Video (= 5.2.2)
   - react-native-video-cache (2.7.4):
     - KTVHTTPCache (~> 2.0.0)
     - React
-  - react-native-video/Video (5.2.1):
+  - react-native-video/Video (5.2.2):
     - React-Core
   - react-native-webview (13.8.1):
     - glog
@@ -1308,7 +1308,7 @@ PODS:
     - React-perflogger (= 0.73.2)
   - rn-fetch-blob (0.12.0):
     - React-Core
-  - RNCClipboard (1.12.1):
+  - RNCClipboard (1.16.3):
     - React-Core
   - RNCMaskedView (0.2.9):
     - React-Core
@@ -1354,11 +1354,11 @@ PODS:
   - Sentry/HybridSDK (8.36.0)
   - SocketRocket (0.6.1)
   - SSZipArchive (2.2.3)
-  - VisionCamera (4.5.2):
-    - VisionCamera/Core (= 4.5.2)
-    - VisionCamera/React (= 4.5.2)
-  - VisionCamera/Core (4.5.2)
-  - VisionCamera/React (4.5.2):
+  - VisionCamera (4.7.3):
+    - VisionCamera/Core (= 4.7.3)
+    - VisionCamera/React (= 4.7.3)
+  - VisionCamera/Core (4.7.3)
+  - VisionCamera/React (4.7.3):
     - React-Core
   - Yoga (1.14.0)
 
@@ -1714,7 +1714,7 @@ SPEC CHECKSUMS:
   react-native-document-picker: c17d9883ce3220bdc4812e802184328dd964a333
   react-native-encrypted-storage: 569d114e329b1c2c2d9f8c84bcdbe4478dda2258
   react-native-geolocation-service: 32b2c2a3b91e70ce2a8d0c684801aaeb0a07e0ec
-  react-native-image-picker: 23b890fa7009e7e41f82c16b223f7fd847b872ab
+  react-native-image-picker: ac0932bbd899355e2a844b7997abb424a4113f37
   react-native-netinfo: 2e3c27627db7d49ba412bfab25834e679db41e21
   react-native-onesignal: 644153586b70f8bfb73a238edcdfbe1582fe0a8c
   react-native-orientation-locker: ee8bb2177365ca74f51dc1e11218fe544634d523
@@ -1723,7 +1723,7 @@ SPEC CHECKSUMS:
   react-native-restart: 0bc732f4461709022a742bb29bcccf6bbc5b4863
   react-native-safe-area-context: bf9d9d58f0f6726d4a6257088044c2595017579d
   react-native-splash-screen: 95994222cc95c236bd3cdc59fe45ed5f27969594
-  react-native-video: 2aad0d963bf3952bd9ebb2f53fab799338e8e202
+  react-native-video: ca03eab980865b0dc199c3235f94dcb0417cb5a6
   react-native-video-cache: 03aa1f85f515d6db4366689bbd2e7ff068a3e434
   react-native-webview: c4a84268d3960c32dc877dade6af70a03732f36c
   React-nativeconfig: d753fbbc8cecc8ae413d615599ac378bbf6999bb
@@ -1747,7 +1747,7 @@ SPEC CHECKSUMS:
   React-utils: dd1e04ea7105dc58637939b50f1a74a5dd634ec4
   ReactCommon: 35e3b6a1c75d462acb0155e38e627b98d5bf586b
   rn-fetch-blob: 25612b6d6f6e980c6f17ed98ba2f58f5696a51ca
-  RNCClipboard: 9d33327413fe87aa0c8ef83e1b9a939d7c4f535d
+  RNCClipboard: f6679d470d0da2bce2a37b0af7b9e0bf369ecda5
   RNCMaskedView: 4b5b12efdee55966f1d68f32d4b3401c2acf05c2
   RNFBApp: cf60163ac94264d7014fbe117e03668f9485524b
   RNFBCrashlytics: 49e753bd242f4780505832f58a3cb1f8c279d430
@@ -1762,7 +1762,7 @@ SPEC CHECKSUMS:
   Sentry: f8374b5415bc38dfb5645941b3ae31230fbeae57
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
-  VisionCamera: 0d520167daf1ccfad20b1ce6b952ddf224e8a5da
+  VisionCamera: 7187b3dac1ff3071234ead959ce311875748e14f
   Yoga: 13c8ef87792450193e117976337b8527b49e8c03
 
 PODFILE CHECKSUM: cffc2885e3e44db490e7a6695cbe1593bd95fa67
