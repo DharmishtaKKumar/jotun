@@ -251,11 +251,19 @@ export default function CouponsRedemptionsListing() {
                                             renderItem={({ item, index }) => {
                                                 const is_failed = item.status === 'Failed';
                                                 return (
-                                                    <View style={[Styles.paddingTop16, is_failed && { opacity: 0.5 }]}
-                                                        pointerEvents={is_failed ? 'none' : 'auto'}>
-                                                       <RedeemRewardCard data={item}
-                                                            onPress={(id) => _handleRedeemInfo(id)}
-                                                            type={2} />
+                                                    <View style={[Styles.paddingTop16]}>
+                                                       
+                                                            <RedeemRewardCard data={item}
+                                                                onPress={(id) => _handleRedeemInfo(id)}
+                                                                type={2} />
+                                             
+                                                        {is_failed && (
+                                                            <View style={[Styles.borderRadius24, Styles.borderWidth1, Styles.paddingHorizontal8, Styles.paddingVertical4, Styles.backgroundColorLightLogoRed, Styles.borderColorLogoRed, { position: 'absolute', top: 28, left: 16 }]}>
+                                                                <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.notoSansSemiBold, { color: COLOUR.LOGO_RED }]}>
+                                                                    {item.status}
+                                                                </Text>
+                                                            </View>
+                                                        )}
                                                     </View>
                                                 )
                                             }} />

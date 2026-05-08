@@ -42,13 +42,14 @@ export default function RedeemSuccessModal(props) {
 
                     <View style={[Styles.marginTop8, Styles.marginBottom24]}>
                         <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter]}>
-                            {I18n.t('redeemed_voucher_sent_email')}
+                            {/* {I18n.t('redeemed_voucher_sent_email')} */} Your redemption was succesful! Check Redeemed Coupons to view your code.
                         </Text>
                     </View>
                     <View style={[Styles.backgroundColorWhite, Styles.marginHorizolntal16, Styles.marginlBottom24]}>
                         <View style={[Styles.marginHorizontal16, Styles.marginBottom24]}>
                             <PrimaryButton type={1}
-                                label={I18n.t('ok_understood')}
+                                // label={I18n.t('ok_understood')}
+                                label={'View'}
                                 loading={false}
                                 buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                                 buttonTextStyle={[Styles.colorNavy]}
