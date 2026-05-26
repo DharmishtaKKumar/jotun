@@ -114,14 +114,16 @@ export default function RedeemDetailInfo(props) {
 
   // API Function - handle redeem
   async function _giftDetail() {
+    console.log('props?.route?.params?.data_id:', props?.route?.params?.data_id)
     let get = false;
     let api = 'reward/ygg/purchased_coupons_detail';
+            let token = null;
     let params = {
-      id: props?.route?.params?.data_id,
+      id: Number(props?.route?.params?.data_id),
     };
     try {
-      let response = await Service(get, api, params, null, true);
-      console.log(api, 'response |', params, response);
+      let response = await Service(get, api, params, token, true);
+      console.log(api, 'response |', params, JSON.stringify(response));
       if (response.status_code == 200) {
         setDetail(response.data);
         setScreenLoading(false);

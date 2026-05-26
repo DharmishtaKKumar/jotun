@@ -62,7 +62,7 @@ export default function GiftDetail(props) {
     // Function - close redeem modal
     function _closeRedeemModal() {
         setRedeemSuccessModalVisible(false);
-        navigation.popToTop();
+        navigation.navigate('redeem-detail-info', { data_id: Number(props.route.params.data_id) });
     }
 
     //Function to handle the redeem point close 

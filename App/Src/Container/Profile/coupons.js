@@ -83,6 +83,8 @@ export default function CouponsRedemptionsListing() {
     const _handleGiftDetail = (id) => {
         console.log('Gift detail for ID:', id);
         let filter_detail = rewardData.offers.filter((item) => item.brand_id == id);
+        console.log('filter_detail', JSON.stringify(filter_detail))
+        console.log('id:::', id)
         navigation.navigate('gift-detail', { data_id: id, data: filter_detail })
     }
 
