@@ -5,98 +5,53 @@ require Pod::Executable.execute_command('node', ['-p',
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
+def node_require(script)
+  require Pod::Executable.execute_command('node', ['-p',
+    "require.resolve('#{script}', {paths: [process.argv[1]]})", __dir__]).strip
+end
+
+node_require('react-native-permissions/scripts/setup.rb')
+
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
-
-# If you are using a `react-native-flipper` your iOS build will fail when `NO_FLIPPER=1` is set.
-# because `react-native-flipper` depends on (FlipperKit,...) that will be excluded
-#
-# To fix this you can also exclude `react-native-flipper` using a `react-native.config.js`
-# ```js
-# module.exports = {
-#   dependencies: {
-#     ...(process.env.NO_FLIPPER ? { 'react-native-flipper': { platforms: { ios: null } } } : {}),
-# ```
-flipper_config = ENV['NO_FLIPPER'] == "1" ? FlipperConfiguration.disabled : FlipperConfiguration.enabled
 
 linkage = ENV['USE_FRAMEWORKS']
 if linkage != nil
   Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
   use_frameworks! :linkage => linkage.to_sym
-  use_frameworks! :linkage => :static
-  $RNFirebaseAsStaticFramework = true
 end
 
-target 'jotun' do
-  config = use_native_modules!
+setup_permissions([
+  'Camera',
+  'PhotoLibrary',
+])
 
-  pod 'Firebase', :modular_headers => true
+target 'jotun' do
+  # Firebase + GoogleUtilities need modular headers for Swift integration.
+  # Applied per-pod (not globally) to avoid module redefinition errors in
+  # React-RuntimeHermes / React-jsitooling under RN 0.81.
   pod 'FirebaseCore', :modular_headers => true
-  pod 'FirebaseCrashlytics', :modular_headers => true
-  pod 'GoogleUtilities', :modular_headers => true
+  pod 'FirebaseCoreInternal', :modular_headers => true
+  pod 'FirebaseCoreExtension', :modular_headers => true
   pod 'FirebaseInstallations', :modular_headers => true
+  pod 'GoogleUtilities', :modular_headers => true
   pod 'GoogleDataTransport', :modular_headers => true
   pod 'nanopb', :modular_headers => true
-  pod 'FirebaseSessions', :modular_headers => true
-  pod 'FirebaseCoreExtension', :modular_headers => true
+  config = use_native_modules!
 
   use_react_native!(
     :path => config[:reactNativePath],
-    # Enables Flipper.
-    #
-    # Note that if you have use_frameworks! enabled, Flipper will not work and
-    # you should disable the next line.
-    # :flipper_configuration => flipper_config,
     # An absolute path to your application root.
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
-
-  pod 'react-native-config', :path => '../node_modules/react-native-config'
-
-  target 'jotunTests' do
-    inherit! :complete
-    # Pods for testing
-  end
-
-  ENVFILES = {
-    'Debug' => '$(PODS_ROOT)/../../.env',
-    'Release' => '$(PODS_ROOT)/../../.env.production',
-  }
 
   post_install do |installer|
     # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
       installer,
       config[:reactNativePath],
-      :mac_catalyst_enabled => false
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
     )
-
-    installer.pods_project.targets.each do |target|
-      target.build_configurations.each do |config|
-        if target.name == 'react-native-config'
-          config.build_settings['ENVFILE'] = ENVFILES[config.name]
-        end
-      end
-    end
-
-    # Fix Sentry C++ const-type vector incompatibility with newer libc++ (Xcode 26+)
-    # std::vector<const T> is rejected by modern libc++ allocators
-    sentry_header = "#{Pod::Config.instance.installation_root}/Pods/Sentry/Sources/Sentry/include/SentryThreadMetadataCache.hpp"
-    if File.exist?(sentry_header)
-      content = File.read(sentry_header)
-      patched = content.gsub(
-        'std::vector<const ThreadHandleMetadataPair>',
-        'std::vector<ThreadHandleMetadataPair>'
-      )
-      if content != patched
-        FileUtils.chmod(0644, sentry_header)
-        File.write(sentry_header, patched)
-      end
-    end
-
   end
-end
-
-target 'OneSignalNotificationServiceExtension' do
-  pod 'OneSignalXCFramework', '>= 5.0.0', '< 6.0'
 end

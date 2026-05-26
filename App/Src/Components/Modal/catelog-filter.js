@@ -154,7 +154,7 @@ export default function CatelogFilterModal(props) {
                              ListHeaderComponent={() => (
                                 <View style={[Styles.rowCenter, Styles.marginBottom16]}>
                                     <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
-                                        Finish
+                                        {I18n.t('finish')}
                                     </Text>
                                 </View>
                             )}
@@ -175,7 +175,7 @@ export default function CatelogFilterModal(props) {
                             ListHeaderComponent={() => (
                                 <View style={[Styles.rowCenter, Styles.marginBottom16]}>
                                     <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
-                                        Surface
+                                        {I18n.t('surface')}
                                     </Text>
                                 </View>
                             )}
@@ -195,7 +195,7 @@ export default function CatelogFilterModal(props) {
                                 ListHeaderComponent={() => (
                                     <View style={[Styles.rowCenter, Styles.marginBottom16]}>
                                         <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkJungleGreen]}>
-                                            Product type
+                                            {I18n.t('product_type')}
                                         </Text>
                                     </View>
                                 )}

@@ -12,7 +12,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Camera, useCameraDevice, useCameraPermission } from 'react-native-vision-camera';
 import { check, PERMISSIONS, request } from 'react-native-permissions';
 import Toast from 'react-native-toast-message';
-import { types, pick, keepLocalCopy } from 'react-native-document-picker';
+import { types, pick, keepLocalCopy } from '@react-native-documents/picker';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -286,7 +286,7 @@ export default function ScanUploadInvoice(props) {
                                         {I18n.t('scan_invoice')}
                                     </Text>
                                     <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.marginTop8, { color: '#DBDBDB' }]}>
-                                        Point your camera at invoice and capture it.
+                                        {I18n.t('point_camera_at_invoice')}
                                     </Text>
                                 </View>
 

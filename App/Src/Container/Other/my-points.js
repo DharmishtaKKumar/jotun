@@ -72,16 +72,16 @@ const POINT_EARN = [
 const TABS = [
     {
         id: 1,
-        label: 'Sales points'
+        label: 'sales_points'
     },
     {
         id: 2,
-        label: 'Training points'
+        label: 'training_points'
     },
 
     {
         id: 3,
-        label: 'Bonus points'
+        label: 'bonus_points'
     }
 ];
 
@@ -287,7 +287,7 @@ export default function MyPoints() {
                                         onPress={() => setActiveTab(item.id)}
                                         style={[Styles.padding8, Styles.borderRadius4, Styles.marginRight8, is_selected ? [{ backgroundColor: '#EDBE46' }] : { borderColor: 'rgba(134, 150, 187, 1)', borderRadius: 8, borderWidth: 1 }]}>
                                         <Text style={[Styles.notoSansSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen]}>
-                                            {item.label}
+                                            {I18n.t(item.label)}
                                         </Text>
                                     </TouchableOpacity>
                                 )
@@ -416,7 +416,7 @@ export default function MyPoints() {
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                            Completed quizzes
+                                                            {I18n.t('completed_quizzes')}
                                                         </Text>
                                                     </View>
 
@@ -478,7 +478,7 @@ export default function MyPoints() {
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                            Regular sales
+                                                          {I18n.t('regular_sales')}
                                                         </Text>
                                                     </View>
 
@@ -518,7 +518,7 @@ export default function MyPoints() {
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter, Styles.flexWrap]}>
-                                                            Birthday points
+                                                         {I18n.t('birthday_points')}
                                                         </Text>
                                                     </View>
 
@@ -537,7 +537,7 @@ export default function MyPoints() {
                                                             </Text>
                                                         </View>
                                                         <Text style={[Styles.notoSansMedium, Styles.fontSize10, Styles.lineHeight14, Styles.colorDarkJungleGreen, Styles.textAlignCenter]}>
-                                                            Other points
+                                                     {I18n.t('other_points')}
                                                         </Text>
                                                     </View>
 
@@ -779,7 +779,7 @@ export default function MyPoints() {
                                                 (userData?.country_id != 3 && scannedInvoicesList.length != 0) &&
                                                 <>
                                                     <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight16, Styles.colorDarkJungleGreen, Styles.marginVertical16]}>
-                                                        Scanned activity
+                                              {I18n.t('scanned_activity')}
                                                     </Text>
                                                     <>
                                                         {
@@ -797,7 +797,7 @@ export default function MyPoints() {
                                                                         <View style={[Styles.marginTop4, Styles.rowCenter, Styles.spaceBetween]}>
                                                                             <View style={[]}>
                                                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                                                    Invoice ID
+                                                                              {I18n.t('invoice_id')}
                                                                                 </Text>
                                                                                 <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.marginTop4]}>
                                                                                     {item?.invoice_id}
@@ -805,7 +805,7 @@ export default function MyPoints() {
                                                                             </View>
                                                                             <View style={[]}>
                                                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                                                                    Sales unit
+                                                                                    {I18n.t('sales_unit')}
                                                                                 </Text>
                                                                                 <Text style={[Styles.notoSansMedium, Styles.fontSize16, Styles.colorDarkJungleGreen, Styles.marginTop4]}>
                                                                                     {item?.sales_quantity}

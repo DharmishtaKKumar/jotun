@@ -63,10 +63,10 @@ export default function RedeemPointsModal(props) {
         const value = Number(redeemPoint);
         if (redeemPoint.length == 0) {
             redeemPointRef.current.focus();
-            setRedeemPointError('Please enter the value');
+            setRedeemPointError(I18n.t('please_enter_value'));
             return false;
         } else if (isNaN(value)) {
-            setRedeemPointError('Please enter a valid value');
+            setRedeemPointError(I18n.t('please_enter_valid_value'));
             return false;
         } else if (value > props.max_value) {
             setRedeemPointError(`Value cannot exceed ${props.max_value}`);
@@ -108,7 +108,7 @@ export default function RedeemPointsModal(props) {
                             <View>
                                 <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorBlack]}>
-                                        Pick your redemption point
+                                        {I18n.t('pick_redemption_point')}
                                     </Text>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         style={[Styles.heightWidth20, Styles.center, Styles.borderRadius100, Styles.backgroundColorDawnPink]}

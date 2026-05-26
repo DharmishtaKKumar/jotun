@@ -459,7 +459,7 @@ export default function Home() {
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom12]}>
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.colorWhite]}>
                                             {/* {I18n.t('your_points')}:{' '} */}
-                                            Total points:{' '}
+                                         {I18n.t('total_points_label')}
                                         </Text>
 
                                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorWhite]}>
@@ -474,7 +474,7 @@ export default function Home() {
                                     <View style={[Styles.marginTop8, Styles.paddingVertical6, Styles.borderRadius8, Styles.row, Styles.flexThree]}>
                                         <View style={[Styles.flexOne]}>
                                             <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite]}>
-                                                Sales points
+                                                {I18n.t('sales_points')}
                                             </Text>
                                             <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
                                                 {homeData.progress?.sales_points} 
@@ -488,7 +488,7 @@ export default function Home() {
                                             <View style={[Styles.alignItemsCenter]}>
 
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite]}>
-                                                    Training points
+                                                    {I18n.t('training_points')}
                                                 </Text>
                                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
                                                     {homeData.progress?.training_points}
@@ -501,7 +501,7 @@ export default function Home() {
                                         <View style={[Styles.flexOne, Styles.alignItemsFlexEnd]}>
                                             <View style={[Styles.alignItemsCenter]}>
                                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite]}>
-                                                    Bonus points
+                                                    {I18n.t('bonus_points')}
                                                 </Text>
                                                 <Text style={[Styles.playfairDisplayRegular, Styles.fontSize24, Styles.lineHeight32, Styles.colorLogoYellow]}>
                                                     {homeData.progress?.bonus_points}

@@ -217,7 +217,7 @@ export default function FAQ(props) {
 
                             <View style={[Styles.center, Styles.marginTop32]}>
                            <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
-                                    No result found
+                                  {I18n.t('no_result_found')}
                                 </Text>
                             </View>
                         ) : (

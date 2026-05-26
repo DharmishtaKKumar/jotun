@@ -8,7 +8,8 @@
 
 import React, { useRef, useState, useEffect, memo } from "react";
 import { View, Dimensions, Platform, StyleSheet } from "react-native";
-import convertToProxyURL from 'react-native-video-cache';
+// react-native-video-cache removed; no-op shim (incompatible with react-native-video v6)
+const convertToProxyURL = (url) => url;
 // import VideoPlayerIos from 'react-native-video-player';
 
 // manual imports

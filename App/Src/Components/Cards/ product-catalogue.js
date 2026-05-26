@@ -12,6 +12,7 @@ import { View, Text, TouchableOpacity, Image, I18nManager, ImageBackground } fro
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
+import { I18n } from '../../../Navigator/router';
 
 export default function ProductCatalogueCard(props) {
     // useState variables
@@ -88,7 +89,7 @@ export default function ProductCatalogueCard(props) {
                     </View>
 
                     <Text style={[Styles.notoSansMedium, Styles.fontSize12, Styles.colorPrimary]}>
-                        View Details
+              {I18n.t('view_details')}
                     </Text>
                 </View>
             </View>

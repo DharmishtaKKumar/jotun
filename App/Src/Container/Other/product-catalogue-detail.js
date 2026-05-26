@@ -21,7 +21,7 @@ import { I18n } from "../../../Navigator/router";
 import { TouchableOpacity } from "react-native";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
-import RNFetchBlob from 'rn-fetch-blob';
+import RNFetchBlob from 'react-native-blob-util';
 
 const OVERVIEW = ['Smooth Matt finish', 'Advanced easy clean technology', 'No Smell', 'Improved indoor air quality'];
 

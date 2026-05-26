@@ -20,7 +20,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { LogLevel, OneSignal } from 'react-native-onesignal';
 import Config from "react-native-config";
 import Toast, { BaseToast } from 'react-native-toast-message';
-import CodePush from "react-native-code-push";
+// CodePush removed: AppCenter retired 2025-03-31; use EAS Update or manual store releases.
 import { I18n as Translator } from 'i18n-js';
 import RNRestart from 'react-native-restart';
 import * as Sentry from '@sentry/react-native';
@@ -890,8 +890,7 @@ export default function App() {
         };
         bootstrapAsync();
 
-        // code-push update
-        _codePush();
+        // code-push update removed (AppCenter EOL 2025-03-31)
 
         // onesignal initialization
         _initializeOneSignal();
@@ -908,18 +907,7 @@ export default function App() {
         }
     }
 
-    // Function handle code push
-    function _codePush() {
-        CodePush.sync({
-            updateDialog: false,
-            installMode: CodePush.InstallMode.ON_NEXT_RESUME,
-            minimumBackgroundDuration: 60 * 1,
-            rollbackRetryOptions: {
-                delayInHours: 1,
-                maxRetryAttempts: 3
-            }
-        });
-    }
+    // CodePush function removed
 
     // API Function - get profile data
     async function _getProfile(user_token) {

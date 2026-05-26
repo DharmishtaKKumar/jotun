@@ -277,7 +277,7 @@ export default function InvoiceSalesQuantity(props) {
                                     style={[Styles.heightWidth32]} />
 
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight18, Styles.textAlignCenter, { color: '#4D4D4D' }]}>
-                                    We are adding your invoice Please hang in there.
+                                    {I18n.t('adding_invoice_message')}
                                 </Text>
                             </View>
                         </View>

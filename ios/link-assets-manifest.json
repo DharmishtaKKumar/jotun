@@ -2,6 +2,10 @@
   "migIndex": 1,
   "data": [
     {
+      "path": "android/app/src/main/assets/fonts/icomoon.ttf",
+      "sha1": "d099ec119193bdcaa8cdcad8a9516c565ac8388a"
+    },
+    {
       "path": "android/app/src/main/assets/fonts/NotoSans-Bold.ttf",
       "sha1": "e18f3ad767d6060b0c41d12eecd45aa152b28f45"
     },
@@ -32,10 +36,6 @@
     {
       "path": "android/app/src/main/assets/fonts/PlayfairDisplay-SemiBold.ttf",
       "sha1": "34e3b5e50340b6b1c5aff95c9202cfe662fd1d82"
-    },
-    {
-      "path": "android/app/src/main/assets/fonts/icomoon.ttf",
-      "sha1": "76cd69271925ada73d06fd9d4335efdb5652d16f"
     }
   ]
 }

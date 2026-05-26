@@ -10,7 +10,8 @@
 import React, { useState, useRef, useEffect, useContext, Fragment } from "react";
 import { View, Text, StatusBar, ScrollView, TouchableOpacity, StyleSheet, Image, FlatList, ImageBackground, Platform, I18nManager } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
-import convertToProxyURL from 'react-native-video-cache';
+// react-native-video-cache removed; no-op shim (incompatible with react-native-video v6)
+const convertToProxyURL = (url) => url;
 import Orientation from 'react-native-orientation-locker';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import SystemNavigationBar from 'react-native-system-navigation-bar';

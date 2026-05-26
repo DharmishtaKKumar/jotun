@@ -47,7 +47,7 @@ export default function PreviewInvoiceModal(props) {
                 <View style={[Styles.borderRadius16, Styles.padding16, Styles.backgroundColorWhite]}>
                     <View style= {[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                         <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter]}>
-                            Scanned Invoice
+                 {I18n.t('scanned_invoice')}
                         </Text>
 
                         {/* modal close button */}

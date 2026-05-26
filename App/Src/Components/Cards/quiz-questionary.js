@@ -430,7 +430,7 @@ export default function QuizQuestionary(props) {
                                             loading={false}
                                             onPress={() => handlePrimaryButton(true)} /> */}
                                         <PrimaryButton type={1}
-                                            label={props.data[0].is_completed ? 'View score' : I18n.t('submit_and_view_score')}
+                                            label={props.data[0].is_completed ? I18n.t('view_score') : I18n.t('submit_and_view_score')}
                                             loading={false}
                                             buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
                                             buttonTextStyle={[Styles.colorNavy]}

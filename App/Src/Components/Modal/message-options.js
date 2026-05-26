@@ -40,7 +40,7 @@ export default function MessageOptions(props) {
                                 style={[Styles.padding16]}
                                 onPress={() => props.onCopy && props.onCopy()}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                                    Copy Text
+                               {I18n.t('copy_text')}
                                 </Text>
                             </TouchableOpacity>
                         )

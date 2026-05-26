@@ -76,7 +76,7 @@ function RedeemRewardCard(props) {
                                     color={COLORS.BLACK} />
                             </View>
                             <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.notoSansMedium, Styles.colorPrimary, Styles.marginTop12]}>
-                                View Details
+                            {I18n.t('view_details')}
                             </Text>
                         </TouchableOpacity>
                 }

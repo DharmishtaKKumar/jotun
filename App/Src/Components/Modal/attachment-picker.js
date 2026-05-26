@@ -8,7 +8,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, ActivityIndicator, Image } from "react-native";
-import DocumentPicker from 'react-native-document-picker';
+import { pick as documentPickerPick, types as DocumentPickerTypes } from '@react-native-documents/picker';
 import { launchImageLibrary } from 'react-native-image-picker';
 import { check, PERMISSIONS, request } from 'react-native-permissions';
 import Toast from 'react-native-toast-message';
@@ -28,7 +28,7 @@ const IMAGE_LIBRARY_OPTIONS = {
     },
 };
 
-const DOC_TYPES = [DocumentPicker.types.doc, DocumentPicker.types.docx, DocumentPicker.types.pdf, DocumentPicker.types.ppt, DocumentPicker.types.pptx, DocumentPicker.types.xls, DocumentPicker.types.xlsx];
+const DOC_TYPES = [DocumentPickerTypes.doc, DocumentPickerTypes.docx, DocumentPickerTypes.pdf, DocumentPickerTypes.ppt, DocumentPickerTypes.pptx, DocumentPickerTypes.xls, DocumentPickerTypes.xlsx];
 
 export default function AttachmentPicker(props) {
 
@@ -97,7 +97,7 @@ export default function AttachmentPicker(props) {
     // Function - picking document
     const _pickDocument = async () => {
         try {
-            const doc = await DocumentPicker.pick({ type: DOC_TYPES, allowMultiSelection: false });
+            const doc = await documentPickerPick({ type: DOC_TYPES, allowMultiSelection: false });
             console.log('doc |', doc);
 
             if (doc[0].size > 5000000) {
@@ -191,7 +191,7 @@ export default function AttachmentPicker(props) {
                                             color={'#667085'}
                                             style={[Styles.marginRight16]} />
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight22, { color: '#667085' }]}>
-                                            Send document
+                                       {I18n.t('send_document')}
                                         </Text>
                                     </TouchableOpacity>
 
@@ -204,7 +204,7 @@ export default function AttachmentPicker(props) {
                                             color={'#667085'}
                                             style={[Styles.marginRight16]} />
                                         <Text style={[Styles.notoSansRegular, Styles.fontSize16, Styles.lineHeight22, { color: '#667085' }]}>
-                                            Attach from gallery
+                                           {I18n.t('attach_from_gallery')}
                                         </Text>
                                     </TouchableOpacity>
                                 </View>

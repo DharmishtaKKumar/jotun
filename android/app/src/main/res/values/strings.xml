@@ -1,7 +1,3 @@
 <resources>
     <string name="app_name">The Jotun Way</string>
-    <!-- production -->
-    <string moduleConfig="true" name="CodePushDeploymentKey">eXWRyEHXvaiuX3YfUtZz9CPzBNq1hQo_m7p3D</string>
-    <!-- staging -->
-    <!-- <string moduleConfig="true" name="CodePushDeploymentKey">Ay2XRMy4RPkClubShjA3g96PMF2K0sMt-aZOq</string> -->
 </resources>

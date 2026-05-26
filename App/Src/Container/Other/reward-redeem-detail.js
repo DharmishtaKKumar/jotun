@@ -284,7 +284,7 @@ export default function RedeemRewardDetail(props) {
 
 
                                         <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansMedium, Styles.colorBlack]}>
-                                         Online
+                             {I18n.t('online')}
                                         </Text>
 
                                         <View style={[Styles.rowCenter, Styles.paddingTop12, Styles.paddingBottom4]}>

@@ -13,7 +13,7 @@ import Accordion from 'react-native-collapsible/Accordion';
 import Orientation from 'react-native-orientation-locker';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
 import { check, PERMISSIONS, request } from 'react-native-permissions';
-import RNFetchBlob from 'rn-fetch-blob';
+import RNFetchBlob from 'react-native-blob-util';
 import SystemNavigationBar from 'react-native-system-navigation-bar';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Service } from "../../../Service";
@@ -1053,7 +1053,7 @@ export default function CourseDetails(props) {
                                                         <Fragment>
                                                             <View style={[Styles.marginBottom16]}>
                                                                 <Text style={[Styles.playfairDisplaySemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorMirage]}>
-                                                                    Your resource
+                                                         {I18n.t('your_resource')}
                                                                 </Text>
                                                             </View>
 

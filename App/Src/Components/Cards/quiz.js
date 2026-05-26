@@ -39,7 +39,7 @@ function QuizCard(props) {
                         style={[Styles.height16, Styles.Width16]} />
 
                     <Text style={[Styles.notoSansSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.marginTop4]}>
-                        Unlock quiz by completing the course
+                      {I18n.t('unlock_quiz_complete_course')}
                     </Text>
 
                 </View>
@@ -48,7 +48,7 @@ function QuizCard(props) {
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom20]}>
                     <View style={[Styles.padding8, Styles.borderRadius4, Styles.backgroundColorWhite]}>
                         <Text style={[Styles.fontSize10, Styles.lineHeight12, Styles.notoSansSemiBold, Styles.colorRaisinBlack]}>
-                            Daily quiz
+                            {I18n.t('daily_quiz')}
                         </Text>
                     </View>
 

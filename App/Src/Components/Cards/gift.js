@@ -12,6 +12,7 @@ import { View, Text, ImageBackground, Image } from 'react-native';
 // manual imports
 import { CONSTANTS, Styles } from '../../../Theme';
 import { TouchableOpacity } from 'react-native';
+import { I18n } from '../../../Navigator/router';
 
 export default memo(GiftCard);
 function GiftCard(props) {
@@ -52,7 +53,7 @@ function GiftCard(props) {
                     <View style={[Styles.marginTop12, Styles.borderRadius16, Styles.paddingHorizontal8, Styles.paddingVertical6, Styles.backgroundColorSpanishYellow]}>
                         <View style={[Styles.rowCenter, Styles.alignSelfCenter]}>
                             <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorWhite]}>
-                                Min.redeemable point{' '}
+                               {I18n.t('min_redeemable_point')} {' '}
                             </Text>
                             <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.notoSansBold, Styles.colorWhite, Styles.paddkingTop4]}>
                                 {data.min_points_required}{' '}

@@ -7,7 +7,7 @@
  */
 
 
-import DocumentPicker from 'react-native-document-picker';
+import { types as DocumentPickerTypes } from '@react-native-documents/picker';
 import { createNavigationContainerRef } from '@react-navigation/native';
 
 export const navigationRef = createNavigationContainerRef();
@@ -49,39 +49,39 @@ export const _formatFileSize = (bytes) => {
 export async function _getDocType(type) {
     let doc_type = 'FILE';
     switch (type) {
-        case DocumentPicker.types.pdf:
+        case DocumentPickerTypes.pdf:
             doc_type = 'PDF';
             break;
-        case (DocumentPicker.types.doc):
+        case (DocumentPickerTypes.doc):
             doc_type = 'DOC';
             break;
-        case DocumentPicker.types.docx:
+        case DocumentPickerTypes.docx:
             doc_type = 'DOC';
             break;
-        case DocumentPicker.types.json:
+        case DocumentPickerTypes.json:
             doc_type = 'JSON';
             break;
-        case DocumentPicker.types.plainText:
+        case DocumentPickerTypes.plainText:
             doc_type = 'TEXT';
             break;
-        case DocumentPicker.types.xls:
+        case DocumentPickerTypes.xls:
             doc_type = 'EXCEL';
             break;
-        case DocumentPicker.types.xlsx:
+        case DocumentPickerTypes.xlsx:
             doc_type = 'EXCEL';
-        case DocumentPicker.types.zip:
+        case DocumentPickerTypes.zip:
             doc_type = 'ZIP';
             break;
-        case DocumentPicker.types.ppt:
+        case DocumentPickerTypes.ppt:
             doc_type = 'PPT';
             break;
-        case DocumentPicker.types.pptx:
+        case DocumentPickerTypes.pptx:
             doc_type = 'PPT';
             break;
-        case DocumentPicker.types.images:
+        case DocumentPickerTypes.images:
             doc_type = 'IMAGE';
             break;
-        case DocumentPicker.types.video:
+        case DocumentPickerTypes.video:
             doc_type = 'VIDEO';
             break;
         default:

@@ -12,7 +12,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import SplashScreen from 'react-native-splash-screen';
 import NetInfo from '@react-native-community/netinfo';
 import { launchImageLibrary } from 'react-native-image-picker';
-import { types, pick } from 'react-native-document-picker';
+import { types, pick } from '@react-native-documents/picker';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";

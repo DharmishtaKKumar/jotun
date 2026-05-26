@@ -11,6 +11,7 @@ import { View, Text, Modal, TouchableOpacity, KeyboardAvoidingView, FlatList } f
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { useState } from "react";
+import i18n from "../../../Navigator/router";
 
 export default function ChooseLanguageModal(props) {
     const [selectedId, setSelectedId] = useState(props.selectedId);
@@ -43,7 +44,7 @@ export default function ChooseLanguageModal(props) {
                     <View style={[Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.padding16, Styles.backgroundColorWhite]}>
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom16]}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorBoulder]}>
-                                Choose language
+                       {I18n.t('choose_language')}
                             </Text>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

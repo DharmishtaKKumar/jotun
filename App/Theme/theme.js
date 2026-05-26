@@ -451,6 +451,9 @@ export default StyleSheet.create({
 	borderColorIsabelline: {
 		...BASE.borderColorIsabelline
 	},
+	bordercolorShinySilver:{
+		...BASE.bordercolorShinySilver
+	},
 	borderBottomColorTopaz: {
 		...BASE.borderBottomColorTopaz
 	},
@@ -678,6 +681,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorNavyBlue: {
 		...BASE.backgroundColorNavyBlue
+	},
+	backgroundColorSensationalWhite:{
+		...BASE.backgroundColorSensationalWhite
 	},
 	backgroundColorNavy: {
 		...BASE.backgroundColorNavy
