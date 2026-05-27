@@ -550,5 +550,14 @@
 bonus_points :'Bonus points',
 training_points:'Training points',
 sales_points:'Sales points',
-total_points_label:'Total points:'
+total_points_label:'Total points',
+hey:'Hey',
+evoucher_will_be_sent_to_your_registered_email_within_24_hours: 'E-voucher will be sent to your registered email within 24 hours',
+Unlock_AED_25_off_your_next_Amazonae_order_with_a_free_gift_card_shop_your_favorites_for_less:'Unlock AED 25 off your next Amazon.ae order with a free gift card shop your favorites for less!',
+Redeem_an_AED_25_Amazon_Gift_Card_for_your_next_purchase_on_Amazon:'Redeem an AED 25 Amazon Gift Card for your next purchase on Amazon.ae.',
+premium_sold_units:'Premium sold (Units)',
+premium_sold_ltrs:'Premium sold (Ltrs)',
+total_sold_units: 'Total sold (Units)',
+total_sold_ltrs:'Total sold (Ltrs)'
+
 }

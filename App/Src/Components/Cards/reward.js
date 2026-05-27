@@ -28,6 +28,7 @@ function RedeemRewardCard(props) {
 
     // Function - handling primary button
     const _handleDetail = () => {
+        console.log('props.data.id:::1234', props.data.id)
         props.onPress(props.data.id);
     }
 

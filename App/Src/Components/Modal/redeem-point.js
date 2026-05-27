@@ -165,16 +165,13 @@ export default function RedeemPointsModal(props) {
                                     }
                                 </View>
                                 <View style={[Styles.backgroundColorWhite]}>
-                                    <View style={[Styles.marginBottom24]}>
-                                        <PrimaryButton type={1}
-                                            label={I18n.t('redeem_now')}
-                                            isDisabled={selectedValue == null ? true : false}
-                                            // isDisabled={true}
-                                            loading={apiLoading}
-                                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                                            buttonTextStyle={[Styles.colorNavy]}
-                                            onPress={() => _handleRedeemButton()} />
-                                    </View>
+                                    <PrimaryButton type={1}
+                                        label={I18n.t('redeem_now')}
+                                        isDisabled={selectedValue == null ? true : false}
+                                        loading={apiLoading}
+                                        buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                        buttonTextStyle={[Styles.colorNavy]}
+                                        onPress={() => _handleRedeemButton()} />
                                 </View>
 
                             </View>
@@ -221,12 +218,12 @@ export default function RedeemPointsModal(props) {
                                 </View>
                                 <View style={[Styles.backgroundColorWhite]}>
                                     <View style={[Styles.marginBottom24]}>
-                                        <PrimaryButton type={1}
-                                            label={I18n.t('redeem_now')}
-                                            loading={apiLoading}
-                                            buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
-                                            buttonTextStyle={[Styles.colorNavy]}
-                                            onPress={() => _handleRedeemButton()} />
+                                    <PrimaryButton type={1}
+                                        label={I18n.t('redeem_now')}
+                                        loading={apiLoading}
+                                        buttonStyle={[Styles.borderRadius4, { backgroundColor: COLORS.CHROME_YELLOW }]}
+                                        buttonTextStyle={[Styles.colorNavy]}
+                                        onPress={() => _handleRedeemButton()} />
                                     </View>
                                 </View>
 

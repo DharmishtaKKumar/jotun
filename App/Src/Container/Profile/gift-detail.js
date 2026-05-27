@@ -61,6 +61,7 @@ export default function GiftDetail(props) {
 
     // Function - close redeem modal
     function _closeRedeemModal() {
+        console.log('props.route.params.data_id:--->', props.route.params.data_id)
         setRedeemSuccessModalVisible(false);
         navigation.navigate('redeem-detail-info', { data_id: Number(props.route.params.data_id) });
     }
@@ -149,7 +150,7 @@ export default function GiftDetail(props) {
         };
         try {
             let response = await Service(get, api, params, null, true);
-            console.log(api, 'response |', params, response);
+            console.log(api, 'response |', params, JSON.stringify(response));
             if (response.status_code == 200) {
                 setGiftDetail(response.data);
                 setScreenLoading(false);
@@ -167,6 +168,7 @@ export default function GiftDetail(props) {
 
     // API Function - handle reward redeem  
     async function _rewardRedeem(points) {
+        console.log('brandId: type:', typeof(brandId), brandId)
         let get = false;
         let api = "reward/redeem";
         let params = {

@@ -73,7 +73,8 @@ function SalesPerformanceCard(props) {
                 </View>
                 <View style={[Styles.center, Styles.flexOne]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                        {/* {I18n.t('sales_done')} */}Premium sold ({userData?.country_id == 3 ? 'Units' : 'Ltrs'})
+                 {/* {I18n.t('premium_sold_units')} ({userData?.country_id == 3 ? 'Units' : 'Ltrs'}) */}
+                 {userData?.country_id == 3 ? I18n.t('premium_sold_units') : I18n.t('premium_sold_ltrs')}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
                         <Icon name={userData?.country_id == 3 ? 'premium-units' : 'premium'}
@@ -87,7 +88,8 @@ function SalesPerformanceCard(props) {
                 </View>
                 <View style={[Styles.center, Styles.flexOne]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkJungleGreen]}>
-                        {/* {I18n.t('premium_sales')} */}Total sold ({userData?.country_id == 3 ? 'Units' : 'Ltrs'})
+                      {/* {I18n.t('total_sold_units')} ({userData?.country_id == 3 ? 'Units' : 'Ltrs'}) */}
+                        {userData?.country_id == 3 ? I18n.t('total_sold_units') : I18n.t('total_sold_ltrs')}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
                         <Icon name={'total-sold'}

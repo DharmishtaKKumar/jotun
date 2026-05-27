@@ -1899,63 +1899,11 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
   - react-native-blob-util (0.21.3):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
     - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
   - react-native-config (1.6.1):
     - react-native-config/App (= 1.6.1)
   - react-native-config/App (1.6.1):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
     - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
   - react-native-document-picker (12.0.1):
     - boost
     - DoubleConversion
@@ -2017,33 +1965,7 @@ PODS:
     - SocketRocket
     - Yoga
   - react-native-netinfo (11.5.2):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
     - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
   - react-native-onesignal (5.2.16):
     - OneSignalXCFramework (= 5.2.15)
     - React (< 1.0.0, >= 0.13.0)
@@ -2082,92 +2004,7 @@ PODS:
   - react-native-restart (0.0.27):
     - React-Core
   - react-native-safe-area-context (5.8.0):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
     - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - react-native-safe-area-context/common (= 5.8.0)
-    - react-native-safe-area-context/fabric (= 5.8.0)
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
-  - react-native-safe-area-context/common (5.8.0):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
-    - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
-  - react-native-safe-area-context/fabric (5.8.0):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
-    - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - react-native-safe-area-context/common
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
   - react-native-splash-screen (3.3.0):
     - React-Core
   - react-native-video (6.19.2):
@@ -2199,34 +2036,6 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - react-native-video/Fabric (6.19.2):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
-    - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
   - react-native-video/Video (6.19.2):
     - boost
     - DoubleConversion
@@ -2245,7 +2054,6 @@ PODS:
     - React-graphics
     - React-ImageManager
     - React-jsi
-    - react-native-video/Fabric
     - React-NativeModulesApple
     - React-RCTFabric
     - React-renderercss
@@ -2790,33 +2598,7 @@ PODS:
     - React-utils (= 0.81.2)
     - SocketRocket
   - RNCClipboard (1.16.3):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
     - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
   - RNCMaskedView (0.3.2):
     - boost
     - DoubleConversion
@@ -2882,62 +2664,10 @@ PODS:
     - SocketRocket
     - Yoga
   - RNGoogleSignin (13.3.1):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
     - GoogleSignIn (~> 7.1)
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
     - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
   - RNPermissions (5.5.1):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
     - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
   - RNReanimated (3.19.5):
     - boost
     - DoubleConversion
@@ -3087,7 +2817,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - RNScreens (4.19.0):
+  - RNScreens (3.29.0):
     - boost
     - DoubleConversion
     - fast_float
@@ -3107,37 +2837,6 @@ PODS:
     - React-jsi
     - React-NativeModulesApple
     - React-RCTFabric
-    - React-RCTImage
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - RNScreens/common (= 4.19.0)
-    - SocketRocket
-    - Yoga
-  - RNScreens/common (4.19.0):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
-    - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-RCTImage
     - React-renderercss
     - React-rendererdebug
     - React-utils
@@ -3146,7 +2845,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - RNSentry (8.11.1):
+  - RNSentry (6.22.0):
     - boost
     - DoubleConversion
     - fast_float
@@ -3173,66 +2872,11 @@ PODS:
     - ReactCodegen
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
-    - Sentry (= 9.13.0)
+    - Sentry/HybridSDK (= 8.56.2)
     - SocketRocket
     - Yoga
   - RNSVG (15.15.5):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
     - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - RNSVG/common (= 15.15.5)
-    - SocketRocket
-    - Yoga
-  - RNSVG/common (15.15.5):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
-    - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
   - RNVectorIcons (10.3.0):
     - boost
     - DoubleConversion
@@ -3261,9 +2905,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - Sentry (9.13.0):
-    - Sentry/Core (= 9.13.0)
-  - Sentry/Core (9.13.0)
+  - Sentry/HybridSDK (8.56.2)
   - SocketRocket (0.7.1)
   - VisionCamera (4.7.3):
     - VisionCamera/Core (= 4.7.3)
@@ -3673,36 +3315,36 @@ SPEC CHECKSUMS:
   React-logger: 3d3d703c13b7d0130fa3842f836e93794f6b0589
   React-Mapbuffer: 689ffb875cf6b1cc9b6be7a587c33ac729d84fd4
   React-microtasksnativemodule: 94d4726672b7f010ce828f87c4c7305796af4e4e
-  react-native-blob-util: 98c7343a791dcae24dd1b427c2b4bf74c934fa27
-  react-native-config: d11015cb98b2973fec0e49407181720225733567
-  react-native-document-picker: 063f6391c62fafd49f97490a3ebb1255e4e30781
+  react-native-blob-util: b5a66b797c88378d02e253023c8d6e87eba04e5b
+  react-native-config: 97ffff0aec29e12269f4dd2d41c6669c0056c7aa
+  react-native-document-picker: cc6e5d15e1ae526ff35db275b4103464ea2f476f
   react-native-encrypted-storage: db300a3f2f0aba1e818417c1c0a6be549038deb7
   react-native-geolocation-service: 608e1da71a1ac31b4de64d9ef2815f697978c55b
-  react-native-image-picker: 43e6cd4231e670030fe09b079d696fa5a634ccfc
-  react-native-netinfo: 5e036f49ab00a53569bcc0cbc2954b608b6532c3
+  react-native-image-picker: 45bd3c93f5d21e4de5bd6a6f9ceb03ef468b1b03
+  react-native-netinfo: b72ba1bb4d9f51944311491120786aebf972d650
   react-native-onesignal: 1634e96223d6a666b76f38f4a20fec6c87bbb0c4
   react-native-orientation-locker: 5819fd23ca89cbac0d736fb4314745f62716d517
-  react-native-pdf-thumbnail: ce51810fb070a49fc5bf7830f5ca1d1de935cbe3
+  react-native-pdf-thumbnail: 773241a8e7f0c6c1f6a4e7018cf3b0a2504e4ca1
   react-native-render-html: 984dfe2294163d04bf5fe25d7c9f122e60e05ebe
   react-native-restart: 7595693413fe3ca15893702f2c8306c62a708162
-  react-native-safe-area-context: 7ee594b2c2aa287757c1ba78ac70278305bc7807
+  react-native-safe-area-context: a9f88b96b54546384efbf54d92eba1ebe60444e9
   react-native-splash-screen: 4312f786b13a81b5169ef346d76d33bc0c6dc457
-  react-native-video: 1bd55e6f395c6342a4eee06e3f8485c5564d41e1
-  react-native-webview: 278eeb4df23d6202b559ceb21bd4088dbde30090
+  react-native-video: 32f53f2aa0fb134fcbf7e4d6cc3f3c41424dd5c6
+  react-native-webview: 2b35bb15fb3ac68efac970da51890bf6b5fad08e
   React-NativeModulesApple: 1b204ec5f197270987fe27f86b3d34b5d8406631
   React-oscompat: 1b3446acd10cdfd739655206b912db37f5e5a80f
   React-perflogger: d8bb76530906ba368ecb8af364e8c2b3252ec5e0
   React-performancetimeline: 426ca4f701729c67bd4f2883ce779765a3e6d77c
   React-RCTActionSheet: fc83c5b18f638ba92ad22005da9d82fb1ba29ab4
   React-RCTAnimation: 645e538d49be0ae77a399379bf6dec65dccc9e53
-  React-RCTAppDelegate: f347f16e726ccc54e9724f5c733e2a642f740588
+  React-RCTAppDelegate: cc5d6e15e4b62a32d9ba24d01f179e7bcfe3619e
   React-RCTBlob: 13e8423a3097e33a230488593c27a6b852d07957
-  React-RCTFabric: 9259a5d52481bc6d96afe953790ee40f7af753a6
-  React-RCTFBReactNativeSpec: 256a5a0a3c23f290fa65fc1d826bd0456e01c657
+  React-RCTFabric: 9d75135ce412818ff82644c6c8213f8e0c9bf4e7
+  React-RCTFBReactNativeSpec: 6c498fc2c95650b8bdac32de8bbf02419989c036
   React-RCTImage: 03ef0e56bafd30ebf1e5030c6faf1a96f725b752
   React-RCTLinking: 392255aec37cf9ed602c602e338f0ee94722fc7c
   React-RCTNetwork: f4f0d24c4a1b7e7f1a011767231dc8617f8be7ff
-  React-RCTRuntime: d062784c65b50af9c161f9f361f5cde6da490214
+  React-RCTRuntime: 7ea203a206fe18f60106b261d5cb36c1fce8b915
   React-RCTSettings: 2dbfab042c4063c5788e85e0f5b6ea32d9ab32bb
   React-RCTText: 55cd9cf7c0c7d26aae506ac8570361dd1f5fabdb
   React-RCTVibration: 8f5a49199ca5ce898e5d785beca39bc0f1a312e8
@@ -3719,23 +3361,23 @@ SPEC CHECKSUMS:
   ReactAppDependencyProvider: 319be07ed29c6a24b30b700ebf6f667c9d49a511
   ReactCodegen: 47bd7b1d33e69e60f5e485d9aac6337bc8360329
   ReactCommon: 6753d98e6793890f2d0b1b678592c497bc0987ea
-  RNCClipboard: 962296f7af77f6c039b683e21c2e2255af9c05df
-  RNCMaskedView: 63268de1986a098b5f4d1fb5b1bc1e97fade0aee
+  RNCClipboard: dfeb43751adff21e588657b5b6c888c72f3aa68e
+  RNCMaskedView: 7d91ca73421e3a6563757c9831c3abb3f3702ad0
   RNFBApp: b67ded6e4b0a6c0fee5e4f8e75e3a31567949a08
   RNFBCrashlytics: 7ca976f1d196ea153079ca8abc123bca50b72427
-  RNGestureHandler: 426bd9c02a573e438d163646c3c0a7eb1e3c1aa0
-  RNGoogleSignin: 95f7ae925626a7061a336875621cc544353a1cea
-  RNPermissions: da9500b3df667e168c784c45dada96f104ef8a43
-  RNReanimated: d31cc4b3b90329229123e6f37facf0c11119a70a
-  RNScreens: 69f68c95d395bc4261d27c3aae7b4a458b947b7e
-  RNSentry: 33d109aee43773cf0104eca293238b83f7b74676
-  RNSVG: f67438edc98d950e8b1f98b55ad8a0d6efe826da
-  RNVectorIcons: 6acc19c833be864e9c70894e101a587fe491150a
-  Sentry: 5c3f67235d4c16fcfab43158a8c1502a18fece9a
+  RNGestureHandler: b83e8125b620a52e1fda38ca744703a3ad62322e
+  RNGoogleSignin: c26dada63b1a357af4f6a87f93ee70268d420c0f
+  RNPermissions: 809da8979e750e679e753d66087cfb556fc1c867
+  RNReanimated: ccfe7506f472ab209c81a80a9805d49185b5205b
+  RNScreens: 3a99886c056b52ded99cedb3b5106282f396efef
+  RNSentry: 0ce131597d3ad18faaa5c4cd444f3c49a7772e7e
+  RNSVG: 84f72ab77cd243e266190d7c236411ec1156128a
+  RNVectorIcons: db7630db4a5f05d808f5c7990781cbe7bb160b4f
+  Sentry: b53951377b78e21a734f5dc8318e333dbfc682d7
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   VisionCamera: 3ea10c46a5c612f5f89fb46a54bef4a0de8b58a7
-  Yoga: 081785fc0b8643f66b0a37279ea2dc90d98594be
+  Yoga: b9dc6c508cca59caf2f7462189a74359c6c680b6
 
-PODFILE CHECKSUM: 6495a897fd85f8fbecd94db2c98ae6e6d571bd2f
+PODFILE CHECKSUM: e84aad468273cdef43653350065c3e8bae6570c9
 
-COCOAPODS: 1.15.2
+COCOAPODS: 1.16.2

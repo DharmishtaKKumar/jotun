@@ -55,9 +55,7 @@ export default function CourseDetails(props) {
 
     // useContext variable
     const { signOut } = useContext(AuthContext);
-
-    // useSafeAreaInsets variable
-    const insets = useSafeAreaInsets();
+const insets = useSafeAreaInsets();
     const isFocused = useIsFocused();
 
     // reference declarations

@@ -557,5 +557,13 @@ adding_invoice_message:'جاري إضافة فاتورتك. يُرجى الان�
 bonus_points:'نقاط المكافآت',
 training_points:'نقاط التدريب',
 sales_points:'نقاط المبيعات',
-total_points_label:'إجمالي النقاط'
+total_points_label:'إجمالي النقاط',
+hey:'مرحباً',
+evoucher_will_be_sent_to_your_registered_email_within_24_hours:'سيتم إرسال القسيمة الإلكترونية إلى بريدكم الإلكتروني المسجل خلال 24 ساعة',
+Unlock_AED_25_off_your_next_Amazonae_order_with_a_free_gift_card_shop_your_favorites_for_less:'احصلوا على خصم بقيمة 25 درهماً على طلبكم القادم من Amazon.ae مع بطاقة هدايا مجانية، واستمتعوا بالتسوق على منتجاتكم المفضلة بسعر أقل!',
+Redeem_an_AED_25_Amazon_Gift_Card_for_your_next_purchase_on_Amazon:'استخدموا بطاقة هدايا Amazon بقيمة 25 درهماً في عملية الشراء القادمة على Amazon.ae',
+premium_sold_units:'مبيعات بريميوم (بالوحدات)',
+premium_sold_ltrs:'مبيعات بريميوم (باللترات)',
+total_sold_units:'إجمالي المبيعات (بالوحدات)',
+total_sold_ltrs:'إجمالي المبيعات (باللترات)',
 }

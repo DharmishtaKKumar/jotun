@@ -254,13 +254,13 @@ export default function RedeemRewardDetail(props) {
                                     />
 
                                     <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.playfairDisplayMedium, Styles.colorBlack]}>
-                                 Redeem an AED 25 Amazon Gift Card for your next purchase on Amazon.ae.
+                                 {I18n.t('Redeem_an_AED_25_Amazon_Gift_Card_for_your_next_purchase_on_Amazon')}
                                     </Text>
 
                                     <View style={[Styles.paddingTop6]}>
                                         <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.notoSansRegular, Styles.colorThunder]}>
-                                         Unlock AED 25 off your next Amazon.ae order with a free gift card shop your favorites for less!
-                                        </Text>
+                              {I18n.t('Unlock_AED_25_off_your_next_Amazonae_order_with_a_free_gift_card_shop_your_favorites_for_less')}
+                                       </Text>
                                     </View>
 
                                     <View style={[Styles.marginTop16, Styles.borderRadius8, Styles.backgroundColorIsabelline, Styles.padding8]}>
@@ -294,7 +294,7 @@ export default function RedeemRewardDetail(props) {
                                         </View>
 
                                         <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.notoSansMedium, Styles.colorBlack]}>
-                                       E-voucher will be sent to your registered email within 24 hours
+                                      {I18n.t('evoucher_will_be_sent_to_your_registered_email_within_24_hours')}
                                         </Text>
                                     </View>
                                     {/* {(giftDetail?.details) &&

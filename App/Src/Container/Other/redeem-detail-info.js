@@ -14,6 +14,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   Image,
+  Linking,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -231,7 +232,7 @@ export default function RedeemDetailInfo(props) {
                 Styles.textAlignCenter,
                 Styles.marginBottom6,
               ]}>
-              Hey {giftDetail?.to_name}
+              {I18n.t('hey')} {giftDetail?.to_name}
             </Text>
 
             <Text
@@ -267,7 +268,7 @@ export default function RedeemDetailInfo(props) {
                   Styles.colorRaisinBlack,
                   Styles.textAlignCenter,
                 ]}>
-                Its an eGift Card
+                {I18n.t('its_an_egift_card')}
               </Text>
 
               <Text
@@ -318,7 +319,7 @@ export default function RedeemDetailInfo(props) {
                   Styles.colorBlack,
                   Styles.textAlignCenter,
                 ]}>
-                Valid unitl {_formatExpiry(giftDetail?.redeemed_on)}
+                {I18n.t('valid_until')} {_formatExpiry(giftDetail?.expiry_date)}
               </Text>
 
               {!!giftDetail?.barcode_url && (
@@ -385,11 +386,12 @@ export default function RedeemDetailInfo(props) {
                         Styles.colorRaisinBlack,
                         Styles.textAlignCenter,
                       ]}>
-                      Redemption URL
+                        {I18n.t('redemption_url')}
                     </Text>
                   </>
 
                   <Text
+                  onPress={() => Linking.openURL(giftDetail?.redemption_url)}
                     style={[
                       Styles.fontSize12,
                       Styles.lineHeight18,
