@@ -205,8 +205,11 @@ export default function Profile(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
-            forceInset={CONSTANTS.forceInset}>
+        // <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
+        //     forceInset={CONSTANTS.forceInset}>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue]}
+                    edges={['top']}
+                    forceInset={CONSTANTS.forceInset}>
 
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
@@ -218,7 +221,7 @@ export default function Profile(props) {
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
                 keyboardShouldPersistTaps={'always'}
-                style={[Styles.fullHeight]}
+    style={[Styles.fullHeight, Styles.backgroundColorWhite]}
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 

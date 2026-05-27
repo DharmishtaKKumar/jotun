@@ -136,8 +136,10 @@ export default function DrawerContent({ navigation }) {
     console.log("profileData?.country_id", profileData?.country_id)
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}>
-
+        // <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}>
+<SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue]}
+            edges={['top']}
+            forceInset={CONSTANTS.forceInset}>
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
 

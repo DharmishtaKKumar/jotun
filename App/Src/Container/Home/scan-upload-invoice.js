@@ -9,8 +9,8 @@ import React, { useState, useRef, useEffect } from "react";
 import { View, Text, Image, Linking, Platform, AppState, StatusBar, Modal } from "react-native";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import { Camera, useCameraDevice, useCameraPermission } from 'react-native-vision-camera';
-import { check, PERMISSIONS, request } from 'react-native-permissions';
+import { Camera, useCameraDevice } from 'react-native-vision-camera';
+
 import Toast from 'react-native-toast-message';
 import { types, pick, keepLocalCopy } from '@react-native-documents/picker';
 
@@ -37,8 +37,6 @@ export default function ScanUploadInvoice(props) {
     // reference variables
     const cameraRef = useRef();
     const device = useCameraDevice('back');
-    const { hasPermission } = useCameraPermission();
-
     // useState variables
     const [activeTab, setActiveTab] = useState(props.route.params.type);
     const [screenLoading, setScreenLoading] = useState(true);
@@ -57,7 +55,7 @@ export default function ScanUploadInvoice(props) {
         setScreenLoading(false);
         setFileSelector(false);
     }
-    
+
     const _handleFile = async (status, data) => {
         setCameraActive(false);      // hides camera
         setFileSelector(false);
@@ -82,36 +80,37 @@ export default function ScanUploadInvoice(props) {
 
     // checking for camera permission
     const _checkPermission = async () => {
-        let permission_check = await check(Platform.OS == 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA);
-        console.log('permission_check |', permission_check);
-
-        if (permission_check == 'granted') {
+        try {
+            let status = Camera.getCameraPermissionStatus();
+            if (status === 'not-determined') {
+                status = await Camera.requestCameraPermission();
+            }
             setScreenLoading(false);
-            return true;
-        } else {
-            return _requestPermission();
-        }
-    }
-
-    // requesting for camera permission
-    const _requestPermission = async () => {
-        let permission_request = await request(Platform.OS == 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA);
-        setScreenLoading(false);
-        if (permission_request == 'granted') {
-            return true;
-        } else {
-            Toast.show({ type: 'failure', text1: I18n.t('please_allow_camera_permission') });
+            if (status === 'granted') {
+                return true;
+            } else {
+                Toast.show({ type: 'failure', text1: I18n.t('please_allow_camera_permission') });
+                if (Platform.OS === 'ios') {
+                    Linking.openSettings();
+                }
+                return false;
+            }
+        } catch (e) {
+            console.log('Camera permission error:', e);
+            setScreenLoading(false);
             return false;
         }
     }
 
     const _capturePhoto = async () => {
-        let have_permission = await _checkPermission();
-        if (have_permission) {
+        const status = Camera.getCameraPermissionStatus();
+        if (status === 'granted') {
             if (cameraRef.current) {
                 try {
                     // const data = await cameraRef.current.takePictureAsync({ quality: 0.8, orientation: 'portrait', fixOrientation: true, forceUpOrientation: true, pauseAfterCapture: true });
-                    const data = await cameraRef.current?.takeSnapshot();
+                    const data = Platform.OS === 'ios'
+                        ? await cameraRef.current?.takePhoto()
+                        : await cameraRef.current?.takeSnapshot();
                     console.log('photo |', data);
 
                     const imageUri = data?.path.startsWith('file://') ? data.path : `file://${data.path}`;
@@ -299,13 +298,14 @@ export default function ScanUploadInvoice(props) {
                                             color={COLORS.WHITE} />
                                     </TouchableOpacity>
                                 </View>
-                                <View style={[Styles.marginTop56, Styles.height336, Styles.borderWidth2, { marginHorizontal: CONSTANTS.Width38, borderColor: COLORS.CHROME_YELLOW }]}>
-                                    {(isFocused && device) && (
+                                <View style={[Styles.marginTop56, Styles.height336, Styles.borderWidth2, { marginHorizontal: CONSTANTS.Width38, borderColor: COLORS.CHROME_YELLOW, overflow: 'hidden' }]}>
+                                    {device != null && (
                                         <Camera
                                             device={device}
                                             ref={cameraRef}
-                                            isActive={cameraActive}
-                                            style={[Styles.flexOne]}
+                                            isActive={isFocused && cameraActive}
+                                            style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
+                                            photo={true}
                                             video={false}
                                             audio={false}
                                         />

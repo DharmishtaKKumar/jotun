@@ -181,8 +181,13 @@ export default function ScanInvoice(props) {
 
     return (
 
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue,]}
+                 edges={['top']}
             forceInset={CONSTANTS.forceInset}>
+{/* 
+                   <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue]}
+                            edges={['top']}
+                            forceInset={CONSTANTS.forceInset}></SafeAreaView> */}
 
             {/* status bar */}
             <Statusbar barStyle={'light-content'}

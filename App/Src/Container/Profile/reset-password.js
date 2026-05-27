@@ -180,9 +180,11 @@ export default function ResetPassword(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
+        // <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
+        //     forceInset={CONSTANTS.forceInset}>
+<SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue]}
+            edges={['top']}
             forceInset={CONSTANTS.forceInset}>
-
             {/* status bar */}
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />

@@ -138,9 +138,11 @@ export default function RewardRedeemList() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
+        // <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
+        //     forceInset={CONSTANTS.forceInset}>
+<SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue]}
+            edges={['top']}
             forceInset={CONSTANTS.forceInset}>
-
             {/* status bar */}
             <Statusbar barStyle={'light-content'}
                 backgroundColor={'transparent'} />
@@ -152,7 +154,7 @@ export default function RewardRedeemList() {
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
                 keyboardShouldPersistTaps={'always'}
-                style={[Styles.fullHeight]}
+                style={[Styles.fullHeight, Styles.backgroundColorWhite]}
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 
