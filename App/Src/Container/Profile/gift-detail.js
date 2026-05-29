@@ -42,6 +42,7 @@ export default function GiftDetail(props) {
     const [redeemSuccessModalVisible, setRedeemSuccessModalVisible] = useState(false);
     const [RedeemPointModalVisible, setRedeemPointModalVisible] = useState(false);
     const [giftDetail, setGiftDetail] = useState([]);
+    const[redeemVoucherId, setRedeemVoucherId] = useState(null);
 
     // initial get data
     useEffect(() => {
@@ -61,9 +62,8 @@ export default function GiftDetail(props) {
 
     // Function - close redeem modal
     function _closeRedeemModal() {
-        console.log('props.route.params.data_id:--->', props.route.params.data_id)
         setRedeemSuccessModalVisible(false);
-        navigation.navigate('redeem-detail-info', { data_id: Number(props.route.params.data_id) });
+        navigation.navigate('redeem-detail-info', { data_id: Number(redeemVoucherId) });
     }
 
     //Function to handle the redeem point close 
@@ -180,7 +180,7 @@ export default function GiftDetail(props) {
             console.log(api, 'response |', params, response);
             if (response.status_code == 200) {
                 setRedeemPointModalVisible(false);
-
+setRedeemVoucherId(response?.data?.voucher_id);
                 setTimeout(() => {
                     setRedeemSuccessModalVisible(true);
                 }, 100);

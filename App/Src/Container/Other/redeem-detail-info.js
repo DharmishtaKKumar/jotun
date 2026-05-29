@@ -169,13 +169,9 @@ export default function RedeemDetailInfo(props) {
   };
 
   return (
-    <SafeAreaView
-      style={[
-        Styles.flexOne,
-        Styles.backgroundColorNavyBlue,
-        {paddingBottom: -insets.bottom},
-      ]}
-      forceInset={CONSTANTS.forceInset}>
+    <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue]}
+                       edges={['top']}
+                       forceInset={CONSTANTS.forceInset}>
       {/* status bar */}
       <Statusbar barStyle={'light-content'} backgroundColor={'transparent'} />
 
@@ -444,6 +440,7 @@ export default function RedeemDetailInfo(props) {
             </View>
 
             {!!giftDetail?.redemption_instructions && (
+              <View style={[Styles.marginBottom66]}>
               <RenderHTML
                 contentWidth={CONSTANTS.Width328}
                 source={{
@@ -454,6 +451,7 @@ export default function RedeemDetailInfo(props) {
                 tagsStyles={tagsStyles}
                 systemFonts={system_fonts}
               />
+              </View>
             )}
           </View>
         )}

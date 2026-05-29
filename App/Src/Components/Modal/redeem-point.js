@@ -101,8 +101,8 @@ export default function RedeemPointsModal(props) {
             onRequestClose={() => _onClose()}>
             <KeyboardAvoidingView KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={Styles.flexOne}>
-                <View style={[Styles.flexOne, Styles.justifyCenter, Styles.backgroundColorBlur, Styles.justifyFlexEnd]}>
-                    <View style={[Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.padding16, Styles.backgroundColorWhite]}>
+                <View style={[Styles.flexOne, Styles.justifyCenter, Styles.backgroundkxColorBlur, Styles.justifyFlexEnd]}>
+                    <View style={[Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.padding16, Styles.backgroundColorWhite,Styles.backgroundkColorLogoYellow]}>
 
                         {props.variable_amount == false ?
                             <View>
@@ -176,7 +176,7 @@ export default function RedeemPointsModal(props) {
 
                             </View>
                             :
-                            <View>
+                            <View style={[Styles.backgroundColorWhite]}>
                                 <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.notoSansRegular, Styles.colorBlack]}>
                                         {I18n.t('enter_custom_redemption_point')}

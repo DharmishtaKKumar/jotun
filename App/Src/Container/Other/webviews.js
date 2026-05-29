@@ -218,7 +218,7 @@ export default function WebViews(props) {
     return (
         // <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
         //     forceInset={CONSTANTS.forceInset}>
-<SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue]}
+<SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue]}
             edges={['top']}
             forceInset={CONSTANTS.forceInset}>
             {/* status bar */}

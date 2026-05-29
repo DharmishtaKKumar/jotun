@@ -234,8 +234,10 @@ export default function SalesPerformance(props) {
         showsVerticalScrollIndicator={false}
         bounces={false}
         keyboardShouldPersistTaps={'always'}
-        style={[Styles.fullHeight]}
-        contentContainerStyle={[Styles.flexGrowOne]}
+        // style={[Styles.fullHeight]}
+        // contentContainerStyle={[Styles.flexGrowOne]}
+                 style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+                        contentContainerStyle={[Styles.flexGrowOne]}
         overScrollMode={'never'}>
         <View
           style={[Styles.backgroundColorNavyBlue, Styles.paddingHorizontal16]}>
@@ -799,7 +801,7 @@ export default function SalesPerformance(props) {
           )}
         </View>
       </ScrollView>
-      <View style={[Styles.backgroundColorWhite, Styles.padding16]}>
+      <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
         {(userData?.country_id == 1 || userData?.country_id == 2) && (
           <TouchableOpacity
             activeOpacity={CONSTANTS.activeOpacity}

@@ -198,7 +198,7 @@ export default function ProductCatalogueDetails(props) {
     return (
         // <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
         //     forceInset={CONSTANTS.forceInset}>
-<SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue]}
+<SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue]}
             edges={['top']}
             forceInset={CONSTANTS.forceInset}>
             {/* status bar */}
@@ -210,10 +210,10 @@ export default function ProductCatalogueDetails(props) {
 
             <View style={[Styles.height36, Styles.backgroundColorNavyBlue]} />
 
-            <View style={[Styles.flexOne, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8, Styles.marginTopMinus32, { backgroundColor: '#F7F7F7' }]}>
+            <View style={[Styles.flexGrowOne, Styles.borderTopLeftRadius32, Styles.borderTopRightRadius32, Styles.paddingTop8, Styles.marginTopMinus32, Styles.backgroundColorWhite]}>
                 {
                     (screenLoading) ? <ActivityIndicators /> : (
-                        <View style={[Styles.flexOne, Styles.padding16]}>
+                        <View style={[Styles.flexOne, Styles.marginTop16,Styles.paddingHorizontal16, Styles.backgroundColorWhite]}>
                             <ScrollView showsVerticalScrollIndicator={false}
                                 bounces={false}
                                 keyboardShouldPersistTaps={'always'}

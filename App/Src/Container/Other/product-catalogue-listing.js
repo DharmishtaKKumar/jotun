@@ -212,7 +212,7 @@ export default function ProductCatalogueListing() {
     return (
         // <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
         //     forceInset={CONSTANTS.forceInset}>
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue]}
                     edges={['top']}
                     forceInset={CONSTANTS.forceInset}>
 
@@ -223,7 +223,7 @@ export default function ProductCatalogueListing() {
             {/* header tab */}
             <CustomNavigation title={I18n.t('products_catalogue')} back_navigation={true} />
 
-            <View style={[Styles.flexOne]}>
+            <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
                 <View style={[Styles.backgroundColorNavyBlue]}>
 
 

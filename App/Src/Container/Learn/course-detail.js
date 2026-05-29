@@ -800,7 +800,7 @@ const insets = useSafeAreaInsets();
                     // page loader
                     <ActivityIndicators />
                     :
-                    <View style={[Styles.flexOne]}>
+                    <View style={[Styles.flexOne, Styles.backgroundColorCultured]}>
                         {   // hide the ui above the video player when full screen is enabled
                             !fullScreenEnabled &&
                             <CustomNavigation title={I18n.t('course_details')} back_navigation={true} />

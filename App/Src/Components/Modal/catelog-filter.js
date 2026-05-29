@@ -123,7 +123,7 @@ export default function CatelogFilterModal(props) {
             </TouchableWithoutFeedback>
 
             {/* name of the  dropdown and list*/}
-            <View style={[Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull70]}>
+            <View style={[Styles.justifyFlexEnd,Styles.backgroundColorWhite, Styles.backgrkoundColorBlur, Styles.maxHeightFull70]}>
                 <View style={[Styles.flexGrowOne, Styles.padding24, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16, Styles.backgroundColorAliceBlue]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginBottom12]}>
                         <Text style={[Styles.notoSansBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorOnyx]}>

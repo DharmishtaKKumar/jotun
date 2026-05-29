@@ -119,7 +119,7 @@ export default function AppLanguage() {
     return (
         // <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
         //     forceInset={CONSTANTS.forceInset}>
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue]}
                     edges={['top']}
                     forceInset={CONSTANTS.forceInset}>
 
@@ -132,7 +132,7 @@ export default function AppLanguage() {
             <ScrollView showsVerticalScrollIndicator={false}
                 bounces={false}
                 keyboardShouldPersistTaps={'always'}
-                style={[Styles.flexGrowOne]}
+                style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
                 contentContainerStyle={[Styles.flexGrowOne]}
                 overScrollMode={'never'}>
 

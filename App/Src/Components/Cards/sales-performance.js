@@ -61,12 +61,12 @@ function SalesPerformanceCard(props) {
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkLiver]}>
                         {/* {I18n.t('painters_visited')} */}{userData?.country_id == 1 ? I18n.t('customer_served') : I18n.t('painters_served')}
                     </Text>
-                    <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
+                    <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter, Styles.fullWidth, Styles.justifyCenter]}>
                         <Icon name={'group-person'}
                             size={CONSTANTS.Width16}
                             color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
-                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen, { flexShrink: 1 }]}>
                             {data.painters_visited}
                         </Text>
                     </View>
@@ -76,12 +76,12 @@ function SalesPerformanceCard(props) {
                  {/* {I18n.t('premium_sold_units')} ({userData?.country_id == 3 ? 'Units' : 'Ltrs'}) */}
                  {userData?.country_id == 3 ? I18n.t('premium_sold_units') : I18n.t('premium_sold_ltrs')}
                     </Text>
-                    <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
+                    <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter, Styles.fullWidth, Styles.justifyCenter]}>
                         <Icon name={userData?.country_id == 3 ? 'premium-units' : 'premium'}
                             size={CONSTANTS.Width16}
                             color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
-                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen, { flexShrink: 1 }]}>
                             {(type == 1) ? data.premium_sales : data.premium_sale}
                         </Text>
                     </View>
@@ -91,12 +91,12 @@ function SalesPerformanceCard(props) {
                       {/* {I18n.t('total_sold_units')} ({userData?.country_id == 3 ? 'Units' : 'Ltrs'}) */}
                         {userData?.country_id == 3 ? I18n.t('total_sold_units') : I18n.t('total_sold_ltrs')}
                     </Text>
-                    <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter]}>
+                    <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter, Styles.fullWidth, Styles.justifyCenter]}>
                         <Icon name={'total-sold'}
                             size={CONSTANTS.Width16}
                             color={COLORS.RAISIN_BLACK}
                             style={[Styles.marginRight4]} />
-                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen]}>
+                        <Text style={[Styles.notoSansBold, Styles.fontSize14, Styles.colorDarkJungleGreen, { flexShrink: 1 }]}>
                             {data.sales_done}
                         </Text>
                     </View>

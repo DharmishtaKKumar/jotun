@@ -200,7 +200,7 @@ export default function Notification() {
     return (
         // <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}
         //     forceInset={CONSTANTS.forceInset}>
-<SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue]}
+<SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorNavyBlue]}
             edges={['top']}
             forceInset={CONSTANTS.forceInset}>
             {/* status bar */}
@@ -210,7 +210,7 @@ export default function Notification() {
             {/* header tab */}
             <CustomNavigation title={I18n.t('notifications')} back_navigation={true} />
 
-            <View style={[Styles.flexOne]}>
+            <View style={[Styles.flexOne, Styles.backgroundColorCultured]}>
                 <View style={[Styles.backgroundColorNavyBlue]}>
 
                     {/* search input */}
