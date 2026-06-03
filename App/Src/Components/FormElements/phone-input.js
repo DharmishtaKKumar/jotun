@@ -1,4 +1,4 @@
-/* 
+/*
     File: phone-input.js
     Description: Phone input component
     Author URI : https://evoqins.com
@@ -6,47 +6,56 @@
     Version:V1.1
 */
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, TextInput, Text, Image, TouchableOpacity, I18nManager } from 'react-native';
+import { useSelector } from 'react-redux';
 
 // manual imports
 import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { CountryModal } from '../Modal';
-
-// country data
-const COUNTRY_DATA = [
-    {
-        id: 0,
-        country_name: 'Egypt',
-        flag_image: require('../../../Assets/images/egypt.png'),
-        country_code: '+20'
-    },
-    {
-        id: 1,
-        country_name: 'United Arab Emirates',
-        flag_image: require('../../../Assets/images/uae.png'),
-        country_code: '+971'
-    },
-    {
-        id: 2,
-        country_name: 'Saudi Arabia',
-        flag_image: require('../../../Assets/images/sa.png'),
-        country_code: '+966'
-    },
-];
+import { _getCountries } from '../../../Helper/api';
+import { flagSource } from '../../../Helper/country';
 
 export default function PhoneInput(props) {
-    
-    // useState variables
-    const [showModal, setShowModal] = useState(false);
-    const [selectedCountry, setSelectedCountry] = useState(0);
 
-    useEffect(() => {
-        let index = COUNTRY_DATA.findIndex((item) => item.country_code == props.countryCode);
-        if (index != -1) {
-            setSelectedCountry(COUNTRY_DATA[index].id);
+    // country list — sourced only from API (general/countries)
+    const reduxCountries = useSelector(state => state.Reducer.COUNTRIES);
+    const countries = useMemo(() => reduxCountries || [], [reduxCountries]);
+
+    // useState variables — selectedCountry holds a country id (not an array index)
+    const [showModal, setShowModal] = useState(false);
+    const [selectedCountry, setSelectedCountry] = useState(null);
+    const [loadingCountries, setLoadingCountries] = useState(false);
+
+    // fetch the country list (with loading flag for the dropdown loader)
+    const _loadCountries = useCallback(async () => {
+        setLoadingCountries(true);
+        try {
+            await _getCountries();
+        } finally {
+            setLoadingCountries(false);
         }
-    }, [props.countryCode]);
+    }, []);
+
+    // fetch once if not already in the store
+    useEffect(() => {
+        if (!reduxCountries || reduxCountries.length == 0) {
+            _loadCountries();
+        }
+    }, [reduxCountries, _loadCountries]);
+
+    // keep the selected country in sync with the dial code passed by the parent
+    useEffect(() => {
+        let match = countries.find((item) => item.country_code == props.countryCode);
+        if (match) {
+            setSelectedCountry(match.id);
+        }
+    }, [props.countryCode, countries]);
+
+    // currently selected country row — match user's pick, else the parent's dial code
+    // (never an arbitrary first item, so the displayed code can't disagree with countryCode)
+    const selected = countries.find((item) => item.id == selectedCountry)
+        || countries.find((item) => item.country_code == props.countryCode);
 
     // common props for text input
     let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef } = { ...props };
@@ -56,9 +65,12 @@ export default function PhoneInput(props) {
         setShowModal(false);
     }
 
-    // handle show modal
+    // handle show modal — retry the fetch if the list is empty
     function _handleShowModal() {
         setShowModal(true);
+        if (!countries.length && !loadingCountries) {
+            _loadCountries();
+        }
     }
 
     // handle on selection
@@ -86,13 +98,13 @@ export default function PhoneInput(props) {
                     onPress={() => _handleShowModal()}>
                     {/* country flag */}
                     <View style={[Styles.width20, Styles.height15, I18nManager.isRTL ? [Styles.marginLeft4] : [Styles.marginRight4]]}>
-                        <Image source={COUNTRY_DATA[selectedCountry].flag_image}
+                        <Image source={flagSource(selected?.flag_image)}
                             resizeMode={'contain'}
                             style={[Styles.fullHeight, Styles.fullWidth, Styles.borderColorBlue,Styles.borderRadius4]} />
                     </View>
                     {/* country code */}
                     <Text style={[Styles.notoSansRegular, Styles.fontSize16, props.type == 1 ? Styles.colorWhite: Styles.colorDarkBlack, Styles.paddingRight4]}>
-                        {COUNTRY_DATA[selectedCountry].country_code}
+                        {selected?.country_code}
                     </Text>
                     <Icon name={'arrow'}
                         size={CONSTANTS.Width16}
@@ -150,7 +162,8 @@ export default function PhoneInput(props) {
             {
                 (showModal) &&
                 <CountryModal show={showModal}
-                    data={COUNTRY_DATA}
+                    data={countries}
+                    loading={loadingCountries}
                     selectedId={selectedCountry}
                     onClose={_handleCloseModal}
                     onSelect={_handleOnSelection} />

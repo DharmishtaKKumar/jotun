@@ -22,6 +22,8 @@ import {EmptyList, SalesPerformanceCard} from '../../Components/Cards';
 import {Service} from '../../../Service';
 import {AuthContext, I18n} from '../../../Navigator/router';
 import {Store} from '../../../Store';
+import {useSelector} from 'react-redux';
+import {isOcrEnabled} from '../../../Helper/country';
 import {TouchableOpacity} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {PreviewInvoiceModal} from '../../Components/Modal';
@@ -49,6 +51,9 @@ export default function SalesPerformance(props) {
 
   // useContext variable
   const {signOut} = useContext(AuthContext);
+
+  // re-render when the OCR capability list loads (drives the scan button)
+  useSelector(state => state.Reducer.OCR_COUNTRIES);
 
   // useState variable
   const [salesData, setSalesData] = useState([]);
@@ -802,7 +807,7 @@ export default function SalesPerformance(props) {
         </View>
       </ScrollView>
       <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
-        {(userData?.country_id == 1 || userData?.country_id == 2) && (
+        {isOcrEnabled(userData?.country_id) && (
           <TouchableOpacity
             activeOpacity={CONSTANTS.activeOpacity}
             style={[

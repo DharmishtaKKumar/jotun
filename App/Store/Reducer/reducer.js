@@ -15,6 +15,8 @@ const initialState = {
     APP_LANGUAGE: null,
     LANG_SELECTED: null,
     UNREAD_MESSAGES_COUNT: 0,
+    OCR_COUNTRIES: { ocr_enabled_countries: [], data: [] },
+    COUNTRIES: [],
 };
 
 // Redux: Reducer
@@ -58,6 +60,18 @@ const Reducer = (state = initialState, action) => {
             return{
                 ...state,
                 UNREAD_MESSAGES_COUNT: action.payload
+            };
+        }
+          case 'OCR_COUNTRIES': {
+            return{
+                ...state,
+                OCR_COUNTRIES: action.payload
+            };
+        }
+          case 'COUNTRIES': {
+            return{
+                ...state,
+                COUNTRIES: action.payload
             };
         }
         default: {

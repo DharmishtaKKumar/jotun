@@ -15,6 +15,7 @@ import { CONSTANTS, COLORS, Styles } from '../../../Theme';
 import { SectionTitle } from '../Other';
 import { I18n } from '../../../Navigator/router';
 import { Store } from '../../../Store';
+import { isUaeRegion } from '../../../Helper/country';
 
 export default memo(SalesPerformanceCard);
 function SalesPerformanceCard(props) {
@@ -59,7 +60,7 @@ function SalesPerformanceCard(props) {
             <View style={[Styles.backgroundColorIsabelline, Styles.padding16, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                 <View style={[Styles.center, Styles.flexOne]}>
                     <Text style={[Styles.notoSansRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorDarkLiver]}>
-                        {/* {I18n.t('painters_visited')} */}{userData?.country_id == 1 ? I18n.t('customer_served') : I18n.t('painters_served')}
+                        {/* {I18n.t('painters_visited')} */}{isUaeRegion(userData?.country_id) ? I18n.t('customer_served') : I18n.t('painters_served')}
                     </Text>
                     <View style={[Styles.marginTop8, Styles.row, Styles.alignItemsCenter, Styles.fullWidth, Styles.justifyCenter]}>
                         <Icon name={'group-person'}

@@ -10,6 +10,7 @@ import React, { useEffect, useRef, useState, useContext } from 'react';
 import { View, Text, Image, TouchableOpacity, ScrollView, Linking, I18nManager, AppState } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
+import { useSelector } from 'react-redux';
 import Config from 'react-native-config';
 
 // manual import 
@@ -19,6 +20,7 @@ import { AuthContext, I18n } from "../../../Navigator/router";
 import { Store } from '../../../Store';
 import { navigationRef } from "../../../Helper/converter";
 import { _unreadMessages } from '../../../Helper/api';
+import { isVoucherEnabled } from '../../../Helper/country';
 
 export default function DrawerContent({ navigation }) {
 
@@ -35,6 +37,9 @@ export default function DrawerContent({ navigation }) {
     const scrollRef = useRef(null);
     const appStateRef = useRef(AppState.currentState);  
       const backgroundRef = useRef(0);
+
+    // re-render when the OCR/voucher capability list loads (drives rewards visibility)
+    useSelector(state => state.Reducer.OCR_COUNTRIES);
 
     // useState variable
     const [appState, setAppState] = useState(AppState.currentState);
@@ -132,8 +137,6 @@ export default function DrawerContent({ navigation }) {
             </View>
         )
     }
-
-    console.log("profileData?.country_id", profileData?.country_id)
 
     return (
         // <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorNavyBlue, { paddingBottom: -insets.bottom }]}>
@@ -237,7 +240,7 @@ export default function DrawerContent({ navigation }) {
 
                             {/* Rewards  */}
                             {
-                                (profileData?.country_id != 1 && profileData?.country_id != 2) &&
+                                !isVoucherEnabled(profileData?.country_id) &&
                                 <DrawerItem label={I18n.t('rewards')}
                                     navigationId={'coupons-listing'}
                                     icon={'redemption'} />
@@ -252,7 +255,7 @@ export default function DrawerContent({ navigation }) {
 
                             {/* Rewards  */}
                             {
-                                (profileData?.country_id == 1 || profileData?.country_id == 2) &&
+                                isVoucherEnabled(profileData?.country_id) &&
                                 <DrawerItem label={I18n.t('rewards')}
                                     navigationId={'coupons-redemptions'}
                                     icon={'redemption'} />

@@ -23,7 +23,7 @@ import { CustomTextInput, OTPInput, PasswordInput } from "../../Components/FormE
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
 import { AuthContext, I18n } from "../../../Navigator/router";
-import { _unreadMessages } from "../../../Helper/api";
+import { _unreadMessages, _ocrEnabledCountries } from "../../../Helper/api";
 
 export default function VerifyOtp(props) {
 
@@ -222,6 +222,7 @@ export default function VerifyOtp(props) {
 
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'PROFILE', payload: response.data });
+                _ocrEnabledCountries();  // load OCR/voucher capability list for this session
                 await EncryptedStorage.setItem('@ACCOUNT_STATUS', response.data.approval_status);
                 if (response.data.approval_status == "APPROVED") {
                     _setLanguage();         // user account approved by admin

@@ -38,6 +38,7 @@ import { CourseDetails, FlashVideo, Learn, Quiz, Search, QuizSummary, } from "..
 import { Notification, NotificationDetail, ConnectivityError, WebViews, CompetitionList } from "../Src/Container/Other";
 import { Profile, Favourites, SalesPerformance, CouponsRedemptionsListing, ResetPassword, CourseStatus, FlashQuizStatus, QuizStatus, VideoWatchedStatus, OnGoingCourseStatus, EditDOB, AppLanguage, GiftDetail, CouponsNormalRedemptionsListing, OcrScanFailed } from "../Src/Container/Profile";
 import { _checkAppUpdateStatus, _profile, _unreadMessages } from "../Helper/api";
+import { isOcrEnabled } from "../Helper/country";
 
 import en from '../Locales/en.json';
 import ar from '../Locales/ar.json';
@@ -141,7 +142,9 @@ function DrawerScreen() {
 // Tab navigation 
 function Tabs() {
     const USER_INFO = useSelector(state => state.Reducer.USER_DATA);
-    const isScanEnabled = USER_INFO?.country_id == 2 || USER_INFO?.country_id == 1;
+    // subscribe so the tab re-renders once the capability list loads
+    useSelector(state => state.Reducer.OCR_COUNTRIES);
+    const isScanEnabled = isOcrEnabled(USER_INFO?.country_id);
 
     const tabs = [
         {

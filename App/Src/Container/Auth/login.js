@@ -27,6 +27,7 @@ import { PhoneInput, PasswordInput, CustomTextInput } from "../../Components/For
 import { AuthContext, I18n } from "../../../Navigator/router";
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
+import { _ocrEnabledCountries } from "../../../Helper/api";
 import { log } from "@react-native-firebase/crashlytics";
 import { ChooseLanguageModal } from "../../Components/Modal";
 
@@ -293,6 +294,7 @@ export default function Login() {
             console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'PROFILE', payload: response.data });
+                _ocrEnabledCountries();  // load OCR/voucher capability list for this session
                 await EncryptedStorage.setItem('@ACCOUNT_STATUS', response.data.approval_status);
                 if (response.data.approval_status == "APPROVED") {
                     signIn();  // user account approve by admin

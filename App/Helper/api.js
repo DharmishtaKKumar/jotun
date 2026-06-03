@@ -27,12 +27,72 @@ export async function _profile(access_token) {
 
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'PROFILE', payload: response.data });
+                // refresh OCR/voucher capability list for the current user (non-blocking)
+                _ocrEnabledCountries(access_token);
                 resolve(response);
             } else {
                 resolve(response);
             }
         } catch (error) {
             console.log('api error from profile');
+        }
+
+    })
+};
+
+// API Function - OCR/voucher enabled countries (capability list, avoids hardcoded country ids)
+export async function _ocrEnabledCountries(access_token) {
+    return new Promise(async (resolve) => {
+        let get = true;
+        let api = "general/ocr-enabled-countries";
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params, access_token);
+            console.log(api, 'response |======>', response);
+            if (response.status_code == 200) {
+                Store.dispatch({
+                    type: 'OCR_COUNTRIES',
+                    payload: {
+                        ocr_enabled_countries: response.ocr_enabled_countries || [],
+                        data: response.data || [],
+                    },
+                });
+            }
+            resolve(response);
+        } catch (error) {
+            console.log('api error from ocr-enabled-countries');
+            resolve(null);
+        }
+
+    })
+};
+
+// API Function - country list (for phone input / country pickers).
+// Returns rows in { id, country_name, flag_image (URL), country_code } shape.
+export async function _getCountries() {
+    return new Promise(async (resolve) => {
+        let get = true;
+        let api = "general/countries";
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params, null);
+            console.log(api, 'response |======>', JSON.stringify(response));
+
+            if (response.status_code == 200 && Array.isArray(response.data)) {
+                // log each country's flag URL to debug missing flags
+                response.data.forEach((c) =>
+                    console.log(`country flag | ${c.country_name} (id ${c.id}) =>`, c.flag_image)
+                );
+                Store.dispatch({ type: 'COUNTRIES', payload: response.data });
+                resolve(response.data);
+            } else {
+                resolve([]);
+            }
+        } catch (error) {
+            console.log('api error from general/countries', error);
+            resolve([]);
         }
 
     })
