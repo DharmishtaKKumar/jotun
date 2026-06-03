@@ -164,6 +164,9 @@ export default function CompleteProfile(props) {
         } else if (dateOfBirth.length == 0) {
             setDateOfBirthError(I18n.t('dob_empty_error'));
             return false;
+        } else if (selectedCountry == null) {
+            setCountryError(I18n.t('country_empty_error'));
+            return false;
         } else if (selectedStoreName == '') {
             setSelectedStoreError(I18n.t('store_empty_error'));
             return false;
@@ -213,7 +216,7 @@ export default function CompleteProfile(props) {
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-                setStoreData(response.data);
+                setStoreData(response.data ?? []);
             }
             setApiLoading(false);
         } catch (err) {
@@ -329,7 +332,7 @@ export default function CompleteProfile(props) {
 
                         {/* store dropdown*/}
                         <DropdownView value={selectedStoreName}
-                            disabled={selectedCountry == null || storeData.length == 0}
+                            disabled={selectedCountry == null || (storeData?.length ?? 0) == 0}
                             label={I18n.t('select_your_store_must')}
                             placeholder={I18n.t('select_store')}
                             error={selectedStoreError}

@@ -24,6 +24,8 @@ import SplashScreen from 'react-native-splash-screen';
 import NetInfo from '@react-native-community/netinfo';
 import { launchImageLibrary } from 'react-native-image-picker';
 import { types, pick } from '@react-native-documents/picker';
+import { Camera } from 'react-native-vision-camera';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -45,10 +47,44 @@ export default function ScanInvoice(props) {
   const [fileSelector, setFileSelector] = useState(false);
   const [screenLoading, setScreenLoading] = useState(false);
 
+  // Function - requesting camera permission (shows a single native popup)
+  const _requestCameraPermission = async () => {
+    try {
+      const previousStatus = Camera.getCameraPermissionStatus();
+
+      if (previousStatus === 'granted') {
+        return true;
+      }
+
+      // Always attempt the request so the native popup shows whenever the OS
+      // still allows it (first run or a soft-denied state).
+      const status = await Camera.requestCameraPermission();
+
+      if (status === 'granted') {
+        return true;
+      }
+
+      // The OS won't show the popup again (permanently denied / restricted) —
+      // guide the user to settings instead.
+      Toast.show({
+        type: 'failure',
+        text1: I18n.t('please_allow_camera_permission'),
+      });
+      Linking.openSettings();
+      return false;
+    } catch (e) {
+      console.log('Camera permission error:', e);
+      return false;
+    }
+  };
+
   // Function - handling scan and upload
-  const _handleScanUpload = type => {
+  const _handleScanUpload = async type => {
     if (type == 1) {
-      navigation.navigate('scan-upload-invoice', { type });
+      const granted = await _requestCameraPermission();
+      if (granted) {
+        navigation.navigate('scan-upload-invoice', { type });
+      }
     } else {
       setFileSelector(true);
     }

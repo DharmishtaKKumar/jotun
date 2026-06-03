@@ -443,7 +443,7 @@ export default function Login() {
 
                             {/* forgot password text */}
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.marginTopMinus24]}
+                                style={[Styles.marginTopMinus16]}
                                 onPress={_handleForgotPassword}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorWhite]}>
                                     {I18n.t('forgot_pass')}
@@ -473,7 +473,7 @@ export default function Login() {
                                 onPress={_handleRegister} >
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite, Styles.textAlignCenter, Styles.marginVertical16]}>
                                     {I18n.t('dont_have_account')}{' '}
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorChromeYellow, Styles.underLine, Styles.marginLeft2]}>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorChromeYellow, Styles.underLine, Styles.marginLeft2]}>
                                         {/* {I18n.t('register')} */}{I18n.t('sign_up')}
                                     </Text>
                                 </Text>

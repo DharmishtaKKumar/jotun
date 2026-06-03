@@ -357,7 +357,7 @@ export default function VerifyOtp(props) {
                             disabled={second > 0}>
                             <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite]}>
                                 {I18n.t('dont_receive_the_code')}{' '}
-                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorChromeYellow]}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorChromeYellow]}>
                                     {I18n.t('send_again')}
                                 </Text>
                             </Text>
