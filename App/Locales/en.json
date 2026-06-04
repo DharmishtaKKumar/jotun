@@ -254,6 +254,7 @@
     search_store: 'Search store',
     name_empty_error: 'Name can not be empty',
     dob_empty_error: 'Date of birth can not be empty',
+    country_empty_error: 'Please select your country',
     store_empty_error: 'Store cannot be empty',
     play_earn: 'play and earn',
     avg_playing_time: 'Average playing time',

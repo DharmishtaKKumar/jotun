@@ -229,8 +229,8 @@
                             {/* primary  sign up button */}
 
 
-                            <View style={[Styles.backgroundColorNavy, Styles.marginHorizondalMinus16, Styles.marginTopMinus8]}>
-                                <View style={[Styles.marginHorizondalMinus16, Styles.marginTopMinus8]}>
+                            <View style={[Styles.backgroundColorNavy, Styles.paddingTop8, Styles.marginHorizontalMinus16, Styles.marginTopMinus8]}>
+                                <View style={[Styles.marginHorizontalMinus16, Styles.marginTopMinus8]}>
                                     <PrimaryButton type={1}
                                         label={I18n.t('sign_up')}
                                         loading={apiLoading}
@@ -259,7 +259,7 @@
                                 onPress={() => navigation.navigate('login')}>
                                 <Text style={[Styles.notoSansRegular, Styles.fontSize14, Styles.lineHeight14, Styles.colorWhite, Styles.textAlignCenter, Styles.marginVertical16]}>
                                     {I18n.t('already_have_account')}{' '}
-                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight14, Styles.colorChromeYellow, Styles.underLine, Styles.marginLeft2]}>
+                                    <Text style={[Styles.notoSansMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorChromeYellow, Styles.underLine, Styles.marginLeft2]}>
                                         {I18n.t('login')}
                                     </Text>
                                 </Text>

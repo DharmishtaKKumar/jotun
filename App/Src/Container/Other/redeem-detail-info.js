@@ -347,7 +347,7 @@ export default function RedeemDetailInfo(props) {
                     Styles.colorBlack,
                     Styles.textAlignCenter,
                   ]}>
-                  {giftDetail?.reference_id}
+                  {giftDetail?.code}
                 </Text>
                 <TouchableOpacity
                   activeOpacity={CONSTANTS.activeOpacity}

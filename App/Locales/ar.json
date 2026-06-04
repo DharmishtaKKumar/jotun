@@ -254,6 +254,7 @@
     search_store: 'متجر البحث',
     name_empty_error: 'لا يمكن ترك حقل الاسم فارغاً',
     dob_empty_error: 'لا يمكن ترك حقل تاريخ الميلاد فارغاً',
+    country_empty_error: 'يرجى اختيار دولتك',
     store_empty_error: 'لا يمكن ترك حقل المتجر فارغاً',
     play_earn: 'العب واكسب',
     avg_playing_time: 'متوسط ​​وقت اللعب',

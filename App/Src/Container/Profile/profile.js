@@ -53,17 +53,32 @@ export default function Profile(props) {
         return MemoizedTrainingTracking;
     }, []);
 
-    // handle file selection 
+    // handle file selection
     async function _handleFileSelection() {
+        // prevent double taps while the picker is opening / loader is visible
+        if (fileLoading) {
+            return;
+        }
+
         const options = {
             saveToPhotos: true,
             mediaType: 'photo',
             includeBase64: false,
         };
 
+        // show the loader immediately until the picker modal appears / closes
+        setFileLoading(true);
+
         // image upload
         try {
             let document = await launchImageLibrary(options);
+
+            // user closed the picker without choosing an image
+            if (document.didCancel) {
+                setFileLoading(false);
+                return;
+            }
+
             let file = {
                 name: document.assets[0].fileName,
                 uri: document.assets[0].uri,
@@ -71,14 +86,14 @@ export default function Profile(props) {
             }
             if (document.assets[0].fileSize > 5000000) {
                 Toast.show({ type: 'failure', text1: I18n.t('image_should_not_greater_than_5mb') });
+                setFileLoading(false);
             } else {
-                if (!document.didCancel) {
-                    setFileLoading(true);
-                    _fileUpload(file);
-                }
+                // keep the loader on; upload functions reset it when done
+                _fileUpload(file);
             }
         } catch (error) {
             console.log('error filePicker || catch ||', error);
+            setFileLoading(false);
         }
 
     }
@@ -231,27 +246,27 @@ export default function Profile(props) {
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => { _handleFileSelection() }}>
                         <View style={[Styles.heightWidth108]}>
-                            {
-                                (fileLoading) ?
-                                    <ActivityIndicators />
-                                    :
-                                    <View>
-                                        <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
-                                            {/* user profile image */}
-                                            <Image source={{ uri: profileData.profile_pic }}
-                                                resizeMode="cover"
-                                                style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhiteRock]} />
-                                        </View>
-                                        {/* profile edit button */}
-                                        <View style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite, Styles.position, Styles.bottom0, Styles.right0, Styles.center]}>
-                                            <View style={[Styles.backgroundColorWhiteSmoke, Styles.heightWidth24, Styles.borderRadius100, Styles.center]}>
+                            <View>
+                                <View style={[Styles.heightWidth104, Styles.marginBottom8]}>
+                                    {/* user profile image */}
+                                    <Image source={{ uri: profileData.profile_pic }}
+                                        resizeMode="cover"
+                                        style={[Styles.fullHeight, Styles.fullWidth, Styles.borderRadius100, Styles.backgroundColorWhiteRock]} />
+                                </View>
+                                {/* profile edit button */}
+                                <View style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite, Styles.position, Styles.bottom0, Styles.right0, Styles.center]}>
+                                    <View style={[Styles.backgroundColorWhiteSmoke, Styles.heightWidth24, Styles.borderRadius100, Styles.center]}>
+                                        {
+                                            (fileLoading) ?
+                                                <ActivityIndicators />
+                                                :
                                                 <Icon name={'edit'}
                                                     size={CONSTANTS.Width16}
                                                     color={COLORS.BLACK} />
-                                            </View>
-                                        </View>
+                                        }
                                     </View>
-                            }
+                                </View>
+                            </View>
                         </View>
                     </TouchableOpacity>
 
