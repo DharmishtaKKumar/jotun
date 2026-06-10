@@ -137,7 +137,7 @@ export default function CouponsRedemptionsListing() {
     const _renderRewardHeader = () => (
         <View style={[Styles.marginVertical16]}>
             {
-                (availablePoints != null && availablePoints != undefined && availablePoints != '') && (isPaused != true) &&
+                (availablePoints !== null && availablePoints !== undefined && availablePoints !== '') && (isPaused != true) &&
                     <View style={[Styles.rowCenter, Styles.alignSelfCenter, Styles.marginBottom16]}>
                         <Text style={[Styles.fontSize16, Styles.notoSansMedium, Styles.lineHeight17, Styles.colorBlack]}>
                             {I18n.t('you_have')}
@@ -151,7 +151,7 @@ export default function CouponsRedemptionsListing() {
                     </View>
             }
             {
-                (availablePoints != null && availablePoints != undefined && availablePoints != '') && (isPaused != true) &&
+                (availablePoints !== null && availablePoints !== undefined && availablePoints !== '') && (isPaused != true) &&
                 <View style={[Styles.rowCenter, Styles.marginTop16]}>
                     {
                         REWARD_REDEEM_TAB.map((item, index) => {

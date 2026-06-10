@@ -91,8 +91,8 @@ android {
         applicationId "com.thejotunway"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 16
-        versionName "1.0.15"
+        versionCode 19
+        versionName "1.0.19"
     }
     signingConfigs {
         debug {
@@ -126,7 +126,7 @@ dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
 
-    implementation("com.facebook.fresco:animated-gif:3.1.0")
+    implementation("com.facebook.fresco:animated-gif:3.6.0")
     implementation("androidx.activity:activity:1.9.+")
 
     implementation platform('com.google.firebase:firebase-bom:33.7.0')

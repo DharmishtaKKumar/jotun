@@ -933,7 +933,7 @@ export default function App() {
         <SafeAreaProvider>
             <ReduxProvider store={Store}>
                 <AuthContext.Provider value={authContext}>
-                    <SafeAreaView style={{ flexGrow: 1, backgroundColor: 'white' }} edges={['bottom']}>
+                    <SafeAreaView style={{ flexGrow: 1, backgroundColor: 'white' }} edges={Platform.OS === 'android' ? ['bottom'] : []}>
                         <NavigationContainer>
                             {
                                 (state.isLoading == false) &&
