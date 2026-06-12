@@ -127,7 +127,7 @@ export default function SalesPerformance(props) {
     };
     try {
       let response = await Service(get, api, params);
-      console.log(api, 'response |', JSON.stringify(response));
+      console.log(api, 'response |', JSON.stringify(response), params);
 
       if (response.status_code == 200) {
         setSalesData(response.data);
@@ -259,7 +259,7 @@ export default function SalesPerformance(props) {
             Styles.paddingHorizontal16,
             Styles.paddingVertical24,
           ]}>
-          {userData?.country_id != 3 && (
+          {/* {userData?.country_id != 3 && ( */}
             <View style={[Styles.rowCenter, Styles.marginBottom24]}>
               {TAB_DATA.map((item, index) => {
                 let is_selected = item.id == selectedType;
@@ -293,7 +293,7 @@ export default function SalesPerformance(props) {
                 );
               })}
             </View>
-          )}
+          {/* )} */}
 
           {pageLoading ? (
             <ActivityIndicators />
@@ -454,7 +454,7 @@ export default function SalesPerformance(props) {
                           </View>
                         </View>
                       </View>
-                      {userData?.country_id != 3 && (
+                      {/* {userData?.country_id != 3 && ( */}
                         <TouchableOpacity
                           activeOpacity={CONSTANTS.activeOpacity}
                           key={index}
@@ -470,7 +470,7 @@ export default function SalesPerformance(props) {
                             {I18n.t('view_scanned_invoice')}
                           </Text>
                         </TouchableOpacity>
-                      )}
+                      {/* )} */}
                     </TouchableOpacity>
                   );
                 }}
@@ -631,7 +631,7 @@ export default function SalesPerformance(props) {
                           </View>
                         </View>
                       </View>
-                      {userData?.country_id != 3 && (
+                      {/* {userData?.country_id != 3 && ( */}
                         <TouchableOpacity
                           activeOpacity={CONSTANTS.activeOpacity}
                           key={index}
@@ -647,7 +647,7 @@ export default function SalesPerformance(props) {
                             {I18n.t('view_scanned_invoice')}
                           </Text>
                         </TouchableOpacity>
-                      )}
+                      {/* )} */}
                     </TouchableOpacity>
                   );
                 }}
@@ -767,7 +767,7 @@ export default function SalesPerformance(props) {
                         </Text>
                       </View>
 
-                      {userData?.country_id != 3 && (
+                      {/* {userData?.country_id != 3 && ( */}
                         <TouchableOpacity
                           activeOpacity={CONSTANTS.activeOpacity}
                           key={index}
@@ -784,7 +784,7 @@ export default function SalesPerformance(props) {
                             {I18n.t('view_scanned_invoice')}
                           </Text>
                         </TouchableOpacity>
-                      )}
+                      {/* )} */}
                     </TouchableOpacity>
                   );
                 }}
@@ -806,7 +806,7 @@ export default function SalesPerformance(props) {
           )}
         </View>
       </ScrollView>
-      <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16]}>
+      <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingVertical16]}>
         {isOcrEnabled(userData?.country_id) && (
           <TouchableOpacity
             activeOpacity={CONSTANTS.activeOpacity}
