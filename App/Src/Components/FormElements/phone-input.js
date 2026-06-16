@@ -46,10 +46,16 @@ export default function PhoneInput(props) {
 
     // keep the selected country in sync with the dial code passed by the parent
     useEffect(() => {
-        let match = countries.find((item) => item.country_code == props.countryCode);
-        if (match) {
-            setSelectedCountry(match.id);
-        }
+        setSelectedCountry((prev) => {
+            // keep the user's pick (e.g. Dubai) when it already matches the incoming
+            // dial code, even though UAE/Abu Dhabi share the same +971 code
+            const current = countries.find((item) => item.id == prev);
+            if (current && current.country_code == props.countryCode) {
+                return prev;
+            }
+            const match = countries.find((item) => item.country_code == props.countryCode);
+            return match ? match.id : prev;
+        });
     }, [props.countryCode, countries]);
 
     // currently selected country row — match user's pick, else the parent's dial code
