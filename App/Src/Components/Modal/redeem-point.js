@@ -46,10 +46,17 @@ export default function RedeemPointsModal(props) {
         props.onClose();
     }
 
-    //Function to handle the primary button 
+    // "Points to currency" format: backend sends denomination_points (objects with a
+    // currency + required_points), instead of the legacy point_chip_data (bare numbers).
+    const _isCurrencyMode = () => Array.isArray(props.denomination_points) && props.denomination_points.length > 0;
+
+    //Function to handle the primary button
     const _handleRedeemButton = () => {
-        if (props.variable_amount === false) {
-            props.onPress(selectedValue);
+        if (_isCurrencyMode() || props.variable_amount === false) {
+            // currency denominations spend the option's required_points; legacy chips
+            // hand back the chosen point value directly
+            const redeem_points = _isCurrencyMode() ? selectedValue?.required_points : selectedValue;
+            props.onPress(redeem_points);
         } else {
             let is_valid = _handleValidation();
             if (is_valid == true) {

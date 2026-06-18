@@ -168,7 +168,7 @@ export default function GiftDetail(props) {
 
     // API Function - handle reward redeem  
     async function _rewardRedeem(points) {
-        console.log('brandId: type:', typeof(brandId), brandId)
+        console.log('brandId: type:', typeof(brandId), points)
         let get = false;
         let api = "reward/redeem";
         let params = {
