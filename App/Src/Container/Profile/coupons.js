@@ -58,6 +58,9 @@ export default function CouponsRedemptionsListing() {
     const [currenyPoints, setCurrenyPoints] = useState([]);
     const [isPaused, setIsPaused] = useState(false);
 
+    // conversion rate string from API, e.g. "1 AED = 100 Points"
+    const [conversionRate, setConversionRate] = useState('');
+
     // initial get data
     useEffect(() => {
         setRewardData([]);
@@ -102,6 +105,7 @@ console.log(api,'response', JSON.stringify(response))
                 setRewardData(response.data);
                 setAvailablePoints(response?.data?.total_points ?? '-');
                 setCurrenyPoints(response?.data?.wallet_values??[])
+                setConversionRate(response?.data?.conversion_rate ?? '');
                 setIsPaused(response.data.reward_enabled == false);
             } else if (response.status_code == 401) {
                 signOut();
@@ -147,16 +151,15 @@ console.log(api,'response', JSON.stringify(response))
                             <Text style={[Styles.colorLogoRed]}>
                                 {availablePoints}{' '}
                             </Text>
-                            {
-                                // wallet_values is an array (one entry per currency) — print
-                                // them all, e.g. "(14.51 AED)" or "(14.51 AED, 5.00 USD)"
-                                Array.isArray(currenyPoints) && currenyPoints.length > 0 &&
-                                <Text style={[Styles.colorLogoRed]}>
-                                    ({currenyPoints.map((wallet) => `${wallet?.amount} ${wallet?.currency}`).join(', ')}){' '}
-                                </Text>
-                            }
                             {I18n.t('points_to_redeem')}
                         </Text>
+                        {
+                            // conversion rate line from API, e.g. "Conversion Rate: 1 AED = 100 Points"
+                            conversionRate !== '' && conversionRate !== null && conversionRate !== undefined &&
+                            <Text style={[Styles.fontSize10, Styles.notoSansRegular, Styles.lineHeight16, Styles.colorBlack, Styles.textAlignCenter, Styles.marginTop4]}>
+                                {`Conversion Rate: ${conversionRate}`}
+                            </Text>
+                        }
                     </View>
             }
             {

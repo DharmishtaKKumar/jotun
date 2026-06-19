@@ -45,6 +45,17 @@ export default function RedeemSuccessModal(props) {
                             {/* {I18n.t('redeemed_voucher_sent_email')} */} Your redemption was succesful! Check Redeemed Coupons to view your code.
                         </Text>
                     </View>
+
+                    {
+                        // conversion rate text from reward/redeem response, e.g. "You can redeem 100 Points for 1 AED."
+                        props?.conversion_message ? (
+                            <View style={[Styles.backgroundColorLightCream, Styles.marginHorizontal16, Styles.borderRadius8, Styles.padding12, Styles.marginBottom24]}>
+                                <Text style={[Styles.notoSansRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack, Styles.textAlignCenter]}>
+                                    {props?.conversion_message}
+                                </Text>
+                            </View>
+                        ) : null
+                    }
                     <View style={[Styles.backgroundColorWhite, Styles.marginHorizolntal16, Styles.marginlBottom24]}>
                         <View style={[Styles.marginHorizontal16, Styles.marginBottom24]}>
                             <PrimaryButton type={1}

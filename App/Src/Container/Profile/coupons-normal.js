@@ -155,7 +155,7 @@ export default function CouponsNormalRedemptionsListing() {
         };
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response |', params, response);
+            console.log(api, 'response |', params, JSON.stringify(response));
             if (response.status_code == 200) {
                 setRedeemPoints(offer_points);
                 setRedeemStatusModalVisible(true);

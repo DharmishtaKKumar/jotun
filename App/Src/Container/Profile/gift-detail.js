@@ -43,6 +43,7 @@ export default function GiftDetail(props) {
     const [RedeemPointModalVisible, setRedeemPointModalVisible] = useState(false);
     const [giftDetail, setGiftDetail] = useState([]);
     const[redeemVoucherId, setRedeemVoucherId] = useState(null);
+    const [redeemConversionMessage, setRedeemConversionMessage] = useState('');
 
     // initial get data
     useEffect(() => {
@@ -177,10 +178,11 @@ export default function GiftDetail(props) {
         };
         try {
             let response = await Service(get, api, params, null, true);
-            console.log(api, 'response |', params, response);
+            console.log(api, 'response |', params, JSON.stringify(response));
             if (response.status_code == 200) {
                 setRedeemPointModalVisible(false);
 setRedeemVoucherId(response?.data?.voucher_id);
+                setRedeemConversionMessage(response?.data?.conversion_message ?? '');
                 setTimeout(() => {
                     setRedeemSuccessModalVisible(true);
                 }, 100);
@@ -357,6 +359,7 @@ setRedeemVoucherId(response?.data?.voucher_id);
                 redeemSuccessModalVisible == true && (
                     <RedeemSuccessModal show={redeemSuccessModalVisible}
                         loading={apiLoading}
+                        conversion_message={redeemConversionMessage}
                         onClose={_closeRedeemModal} />
                 )
             }
@@ -367,8 +370,8 @@ setRedeemVoucherId(response?.data?.voucher_id);
                         point_chip_data={giftDetail.denominations}
                         loading={apiLoading}
                         variable_amount={giftDetail.variable_amount}
-                        min_value={giftDetail?.min_amount}
-                        max_value={giftDetail?.max_amount}
+                        min_value={giftDetail?.min_redemption_points}
+                        max_value={giftDetail?.max_redemption_points}
                         onClose={() => _handleRedeemPointClose()}
                         onPress={(point) => _handlePressPoint(point)} />
                 )
