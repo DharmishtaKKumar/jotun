@@ -7,7 +7,7 @@
  */
 
 import React, { useRef, useEffect } from "react";
-import { View, Text, Modal, Image, TouchableOpacity, KeyboardAvoidingView } from 'react-native';
+import { View, Text, Modal, Image,Platform, TouchableOpacity, KeyboardAvoidingView } from 'react-native';
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";
