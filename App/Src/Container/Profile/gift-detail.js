@@ -368,6 +368,7 @@ setRedeemVoucherId(response?.data?.voucher_id);
                 RedeemPointModalVisible == true && (
                     <RedeemPointsModal show={RedeemPointModalVisible}
                         point_chip_data={giftDetail.denominations}
+                        denomination_points={giftDetail.denomination_points}
                         loading={apiLoading}
                         variable_amount={giftDetail.variable_amount}
                         min_value={giftDetail?.min_redemption_points}

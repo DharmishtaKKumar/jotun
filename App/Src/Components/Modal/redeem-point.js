@@ -127,14 +127,17 @@ export default function RedeemPointsModal(props) {
                                 </View>
                                 <View style={[Styles.row, Styles.paddingTop16, Styles.paddingBottom64, Styles.flexWrap]}>
                                     {
-                                        props?.point_chip_data?.map((item, index) => {
-                                            console.log('item:', item);
+                                        // currency mode -> denomination_points (objects); legacy -> point_chip_data (numbers)
+                                        (_isCurrencyMode() ? props.denomination_points : props?.point_chip_data)?.map((item, index) => {
+                                            // points value to display + the redeemability flag for the new shape
+                                            const display_points = _isCurrencyMode() ? item?.required_points : item;
+                                            const can_redeem = _isCurrencyMode() ? item?.can_redeem !== false : true;
 
                                             return (
                                                 <TouchableOpacity
                                                     key={index}
                                                     activeOpacity={CONSTANTS.activeOpacity}
-                                                    disabled={props.isDisabled}
+                                                    disabled={props.isDisabled || !can_redeem}
                                                     style={[
                                                         Styles.row,
                                                         Styles.alignItemsCenter,
@@ -146,19 +149,14 @@ export default function RedeemPointsModal(props) {
                                                         Styles.paddingVertical8,
                                                         Styles.marginRight8,
                                                         Styles.marginBottom8,
+                                                        !can_redeem && { opacity: 0.4 },
                                                         props.chipStyle && props.chipStyle,
                                                     ]}
                                                     onPress={() => _handlePress(item)}
                                                 >
-                                                    {/* <View style={[Styles.rowCenter, Styles.paddingTop4, Styles.paddingBottom12]}> */}
-                                                    {/* <Image source={require('../../../Assets/images/lit.png')}
-                                                        resizeMode="contain"
-                                                        style={[Styles.heightWidth12, Styles.marginRight4]} /> */}
-
-
                                                     <Text
                                                         style={[Styles.notoSansSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorCarminePink]}>
-                                                        {item}{' '}
+                                                        {display_points}{' '}
                                                     </Text>
 
                                                     <Text
