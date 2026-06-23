@@ -88,7 +88,7 @@ export default function SalesPerformance(props) {
   // Function - invoice details
   function _invoiceDetails(id) {
     {
-      userData?.country_id != 3 &&
+      // userData?.country_id != 3 &&
         navigation.navigate('scanned-invoice-details', {id: id});
     }
   }
@@ -337,10 +337,7 @@ export default function SalesPerformance(props) {
                 renderItem={({item, index}) => {
                   return (
                     <TouchableOpacity
-                      activeOpacity={
-                        userData?.country_id != 3
-                          ? Styles.opacity0
-                          : CONSTANTS.activeOpacity
+                      activeOpacity={ CONSTANTS.activeOpacity
                       }
                       onPress={() => _invoiceDetails(item?.ocr_id)}
                       style={[

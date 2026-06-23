@@ -110,7 +110,7 @@ export default function ScannedInvoiceDetails(props) {
                             <ScrollView showsVerticalScrollIndicator={false}
                                 bounces={false}
                                 keyboardShouldPersistTaps={'always'}
-                  style={[Styles.fullHeight, Styles.backgroundColorWhite]}
+                  style={[Styles.fullHeight, Styles.backgroundColorWhite, Styles.marginTop24]}
                                 contentContainerStyle={[Styles.flexGrowOne]}
                                 overScrollMode={'never'}>
                                 <View style={[Styles.rowCenter, Styles.padding16]}>
